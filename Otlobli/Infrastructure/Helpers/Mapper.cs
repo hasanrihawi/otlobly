@@ -6,12 +6,12 @@ namespace Otlobli.Infrastructure
     public class Mapper
     {
         //private UrlHelper _UrlHelper;
-        private UserManager _AppUserManager;
+        private readonly UserManager _appUserManager;
 
         public Mapper(UserManager appUserManager)
         {
             //_UrlHelper = new UrlHelper(request);
-            _AppUserManager = appUserManager;
+            _appUserManager = appUserManager;
         }
 
         public UserReturnModel Create(User appUser)
@@ -21,13 +21,13 @@ namespace Otlobli.Infrastructure
                 //Url = _UrlHelper.Link("GetUserById", new { id = appUser.Id }),
                 Id = appUser.Id,
                 UserName = appUser.UserName,
-                FullName = string.Format("{0} {1}", appUser.FirstName, appUser.LastName),
+                FullName = $"{appUser.FirstName} {appUser.LastName}",
                 Email = appUser.Email,
                 EmailConfirmed = appUser.EmailConfirmed,
                 Level = appUser.Level,
                 JoinDate = appUser.JoinDate,
-                Roles = _AppUserManager.GetRolesAsync(appUser.Id).Result,
-                Claims = _AppUserManager.GetClaimsAsync(appUser.Id).Result
+                Roles = _appUserManager.GetRolesAsync(appUser.Id).Result,
+                Claims = _appUserManager.GetClaimsAsync(appUser.Id).Result
             };
         }
 

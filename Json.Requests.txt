@@ -76,3 +76,11 @@ Response:
   "roles": [],
   "claims": []
 }
+
+
+////////////////////////////// Add Token to Request Header /////////////////////////////////////
+Request:
+---------------------------------------------------------------------
+Hearders:
+Authorization : Bearer eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJuYW1laWQiOiI0OTRmZjA0NS05MTg3LTQ0NTYtYTQ1My1iYTkyMGM3ZmQ4ZmEiLCJ1bmlxdWVfbmFtZSI6Imhhc2FuIiwiaHR0cDovL3NjaGVtYXMubWljcm9zb2Z0LmNvbS9hY2Nlc3Njb250cm9sc2VydmljZS8yMDEwLzA3L2NsYWltcy9pZGVudGl0eXByb3ZpZGVyIjoiQVNQLk5FVCBJZGVudGl0eSIsIkFzcE5ldC5JZGVudGl0eS5TZWN1cml0eVN0YW1wIjoiOTg2NzRjMTMtNGE5MC00YTU5LTg1MTAtMzYyZDFmOGEyOTVjIiwiaXNzIjoiaHR0cDovL2xvY2FsaG9zdC9PdGxvYmxpQXBpIiwiYXVkIjoiNDE0ZTE5MjdhMzg4NGY2OGFiYzc5ZjcyODM4MzdmZDEiLCJleHAiOjE0NTkwMTc2MTQsIm5iZiI6MTQ1ODkzMTIxNH0.iipbYunFvpLu7khzaDTmvOl37JvWaxFQTDRBK2z8AiA
+Content-Type  : application/json

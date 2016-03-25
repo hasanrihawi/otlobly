@@ -8,35 +8,20 @@ namespace Otlobli.Infrastructure
 {
     public class BaseApiController : ApiController
     {
-        private Mapper _modelFactory;
-        private UserManager _AppUserManager = null;
-        private RoleManager _AppRoleManager = null;
+        private readonly UserManager _appUserManager = null;
+        protected UserManager AppUserManager 
+            => _appUserManager ?? Request.GetOwinContext().GetUserManager<UserManager>();
 
-        protected UserManager AppUserManager
-        {
-            get
-            {
-                return _AppUserManager ?? Request.GetOwinContext().GetUserManager<UserManager>();
-            }
-        }
 
-        protected RoleManager AppRoleManager
-        {
-            get
-            {
-                return _AppRoleManager ?? Request.GetOwinContext().GetUserManager<RoleManager>();
-            }
-        }
+        private readonly RoleManager _appRoleManager = null;
+        protected RoleManager AppRoleManager 
+            => _appRoleManager ?? Request.GetOwinContext().GetUserManager<RoleManager>();
 
-        protected Mapper Mapper
-        {
-            get
-            {
-                if (_modelFactory == null)
-                    _modelFactory = new Mapper(AppUserManager);
-                return _modelFactory;
-            }
-        }
+
+        private Mapper _mapper;
+        protected Mapper Mapper 
+            => _mapper ?? (_mapper = new Mapper(AppUserManager));
+
 
         protected IHttpActionResult GetErrorResult(IdentityResult result)
         {
