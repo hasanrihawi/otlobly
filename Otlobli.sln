@@ -15,6 +15,11 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Services", "Services", "{AD
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Backend", "Backend", "{2AAD2F06-2FFB-4653-A7EC-F296F201322A}"
 EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Documentation", "Documentation", "{33F3659F-A066-4D92-BD77-B34C2A6FE733}"
+	ProjectSection(SolutionItems) = preProject
+		Json.Requests.txt = Json.Requests.txt
+	EndProjectSection
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -35,5 +40,6 @@ Global
 		{F47E1A93-1A72-416D-8F93-E537764DA112} = {2AAD2F06-2FFB-4653-A7EC-F296F201322A}
 		{BFA1C60C-C50C-43E1-B039-59E3F5AB65B7} = {2AAD2F06-2FFB-4653-A7EC-F296F201322A}
 		{ADD0A590-644F-4427-A4D0-82A4A28BA11C} = {2AAD2F06-2FFB-4653-A7EC-F296F201322A}
+		{33F3659F-A066-4D92-BD77-B34C2A6FE733} = {2AAD2F06-2FFB-4653-A7EC-F296F201322A}
 	EndGlobalSection
 EndGlobal
