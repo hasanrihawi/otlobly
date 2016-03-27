@@ -1,6 +1,7 @@
 using System.ComponentModel.DataAnnotations.Schema;
 using System.Data.Entity;
 using Microsoft.AspNet.Identity.EntityFramework;
+using Otlobli.Migrations;
 
 namespace Otlobli.Infrastructure.MessagingModel
 {
@@ -8,8 +9,9 @@ namespace Otlobli.Infrastructure.MessagingModel
     {
         public ApplicationDbContext() : base("OtlobliConnectionString")
         {
+            Database.SetInitializer(new MigrateDatabaseToLatestVersion<ApplicationDbContext, Configuration>());
         }
-        
+
         public static ApplicationDbContext Create()
         {
             return new ApplicationDbContext();
