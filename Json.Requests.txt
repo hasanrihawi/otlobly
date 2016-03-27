@@ -11,7 +11,7 @@ Response:
 Request:
 ---------------------------------------------------------------------
 POST: http://localhost/OtlobliApi/oauth/token
-username : hasan
+username : OtlobliAdmin
 password : REDACTED
 grant_type : password
 
@@ -35,9 +35,9 @@ Response:
   {
     "url": null,
     "id": "494ff045-9187-4456-a453-ba920c7fd8fa",
-    "userName": "hasan",
-    "fullName": "hasan rihawi",
-    "email": "h@h.com",
+    "userName": "Admin",
+    "fullName": "Admin Admin",
+    "email": "admin@otlobli.com",
     "emailConfirmed": true,
     "level": 3,
     "joinDate": "2016-03-25T00:00:00",
