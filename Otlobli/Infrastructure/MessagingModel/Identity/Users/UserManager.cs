@@ -8,9 +8,9 @@ namespace Otlobli.Infrastructure.MessagingModel
 {
     // Configure the application user manager used in this application. UserManager is defined in ASP.NET Identity and is used by the application.
 
-    public class UserManager : UserManager<User>
+    public class UserManager : UserManager<User, Guid>
     {
-        public UserManager(IUserStore<User> store) : base(store)
+        public UserManager(IUserStore<User, Guid> store) : base(store)
         {
 
         }
@@ -18,10 +18,10 @@ namespace Otlobli.Infrastructure.MessagingModel
         public static UserManager Create(IdentityFactoryOptions<UserManager> options, IOwinContext context)
         {
             var appDbContext = context.Get<ApplicationDbContext>();
-            var appUserManager = new UserManager(new UserStore<User>(appDbContext));
+            var appUserManager = new UserManager(new UserStore<User, Role, Guid, Login, UserRole, Claim>(appDbContext));
 
             // Configure validation logic for usernames
-            appUserManager.UserValidator = new UserValidator<User>(appUserManager)
+            appUserManager.UserValidator = new UserValidator<User,Guid>(appUserManager)
             {
                 AllowOnlyAlphanumericUserNames = true,
                 RequireUniqueEmail = true
@@ -42,7 +42,7 @@ namespace Otlobli.Infrastructure.MessagingModel
             var dataProtectionProvider = options.DataProtectionProvider;
             if (dataProtectionProvider != null)
             {
-                appUserManager.UserTokenProvider = new DataProtectorTokenProvider<User>(dataProtectionProvider.Create("ASP.NET Identity"))
+                appUserManager.UserTokenProvider = new DataProtectorTokenProvider<User,Guid>(dataProtectionProvider.Create("ASP.NET Identity"))
                 {
                     //Code for email confirmation and reset password life time
                     TokenLifespan = TimeSpan.FromHours(6)

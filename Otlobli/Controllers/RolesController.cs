@@ -15,7 +15,7 @@ namespace Otlobli.Controllers
         [Route("{id:guid}", Name = "GetRoleById")]
         public async Task<IHttpActionResult> GetRole(string Id)
         {
-            var role = await AppRoleManager.FindByIdAsync(Id);
+            var role = await AppRoleManager.FindByIdAsync(new Guid(Id));
 
             if (role != null)
             {
@@ -40,7 +40,7 @@ namespace Otlobli.Controllers
                 return BadRequest(ModelState);
             }
 
-            var role = new IdentityRole { Name = model.Name };
+            var role = new Role { Name = model.Name };
 
             var result = await AppRoleManager.CreateAsync(role);
 
@@ -59,7 +59,7 @@ namespace Otlobli.Controllers
         public async Task<IHttpActionResult> DeleteRole(string Id)
         {
 
-            var role = await AppRoleManager.FindByIdAsync(Id);
+            var role = await AppRoleManager.FindByIdAsync(new Guid(Id));
 
             if (role != null)
             {
@@ -80,7 +80,7 @@ namespace Otlobli.Controllers
         [Route("ManageUsersInRole")]
         public async Task<IHttpActionResult> ManageUsersInRole(UsersInRoleModel model)
         {
-            var role = await AppRoleManager.FindByIdAsync(model.Id);
+            var role = await AppRoleManager.FindByIdAsync(new Guid(model.Id));
             
             if (role == null)
             {
@@ -90,7 +90,7 @@ namespace Otlobli.Controllers
 
             foreach (string user in model.EnrolledUsers)
             {
-                var appUser = await AppUserManager.FindByIdAsync(user);
+                var appUser = await AppUserManager.FindByIdAsync(new Guid(user));
 
                 if (appUser == null)
                 {
@@ -98,9 +98,9 @@ namespace Otlobli.Controllers
                     continue;
                 }
 
-                if (!AppUserManager.IsInRole(user, role.Name))
+                if (!AppUserManager.IsInRole(new Guid(user), role.Name))
                 {
-                    IdentityResult result = await AppUserManager.AddToRoleAsync(user, role.Name);
+                    IdentityResult result = await AppUserManager.AddToRoleAsync(new Guid(user), role.Name);
 
                     if (!result.Succeeded)
                     {
@@ -111,7 +111,7 @@ namespace Otlobli.Controllers
 
             foreach (string user in model.RemovedUsers)
             {
-                var appUser = await AppUserManager.FindByIdAsync(user);
+                var appUser = await AppUserManager.FindByIdAsync(new Guid(user));
 
                 if (appUser == null)
                 {
@@ -119,7 +119,7 @@ namespace Otlobli.Controllers
                     continue;
                 }
 
-                IdentityResult result = await AppUserManager.RemoveFromRoleAsync(user, role.Name);
+                IdentityResult result = await AppUserManager.RemoveFromRoleAsync(new Guid(user), role.Name);
 
                 if (!result.Succeeded)
                 {

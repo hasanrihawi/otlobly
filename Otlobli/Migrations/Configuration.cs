@@ -20,16 +20,16 @@ namespace Otlobli.Migrations
             //  This method will be called after migrating to the latest version.
             if (!context.Roles.Any(r => r.Name == "Admin"))
             {
-                var store = new RoleStore<IdentityRole>(context);
-                var manager = new RoleManager<IdentityRole>(store);
-                var role = new IdentityRole { Name = "Admin" };
+                var store = new RoleStore<Role,Guid,UserRole>(context);
+                var manager = new RoleManager<Role,Guid>(store);
+                var role = new Role { Name = "Admin" };
                 manager.Create(role);
             }
 
             if (!context.Users.Any(u => u.UserName == "OtlobliAdmin"))
             {
-                var store = new UserStore<User>(context);
-                var manager = new UserManager<User>(store);
+                var store = new UserStore<User,Role,Guid,Login,UserRole,Claim>(context);
+                var manager = new UserManager<User,Guid>(store);
                 var user = new User()
                 {
                     Email = "admin@otlobli.com",

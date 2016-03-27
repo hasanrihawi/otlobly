@@ -1,3 +1,4 @@
+using System;
 using System.ComponentModel.DataAnnotations.Schema;
 using System.Data.Entity;
 using Microsoft.AspNet.Identity.EntityFramework;
@@ -5,7 +6,7 @@ using Otlobli.Migrations;
 
 namespace Otlobli.Infrastructure.MessagingModel
 {
-    public class ApplicationDbContext : IdentityDbContext<User>
+    public class ApplicationDbContext : IdentityDbContext<User,Role,Guid,Login,UserRole,Claim>
     {
         public ApplicationDbContext() : base("OtlobliConnectionString")
         {
@@ -22,10 +23,16 @@ namespace Otlobli.Infrastructure.MessagingModel
             base.OnModelCreating(modelBuilder);
             // Map Entities to their tables.
             modelBuilder.Entity<User>().ToTable("User");
-            //modelBuilder.Entity<MyRole>().ToTable("Role");
-            //modelBuilder.Entity<MyClaim>().ToTable("UserClaim");
-            //modelBuilder.Entity<MyLogin>().ToTable("UserLogin");
-            //modelBuilder.Entity<MyUserRole>().ToTable("UserRole");
+            modelBuilder.Entity<Role>().ToTable("Role");
+            modelBuilder.Entity<Claim>().ToTable("UserClaim");
+            modelBuilder.Entity<Login>().ToTable("UserLogin");
+            modelBuilder.Entity<UserRole>().ToTable("UserRole");
+
+            // Set AutoIncrement-Properties
+            modelBuilder.Entity<User>().Property(r => r.Id).HasDatabaseGeneratedOption(DatabaseGeneratedOption.Identity);
+            modelBuilder.Entity<Role>().Property(r => r.Id).HasDatabaseGeneratedOption(DatabaseGeneratedOption.Identity);
+            modelBuilder.Entity<Claim>().Property(r => r.Id).HasDatabaseGeneratedOption(DatabaseGeneratedOption.Identity);
+
         }
     }
 }

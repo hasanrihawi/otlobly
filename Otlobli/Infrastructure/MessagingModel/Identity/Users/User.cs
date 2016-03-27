@@ -8,7 +8,7 @@ using Microsoft.AspNet.Identity.EntityFramework;
 namespace Otlobli.Infrastructure.MessagingModel
 {
     // You can add profile data for the user by adding more properties to your ApplicationUser class, please visit http://go.microsoft.com/fwlink/?LinkID=317594 to learn more.
-    public class User : IdentityUser
+    public class User : IdentityUser<Guid, Login, UserRole, Claim>
     {
         [Required]
         [MaxLength(100)]
@@ -24,7 +24,7 @@ namespace Otlobli.Infrastructure.MessagingModel
         [Required]
         public DateTime JoinDate { get; set; }
 
-        public async Task<ClaimsIdentity> GenerateUserIdentityAsync(UserManager<User> manager, string authenticationType)
+        public async Task<ClaimsIdentity> GenerateUserIdentityAsync(UserManager<User, Guid> manager, string authenticationType)
         {
             // Note the authenticationType must match the one defined in CookieAuthenticationOptions.AuthenticationType
             var userIdentity = await manager.CreateIdentityAsync(this, authenticationType);

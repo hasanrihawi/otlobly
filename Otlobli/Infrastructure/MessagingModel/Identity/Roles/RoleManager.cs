@@ -1,19 +1,20 @@
-﻿using Microsoft.AspNet.Identity;
+﻿using System;
+using Microsoft.AspNet.Identity;
 using Microsoft.AspNet.Identity.EntityFramework;
 using Microsoft.AspNet.Identity.Owin;
 using Microsoft.Owin;
 
 namespace Otlobli.Infrastructure.MessagingModel
 {
-    public class RoleManager : RoleManager<IdentityRole>
+    public class RoleManager : RoleManager<Role, Guid>
     {
-        public RoleManager(IRoleStore<IdentityRole, string> roleStore) : base(roleStore)
+        public RoleManager(IRoleStore<Role, Guid> roleStore) : base(roleStore)
         {
         }
 
         public static RoleManager Create(IdentityFactoryOptions<RoleManager> options, IOwinContext context)
         {
-            var appRoleManager = new RoleManager(new RoleStore<IdentityRole>(context.Get<ApplicationDbContext>()));
+            var appRoleManager = new RoleManager(new RoleStore<Role, Guid, UserRole>(context.Get<ApplicationDbContext>()));
 
             return appRoleManager;
         }

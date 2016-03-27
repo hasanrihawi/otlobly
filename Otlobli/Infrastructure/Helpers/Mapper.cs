@@ -1,5 +1,4 @@
-﻿using Microsoft.AspNet.Identity.EntityFramework;
-using Otlobli.Infrastructure.MessagingModel;
+﻿using Otlobli.Infrastructure.MessagingModel;
 
 namespace Otlobli.Infrastructure
 {
@@ -19,7 +18,7 @@ namespace Otlobli.Infrastructure
             return new UserReturnModel
             {
                 //Url = _UrlHelper.Link("GetUserById", new { id = appUser.Id }),
-                Id = appUser.Id,
+                Id = appUser.Id.ToString(),
                 UserName = appUser.UserName,
                 FullName = $"{appUser.FirstName} {appUser.LastName}",
                 Email = appUser.Email,
@@ -31,12 +30,12 @@ namespace Otlobli.Infrastructure
             };
         }
 
-        public RoleReturnModel Create(IdentityRole appRole)
+        public RoleReturnModel Create(Role appRole)
         {
             return new RoleReturnModel
             {
                 //Url = _UrlHelper.Link("GetRoleById", new { id = appRole.Id }),
-                Id = appRole.Id,
+                Id = appRole.Id.ToString(),
                 Name = appRole.Name
             };
         }

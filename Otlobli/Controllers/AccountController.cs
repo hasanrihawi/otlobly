@@ -26,7 +26,7 @@ namespace Otlobli.Controllers
         public async Task<IHttpActionResult> GetUser(string id)
         {
             //Only SuperAdmin or Admin can delete users (Later when implement roles)
-            var user = await AppUserManager.FindByIdAsync(id);
+            var user = await AppUserManager.FindByIdAsync(Guid.Parse(id));
             if (user != null)
                 return Ok(Mapper.Create(user));
             return NotFound();
@@ -89,7 +89,7 @@ namespace Otlobli.Controllers
                 return BadRequest(ModelState);
             }
 
-            IdentityResult result = await AppUserManager.ConfirmEmailAsync(userId, code);
+            IdentityResult result = await AppUserManager.ConfirmEmailAsync(new Guid(userId), code);
 
             if (result.Succeeded)
                 return Ok();
@@ -103,7 +103,7 @@ namespace Otlobli.Controllers
             if (!ModelState.IsValid)
                 return BadRequest(ModelState);
 
-            IdentityResult result = await AppUserManager.ChangePasswordAsync(User.Identity.GetUserId(), model.OldPassword, model.NewPassword);
+            IdentityResult result = await AppUserManager.ChangePasswordAsync(new Guid(User.Identity.GetUserId()), model.OldPassword, model.NewPassword);
 
             if (!result.Succeeded)
                 return GetErrorResult(result);
@@ -115,7 +115,7 @@ namespace Otlobli.Controllers
         public async Task<IHttpActionResult> DeleteUser(string id)
         {
             //Only SuperAdmin or Admin can delete users (Later when implement roles)
-            var appUser = await AppUserManager.FindByIdAsync(id);
+            var appUser = await AppUserManager.FindByIdAsync(new Guid(id));
 
             if (appUser != null)
             {
@@ -134,7 +134,7 @@ namespace Otlobli.Controllers
         [HttpPut]
         public async Task<IHttpActionResult> AssignRolesToUser([FromUri] string id, [FromBody] string[] rolesToAssign)
         {
-            var appUser = await AppUserManager.FindByIdAsync(id);
+            var appUser = await AppUserManager.FindByIdAsync(new Guid(id));
             if (appUser == null)
                 return NotFound();
 
@@ -175,7 +175,7 @@ namespace Otlobli.Controllers
             if (!ModelState.IsValid)
                 return BadRequest(ModelState);
 
-            var appUser = await AppUserManager.FindByIdAsync(id);
+            var appUser = await AppUserManager.FindByIdAsync(new Guid(id));
 
             if (appUser == null)
                 return NotFound();
@@ -202,7 +202,7 @@ namespace Otlobli.Controllers
             if (!ModelState.IsValid)
                 return BadRequest(ModelState);
 
-            var appUser = await AppUserManager.FindByIdAsync(id);
+            var appUser = await AppUserManager.FindByIdAsync(new Guid(id));
 
             if (appUser == null)
                 return NotFound();
