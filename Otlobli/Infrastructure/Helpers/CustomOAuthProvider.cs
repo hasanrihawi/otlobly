@@ -3,7 +3,7 @@ using System.Threading.Tasks;
 using Microsoft.AspNet.Identity.Owin;
 using Microsoft.Owin.Security;
 using Microsoft.Owin.Security.OAuth;
-using Otlobli.Infrastructure.MessagingModel;
+using Otlobli.Authentication;
 
 namespace Otlobli.Infrastructure
 {

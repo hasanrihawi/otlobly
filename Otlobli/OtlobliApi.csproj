@@ -156,23 +156,6 @@
     <Compile Include="Controllers\RolesController.cs" />
     <Compile Include="Infrastructure\Helpers\CustomJwtFormat.cs" />
     <Compile Include="Infrastructure\Helpers\CustomOAuthProvider.cs" />
-    <Compile Include="Infrastructure\Helpers\EmailService.cs" />
-    <Compile Include="Infrastructure\MessagingModel\Identity\Claims\Claim.cs" />
-    <Compile Include="Infrastructure\MessagingModel\Identity\Login\ChangePasswordBindingModel.cs" />
-    <Compile Include="Infrastructure\MessagingModel\Identity\Claims\ClaimBindingModel.cs" />
-    <Compile Include="Infrastructure\MessagingModel\Identity\Login\Login.cs" />
-    <Compile Include="Infrastructure\MessagingModel\Identity\ManageInfoViewModel.cs" />
-    <Compile Include="Infrastructure\MessagingModel\Identity\Roles\CreateRoleBindingModel.cs" />
-    <Compile Include="Infrastructure\MessagingModel\Identity\DAL\ApplicationDbContext.cs" />
-    <Compile Include="Infrastructure\MessagingModel\Identity\Roles\Role.cs" />
-    <Compile Include="Infrastructure\MessagingModel\Identity\Roles\RoleManager.cs" />
-    <Compile Include="Infrastructure\MessagingModel\Identity\UserRole.cs" />
-    <Compile Include="Infrastructure\MessagingModel\Identity\Users\User.cs" />
-    <Compile Include="Infrastructure\MessagingModel\Identity\Users\UserManager.cs" />
-    <Compile Include="Infrastructure\MessagingModel\Identity\Roles\RoleReturnModel.cs" />
-    <Compile Include="Infrastructure\MessagingModel\Identity\Users\UserInfoViewModel.cs" />
-    <Compile Include="Infrastructure\MessagingModel\Identity\Login\UserLoginInfoViewModel.cs" />
-    <Compile Include="Infrastructure\MessagingModel\Identity\Users\UserReturnModel.cs" />
     <Compile Include="App_Start\WebApiConfig.cs" />
     <Compile Include="Controllers\AccountController.cs" />
     <Compile Include="Controllers\ValuesController.cs" />
@@ -180,11 +163,7 @@
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
     <Compile Include="Infrastructure\Helpers\BaseApiController.cs" />
-    <Compile Include="Infrastructure\MessagingModel\Identity\Users\CreateUserBindingModel.cs" />
-    <Compile Include="Infrastructure\MessagingModel\Identity\Login\ExternalLoginViewModel.cs" />
     <Compile Include="Infrastructure\Helpers\Mapper.cs" />
-    <Compile Include="Infrastructure\MessagingModel\Identity\Users\UsersInRoleModel.cs" />
-    <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Startup.cs" />
   </ItemGroup>
@@ -205,6 +184,20 @@
   </ItemGroup>
   <ItemGroup>
     <Content Include="packages.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Otlobli.Authentication\Otlobli.Authentication.csproj">
+      <Project>{196f2786-832c-4a31-8a00-4052d08ffa4e}</Project>
+      <Name>Otlobli.Authentication</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Otlobli.DataAccess\Otlobli.DataAccess.csproj">
+      <Project>{be1dbcf2-a57a-4049-af7f-539924c5f28c}</Project>
+      <Name>Otlobli.DataAccess</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Otlobli.Model\Otlobli.Model.csproj">
+      <Project>{05F92A4B-EB00-4B33-8874-4E1E4D7AD398}</Project>
+      <Name>Otlobli.Model</Name>
+    </ProjectReference>
   </ItemGroup>
   <PropertyGroup>
     <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>

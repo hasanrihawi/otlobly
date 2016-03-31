@@ -1,4 +1,5 @@
-﻿using Otlobli.Infrastructure.MessagingModel;
+﻿using Otlobli.Authentication;
+using Otlobli.Model;
 
 namespace Otlobli.Infrastructure
 {

@@ -2,9 +2,9 @@
 using System.Threading.Tasks;
 using System.Web.Http;
 using Microsoft.AspNet.Identity;
-using Microsoft.AspNet.Identity.EntityFramework;
+using Otlobli.Authentication;
 using Otlobli.Infrastructure;
-using Otlobli.Infrastructure.MessagingModel;
+using Otlobli.Model;
 
 namespace Otlobli.Controllers
 {
@@ -94,7 +94,7 @@ namespace Otlobli.Controllers
 
                 if (appUser == null)
                 {
-                    ModelState.AddModelError("", String.Format("User: {0} does not exists", user));
+                    ModelState.AddModelError("", $"User: {user} does not exists");
                     continue;
                 }
 
@@ -104,7 +104,7 @@ namespace Otlobli.Controllers
 
                     if (!result.Succeeded)
                     {
-                        ModelState.AddModelError("", String.Format("User: {0} could not be added to role", user));
+                        ModelState.AddModelError("", $"User: {user} could not be added to role");
                     }
                 }
             }
@@ -115,7 +115,7 @@ namespace Otlobli.Controllers
 
                 if (appUser == null)
                 {
-                    ModelState.AddModelError("", String.Format("User: {0} does not exists", user));
+                    ModelState.AddModelError("", $"User: {user} does not exists");
                     continue;
                 }
 
@@ -123,7 +123,7 @@ namespace Otlobli.Controllers
 
                 if (!result.Succeeded)
                 {
-                    ModelState.AddModelError("", String.Format("User: {0} could not be removed from role", user));
+                    ModelState.AddModelError("", $"User: {user} could not be removed from role");
                 }
             }
 

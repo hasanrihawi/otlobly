@@ -1,5 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.Configuration;
 using System.Linq;
 using System.Net.Http.Formatting;
@@ -10,8 +9,8 @@ using Microsoft.Owin.Security.DataHandler.Encoder;
 using Microsoft.Owin.Security.Jwt;
 using Microsoft.Owin.Security.OAuth;
 using Newtonsoft.Json.Serialization;
+using Otlobli.Authentication;
 using Otlobli.Infrastructure;
-using Otlobli.Infrastructure.MessagingModel;
 using Owin;
 
 [assembly: OwinStartup(typeof(Otlobli.Startup))]

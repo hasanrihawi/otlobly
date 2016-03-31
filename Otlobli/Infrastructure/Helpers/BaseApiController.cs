@@ -2,7 +2,7 @@
 using System.Web.Http;
 using Microsoft.AspNet.Identity;
 using Microsoft.AspNet.Identity.Owin;
-using Otlobli.Infrastructure.MessagingModel;
+using Otlobli.Authentication;
 
 namespace Otlobli.Infrastructure
 {

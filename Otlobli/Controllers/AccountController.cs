@@ -4,8 +4,10 @@ using System.Linq;
 using System.Threading.Tasks;
 using System.Web.Http;
 using Microsoft.AspNet.Identity;
+//using Microsoft.AspNet.Identity;
+using Otlobli.Authentication;
 using Otlobli.Infrastructure;
-using Otlobli.Infrastructure.MessagingModel;
+using Otlobli.Model;
 
 namespace Otlobli.Controllers
 {
