@@ -2,9 +2,10 @@ using System;
 using System.ComponentModel.DataAnnotations.Schema;
 using System.Data.Entity;
 using Microsoft.AspNet.Identity.EntityFramework;
+using Otlobli.DataAccess.Migrations;
 using Otlobli.Model;
 
-namespace Otlobli.Authentication
+namespace Otlobli.DataAccess
 {
     public class ApplicationDbContext : IdentityDbContext<User, Role, Guid, Login, UserRole, Claim>
     {
@@ -27,12 +28,15 @@ namespace Otlobli.Authentication
             modelBuilder.Entity<Claim>().ToTable("UserClaim");
             modelBuilder.Entity<Login>().ToTable("UserLogin");
             modelBuilder.Entity<UserRole>().ToTable("UserRole");
-
-            // Set AutoIncrement-Properties
-            modelBuilder.Entity<User>().Property(r => r.Id).HasDatabaseGeneratedOption(DatabaseGeneratedOption.Identity);
-            modelBuilder.Entity<Role>().Property(r => r.Id).HasDatabaseGeneratedOption(DatabaseGeneratedOption.Identity);
-            modelBuilder.Entity<Claim>().Property(r => r.Id).HasDatabaseGeneratedOption(DatabaseGeneratedOption.Identity);
-
         }
+
+        public DbSet<Coupons> Coupons { get; set; }
+        public DbSet<Devices> Devices { get; set; }
+        public DbSet<Images> Images { get; set; }
+        public DbSet<Meals> Meals { get; set; }
+        public DbSet<OrderDetails> OrderDetails { get; set; }
+        public DbSet<Orders> Orders { get; set; }
+        public DbSet<Restaurants> Resturants { get; set; }
+        public DbSet<Settings> Settings { get; set; }
     }
 }

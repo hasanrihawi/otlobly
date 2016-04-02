@@ -84,9 +84,7 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="ApplicationDbContext.cs" />
     <Compile Include="EmailService.cs" />
-    <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Roles\RoleManager.cs" />
     <Compile Include="Users\UserManager.cs" />
@@ -96,6 +94,10 @@
     <None Include="packages.config" />
   </ItemGroup>
   <ItemGroup>
+    <ProjectReference Include="..\Otlobli.DataAccess\Otlobli.DataAccess.csproj">
+      <Project>{BE1DBCF2-A57A-4049-AF7F-539924C5F28C}</Project>
+      <Name>Otlobli.DataAccess</Name>
+    </ProjectReference>
     <ProjectReference Include="..\Otlobli.Model\Otlobli.Model.csproj">
       <Project>{05f92a4b-eb00-4b33-8874-4e1e4d7ad398}</Project>
       <Name>Otlobli.Model</Name>

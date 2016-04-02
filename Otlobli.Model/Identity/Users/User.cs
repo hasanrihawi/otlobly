@@ -8,10 +8,11 @@ using Microsoft.AspNet.Identity.EntityFramework;
 namespace Otlobli.Model
 {
     // You can add profile data for the user by adding more properties to your ApplicationUser class, please visit http://go.microsoft.com/fwlink/?LinkID=317594 to learn more.
-    public class User : IdentityUser<Guid, Login, UserRole, Claim>
+    public sealed class User : IdentityUser<Guid, Login, UserRole, Claim>
     {
         public User()
         {
+            Id= Guid.NewGuid();
             CreatedDateTime = DateTime.Now;
         }
 

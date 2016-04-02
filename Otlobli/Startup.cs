@@ -10,6 +10,7 @@ using Microsoft.Owin.Security.Jwt;
 using Microsoft.Owin.Security.OAuth;
 using Newtonsoft.Json.Serialization;
 using Otlobli.Authentication;
+using Otlobli.DataAccess;
 using Otlobli.Infrastructure;
 using Owin;
 

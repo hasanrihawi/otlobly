@@ -5,6 +5,9 @@ namespace Otlobli.Model
 {
     public class Role : IdentityRole<Guid, UserRole>
     {
-
+        public Role()
+        {
+            Id = Guid.NewGuid();
+        }
     }
 }
