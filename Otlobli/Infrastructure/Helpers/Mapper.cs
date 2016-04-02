@@ -24,8 +24,7 @@ namespace Otlobli.Infrastructure
                 FullName = $"{appUser.FirstName} {appUser.LastName}",
                 Email = appUser.Email,
                 EmailConfirmed = appUser.EmailConfirmed,
-                Level = appUser.Level,
-                JoinDate = appUser.JoinDate,
+                JoinDate = appUser.CreatedDateTime,
                 Roles = _appUserManager.GetRolesAsync(appUser.Id).Result,
                 Claims = _appUserManager.GetClaimsAsync(appUser.Id).Result
             };

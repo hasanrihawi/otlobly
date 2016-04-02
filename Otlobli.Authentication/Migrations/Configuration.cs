@@ -1,8 +1,10 @@
 using System;
 using System.Data.Entity.Migrations;
+using System.Data.Entity.Validation;
 using System.Linq;
 using Microsoft.AspNet.Identity;
 using Microsoft.AspNet.Identity.EntityFramework;
+using Otlobli.Model;
 
 namespace Otlobli.Authentication
 {
@@ -11,37 +13,60 @@ namespace Otlobli.Authentication
         public Configuration()
         {
             AutomaticMigrationsEnabled = true;
-            ContextKey = "Otlobli.Infrastructure.MessagingModel.ApplicationDbContext";
+            //ContextKey = "Otlobli.Infrastructure.MessagingModel.ApplicationDbContext";
         }
 
         protected override void Seed(ApplicationDbContext context)
         {
-            //  This method will be called after migrating to the latest version.
-            if (!context.Roles.Any(r => r.Name == "Admin"))
+            try
             {
-                var store = new RoleStore<Role,Guid,UserRole>(context);
-                var manager = new RoleManager<Role,Guid>(store);
-                var role = new Role { Name = "Admin" };
-                manager.Create(role);
-            }
-
-            if (!context.Users.Any(u => u.UserName == "OtlobliAdmin"))
-            {
-                var store = new UserStore<User,Role,Guid,Login,UserRole,Claim>(context);
-                var manager = new UserManager<User,Guid>(store);
-                var user = new User()
+                //  This method will be called after migrating to the latest version.
+                if (!context.Roles.Any(r => r.Name == "Admin"))
                 {
-                    Email = "admin@otlobli.com",
-                    EmailConfirmed = true,
-                    FirstName = "Admin",
-                    LastName = "Admin",
-                    UserName = "OtlobliAdmin",
-                    JoinDate = DateTime.Now.Date,
-                    //PasswordHash = new PasswordHasher().HashPassword("REDACTED"),
-                };
+                    var store = new RoleStore<Role, Guid, UserRole>(context);
+                    var manager = new RoleManager<Role, Guid>(store);
+                    manager.Create(new Role { Name = "Admin" });
+                    manager.Create(new Role { Name = "Manager" });
+                    manager.Create(new Role { Name = "SubAdmin" });
+                    manager.Create(new Role { Name = "SubManager" });
+                    manager.Create(new Role { Name = "User" });
+                }
 
-                manager.Create(user, "REDACTED");
-                manager.AddToRole(user.Id, "Admin");
+                if (!context.Users.Any(u => u.UserName == "OtlobliAdmin"))
+                {
+                    var store = new UserStore<User, Role, Guid, Login, UserRole, Claim>(context);
+                    var manager = new UserManager<User, Guid>(store);
+                    var user = new User()
+                    {
+                        Email = "admin@otlobli.com",
+                        EmailConfirmed = true,
+                        FirstName = "Admin",
+                        LastName = "Admin",
+                        UserName = "OtlobliAdmin",
+                        CreatedDateTime = DateTime.Now.Date,
+                        Country = "a",
+                        City = "a",
+                        Region = "a",
+                        FullAddress = "a",
+
+                        //PasswordHash = new PasswordHasher().HashPassword("REDACTED"),
+                    };
+
+                    manager.Create(user, "REDACTED");
+                    manager.AddToRole(user.Id, "Admin");
+                }
+            }
+            catch (DbEntityValidationException e)
+            {
+                foreach (var eve in e.EntityValidationErrors)
+                {
+                    var x = $"Entity of type \"{eve.Entry.Entity.GetType().Name}\" in state \"{eve.Entry.State}\" has the following validation errors:";
+                    foreach (var ve in eve.ValidationErrors)
+                    {
+                        string xx = $"- Property: \"{ve.PropertyName}\", Error: \"{ve.ErrorMessage}\"";
+                    }
+                }
+                throw;
             }
         }
     }

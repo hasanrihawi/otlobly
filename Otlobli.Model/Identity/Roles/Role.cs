@@ -1,7 +1,7 @@
 ﻿using System;
 using Microsoft.AspNet.Identity.EntityFramework;
 
-namespace Otlobli.Authentication
+namespace Otlobli.Model
 {
     public class Role : IdentityRole<Guid, UserRole>
     {

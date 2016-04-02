@@ -2,10 +2,11 @@ using System;
 using System.ComponentModel.DataAnnotations.Schema;
 using System.Data.Entity;
 using Microsoft.AspNet.Identity.EntityFramework;
+using Otlobli.Model;
 
 namespace Otlobli.Authentication
 {
-    public class ApplicationDbContext : IdentityDbContext<User,Role,Guid,Login,UserRole,Claim>
+    public class ApplicationDbContext : IdentityDbContext<User, Role, Guid, Login, UserRole, Claim>
     {
         public ApplicationDbContext() : base("OtlobliConnectionString")
         {

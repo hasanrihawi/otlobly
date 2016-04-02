@@ -5,24 +5,45 @@ using System.Threading.Tasks;
 using Microsoft.AspNet.Identity;
 using Microsoft.AspNet.Identity.EntityFramework;
 
-namespace Otlobli.Authentication
+namespace Otlobli.Model
 {
     // You can add profile data for the user by adding more properties to your ApplicationUser class, please visit http://go.microsoft.com/fwlink/?LinkID=317594 to learn more.
     public class User : IdentityUser<Guid, Login, UserRole, Claim>
     {
+        public User()
+        {
+            CreatedDateTime = DateTime.Now;
+        }
+
         [Required]
-        [MaxLength(100)]
+        [MaxLength(50)]
         public string FirstName { get; set; }
 
         [Required]
-        [MaxLength(100)]
+        [MaxLength(50)]
         public string LastName { get; set; }
 
         [Required]
-        public byte Level { get; set; }
+        [MaxLength(50)]
+        public string Country { get; set; }
 
         [Required]
-        public DateTime JoinDate { get; set; }
+        [MaxLength(50)]
+        public string City { get; set; }
+
+        [Required]
+        [MaxLength(50)]
+        public string Region { get; set; }
+
+        [Required]
+        [MaxLength(100)]
+        public string FullAddress { get; set; }
+
+        [MaxLength(100)]
+        public string Description { get; set; }
+
+        [Required]
+        public DateTime CreatedDateTime { get; set; }
 
         public async Task<ClaimsIdentity> GenerateUserIdentityAsync(UserManager<User, Guid> manager, string authenticationType)
         {

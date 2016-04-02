@@ -17,8 +17,8 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Backend", "Backend", "{2AAD
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Documentation", "Documentation", "{33F3659F-A066-4D92-BD77-B34C2A6FE733}"
 	ProjectSection(SolutionItems) = preProject
-		..\..\Users\Hasan\Downloads\Database-Design.xmind = ..\..\Users\Hasan\Downloads\Database-Design.xmind
-		Json.Requests.txt = Json.Requests.txt
+		Documentation\Database-Design.xmind = Documentation\Database-Design.xmind
+		Documentation\Json.Requests.txt = Documentation\Json.Requests.txt
 	EndProjectSection
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Otlobli.DataAccess", "Otlobli.DataAccess\Otlobli.DataAccess.csproj", "{BE1DBCF2-A57A-4049-AF7F-539924C5F28C}"

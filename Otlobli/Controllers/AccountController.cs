@@ -58,8 +58,7 @@ namespace Otlobli.Controllers
                 Email = createUserModel.Email,
                 FirstName = createUserModel.FirstName,
                 LastName = createUserModel.LastName,
-                Level = 3,
-                JoinDate = DateTime.Now.Date,
+                CreatedDateTime = DateTime.Now.Date,
             };
 
             IdentityResult addUserResult = await AppUserManager.CreateAsync(user, createUserModel.Password);

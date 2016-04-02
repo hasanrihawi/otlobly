@@ -11,7 +11,14 @@ namespace Otlobli.DataAccess
             Database.SetInitializer(new MigrateDatabaseToLatestVersion<OtlobliContext, Configuration>());
         }
 
-        public DbSet<Resturant> Resturants { get; set; }
+        public DbSet<Coupons> Coupons { get; set; }
+        public DbSet<Devices> Devices { get; set; }
+        public DbSet<Images> Images { get; set; }
+        public DbSet<Meals> Meals { get; set; }
+        public DbSet<OrderDetails> OrderDetails { get; set; }
+        public DbSet<Orders> Orders { get; set; }
+        public DbSet<Restaurants> Resturants { get; set; }
+        public DbSet<Settings> Settings { get; set; }
 
     }
 }

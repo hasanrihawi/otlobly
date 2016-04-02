@@ -30,6 +30,22 @@
     <WarningLevel>4</WarningLevel>
   </PropertyGroup>
   <ItemGroup>
+    <Reference Include="EntityFramework, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.6.1.0\lib\net45\EntityFramework.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="EntityFramework.SqlServer, Version=6.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\EntityFramework.6.1.0\lib\net45\EntityFramework.SqlServer.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Microsoft.AspNet.Identity.Core, Version=2.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.Identity.Core.2.2.1\lib\net45\Microsoft.AspNet.Identity.Core.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Microsoft.AspNet.Identity.EntityFramework, Version=2.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.Identity.EntityFramework.2.2.1\lib\net45\Microsoft.AspNet.Identity.EntityFramework.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
     <Reference Include="System" />
     <Reference Include="System.ComponentModel.DataAnnotations" />
     <Reference Include="System.Core" />
@@ -41,22 +57,41 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Main\Coupons.cs" />
+    <Compile Include="Main\Devices.cs" />
+    <Compile Include="Enums\PaymentTypes.cs" />
+    <Compile Include="Identity\Claims\Claim.cs" />
     <Compile Include="Identity\Claims\ClaimBindingModel.cs" />
     <Compile Include="Identity\Login\ChangePasswordBindingModel.cs" />
     <Compile Include="Identity\Login\ExternalLoginViewModel.cs" />
+    <Compile Include="Identity\Login\Login.cs" />
     <Compile Include="Identity\Login\UserLoginInfoViewModel.cs" />
     <Compile Include="Identity\ManageInfoViewModel.cs" />
     <Compile Include="Identity\Roles\CreateRoleBindingModel.cs" />
+    <Compile Include="Identity\Roles\Role.cs" />
     <Compile Include="Identity\Roles\RoleReturnModel.cs" />
+    <Compile Include="Identity\UserRole.cs" />
     <Compile Include="Identity\Users\CreateUserBindingModel.cs" />
+    <Compile Include="Identity\Users\User.cs" />
     <Compile Include="Identity\Users\UserInfoViewModel.cs" />
     <Compile Include="Identity\Users\UserReturnModel.cs" />
-    <Compile Include="Identity\Users\UsersInRoleModel.cs" />
+    <Compile Include="Identity\UsersInRoleModel.cs" />
+    <Compile Include="Main\Images.cs" />
+    <Compile Include="Main\Meals.cs" />
+    <Compile Include="Main\OrderDetails.cs" />
+    <Compile Include="Main\Orders.cs" />
+    <Compile Include="Enums\OrderStates.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
-    <Compile Include="Resturant.cs" />
+    <Compile Include="Main\Restaurants.cs" />
+    <Compile Include="Main\Settings.cs" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="App.config" />
+    <None Include="packages.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="MainForCreate\" />
+    <Folder Include="MainForEdit\" />
+    <Folder Include="MainForSummury\" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 

@@ -4,6 +4,7 @@ using Microsoft.AspNet.Identity.Owin;
 using Microsoft.Owin.Security;
 using Microsoft.Owin.Security.OAuth;
 using Otlobli.Authentication;
+using Otlobli.Model;
 
 namespace Otlobli.Infrastructure
 {
