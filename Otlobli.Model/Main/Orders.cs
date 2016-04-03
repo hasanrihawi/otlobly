@@ -15,14 +15,18 @@ namespace Otlobli.Model
         [Key]
         public Guid Id { get; set; }
 
+        [Required]
         public DateTime CreatedDateTime { get; set; }
 
+        [Required]
         public string ReferenceNumber { get; set; }
 
         public DateTime CustomDeliveryDateTime { get; set; }
 
+        [Required]
         public PaymentTypes PaymentType { get; set; }
 
+        [Required]
         public string DeliveryAddress { get; set; }
 
         public string Notes { get; set; }
@@ -33,11 +37,12 @@ namespace Otlobli.Model
 
         public DateTime ConfirmDateTime { get; set; }
 
+        [Required]
         public virtual User User { get; set; }
 
+        [Required]
         public virtual Restaurants Restaurant { get; set; }
 
-        public Guid? CouponId { get; set; }
         public virtual Coupons Coupon { get; set; }
 
         public virtual ICollection<OrderDetails> OrderDetails { get; set; }

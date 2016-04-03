@@ -14,16 +14,15 @@ namespace Otlobli.Model
         [Key]
         public Guid Id { get; set; }
 
+        [Required]
         public DateTime CreatedDateTime { get; set; }
 
         public int Order { get; set; }
 
+        [Required]
         public byte[] Data { get; set; }
 
-        public Guid? RestaurantId { get; set; }
         public virtual Restaurants Restaurant { get; set; }
-
-        public Guid? MealId { get; set; }
 
         public virtual Meals Meal { get; set; }
     }

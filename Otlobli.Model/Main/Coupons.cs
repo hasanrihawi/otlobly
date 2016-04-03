@@ -14,14 +14,18 @@ namespace Otlobli.Model
         [Key]
         public Guid Id { get; set; }
 
+        [Required]
         public DateTime CreateDateTime { get; set; }
 
+        [Required]
         public string Key { get; set; }
 
         public bool IsUsed { get; set; }
 
+        [Required]
         public DateTime UsedDateTime { get; set; }
         
+        [Required]
         public double DiscountValue { get; set; }
 
         [Required]
