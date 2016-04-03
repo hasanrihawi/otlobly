@@ -14,13 +14,13 @@ namespace Otlobli.Model
         [Key]
         public Guid Id { get; set; }
 
+        public DateTime CreateDateTime { get; set; }
+
         public string OsType { get; set; }
 
         public string Key { get; set; }
 
         public string DeviceName { get; set; }
-
-        public DateTime CreateDateTime { get; set; }
 
         public virtual User User { get; set; }
     }

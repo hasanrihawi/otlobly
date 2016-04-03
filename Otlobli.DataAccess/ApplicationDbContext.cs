@@ -28,6 +28,7 @@ namespace Otlobli.DataAccess
             modelBuilder.Entity<Claim>().ToTable("UserClaim");
             modelBuilder.Entity<Login>().ToTable("UserLogin");
             modelBuilder.Entity<UserRole>().ToTable("UserRole");
+
         }
 
         public DbSet<Coupons> Coupons { get; set; }

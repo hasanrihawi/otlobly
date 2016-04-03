@@ -1,9 +1,5 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace Otlobli.Model
 {
@@ -12,9 +8,12 @@ namespace Otlobli.Model
         public Settings()
         {
             Id = Guid.NewGuid();
+            CreatedDateTime = DateTime.Now;
         }
         [Key]
         public Guid Id { get; set; }
+
+        public DateTime CreatedDateTime { get; set; }
 
         public string Key { get; set; }
 

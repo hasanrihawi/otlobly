@@ -16,7 +16,6 @@ namespace Otlobli.Model
 
         public DateTime CreatedDateTime { get; set; }
 
-
         public int Order { get; set; }
 
         public byte[] Data { get; set; }
@@ -25,6 +24,7 @@ namespace Otlobli.Model
         public virtual Restaurants Restaurant { get; set; }
 
         public Guid? MealId { get; set; }
+
         public virtual Meals Meal { get; set; }
     }
 }

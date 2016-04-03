@@ -14,6 +14,8 @@ namespace Otlobli.Model
         [Key]
         public Guid Id { get; set; }
 
+        public DateTime CreatedDateTime { get; set; }
+
         public string Name { get; set; }
 
         public string FullAddress { get; set; }
@@ -41,8 +43,6 @@ namespace Otlobli.Model
         public bool IsSuspended { get; set; }
 
         public string Currency { get; set; }
-
-        public DateTime CreatedDateTime { get; set; }
 
         public virtual ICollection<User> Managers { get; set; }
 

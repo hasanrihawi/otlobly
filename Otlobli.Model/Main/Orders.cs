@@ -15,9 +15,9 @@ namespace Otlobli.Model
         [Key]
         public Guid Id { get; set; }
 
-        public string ReferenceNumber { get; set; }
-
         public DateTime CreatedDateTime { get; set; }
+
+        public string ReferenceNumber { get; set; }
 
         public DateTime CustomDeliveryDateTime { get; set; }
 
@@ -37,6 +37,7 @@ namespace Otlobli.Model
 
         public virtual Restaurants Restaurant { get; set; }
 
+        public Guid? CouponId { get; set; }
         public virtual Coupons Coupon { get; set; }
 
         public virtual ICollection<OrderDetails> OrderDetails { get; set; }

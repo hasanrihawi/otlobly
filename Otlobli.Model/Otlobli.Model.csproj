@@ -83,6 +83,8 @@
     <Compile Include="Main\OrderDetails.cs" />
     <Compile Include="Main\Orders.cs" />
     <Compile Include="Enums\OrderStates.cs" />
+    <Compile Include="Main\Ratings.cs" />
+    <Compile Include="Main\WebsiteInformations.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Main\Restaurants.cs" />
     <Compile Include="Main\Settings.cs" />

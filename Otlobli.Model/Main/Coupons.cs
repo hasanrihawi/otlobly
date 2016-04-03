@@ -14,9 +14,9 @@ namespace Otlobli.Model
         [Key]
         public Guid Id { get; set; }
 
-        public string Key { get; set; }
-
         public DateTime CreateDateTime { get; set; }
+
+        public string Key { get; set; }
 
         public bool IsUsed { get; set; }
 
@@ -24,13 +24,10 @@ namespace Otlobli.Model
         
         public double DiscountValue { get; set; }
 
+        [Required]
         public virtual Restaurants Restaurant { get; set; }
 
-        public Guid? UserId { get; set; }
+        //public Guid? UserId { get; set; }
         public virtual User User { get; set; }
-
-        public Guid? OrderId { get; set; }
-        public virtual Orders Order { get; set; }
-
     }
 }
