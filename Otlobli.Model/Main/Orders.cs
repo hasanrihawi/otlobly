@@ -9,6 +9,7 @@ namespace Otlobli.Model
         public Orders()
         {
             Id = Guid.NewGuid();
+            CreatedDateTime = DateTime.Now;
         }
 
         [Key]
@@ -32,11 +33,11 @@ namespace Otlobli.Model
 
         public DateTime ConfirmDateTime { get; set; }
 
-        public User User { get; set; }
+        public virtual User User { get; set; }
 
-        public Restaurants Restaurant { get; set; }
+        public virtual Restaurants Restaurant { get; set; }
 
-        public Coupons Coupon { get; set; }
+        public virtual Coupons Coupon { get; set; }
 
         public virtual ICollection<OrderDetails> OrderDetails { get; set; }
 

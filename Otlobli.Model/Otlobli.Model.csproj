@@ -78,6 +78,8 @@
     <Compile Include="Identity\UsersInRoleModel.cs" />
     <Compile Include="Main\Images.cs" />
     <Compile Include="Main\Meals.cs" />
+    <Compile Include="Main\MenuCategories.cs" />
+    <Compile Include="Main\Menus.cs" />
     <Compile Include="Main\OrderDetails.cs" />
     <Compile Include="Main\Orders.cs" />
     <Compile Include="Enums\OrderStates.cs" />

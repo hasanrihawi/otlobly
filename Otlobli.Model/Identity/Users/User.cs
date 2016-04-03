@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.Security.Claims;
 using System.Threading.Tasks;
@@ -8,7 +9,7 @@ using Microsoft.AspNet.Identity.EntityFramework;
 namespace Otlobli.Model
 {
     // You can add profile data for the user by adding more properties to your ApplicationUser class, please visit http://go.microsoft.com/fwlink/?LinkID=317594 to learn more.
-    public sealed class User : IdentityUser<Guid, Login, UserRole, Claim>
+    public class User : IdentityUser<Guid, Login, UserRole, Claim>
     {
         public User()
         {
@@ -45,6 +46,13 @@ namespace Otlobli.Model
 
         [Required]
         public DateTime CreatedDateTime { get; set; }
+
+        public virtual ICollection<Coupons> Coupons { get; set; }
+
+        public virtual ICollection<Devices> Devices { get; set; }
+
+        public virtual ICollection<Orders> Orders { get; set; }
+
 
         public async Task<ClaimsIdentity> GenerateUserIdentityAsync(UserManager<User, Guid> manager, string authenticationType)
         {
