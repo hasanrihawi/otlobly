@@ -1,9 +1,10 @@
 <div ng-controller="ShellController as vm">
     <header class="clearfix">
-            
         <div ui-view="header"></div>
     </header>
+    <aside id="sidebar" data-ng-include="'template/sidebar-left.html'" data-ng-class="{ 'toggled': mactrl.sidebarToggle.left === true }"></aside>
 
+    <aside id="chat" data-ng-include="'template/chat.html'" data-ng-class="{ 'toggled': mactrl.sidebarToggle.right === true }"></aside>
     <section id="content" class="content">
             <div >
                 <div ui-view="content" ></div>
