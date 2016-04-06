@@ -53,5 +53,10 @@ namespace Otlobli.Authentication
 
             return appUserManager;
         }
+
+        public static UserManager AppUserManager(IOwinContext context)
+        {
+            return context.GetUserManager<UserManager>();
+        }
     }
 }

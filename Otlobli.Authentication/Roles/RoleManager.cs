@@ -20,5 +20,10 @@ namespace Otlobli.Authentication
 
             return appRoleManager;
         }
+
+        public static RoleManager AppRoleManager(IOwinContext context)
+        {
+            return context.GetUserManager<RoleManager>();
+        }
     }
 }

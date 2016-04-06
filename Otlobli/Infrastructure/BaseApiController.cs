@@ -5,7 +5,6 @@ using System.Net.Http;
 using System.Security.Principal;
 using System.Web.Http;
 using System.Web.Http.ModelBinding;
-using Microsoft.AspNet.Identity.Owin;
 using Otlobli.Authentication;
 
 namespace Otlobli.Infrastructure
@@ -14,12 +13,12 @@ namespace Otlobli.Infrastructure
     {
         private readonly UserManager appUserManager = null;
         protected UserManager AppUserManager
-            => appUserManager ?? Request.GetOwinContext().GetUserManager<UserManager>();
+            => appUserManager ?? UserManager.AppUserManager(Request.GetOwinContext());
 
 
         private readonly RoleManager appRoleManager = null;
         protected RoleManager AppRoleManager
-            => appRoleManager ?? Request.GetOwinContext().GetUserManager<RoleManager>();
+            => appRoleManager ?? RoleManager.AppRoleManager(Request.GetOwinContext());
 
 
         private Mapper mapper;

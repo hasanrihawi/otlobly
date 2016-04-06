@@ -5,7 +5,7 @@ using Microsoft.Owin.Security;
 using Microsoft.Owin.Security.DataHandler.Encoder;
 using Thinktecture.IdentityModel.Tokens;
 
-namespace Otlobli.Infrastructure
+namespace Otlobli.Authentication
 {
     public class CustomJwtFormat : ISecureDataFormat<AuthenticationTicket>
     {
