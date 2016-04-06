@@ -17,9 +17,7 @@ namespace Otlobli.Controllers
             var role = await AppRoleManager.FindByIdAsync(new Guid(id));
 
             if (role != null)
-            {
-                return Ok(Mapper.Create(role));
-            }
+                return Ok(role.GetRoleReturnModel());
 
             return NotFound();
         }

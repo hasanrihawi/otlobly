@@ -122,6 +122,8 @@
   <ItemGroup>
     <Compile Include="Controllers\RestaurantController.cs" />
     <Compile Include="Controllers\RolesController.cs" />
+    <Compile Include="Infrastructure\Mapping\RoleMappingExtenstions.cs" />
+    <Compile Include="Infrastructure\Mapping\UserMappingExtenstions.cs" />
     <Compile Include="Infrastructure\ResultWithMetaData.cs" />
     <Compile Include="App_Start\WebApiConfig.cs" />
     <Compile Include="Controllers\AccountController.cs" />
@@ -129,7 +131,6 @@
       <DependentUpon>Global.asax</DependentUpon>
     </Compile>
     <Compile Include="Infrastructure\BaseApiController.cs" />
-    <Compile Include="Infrastructure\Mapper.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Startup.cs" />
   </ItemGroup>

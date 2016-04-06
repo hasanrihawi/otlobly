@@ -12,22 +12,30 @@ namespace Otlobli.Controllers
     public class AccountsController : BaseApiController
     {
         [Authorize(Roles = "Admin")]
-        [Route("users")]
         public IHttpActionResult GetUsers()
         {
-            //Only SuperAdmin or Admin can delete users (Later when implement roles)
-            //var identity = User.Identity as ClaimsIdentity;
-            return Ok(AppUserManager.Users.ToList().Select(u => Mapper.Create(u)));
+            try
+            {
+                var users = AppUserManager.Users.ToList().Select(u => u.GetUserReturnModel(AppUserManager));
+                return ReturnValidatedResult(users);
+            }
+            catch (Exception ex)
+            {
+                return ReturnValidatedResult(default(IHttpActionResult), null, new List<Error>() {new Error()
+                {
+                    Message = ex.Message,
+                    StackTrace=ex.StackTrace,
+                }});
+            }
         }
 
         [Authorize(Roles = "Admin")]
-        [Route("user/{id:guid}", Name = "GetUserById")]
         public async Task<IHttpActionResult> GetUser(string id)
         {
             //Only SuperAdmin or Admin can delete users (Later when implement roles)
             var user = await AppUserManager.FindByIdAsync(Guid.Parse(id));
             if (user != null)
-                return Ok(Mapper.Create(user));
+                return Ok(user.GetUserReturnModel(AppUserManager));
             return NotFound();
         }
 
@@ -38,7 +46,7 @@ namespace Otlobli.Controllers
             //Only SuperAdmin or Admin can delete users (Later when implement roles)
             var user = await AppUserManager.FindByNameAsync(username);
             if (user != null)
-                return Ok(Mapper.Create(user));
+                return Ok(user.GetUserReturnModel(AppUserManager));
             return NotFound();
         }
 
@@ -69,7 +77,7 @@ namespace Otlobli.Controllers
                     "Confirm your account",
                     $"Please confirm your account by clicking <a href=\"{callbackUrl}\">here</a>");
 
-                return ReturnValidatedResult(Mapper.Create(user));
+                return ReturnValidatedResult(user.GetUserReturnModel(AppUserManager));
             }
             catch (Exception ex)
             {

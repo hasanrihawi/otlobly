@@ -21,15 +21,9 @@ namespace Otlobli.Infrastructure
             => appRoleManager ?? RoleManager.AppRoleManager(Request.GetOwinContext());
 
 
-        private Mapper mapper;
-        protected Mapper Mapper
-            => mapper ?? (mapper = new Mapper(AppUserManager));
-
-
         private IIdentity currentUser;
         protected IIdentity CurrentUser
             => currentUser ?? (currentUser = RequestContext.Principal.Identity);
-
 
         protected IHttpActionResult ReturnValidatedResult<T>(T result, IList<MetaData> metaData = null, IList<Error> errors = null)
         {
