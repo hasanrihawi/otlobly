@@ -54,7 +54,7 @@ namespace Otlobli.Controllers
                     Message = "Error Saving data",
                     StackTrace = "an exception occured, unauthurized access",
                 },
-            });
+            }, null);
             return result;
             //return Created(new Uri("http://localhost/OtlobliApi"), new Restaurants());
         }

@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Net;
 using System.Threading.Tasks;
 using System.Web.Http;
 using Microsoft.AspNet.Identity;
@@ -21,33 +22,67 @@ namespace Otlobli.Controllers
             }
             catch (Exception ex)
             {
-                return ReturnValidatedResult(default(IHttpActionResult), null, new List<Error>() {new Error()
+                return ReturnValidatedResult(new Error()
                 {
                     Message = ex.Message,
-                    StackTrace=ex.StackTrace,
-                }});
+                    StackTrace = ex.StackTrace,
+                });
             }
         }
 
         [Authorize(Roles = "Admin")]
         public async Task<IHttpActionResult> GetUser(string id)
         {
-            //Only SuperAdmin or Admin can delete users (Later when implement roles)
-            var user = await AppUserManager.FindByIdAsync(Guid.Parse(id));
-            if (user != null)
-                return Ok(user.GetUserReturnModel(AppUserManager));
-            return NotFound();
+            try
+            {
+                Guid userId;
+                if (!Guid.TryParse(id, out userId))
+                {
+                    ModelState.AddModelError("id", "User id is required as a valid guid");
+                    return ReturnValidatedResult(ModelState, HttpStatusCode.BadRequest);
+                }
+
+                var user = await AppUserManager.FindByIdAsync(userId);
+                if (user != null)
+                    return ReturnValidatedResult(user.GetUserReturnModel(AppUserManager));
+
+                return ReturnValidatedResult(HttpStatusCode.NotFound);
+            }
+            catch (Exception ex)
+            {
+                return ReturnValidatedResult(new Error()
+                {
+                    Message = ex.Message,
+                    StackTrace = ex.StackTrace,
+                });
+            }
         }
 
         [Authorize(Roles = "Admin")]
-        [Route("user/{username}")]
         public async Task<IHttpActionResult> GetUserByName(string username)
         {
-            //Only SuperAdmin or Admin can delete users (Later when implement roles)
-            var user = await AppUserManager.FindByNameAsync(username);
-            if (user != null)
-                return Ok(user.GetUserReturnModel(AppUserManager));
-            return NotFound();
+            try
+            {
+                if (string.IsNullOrWhiteSpace(username))
+                {
+                    ModelState.AddModelError("username", "user name is required");
+                    return ReturnValidatedResult(ModelState, HttpStatusCode.BadRequest);
+                }
+
+                var user = await AppUserManager.FindByNameAsync(username);
+                if (user != null)
+                    return ReturnValidatedResult(user.GetUserReturnModel(AppUserManager));
+
+                return ReturnValidatedResult(HttpStatusCode.NotFound);
+            }
+            catch (Exception ex)
+            {
+                return ReturnValidatedResult(new Error()
+                {
+                    Message = ex.Message,
+                    StackTrace = ex.StackTrace,
+                });
+            }
         }
 
         [AllowAnonymous]
@@ -81,102 +116,147 @@ namespace Otlobli.Controllers
             }
             catch (Exception ex)
             {
-                return ReturnValidatedResult(default(IHttpActionResult), null, new List<Error>() {new Error()
+                return ReturnValidatedResult(new Error()
                 {
                     Message = ex.Message,
-                    StackTrace=ex.StackTrace,
-                }});
+                    StackTrace = ex.StackTrace,
+                });
             }
         }
 
         [AllowAnonymous]
         [HttpGet]
-        [Route("ConfirmEmail", Name = "ConfirmEmailRoute")]
         public async Task<IHttpActionResult> ConfirmEmail(string userId = "", string code = "")
         {
-            if (string.IsNullOrWhiteSpace(userId) || string.IsNullOrWhiteSpace(code))
+            try
             {
-                ModelState.AddModelError("", "User Id and Code are required");
-                return BadRequest(ModelState);
+                if (string.IsNullOrWhiteSpace(userId) || string.IsNullOrWhiteSpace(code))
+                {
+                    ModelState.AddModelError("", "User Id and Code are required");
+                    return ReturnValidatedResult(ModelState, HttpStatusCode.BadRequest);
+                }
+
+                IdentityResult result = await AppUserManager.ConfirmEmailAsync(new Guid(userId), code);
+
+                return ReturnValidatedResult(HttpStatusCode.OK);
             }
-
-            IdentityResult result = await AppUserManager.ConfirmEmailAsync(new Guid(userId), code);
-
-            if (result.Succeeded)
-                return Ok();
-            return ReturnValidatedResult(result);
+            catch (Exception ex)
+            {
+                return ReturnValidatedResult(new Error()
+                {
+                    Message = ex.Message,
+                    StackTrace = ex.StackTrace,
+                });
+            }
         }
 
         [Authorize]
-        [Route("ChangePassword")]
         public async Task<IHttpActionResult> ChangePassword(ChangePasswordBindingModel model)
         {
-            if (!ModelState.IsValid)
-                return BadRequest(ModelState);
+            try
+            {
+                if (!ModelState.IsValid)
+                    return ReturnValidatedResult(ModelState);
 
-            IdentityResult result = await AppUserManager.ChangePasswordAsync(new Guid(User.Identity.GetUserId()), model.OldPassword, model.NewPassword);
+                IdentityResult result = await AppUserManager.ChangePasswordAsync(new Guid(User.Identity.GetUserId()), model.OldPassword, model.NewPassword);
 
-            if (!result.Succeeded)
                 return ReturnValidatedResult(result);
-            return Ok();
+            }
+            catch (Exception ex)
+            {
+                return ReturnValidatedResult(new Error()
+                {
+                    Message = ex.Message,
+                    StackTrace = ex.StackTrace,
+                });
+            }
         }
 
         [Authorize(Roles = "Admin")]
-        [Route("user/{id:guid}")]
         public async Task<IHttpActionResult> DeleteUser(string id)
         {
-            //Only SuperAdmin or Admin can delete users (Later when implement roles)
-            var appUser = await AppUserManager.FindByIdAsync(new Guid(id));
-
-            if (appUser != null)
+            try
             {
-                IdentityResult result = await AppUserManager.DeleteAsync(appUser);
-                if (!result.Succeeded)
+                Guid userId;
+                if (!Guid.TryParse(id, out userId))
+                {
+                    ModelState.AddModelError("id", "User id is required as a valid guid");
+                    return ReturnValidatedResult(ModelState, HttpStatusCode.BadRequest);
+                }
+
+                var appUser = await AppUserManager.FindByIdAsync(userId);
+
+                if (appUser != null)
+                {
+                    IdentityResult result = await AppUserManager.DeleteAsync(appUser);
                     return ReturnValidatedResult(result);
-                return Ok();
+                }
+
+                return ReturnValidatedResult(HttpStatusCode.NotFound);
             }
-
-            return NotFound();
-
+            catch (Exception ex)
+            {
+                return ReturnValidatedResult(new Error()
+                {
+                    Message = ex.Message,
+                    StackTrace = ex.StackTrace,
+                });
+            }
         }
 
         [Authorize(Roles = "Admin")]
-        [Route("user/{id:guid}/roles")]
         [HttpPut]
         public async Task<IHttpActionResult> AssignRolesToUser([FromUri] string id, [FromBody] string[] rolesToAssign)
         {
-            var appUser = await AppUserManager.FindByIdAsync(new Guid(id));
-            if (appUser == null)
-                return NotFound();
-
-            var currentRoles = await AppUserManager.GetRolesAsync(appUser.Id);
-            var rolesNotExists = rolesToAssign.Except(AppRoleManager.Roles.Select(x => x.Name)).ToArray();
-
-            if (rolesNotExists.Any())
+            try
             {
-                ModelState.AddModelError("", $"Roles '{string.Join(",", rolesNotExists)}' does not exixts in the system");
-                return BadRequest(ModelState);
+                Guid userId;
+                if (!Guid.TryParse(id, out userId) || rolesToAssign == null || !rolesToAssign.Any())
+                {
+                    ModelState.AddModelError("id", "User id is required as a valid guid");
+                    ModelState.AddModelError("rolesToAssign", "rolesToAssign is required as a list of roles");
+                    return ReturnValidatedResult(ModelState, HttpStatusCode.BadRequest);
+                }
+
+                var appUser = await AppUserManager.FindByIdAsync(userId);
+                if (appUser == null)
+                    return ReturnValidatedResult(HttpStatusCode.NotFound);
+
+                var currentRoles = await AppUserManager.GetRolesAsync(appUser.Id);
+                var rolesNotExists = rolesToAssign.Except(AppRoleManager.Roles.Select(x => x.Name)).ToArray();
+
+                if (rolesNotExists.Any())
+                {
+                    ModelState.AddModelError("", $"Roles '{string.Join(",", rolesNotExists)}' does not exixts in the system");
+                    return ReturnValidatedResult(HttpStatusCode.BadRequest);
+                }
+
+                IdentityResult removeResult = await AppUserManager.RemoveFromRolesAsync(appUser.Id, currentRoles.ToArray());
+
+                if (!removeResult.Succeeded)
+                {
+                    ModelState.AddModelError("", "Failed to remove user roles");
+                    return ReturnValidatedResult(HttpStatusCode.BadRequest);
+                }
+
+                IdentityResult addResult = await AppUserManager.AddToRolesAsync(appUser.Id, rolesToAssign);
+
+                if (!addResult.Succeeded)
+                {
+                    ModelState.AddModelError("", "Failed to add user roles");
+                    return ReturnValidatedResult(HttpStatusCode.BadRequest);
+                }
+
+                return ReturnValidatedResult(HttpStatusCode.OK);
             }
-
-            IdentityResult removeResult = await AppUserManager.RemoveFromRolesAsync(appUser.Id, currentRoles.ToArray());
-
-            if (!removeResult.Succeeded)
+            catch (Exception ex)
             {
-                ModelState.AddModelError("", "Failed to remove user roles");
-                return BadRequest(ModelState);
-            }
-
-            IdentityResult addResult = await AppUserManager.AddToRolesAsync(appUser.Id, rolesToAssign);
-
-            if (!addResult.Succeeded)
-            {
-                ModelState.AddModelError("", "Failed to add user roles");
-                return BadRequest(ModelState);
-            }
-
-            return Ok();
-
+                return ReturnValidatedResult(new Error()
+                {
+                    Message = ex.Message,
+                    StackTrace = ex.StackTrace,
+                });
+            }    
         }
-
     }
 }

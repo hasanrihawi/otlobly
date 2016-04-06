@@ -25,7 +25,7 @@ namespace Otlobli.Infrastructure
         protected IIdentity CurrentUser
             => currentUser ?? (currentUser = RequestContext.Principal.Identity);
 
-        protected IHttpActionResult ReturnValidatedResult<T>(T result, IList<MetaData> metaData = null, IList<Error> errors = null)
+        protected IHttpActionResult ReturnValidatedResult<T>(T result, IList<MetaData> metaData, IList<Error> errors, HttpStatusCode? httpStatusCode)
         {
             var modelState = result as ModelStateDictionary;
             if (modelState != null)
@@ -41,7 +41,9 @@ namespace Otlobli.Infrastructure
             // general state
             var method = Request.Method.Method;
             HttpStatusCode status;
-            if (result == null || (errors != null && errors.Any()))
+            if (httpStatusCode.HasValue)
+                status = httpStatusCode.Value;
+            else if (result == null || (errors != null && errors.Any()))
                 status = HttpStatusCode.InternalServerError;
             else if (method == HttpMethod.Post.Method)
                 status = HttpStatusCode.Created;
@@ -53,5 +55,29 @@ namespace Otlobli.Infrastructure
             return new ResultWithMetaData<T>(Request, status, result, metaData, errors);
         }
 
+        protected IHttpActionResult ReturnValidatedResult<T>(T result)
+        {
+            return ReturnValidatedResult(result, null, null, null);
+        }
+
+        protected IHttpActionResult ReturnValidatedResult(HttpStatusCode httpStatusCode)
+        {
+            return ReturnValidatedResult(default(IHttpActionResult), null, null, httpStatusCode);
+        }
+
+        protected IHttpActionResult ReturnValidatedResult<T>(T result, HttpStatusCode httpStatusCode)
+        {
+            return ReturnValidatedResult(result, null, null, httpStatusCode);
+        }
+
+        protected IHttpActionResult ReturnValidatedResult(IList<Error> errors)
+        {
+            return ReturnValidatedResult(default(IHttpActionResult), null, errors, null);
+        }
+
+        protected IHttpActionResult ReturnValidatedResult(Error error)
+        {
+            return ReturnValidatedResult(default(IHttpActionResult), null, new List<Error>() { error }, null);
+        }
     }
 }
