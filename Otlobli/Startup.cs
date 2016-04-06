@@ -38,7 +38,7 @@ namespace Otlobli
 
         private void ConfigureOAuthTokenGeneration(IAppBuilder app)
         {
-            // Configure the db context and user manager to use a single instance per request
+            // Configure the db context and user manager to use a single instance per Request
             app.CreatePerOwinContext(ApplicationDbContext.Create);
             app.CreatePerOwinContext<UserManager>(UserManager.Create);
             app.CreatePerOwinContext<RoleManager>(RoleManager.Create);

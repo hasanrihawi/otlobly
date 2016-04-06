@@ -6,12 +6,12 @@ namespace Otlobli.Infrastructure
     public class Mapper
     {
         //private UrlHelper _UrlHelper;
-        private readonly UserManager _appUserManager;
+        private readonly UserManager appUserManager;
 
         public Mapper(UserManager appUserManager)
         {
-            //_UrlHelper = new UrlHelper(request);
-            _appUserManager = appUserManager;
+            //_UrlHelper = new UrlHelper(Request);
+            this.appUserManager = appUserManager;
         }
 
         public UserReturnModel Create(User appUser)
@@ -25,8 +25,8 @@ namespace Otlobli.Infrastructure
                 Email = appUser.Email,
                 EmailConfirmed = appUser.EmailConfirmed,
                 JoinDate = appUser.CreatedDateTime,
-                Roles = _appUserManager.GetRolesAsync(appUser.Id).Result,
-                Claims = _appUserManager.GetClaimsAsync(appUser.Id).Result
+                Roles = appUserManager.GetRolesAsync(appUser.Id).Result,
+                Claims = appUserManager.GetClaimsAsync(appUser.Id).Result
             };
         }
 

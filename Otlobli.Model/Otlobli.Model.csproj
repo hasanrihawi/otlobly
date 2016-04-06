@@ -57,6 +57,7 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Identity\RolesNames.cs" />
     <Compile Include="Main\Coupons.cs" />
     <Compile Include="Main\Devices.cs" />
     <Compile Include="Enums\PaymentTypes.cs" />

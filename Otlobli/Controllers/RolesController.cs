@@ -2,20 +2,19 @@
 using System.Threading.Tasks;
 using System.Web.Http;
 using Microsoft.AspNet.Identity;
-using Otlobli.Authentication;
 using Otlobli.Infrastructure;
 using Otlobli.Model;
 
 namespace Otlobli.Controllers
 {
-    [Authorize(Roles="Admin")]
+    [Authorize(Roles = "Admin")]
     [RoutePrefix("api/roles")]
     public class RolesController : BaseApiController
     {
         [Route("{id:guid}", Name = "GetRoleById")]
-        public async Task<IHttpActionResult> GetRole(string Id)
+        public async Task<IHttpActionResult> GetRole(string id)
         {
-            var role = await AppRoleManager.FindByIdAsync(new Guid(Id));
+            var role = await AppRoleManager.FindByIdAsync(new Guid(id));
 
             if (role != null)
             {
@@ -32,56 +31,11 @@ namespace Otlobli.Controllers
             return Ok(roles);
         }
 
-        [Route("create")]
-        public async Task<IHttpActionResult> Create(CreateRoleBindingModel model)
-        {
-            if (!ModelState.IsValid)
-            {
-                return BadRequest(ModelState);
-            }
-
-            var role = new Role { Name = model.Name };
-
-            var result = await AppRoleManager.CreateAsync(role);
-
-            if (!result.Succeeded)
-            {
-                return GetErrorResult(result);
-            }
-
-            Uri locationHeader = new Uri(Url.Link("GetRoleById", new { id = role.Id }));
-
-            return Created(locationHeader, Mapper.Create(role));
-
-        }
-
-        [Route("{id:guid}")]
-        public async Task<IHttpActionResult> DeleteRole(string Id)
-        {
-
-            var role = await AppRoleManager.FindByIdAsync(new Guid(Id));
-
-            if (role != null)
-            {
-                IdentityResult result = await AppRoleManager.DeleteAsync(role);
-
-                if (!result.Succeeded)
-                {
-                    return GetErrorResult(result);
-                }
-
-                return Ok();
-            }
-
-            return NotFound();
-
-        }
-
         [Route("ManageUsersInRole")]
         public async Task<IHttpActionResult> ManageUsersInRole(UsersInRoleModel model)
         {
             var role = await AppRoleManager.FindByIdAsync(new Guid(model.Id));
-            
+
             if (role == null)
             {
                 ModelState.AddModelError("", "Role does not exist");
@@ -128,7 +82,7 @@ namespace Otlobli.Controllers
             }
 
             if (!ModelState.IsValid)
-            { 
+            {
                 return BadRequest(ModelState);
             }
 

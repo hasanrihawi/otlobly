@@ -19,6 +19,8 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Documentation", "Documentat
 	ProjectSection(SolutionItems) = preProject
 		Documentation\Database-Design.xmind = Documentation\Database-Design.xmind
 		Documentation\Json.Requests.txt = Documentation\Json.Requests.txt
+		Documentation\Otlobli.pdf = Documentation\Otlobli.pdf
+		Documentation\ResponseErrorExamples.txt = Documentation\ResponseErrorExamples.txt
 	EndProjectSection
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Otlobli.DataAccess", "Otlobli.DataAccess\Otlobli.DataAccess.csproj", "{BE1DBCF2-A57A-4049-AF7F-539924C5F28C}"

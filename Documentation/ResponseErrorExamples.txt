@@ -1,0 +1,37 @@
+Response:
+---------------------------------------------------------------------
+{
+  "Status": 400,
+  "Result": null,
+  "MetaData": null,
+  "Errors": [
+    {
+      "Message": "createUserModel.Email",
+      "StackTrace": "The Email field is not a valid e-mail address."
+    },
+    {
+      "Message": "createUserModel.Password",
+      "StackTrace": "The Password field is required."
+    },
+    {
+      "Message": "createUserModel.ConfirmPassword",
+      "StackTrace": "The Confirm password field is required."
+    }
+  ]
+}
+
+
+
+Response:
+---------------------------------------------------------------------
+{
+  "Status": 500,
+  "Result": null,
+  "MetaData": null,
+  "Errors": [
+    {
+      "Message": "Value cannot be null.\r\nParameter name: password",
+      "StackTrace": "   at Microsoft.AspNet.Identity.UserManager`2.<CreateAsync>d__d.MoveNext()\r\n--- End of stack trace from previous location where exception was thrown ---\r\n   at System.Runtime.CompilerServices.TaskAwaiter.ThrowForNonSuccess(Task task)\r\n   at System.Runtime.CompilerServices.TaskAwaiter.HandleNonSuccessAndDebuggerNotification(Task task)\r\n   at System.Runtime.CompilerServices.TaskAwaiter`1.GetResult()\r\n   at Otlobli.Controllers.AccountsController.<CreateUser>d__3.MoveNext() in C:\\CodeSource\\Otlobli\\Otlobli\\Controllers\\AccountController.cs:line 64"
+    }
+  ]
+}

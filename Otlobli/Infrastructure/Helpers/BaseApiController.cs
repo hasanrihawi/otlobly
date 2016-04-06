@@ -1,6 +1,10 @@
-﻿using System.Net.Http;
+﻿using System.Collections.Generic;
+using System.Linq;
+using System.Net;
+using System.Net.Http;
+using System.Security.Principal;
 using System.Web.Http;
-using Microsoft.AspNet.Identity;
+using System.Web.Http.ModelBinding;
 using Microsoft.AspNet.Identity.Owin;
 using Otlobli.Authentication;
 
@@ -8,40 +12,53 @@ namespace Otlobli.Infrastructure
 {
     public class BaseApiController : ApiController
     {
-        private readonly UserManager _appUserManager = null;
-        protected UserManager AppUserManager 
-            => _appUserManager ?? Request.GetOwinContext().GetUserManager<UserManager>();
+        private readonly UserManager appUserManager = null;
+        protected UserManager AppUserManager
+            => appUserManager ?? Request.GetOwinContext().GetUserManager<UserManager>();
 
 
-        private readonly RoleManager _appRoleManager = null;
-        protected RoleManager AppRoleManager 
-            => _appRoleManager ?? Request.GetOwinContext().GetUserManager<RoleManager>();
+        private readonly RoleManager appRoleManager = null;
+        protected RoleManager AppRoleManager
+            => appRoleManager ?? Request.GetOwinContext().GetUserManager<RoleManager>();
 
 
-        private Mapper _mapper;
-        protected Mapper Mapper 
-            => _mapper ?? (_mapper = new Mapper(AppUserManager));
+        private Mapper mapper;
+        protected Mapper Mapper
+            => mapper ?? (mapper = new Mapper(AppUserManager));
 
 
-        protected IHttpActionResult GetErrorResult(IdentityResult result)
+        private IIdentity currentUser;
+        protected IIdentity CurrentUser
+            => currentUser ?? (currentUser = RequestContext.Principal.Identity);
+
+
+        protected IHttpActionResult ReturnValidatedResult<T>(T result, IList<MetaData> metaData = null, IList<Error> errors = null)
         {
-            if (result == null)
-                return InternalServerError();
-
-            if (!result.Succeeded)
+            var modelState = result as ModelStateDictionary;
+            if (modelState != null)
             {
-                if (result.Errors != null)
-                    foreach (string error in result.Errors)
-                        ModelState.AddModelError("", error);
-
-                // No ModelState errors are available to send, so just return an empty BadRequest.
-                if (ModelState.IsValid)
-                    return BadRequest();
-
-                return BadRequest(ModelState);
+                return new ResultWithMetaData<T>(Request, HttpStatusCode.BadRequest, default(T), metaData,
+                    modelState.Select(item => new Error()
+                    {
+                        Message = item.Key,
+                        StackTrace = (item.Value.Errors.FirstOrDefault() ?? new ModelError("unknown")).ErrorMessage.ToString()
+                    }).ToList());
             }
 
-            return null;
+            // general state
+            var method = Request.Method.Method;
+            HttpStatusCode status;
+            if (result == null || (errors != null && errors.Any()))
+                status = HttpStatusCode.InternalServerError;
+            else if (method == HttpMethod.Post.Method)
+                status = HttpStatusCode.Created;
+            else if (method == HttpMethod.Delete.Method)
+                status = HttpStatusCode.NoContent;
+            else
+                status = HttpStatusCode.OK;
+
+            return new ResultWithMetaData<T>(Request, status, result, metaData, errors);
         }
+
     }
 }

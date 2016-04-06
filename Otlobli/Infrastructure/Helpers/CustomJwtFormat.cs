@@ -9,11 +9,11 @@ namespace Otlobli.Infrastructure
 {
     public class CustomJwtFormat : ISecureDataFormat<AuthenticationTicket>
     {
-        private readonly string _issuer;
+        private readonly string issuer;
 
         public CustomJwtFormat(string issuer)
         {
-            _issuer = issuer;
+            this.issuer = issuer;
         }
 
         public string Protect(AuthenticationTicket data)
@@ -33,7 +33,7 @@ namespace Otlobli.Infrastructure
             
             var expires = data.Properties.ExpiresUtc;
 
-            var token = new JwtSecurityToken(_issuer, audienceId, data.Identity.Claims, issued.Value.UtcDateTime, expires.Value.UtcDateTime, signingKey);
+            var token = new JwtSecurityToken(issuer, audienceId, data.Identity.Claims, issued.Value.UtcDateTime, expires.Value.UtcDateTime, signingKey);
 
             var handler = new JwtSecurityTokenHandler();
 
