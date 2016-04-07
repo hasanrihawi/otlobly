@@ -77,6 +77,7 @@
     <Compile Include="Identity\Users\UserInfoViewModel.cs" />
     <Compile Include="Identity\Users\UserReturnModel.cs" />
     <Compile Include="Identity\UsersInRoleModel.cs" />
+    <Compile Include="Enums\FeesPaymentTypes.cs" />
     <Compile Include="Main\Images.cs" />
     <Compile Include="Main\Meals.cs" />
     <Compile Include="Main\MenuCategories.cs" />

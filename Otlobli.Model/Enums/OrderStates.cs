@@ -3,6 +3,7 @@
     public enum OrderStates
     {
         Created = 0,
-        Confirmed = 1
+        Confirmed = 1,
+        Canceled = 2,
     }
 }

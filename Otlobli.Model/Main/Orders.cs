@@ -29,7 +29,9 @@ namespace Otlobli.Model
         [Required]
         public string DeliveryAddress { get; set; }
 
-        public string Notes { get; set; }
+        public string UserNotes { get; set; }
+
+        public string RestaurantNotes { get; set; }
 
         public OrderStates State { get; set; }
 

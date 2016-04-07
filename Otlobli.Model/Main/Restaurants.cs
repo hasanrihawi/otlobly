@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Otlobli.Model.Main;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 
@@ -15,7 +16,13 @@ namespace Otlobli.Model
         public Guid Id { get; set; }
 
         [Required]
+        public string ReferenceCode { get; set; }
+
+        [Required]
         public DateTime CreatedDateTime { get; set; }
+
+        [Required]
+        public string CreatedByUser { get; set; }
 
         [Required]
         public string Name { get; set; }
@@ -23,15 +30,28 @@ namespace Otlobli.Model
         [Required]
         public string FullAddress { get; set; }
 
+        [Required]
+        public string PhoneNumber1 { get; set; }
+
+        [Required]
+        public string PhoneNumber2 { get; set; }
+
+        [Required]
+        public string Website { get; set; }
+
+        [Required]
+        [EmailAddress]
+        public string Email { get; set; }
+
         public byte[] Logo { get; set; }
 
         public DateTime StartWorkTime { get; set; }
 
         public DateTime EndWorkTime { get; set; }
 
-        public int MinAmountForFreeDelivery { get; set; }
+        public double MinAmountForFreeDelivery { get; set; }
 
-        public int DeliveryFees { get; set; }
+        public double DeliveryFees { get; set; }
 
         public string RestaurantType { get; set; }
 
@@ -45,7 +65,13 @@ namespace Otlobli.Model
 
         public bool IsSuspended { get; set; }
 
+        public bool IsAcceptingDelivery { get; set; }
+
         public string Currency { get; set; }
+
+        public FeesPaymentTypes FeesPaymentType { get; set; }
+
+        public double Fees { get; set; }
 
         public virtual ICollection<User> Managers { get; set; }
 

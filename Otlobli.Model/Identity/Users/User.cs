@@ -47,6 +47,8 @@ namespace Otlobli.Model
         [Required]
         public DateTime CreatedDateTime { get; set; }
 
+        public bool IsActive { get; set; }
+
         public virtual ICollection<Coupons> Coupons { get; set; }
 
         public virtual ICollection<Devices> Devices { get; set; }

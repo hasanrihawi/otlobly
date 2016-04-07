@@ -9,7 +9,7 @@ namespace Otlobli.Controllers
     public class RestaurantController : BaseApiController
     {
         // GET api/Restaurant/GetRestaurants
-        [Authorize(Roles = RolesNames.Admin)]
+        [Authorize(Roles = RolesNames.WebsiteAdmin)]
         [HttpGet]
         public IHttpActionResult GetRestaurants()
         {
@@ -18,7 +18,7 @@ namespace Otlobli.Controllers
 
         // DELETE api/Restaurant/5
         [HttpPost]
-        [Authorize(Roles = RolesNames.Admin)]
+        [Authorize(Roles = RolesNames.WebsiteAdmin)]
         public IHttpActionResult Delete(int id)
         {
             //CurrentUser.GetUserId();
@@ -27,7 +27,7 @@ namespace Otlobli.Controllers
 
         // POST api/Restaurant/Add
         [HttpPost]
-        [Authorize(Roles = RolesNames.WebsiteAdmin)]
+        [Authorize(Roles = RolesNames.WebsiteAdmins)]
         public IHttpActionResult Add([FromBody]string value)
         {
             var result = ReturnValidatedResult(new Restaurants(), new List<MetaData>

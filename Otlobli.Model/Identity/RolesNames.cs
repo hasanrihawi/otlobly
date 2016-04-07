@@ -2,15 +2,15 @@
 {
     public class RolesNames
     {
-        public const string Admin = "Admin";
-        public const string Manager = "Manager";
-        public const string SubAdmin = "SubAdmin";
-        public const string SubManager = "SubManager";
+        public const string WebsiteAdmin = "WebsiteAdmin";
+        public const string WebsiteManager = "WebsiteManager";
+        public const string RestaurantAdmin = "RestaurantAdmin";
+        public const string RestaurantManager = "RestaurantManager";
         public const string User = "User";
 
-        public const string AnyAdmin = "Admin, Manager, SubAdmin, SubManager";
-        public const string WebsiteAdmin = "Admin, Manager";
-        public const string ResturantAdmin = "SubAdmin, SubManager";
+        public const string AnyAdmin = "WebsiteAdmin, WebsiteManager, RestaurantAdmin, RestaurantManager";
+        public const string WebsiteAdmins = "WebsiteAdmin, WebsiteManager";
+        public const string ResturantAdmin = "RestaurantAdmin, RestaurantManager";
 
     }
 }
