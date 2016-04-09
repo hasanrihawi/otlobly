@@ -20,20 +20,10 @@ namespace Otlobli
 
             OAuthConfigurations.ConfigureOAuthTokenConsumption(app);
 
-            ConfigureWebApi(httpConfig);
-
             app.UseCors(Microsoft.Owin.Cors.CorsOptions.AllowAll);
 
             app.UseWebApi(httpConfig);
 
-        }
-
-        private void ConfigureWebApi(HttpConfiguration config)
-        {
-            config.MapHttpAttributeRoutes();
-
-            var jsonFormatter = config.Formatters.OfType<JsonMediaTypeFormatter>().First();
-            jsonFormatter.SerializerSettings.ContractResolver = new CamelCasePropertyNamesContractResolver();
         }
     }
 }
