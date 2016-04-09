@@ -12,7 +12,7 @@ namespace Otlobli.Controllers
 {
     public class AccountsController : BaseApiController
     {
-        [Authorize(Roles = "Admin")]
+        [Authorize(Roles = RolesNames.WebsiteAdmin)]
         public IHttpActionResult GetUsers()
         {
             try
@@ -30,7 +30,7 @@ namespace Otlobli.Controllers
             }
         }
 
-        [Authorize(Roles = "Admin")]
+        [Authorize(Roles = RolesNames.WebsiteAdmin)]
         public async Task<IHttpActionResult> GetUser(string id)
         {
             try
@@ -58,7 +58,7 @@ namespace Otlobli.Controllers
             }
         }
 
-        [Authorize(Roles = "Admin")]
+        [Authorize(Roles = RolesNames.WebsiteAdmin)]
         public async Task<IHttpActionResult> GetUserByName(string username)
         {
             try
@@ -172,7 +172,7 @@ namespace Otlobli.Controllers
             }
         }
 
-        [Authorize(Roles = "Admin")]
+        [Authorize(Roles = RolesNames.WebsiteAdmin)]
         public async Task<IHttpActionResult> DeleteUser(string id)
         {
             try
@@ -204,7 +204,7 @@ namespace Otlobli.Controllers
             }
         }
 
-        [Authorize(Roles = "Admin")]
+        [Authorize(Roles = RolesNames.WebsiteAdmin)]
         [HttpPut]
         public async Task<IHttpActionResult> AssignRolesToUser([FromUri] string id, [FromBody] string[] rolesToAssign)
         {

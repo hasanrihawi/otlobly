@@ -21,15 +21,15 @@ namespace Otlobli.DataAccess.Migrations
             try
             {
                 //  This method will be called after migrating to the latest version.
-                if (!context.Roles.Any(r => r.Name == "Admin"))
+                if (!context.Roles.Any(r => r.Name == RolesNames.WebsiteAdmin))
                 {
                     var store = new RoleStore<Role, Guid, UserRole>(context);
                     var manager = new RoleManager<Role, Guid>(store);
-                    manager.Create(new Role { Name = "Admin" });
-                    manager.Create(new Role { Name = "Manager" });
-                    manager.Create(new Role { Name = "SubAdmin" });
-                    manager.Create(new Role { Name = "SubManager" });
-                    manager.Create(new Role { Name = "User" });
+                    manager.Create(new Role { Name = RolesNames.WebsiteAdmin });
+                    manager.Create(new Role { Name = RolesNames.WebsiteManager });
+                    manager.Create(new Role { Name = RolesNames.RestaurantAdmin });
+                    manager.Create(new Role { Name = RolesNames.RestaurantManager });
+                    manager.Create(new Role { Name = RolesNames.User });
                 }
 
                 if (!context.Users.Any(u => u.UserName == "OtlobliAdmin"))
@@ -40,8 +40,8 @@ namespace Otlobli.DataAccess.Migrations
                     {
                         Email = "admin@otlobli.com",
                         EmailConfirmed = true,
-                        FirstName = "Admin",
-                        LastName = "Admin",
+                        FirstName = RolesNames.WebsiteAdmin,
+                        LastName = RolesNames.WebsiteAdmin,
                         UserName = "OtlobliAdmin",
                         CreatedDateTime = DateTime.Now.Date,
                         Country = "a",
@@ -53,7 +53,7 @@ namespace Otlobli.DataAccess.Migrations
                     };
 
                     manager.Create(user, "REDACTED");
-                    manager.AddToRole(user.Id, "Admin");
+                    manager.AddToRole(user.Id, RolesNames.WebsiteAdmin);
                 }
             }
             catch (DbEntityValidationException e)

@@ -8,7 +8,7 @@ using Otlobli.Model;
 
 namespace Otlobli.Controllers
 {
-    [Authorize(Roles = "Admin")]
+    [Authorize(Roles = RolesNames.WebsiteAdmin)]
     public class RolesController : BaseApiController
     {
         public async Task<IHttpActionResult> GetRole(string id)

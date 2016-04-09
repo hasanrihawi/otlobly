@@ -35,7 +35,7 @@ Response:
   {
     "url": null,
     "id": "494ff045-9187-4456-a453-ba920c7fd8fa",
-    "userName": "Admin",
+    "userName": "WebsiteAdmin",
     "fullName": "Admin Admin",
     "email": "admin@otlobli.com",
     "emailConfirmed": true,
@@ -57,7 +57,7 @@ POST: http://localhost/OtlobliApi/api/accounts/create
     "Username": "hasan1",
     "FirstName": "hasan",
     "LastName": "rihawi",
-    "RoleName": "Admin",
+    "RoleName": "WebsiteAdmin",
     "Password": "REDACTED",
     "ConfirmPassword": "REDACTED",
   }
