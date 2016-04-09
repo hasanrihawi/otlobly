@@ -3,9 +3,9 @@ using System.ComponentModel.DataAnnotations;
 
 namespace Otlobli.Model
 {
-    public class Devices
+    public class Device
     {
-        public Devices()
+        public Device()
         {
             Id = Guid.NewGuid();
             CreateDateTime = DateTime.Now;

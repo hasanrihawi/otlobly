@@ -3,9 +3,9 @@ using System.ComponentModel.DataAnnotations;
 
 namespace Otlobli.Model
 {
-    public class Coupons
+    public class Coupon
     {
-        public Coupons()
+        public Coupon()
         {
             Id = Guid.NewGuid();
             CreateDateTime = DateTime.Now;

@@ -13,7 +13,7 @@ namespace Otlobli.Controllers
     public class AccountsController : BaseApiController
     {
         [Authorize(Roles = RolesNames.WebsiteAdmin)]
-        public IHttpActionResult GetUsers()
+        public IHttpActionResult GetAll()
         {
             try
             {
@@ -31,7 +31,7 @@ namespace Otlobli.Controllers
         }
 
         [Authorize(Roles = RolesNames.WebsiteAdmin)]
-        public async Task<IHttpActionResult> GetUser(string id)
+        public async Task<IHttpActionResult> Get(string id)
         {
             try
             {
@@ -59,7 +59,7 @@ namespace Otlobli.Controllers
         }
 
         [Authorize(Roles = RolesNames.WebsiteAdmin)]
-        public async Task<IHttpActionResult> GetUserByName(string username)
+        public async Task<IHttpActionResult> GetByName(string username)
         {
             try
             {
@@ -86,7 +86,7 @@ namespace Otlobli.Controllers
         }
 
         [AllowAnonymous]
-        public async Task<IHttpActionResult> CreateUser(CreateUserBindingModel createUserModel)
+        public async Task<IHttpActionResult> Add(CreateUserBindingModel createUserModel)
         {
             try
             {
@@ -173,7 +173,7 @@ namespace Otlobli.Controllers
         }
 
         [Authorize(Roles = RolesNames.WebsiteAdmin)]
-        public async Task<IHttpActionResult> DeleteUser(string id)
+        public async Task<IHttpActionResult> Delete(string id)
         {
             try
             {
@@ -193,6 +193,29 @@ namespace Otlobli.Controllers
                 }
 
                 return ReturnValidatedResult(HttpStatusCode.NotFound);
+            }
+            catch (Exception ex)
+            {
+                return ReturnValidatedResult(new Error()
+                {
+                    Message = ex.Message,
+                    StackTrace = ex.StackTrace,
+                });
+            }
+        }
+
+        // POST api/Account/Update
+        [HttpPost]
+        [Authorize(Roles = RolesNames.AdminsAndUser)]
+        public IHttpActionResult Update(CreateUserBindingModel updateUserModel)
+        {
+            try
+            {
+                if (!ModelState.IsValid)
+                    return ReturnValidatedResult(ModelState);
+
+
+                return ReturnValidatedResult(new User());
             }
             catch (Exception ex)
             {

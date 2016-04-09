@@ -28,9 +28,9 @@ namespace Otlobli.Model
         public virtual Restaurants Restaurant { get; set; }
 
         [Required]
-        public virtual MenuCategories Category { get; set; }
+        public virtual MenuCategory Category { get; set; }
 
-        public virtual ICollection<Meals> Meals { get; set; }
+        public virtual ICollection<Meal> Meals { get; set; }
 
     }
 }

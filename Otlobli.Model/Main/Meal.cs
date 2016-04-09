@@ -4,9 +4,9 @@ using System.ComponentModel.DataAnnotations;
 
 namespace Otlobli.Model
 {
-    public class MenuCategories
+    public class Meal
     {
-        public MenuCategories()
+        public Meal()
         {
             Id = Guid.NewGuid();
             CreatedDateTime = DateTime.Now;
@@ -24,7 +24,23 @@ namespace Otlobli.Model
         [Required]
         public string NameEnglish { get; set; }
 
-        public virtual ICollection<Menus> Menus { get; set; }
+        [Required]
+        public string Description { get; set; }
+
+        [Required]
+        public double Price { get; set; }
+
+        public double DiscountPrice { get; set; }
+
+        public DateTime DiscountStartDateTime { get; set; }
+
+        public DateTime DiscountEndDateTime { get; set; }
+
+        [Required]
+        public virtual Menus Menu { get; set; }
+
+        [Required]
+        public virtual ICollection<Image> Images { get; set; }
 
     }
 }

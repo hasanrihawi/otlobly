@@ -45,7 +45,7 @@ namespace Otlobli.Model
         [Required]
         public virtual Restaurants Restaurant { get; set; }
 
-        public virtual Coupons Coupon { get; set; }
+        public virtual Coupon Coupon { get; set; }
 
         public virtual ICollection<OrderDetails> OrderDetails { get; set; }
 

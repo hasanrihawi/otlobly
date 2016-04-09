@@ -58,8 +58,8 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Identity\RolesNames.cs" />
-    <Compile Include="Main\Coupons.cs" />
-    <Compile Include="Main\Devices.cs" />
+    <Compile Include="Main\Coupon.cs" />
+    <Compile Include="Main\Device.cs" />
     <Compile Include="Enums\PaymentTypes.cs" />
     <Compile Include="Identity\Claims\Claim.cs" />
     <Compile Include="Identity\Claims\ClaimBindingModel.cs" />
@@ -78,9 +78,9 @@
     <Compile Include="Identity\Users\UserReturnModel.cs" />
     <Compile Include="Identity\UsersInRoleModel.cs" />
     <Compile Include="Enums\FeesPaymentTypes.cs" />
-    <Compile Include="Main\Images.cs" />
-    <Compile Include="Main\Meals.cs" />
-    <Compile Include="Main\MenuCategories.cs" />
+    <Compile Include="Main\Image.cs" />
+    <Compile Include="Main\Meal.cs" />
+    <Compile Include="Main\MenuCategory.cs" />
     <Compile Include="Main\Menus.cs" />
     <Compile Include="Main\OrderDetails.cs" />
     <Compile Include="Main\Orders.cs" />

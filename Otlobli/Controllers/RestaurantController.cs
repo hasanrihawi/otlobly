@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Net;
 using System.Web.Http;
 using Otlobli.Infrastructure;
 using Otlobli.Model;
@@ -13,15 +14,47 @@ namespace Otlobli.Controllers
         [HttpGet]
         public IHttpActionResult GetAll()
         {
-            return null;
+            try
+            {
+                var resturants = new List<Restaurants>();
+                return ReturnValidatedResult(resturants);
+            }
+            catch (Exception ex)
+            {
+                return ReturnValidatedResult(new Error()
+                {
+                    Message = ex.Message,
+                    StackTrace = ex.StackTrace,
+                });
+            }
         }
 
         // GET api/Restaurant/Get
         [HttpGet]
         [Authorize(Roles = RolesNames.AnyAdmin)]
-        public IHttpActionResult Get(int id)
+        public IHttpActionResult Get(string id)
         {
-            return null;
+            try
+            {
+                Guid resId;
+                if (!Guid.TryParse(id, out resId))
+                {
+                    ModelState.AddModelError("id", "Resturant id is required as a valid guid");
+                    return ReturnValidatedResult(ModelState, HttpStatusCode.BadRequest);
+                }
+
+
+
+                return ReturnValidatedResult(HttpStatusCode.NotFound);
+            }
+            catch (Exception ex)
+            {
+                return ReturnValidatedResult(new Error()
+                {
+                    Message = ex.Message,
+                    StackTrace = ex.StackTrace,
+                });
+            }
         }
 
         // POST api/Restaurant/Add
@@ -29,8 +62,22 @@ namespace Otlobli.Controllers
         [Authorize(Roles = RolesNames.Admins)]
         public IHttpActionResult Add(Restaurants restaurant)
         {
-            var result = ReturnValidatedResult(new Restaurants());
-            return result;
+            try
+            {
+                if (!ModelState.IsValid)
+                    return ReturnValidatedResult(ModelState);
+
+
+                return ReturnValidatedResult(new Restaurants());
+            }
+            catch (Exception ex)
+            {
+                return ReturnValidatedResult(new Error()
+                {
+                    Message = ex.Message,
+                    StackTrace = ex.StackTrace,
+                });
+            }
         }
 
         // POST api/Restaurant/Add
@@ -38,17 +85,48 @@ namespace Otlobli.Controllers
         [Authorize(Roles = RolesNames.AdminsAndOwner)]
         public IHttpActionResult Update(Restaurants restaurant)
         {
-            return Created(new Uri(""), new Restaurants());
+            try
+            {
+                if (!ModelState.IsValid)
+                    return ReturnValidatedResult(ModelState);
+
+
+                return ReturnValidatedResult(new Restaurants());
+            }
+            catch (Exception ex)
+            {
+                return ReturnValidatedResult(new Error()
+                {
+                    Message = ex.Message,
+                    StackTrace = ex.StackTrace,
+                });
+            }
         }
 
         // DELETE api/Restaurant/5
         [HttpPost]
         [Authorize(Roles = RolesNames.WebsiteAdmin)]
-        public IHttpActionResult Delete(int id)
+        public IHttpActionResult Delete(string id)
         {
-            //CurrentUser.GetUserId();
-            return Ok();
-        }
+            try
+            {
+                Guid resId;
+                if (!Guid.TryParse(id, out resId))
+                {
+                    ModelState.AddModelError("id", "Resturant id is required as a valid guid");
+                    return ReturnValidatedResult(ModelState, HttpStatusCode.BadRequest);
+                }
 
+                return ReturnValidatedResult(new Restaurants());
+            }
+            catch (Exception ex)
+            {
+                return ReturnValidatedResult(new Error()
+                {
+                    Message = ex.Message,
+                    StackTrace = ex.StackTrace,
+                });
+            }
+        }
     }
 }

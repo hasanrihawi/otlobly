@@ -1,11 +1,12 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 
 namespace Otlobli.Model
 {
-    public class Images
+    public class MenuCategory
     {
-        public Images()
+        public MenuCategory()
         {
             Id = Guid.NewGuid();
             CreatedDateTime = DateTime.Now;
@@ -17,13 +18,13 @@ namespace Otlobli.Model
         [Required]
         public DateTime CreatedDateTime { get; set; }
 
-        public int Order { get; set; }
+        [Required]
+        public string NameArabic { get; set; }
 
         [Required]
-        public byte[] Data { get; set; }
+        public string NameEnglish { get; set; }
 
-        public virtual Restaurants Restaurant { get; set; }
+        public virtual ICollection<Menus> Menus { get; set; }
 
-        public virtual Meals Meal { get; set; }
     }
 }

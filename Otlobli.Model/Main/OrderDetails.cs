@@ -26,6 +26,6 @@ namespace Otlobli.Model
         [Required]
         public virtual Orders Order { get; set; }
 
-        public virtual Meals Meal { get; set; }
+        public virtual Meal Meal { get; set; }
     }
 }

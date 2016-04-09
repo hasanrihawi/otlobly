@@ -49,9 +49,9 @@ namespace Otlobli.Model
 
         public bool IsActive { get; set; }
 
-        public virtual ICollection<Coupons> Coupons { get; set; }
+        public virtual ICollection<Coupon> Coupons { get; set; }
 
-        public virtual ICollection<Devices> Devices { get; set; }
+        public virtual ICollection<Device> Devices { get; set; }
 
         public virtual ICollection<Orders> Orders { get; set; }
 

@@ -82,9 +82,9 @@ namespace Otlobli.Model
 
         public virtual ICollection<User> Managers { get; set; }
 
-        public virtual ICollection<Images> Images { get; set; }
+        public virtual ICollection<Image> Images { get; set; }
 
-        public virtual ICollection<Coupons> Coupons { get; set; }
+        public virtual ICollection<Coupon> Coupons { get; set; }
 
         public virtual ICollection<Menus> Menus { get; set; }
 
