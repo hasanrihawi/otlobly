@@ -12,6 +12,7 @@ namespace Otlobli.Model
             Id = Guid.NewGuid();
             CreatedDateTime = DateTime.Now;
         }
+
         [Key]
         public Guid Id { get; set; }
 
@@ -25,7 +26,13 @@ namespace Otlobli.Model
         public string CreatedByUser { get; set; }
 
         [Required]
-        public string Name { get; set; }
+        public string NameArabic { get; set; }
+
+        [Required]
+        public string NameEnglish { get; set; }
+
+        [Required]
+        public string Country { get; set; }
 
         [Required]
         public string FullAddress { get; set; }
@@ -80,7 +87,6 @@ namespace Otlobli.Model
         public virtual ICollection<Coupons> Coupons { get; set; }
 
         public virtual ICollection<Menus> Menus { get; set; }
-
 
     }
 }

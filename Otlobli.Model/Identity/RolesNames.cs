@@ -9,7 +9,8 @@
         public const string User = "User";
 
         public const string AnyAdmin = "WebsiteAdmin, WebsiteManager, RestaurantAdmin, RestaurantManager";
-        public const string WebsiteAdmins = "WebsiteAdmin, WebsiteManager";
+        public const string AdminsAndOwner = "WebsiteAdmin, WebsiteManager, RestaurantAdmin";
+        public const string Admins = "WebsiteAdmin, WebsiteManager";
         public const string ResturantAdmin = "RestaurantAdmin, RestaurantManager";
 
     }
