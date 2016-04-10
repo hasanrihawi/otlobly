@@ -1,0 +1,43 @@
+using System;
+using System.ComponentModel.DataAnnotations.Schema;
+using System.Data.Entity;
+using Microsoft.AspNet.Identity.EntityFramework;
+using Otlobli.DataAccess.Migrations;
+using Otlobli.Model;
+
+namespace Otlobli.DataAccess
+{
+    public class ApplicationDbContext : IdentityDbContext<User, Role, Guid, Login, UserRole, Claim>
+    {
+        public ApplicationDbContext() : base("OtlobliConnectionString")
+        {
+            Database.SetInitializer(new MigrateDatabaseToLatestVersion<ApplicationDbContext, Configuration>());
+        }
+
+        public static ApplicationDbContext Create()
+        {
+            return new ApplicationDbContext();
+        }
+
+        protected override void OnModelCreating(DbModelBuilder modelBuilder)
+        {
+            base.OnModelCreating(modelBuilder);
+            // Map Entities to their tables.
+            modelBuilder.Entity<User>().ToTable("User");
+            modelBuilder.Entity<Role>().ToTable("Role");
+            modelBuilder.Entity<Claim>().ToTable("UserClaim");
+            modelBuilder.Entity<Login>().ToTable("UserLogin");
+            modelBuilder.Entity<UserRole>().ToTable("UserRole");
+
+        }
+
+        public DbSet<Coupon> Coupons { get; set; }
+        public DbSet<Device> Devices { get; set; }
+        public DbSet<Image> Images { get; set; }
+        public DbSet<Meal> Meals { get; set; }
+        public DbSet<OrderDetail> OrderDetails { get; set; }
+        public DbSet<Order> Orders { get; set; }
+        public DbSet<Restaurant> Resturants { get; set; }
+        public DbSet<Setting> Settings { get; set; }
+    }
+}

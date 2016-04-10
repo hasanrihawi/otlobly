@@ -1,138 +1,125 @@
 ﻿using System;
+using System.Net;
 using System.Threading.Tasks;
 using System.Web.Http;
 using Microsoft.AspNet.Identity;
-using Microsoft.AspNet.Identity.EntityFramework;
 using Otlobli.Infrastructure;
-using Otlobli.Infrastructure.MessagingModel;
+using Otlobli.Model;
 
 namespace Otlobli.Controllers
 {
-    [Authorize(Roles="Admin")]
-    [RoutePrefix("api/roles")]
+    [Authorize(Roles = RolesNames.WebsiteAdmin)]
     public class RolesController : BaseApiController
     {
-        [Route("{id:guid}", Name = "GetRoleById")]
-        public async Task<IHttpActionResult> GetRole(string Id)
+        public async Task<IHttpActionResult> GetRole(string id)
         {
-            var role = await AppRoleManager.FindByIdAsync(Id);
-
-            if (role != null)
+            try
             {
-                return Ok(Mapper.Create(role));
-            }
+                Guid userId;
+                if (!Guid.TryParse(id, out userId))
+                {
+                    ModelState.AddModelError("id", "User id is required as a valid guid");
+                    return ReturnValidatedResult(ModelState, HttpStatusCode.BadRequest);
+                }
 
-            return NotFound();
+                var role = await AppRoleManager.FindByIdAsync(userId);
+
+                if (role != null)
+                    return ReturnValidatedResult(role.GetRoleReturnModel());
+
+                return ReturnValidatedResult(HttpStatusCode.NotFound);
+            }
+            catch (Exception ex)
+            {
+                return ReturnValidatedResult(new Error()
+                {
+                    Message = ex.Message,
+                    StackTrace = ex.StackTrace,
+                });
+            }
         }
 
-        [Route("", Name = "GetAllRoles")]
         public IHttpActionResult GetAllRoles()
         {
-            var roles = AppRoleManager.Roles;
-            return Ok(roles);
-        }
-
-        [Route("create")]
-        public async Task<IHttpActionResult> Create(CreateRoleBindingModel model)
-        {
-            if (!ModelState.IsValid)
+            try
             {
-                return BadRequest(ModelState);
+                var roles = AppRoleManager.Roles;
+                return ReturnValidatedResult(roles);
             }
-
-            var role = new IdentityRole { Name = model.Name };
-
-            var result = await AppRoleManager.CreateAsync(role);
-
-            if (!result.Succeeded)
+            catch (Exception ex)
             {
-                return GetErrorResult(result);
-            }
-
-            Uri locationHeader = new Uri(Url.Link("GetRoleById", new { id = role.Id }));
-
-            return Created(locationHeader, Mapper.Create(role));
-
-        }
-
-        [Route("{id:guid}")]
-        public async Task<IHttpActionResult> DeleteRole(string Id)
-        {
-
-            var role = await AppRoleManager.FindByIdAsync(Id);
-
-            if (role != null)
-            {
-                IdentityResult result = await AppRoleManager.DeleteAsync(role);
-
-                if (!result.Succeeded)
+                return ReturnValidatedResult(new Error()
                 {
-                    return GetErrorResult(result);
-                }
-
-                return Ok();
+                    Message = ex.Message,
+                    StackTrace = ex.StackTrace,
+                });
             }
-
-            return NotFound();
-
         }
 
-        [Route("ManageUsersInRole")]
         public async Task<IHttpActionResult> ManageUsersInRole(UsersInRoleModel model)
         {
-            var role = await AppRoleManager.FindByIdAsync(model.Id);
-            
-            if (role == null)
+            try
             {
-                ModelState.AddModelError("", "Role does not exist");
-                return BadRequest(ModelState);
-            }
+                if (!ModelState.IsValid)
+                    return ReturnValidatedResult(ModelState);
 
-            foreach (string user in model.EnrolledUsers)
-            {
-                var appUser = await AppUserManager.FindByIdAsync(user);
+                var role = await AppRoleManager.FindByIdAsync(new Guid(model.Id));
 
-                if (appUser == null)
+                if (role == null)
                 {
-                    ModelState.AddModelError("", String.Format("User: {0} does not exists", user));
-                    continue;
+                    ModelState.AddModelError("", "Role does not exist");
+                    return ReturnValidatedResult(ModelState, HttpStatusCode.BadRequest);
                 }
 
-                if (!AppUserManager.IsInRole(user, role.Name))
+                foreach (string user in model.EnrolledUsers)
                 {
-                    IdentityResult result = await AppUserManager.AddToRoleAsync(user, role.Name);
+                    var appUser = await AppUserManager.FindByIdAsync(new Guid(user));
+
+                    if (appUser == null)
+                    {
+                        ModelState.AddModelError("", $"User: {user} does not exists");
+                        continue;
+                    }
+
+                    if (!AppUserManager.IsInRole(new Guid(user), role.Name))
+                    {
+                        IdentityResult result = await AppUserManager.AddToRoleAsync(new Guid(user), role.Name);
+
+                        if (!result.Succeeded)
+                        {
+                            ModelState.AddModelError("", $"User: {user} could not be added to role");
+                        }
+                    }
+                }
+
+                foreach (string user in model.RemovedUsers)
+                {
+                    var appUser = await AppUserManager.FindByIdAsync(new Guid(user));
+
+                    if (appUser == null)
+                    {
+                        ModelState.AddModelError("", $"User: {user} does not exists");
+                        continue;
+                    }
+
+                    IdentityResult result = await AppUserManager.RemoveFromRoleAsync(new Guid(user), role.Name);
 
                     if (!result.Succeeded)
                     {
-                        ModelState.AddModelError("", String.Format("User: {0} could not be added to role", user));
+                        ModelState.AddModelError("", $"User: {user} could not be removed from role");
                     }
                 }
-            }
 
-            foreach (string user in model.RemovedUsers)
+                return ReturnValidatedResult(HttpStatusCode.OK);
+            }
+            catch (Exception ex)
             {
-                var appUser = await AppUserManager.FindByIdAsync(user);
-
-                if (appUser == null)
+                return ReturnValidatedResult(new Error()
                 {
-                    ModelState.AddModelError("", String.Format("User: {0} does not exists", user));
-                    continue;
-                }
-
-                IdentityResult result = await AppUserManager.RemoveFromRoleAsync(user, role.Name);
-
-                if (!result.Succeeded)
-                {
-                    ModelState.AddModelError("", String.Format("User: {0} could not be removed from role", user));
-                }
+                    Message = ex.Message,
+                    StackTrace = ex.StackTrace,
+                });
             }
-
-            if (!ModelState.IsValid)
-            { 
-                return BadRequest(ModelState);
-            }
-
-            return Ok();
         }
     }
 }
