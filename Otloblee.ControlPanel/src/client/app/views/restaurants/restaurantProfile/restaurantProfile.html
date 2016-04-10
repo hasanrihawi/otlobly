@@ -1,0 +1,108 @@
+﻿
+    <div class="block-header">
+        <h2>Restaurant Profile <small>Profile and Manage the restaurant  </small></h2>
+
+    </div>
+
+    <div class="card" id="profile-main" >
+        <div class="pm-overview c-overflow">
+            <div class="pmo-pic">
+                <div class="p-relative">
+                    <a href="">
+                        <img class="img-responsive" src="http://www.officialpsds.com/images/thumbs/Pizza-Hut-Logo-psd37244.png" alt="">
+                    </a>
+
+                    <div class="dropdown pmop-message" uib-dropdown>
+                        <button uib-dropdown-toggle class="btn bgm-white btn-float">
+                            <i class="zmdi zmdi-comment-text-alt"></i>
+                        </button>
+
+                        <div class="dropdown-menu stop-propagate">
+                            <textarea placeholder="Write something..."></textarea>
+                            <button class="btn bgm-green btn-float"><i class="zmdi zmdi-mail-send"></i></button>
+                        </div>
+                    </div>
+
+                    <a href="" class="pmop-edit">
+                        <i class="zmdi zmdi-camera"></i> <span class="hidden-xs">Update Logo Image</span>
+                    </a>
+                </div>
+
+
+                <div class="pmo-stat">
+                    <h2 class="m-0 c-white">1562</h2>
+                    Total Food request
+                </div>
+            </div>
+
+            <div class="pmo-block pmo-contact hidden-xs">
+                <h2>Contact</h2>
+
+                <ul>
+                    <li><i class="zmdi zmdi-phone"></i> {{ vm.mobileNumber }}</li>
+                    <li><i class="zmdi zmdi-email"></i> {{ vm.emailAddress }}</li>
+                    <li><i class="zmdi zmdi-facebook-box"></i> {{ vm.skype }}</li>
+                    <li><i class="zmdi zmdi-twitter"></i> {{ vm.twitter }} (twitter.com/malinda)</li>
+                    <li>
+                        <i class="zmdi zmdi-pin"></i>
+                        <address class="m-b-0">
+                            {{ vm.addressSuite }}, <br />
+                            {{ vm.addressCity }}, <br />
+                            {{ vm.addressCountry }}
+                        </address>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="pmo-block pmo-items hidden-xs">
+                <h2>Connections</h2>
+
+                <div class="pmob-body">
+                    <div class="row">
+                        <a href="" class="col-xs-2">
+                            <img class="img-circle" src="img/profile-pics/1.jpg" alt="">
+                        </a>
+                        <a href="" class="col-xs-2">
+                            <img class="img-circle" src="img/profile-pics/2.jpg" alt="">
+                        </a>
+                        <a href="" class="col-xs-2">
+                            <img class="img-circle" src="img/profile-pics/3.jpg" alt="">
+                        </a>
+                        <a href="" class="col-xs-2">
+                            <img class="img-circle" src="img/profile-pics/4.jpg" alt="">
+                        </a>
+                        <a href="" class="col-xs-2">
+                            <img class="img-circle" src="img/profile-pics/5.jpg" alt="">
+                        </a>
+                        <a href="" class="col-xs-2">
+                            <img class="img-circle" src="img/profile-pics/6.jpg" alt="">
+                        </a>
+                        <a href="" class="col-xs-2">
+                            <img class="img-circle" src="img/profile-pics/7.jpg" alt="">
+                        </a>
+                        <a href="" class="col-xs-2">
+                            <img class="img-circle" src="img/profile-pics/8.jpg" alt="">
+                        </a>
+                        <a href="" class="col-xs-2">
+                            <img class="img-circle" src="img/profile-pics/1.jpg" alt="">
+                        </a>
+                        <a href="" class="col-xs-2">
+                            <img class="img-circle" src="img/profile-pics/2.jpg" alt="">
+                        </a>
+                        <a href="" class="col-xs-2">
+                            <img class="img-circle" src="img/profile-pics/3.jpg" alt="">
+                        </a>
+                        <a href="" class="col-xs-2">
+                            <img class="img-circle" src="img/profile-pics/4.jpg" alt="">
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="pm-body clearfix">
+            <ul class="tab-nav tn-justified" data-ng-include="'app/views/restaurants/restaurantProfile/profile-menu.html'"></ul>
+
+            <data ui-view="details"></data>
+        </div>
+    </div>
