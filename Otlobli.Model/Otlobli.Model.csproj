@@ -81,15 +81,15 @@
     <Compile Include="Main\Image.cs" />
     <Compile Include="Main\Meal.cs" />
     <Compile Include="Main\MenuCategory.cs" />
-    <Compile Include="Main\Menus.cs" />
-    <Compile Include="Main\OrderDetails.cs" />
-    <Compile Include="Main\Orders.cs" />
+    <Compile Include="Main\Menu.cs" />
+    <Compile Include="Main\OrderDetail.cs" />
+    <Compile Include="Main\Order.cs" />
     <Compile Include="Enums\OrderStates.cs" />
-    <Compile Include="Main\Ratings.cs" />
-    <Compile Include="Main\WebsiteInformations.cs" />
+    <Compile Include="Main\Rating.cs" />
+    <Compile Include="Main\WebsiteInformation.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
-    <Compile Include="Main\Restaurants.cs" />
-    <Compile Include="Main\Settings.cs" />
+    <Compile Include="Main\Restaurant.cs" />
+    <Compile Include="Main\Setting.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="packages.config" />

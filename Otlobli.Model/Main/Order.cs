@@ -4,9 +4,9 @@ using System.ComponentModel.DataAnnotations;
 
 namespace Otlobli.Model
 {
-    public class Orders
+    public class Order
     {
-        public Orders()
+        public Order()
         {
             Id = Guid.NewGuid();
             CreatedDateTime = DateTime.Now;
@@ -43,11 +43,11 @@ namespace Otlobli.Model
         public virtual User User { get; set; }
 
         [Required]
-        public virtual Restaurants Restaurant { get; set; }
+        public virtual Restaurant Restaurant { get; set; }
 
         public virtual Coupon Coupon { get; set; }
 
-        public virtual ICollection<OrderDetails> OrderDetails { get; set; }
+        public virtual ICollection<OrderDetail> OrderDetails { get; set; }
 
     }
 }

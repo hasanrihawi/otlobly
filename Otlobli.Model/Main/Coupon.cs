@@ -29,7 +29,7 @@ namespace Otlobli.Model
         public double DiscountValue { get; set; }
 
         [Required]
-        public virtual Restaurants Restaurant { get; set; }
+        public virtual Restaurant Restaurant { get; set; }
 
         //public Guid? UserId { get; set; }
         public virtual User User { get; set; }

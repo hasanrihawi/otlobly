@@ -5,9 +5,9 @@ using System.ComponentModel.DataAnnotations;
 
 namespace Otlobli.Model
 {
-    public class Restaurants
+    public class Restaurant
     {
-        public Restaurants()
+        public Restaurant()
         {
             Id = Guid.NewGuid();
             CreatedDateTime = DateTime.Now;
@@ -33,6 +33,9 @@ namespace Otlobli.Model
 
         [Required]
         public string Country { get; set; }
+
+        [Required]
+        public string Description { get; set; }
 
         [Required]
         public string FullAddress { get; set; }

@@ -3,14 +3,13 @@ using System.ComponentModel.DataAnnotations;
 
 namespace Otlobli.Model
 {
-    public class OrderDetails
+    public class Setting
     {
-        public OrderDetails()
+        public Setting()
         {
             Id = Guid.NewGuid();
             CreatedDateTime = DateTime.Now;
         }
-
         [Key]
         public Guid Id { get; set; }
 
@@ -18,14 +17,9 @@ namespace Otlobli.Model
         public DateTime CreatedDateTime { get; set; }
 
         [Required]
-        public double Price { get; set; }
+        public string Key { get; set; }
 
         [Required]
-        public int Count { get; set; }
-
-        [Required]
-        public virtual Orders Order { get; set; }
-
-        public virtual Meal Meal { get; set; }
+        public string Value { get; set; }
     }
 }

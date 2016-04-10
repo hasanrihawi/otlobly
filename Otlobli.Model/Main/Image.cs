@@ -22,7 +22,7 @@ namespace Otlobli.Model
         [Required]
         public byte[] Data { get; set; }
 
-        public virtual Restaurants Restaurant { get; set; }
+        public virtual Restaurant Restaurant { get; set; }
 
         public virtual Meal Meal { get; set; }
     }

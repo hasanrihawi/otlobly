@@ -16,7 +16,27 @@ namespace Otlobli.Controllers
         {
             try
             {
-                var resturants = new List<Restaurants>();
+                var resturants = new List<Restaurant>();
+                return ReturnValidatedResult(resturants);
+            }
+            catch (Exception ex)
+            {
+                return ReturnValidatedResult(new Error()
+                {
+                    Message = ex.Message,
+                    StackTrace = ex.StackTrace,
+                });
+            }
+        }
+
+        // GET api/Restaurant/GetRestaurants
+        [AllowAnonymous]
+        [HttpGet]
+        public IHttpActionResult GetAllSummury()
+        {
+            try
+            {
+                var resturants = new List<Restaurant>();
                 return ReturnValidatedResult(resturants);
             }
             catch (Exception ex)
@@ -60,7 +80,7 @@ namespace Otlobli.Controllers
         // POST api/Restaurant/Add
         [HttpPost]
         [Authorize(Roles = RolesNames.Admins)]
-        public IHttpActionResult Add(Restaurants restaurant)
+        public IHttpActionResult Add(Restaurant restaurant)
         {
             try
             {
@@ -68,7 +88,7 @@ namespace Otlobli.Controllers
                     return ReturnValidatedResult(ModelState);
 
 
-                return ReturnValidatedResult(new Restaurants());
+                return ReturnValidatedResult(new Restaurant());
             }
             catch (Exception ex)
             {
@@ -83,7 +103,7 @@ namespace Otlobli.Controllers
         // POST api/Restaurant/Add
         [HttpPost]
         [Authorize(Roles = RolesNames.AdminsAndOwner)]
-        public IHttpActionResult Update(Restaurants restaurant)
+        public IHttpActionResult Update(Restaurant restaurant)
         {
             try
             {
@@ -91,7 +111,7 @@ namespace Otlobli.Controllers
                     return ReturnValidatedResult(ModelState);
 
 
-                return ReturnValidatedResult(new Restaurants());
+                return ReturnValidatedResult(new Restaurant());
             }
             catch (Exception ex)
             {
@@ -117,7 +137,7 @@ namespace Otlobli.Controllers
                     return ReturnValidatedResult(ModelState, HttpStatusCode.BadRequest);
                 }
 
-                return ReturnValidatedResult(new Restaurants());
+                return ReturnValidatedResult(new Restaurant());
             }
             catch (Exception ex)
             {

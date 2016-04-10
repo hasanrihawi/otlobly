@@ -3,9 +3,9 @@ using System.ComponentModel.DataAnnotations;
 
 namespace Otlobli.Model
 {
-    public class Settings
+    public class Rating
     {
-        public Settings()
+        public Rating()
         {
             Id = Guid.NewGuid();
             CreatedDateTime = DateTime.Now;
@@ -17,9 +17,14 @@ namespace Otlobli.Model
         public DateTime CreatedDateTime { get; set; }
 
         [Required]
-        public string Key { get; set; }
+        public int Rate { get; set; }
+
+        public string Comment { get; set; }
 
         [Required]
-        public string Value { get; set; }
+        public virtual User User { get; set; }
+
+        [Required]
+        public virtual Order Order { get; set; }
     }
 }
