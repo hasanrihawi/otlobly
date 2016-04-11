@@ -1,0 +1,56 @@
+﻿<div class="loginWrapper">
+    <div class="small-11 medium-5 small-centered columns">
+        <h1 class="text-center">Onboarding Suite</h1>
+        <div class="loginContainer row">
+            <!--Reset form starts here -->
+            <div class="small-12 columns">
+                <div class="formHeader row">
+                    <div class="small-12 columns">
+                        <h3>Reset your password</h3>
+                    </div>
+                </div>
+                <!--Hide this after successful form submission-->
+                <p>
+                    Enter the email address you use to login Onboarding Suite. If you can’t
+                    remember it, enter your username instead.
+                </p>
+                <!-- #### -->
+                <!--Display this after successful form submission-->
+                <p class="hide">
+                    We sent a link to your registered email address. Please follow instructions to reset your password. 
+                </p>
+                <!-- ### -->
+                <!--Display form after successful submission-->
+                <form name="resetForm" id="resetForm" novalidate>
+                    <!--Error messages -->
+                    <!--Remove class="hide" to view them-->
+                    <div class="">
+                    <small class="error">
+                        <i class="fa fa-exclamation-circle"></i> This email isn’t registered on Onboarding Suite. Try entering your username instead
+                        Reset your password
+                    </small>
+                    <small class="error">
+                        <i class="fa fa-exclamation-circle"></i> This username isn’t registered on Onboarding Suite. Try entering your email instead
+                        Reset your password
+                    </small>
+                        </div>
+                    <!--end of error messages-->
+                    <label for="username" class="hide">Username</label>
+                    <input type="text" id="username" name="username" placeholder="Username/ Email" required />
+                    <div class="row collapse">
+                        <div class="small-6 columns"><a class="cancel-button">Cancel</a></div>
+                        <div class="small-6 columns"><a class="reset-button" >Reset</a></div>
+                    </div>
+                </form>
+            </div>
+                <!--Reset form end here-->
+</div>
+        <div class="row">
+            <div class="small-12 columns">
+                <h6>Having problems resetting your password?</h6>
+                <a href="#" title="">Register for a new account</a><br/>
+                <a href="#" title="">Contact Onboarding Suite customer support</a>
+            </div>
+        </div>
+</div>
+</div>
