@@ -122,6 +122,7 @@
   <ItemGroup>
     <Compile Include="Controllers\RestaurantController.cs" />
     <Compile Include="Controllers\RolesController.cs" />
+    <Compile Include="Infrastructure\PagingHelper.cs" />
     <Compile Include="Infrastructure\Mapping\RoleMappingExtenstions.cs" />
     <Compile Include="Infrastructure\Mapping\UserMappingExtenstions.cs" />
     <Compile Include="Infrastructure\ResultWithMetaData.cs" />

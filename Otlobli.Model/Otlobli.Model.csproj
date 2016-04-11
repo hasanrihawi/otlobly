@@ -91,6 +91,7 @@
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Main\Restaurant.cs" />
     <Compile Include="Main\Setting.cs" />
+    <Compile Include="SearchCriteria.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="packages.config" />
