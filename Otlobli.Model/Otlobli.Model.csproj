@@ -58,6 +58,7 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Identity\RolesNames.cs" />
+    <Compile Include="MainForSummary\RestaurantSummary.cs" />
     <Compile Include="Main\Coupon.cs" />
     <Compile Include="Main\Device.cs" />
     <Compile Include="Enums\PaymentTypes.cs" />
@@ -97,7 +98,6 @@
   <ItemGroup>
     <Folder Include="MainForCreate\" />
     <Folder Include="MainForEdit\" />
-    <Folder Include="MainForSummury\" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 

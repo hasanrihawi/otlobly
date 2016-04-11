@@ -9,7 +9,7 @@ namespace Otlobli.Controllers
 {
     public class RestaurantController : BaseApiController
     {
-        // GET api/Restaurant/GetRestaurants
+        // GET api/Restaurant/GetAll
         [Authorize(Roles = RolesNames.WebsiteAdmin)]
         [HttpGet]
         public IHttpActionResult GetAll()
@@ -29,14 +29,14 @@ namespace Otlobli.Controllers
             }
         }
 
-        // GET api/Restaurant/GetRestaurants
+        // GET api/Restaurant/GetAllSummary
         [AllowAnonymous]
         [HttpGet]
-        public IHttpActionResult GetAllSummury()
+        public IHttpActionResult GetAllSummary()
         {
             try
             {
-                var resturants = new List<Restaurant>();
+                var resturants = new List<RestaurantSummary>();
                 return ReturnValidatedResult(resturants);
             }
             catch (Exception ex)
@@ -100,7 +100,7 @@ namespace Otlobli.Controllers
             }
         }
 
-        // POST api/Restaurant/Add
+        // POST api/Restaurant/Update
         [HttpPost]
         [Authorize(Roles = RolesNames.AdminsAndOwner)]
         public IHttpActionResult Update(Restaurant restaurant)
@@ -123,7 +123,7 @@ namespace Otlobli.Controllers
             }
         }
 
-        // DELETE api/Restaurant/5
+        // DELETE api/Restaurant/Delete/5
         [HttpPost]
         [Authorize(Roles = RolesNames.WebsiteAdmin)]
         public IHttpActionResult Delete(string id)
