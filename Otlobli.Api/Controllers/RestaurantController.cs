@@ -4,20 +4,21 @@ using System.Net;
 using System.Web.Http;
 using Otlobli.Infrastructure;
 using Otlobli.Model;
+using Otlobli.Services;
 
 namespace Otlobli.Controllers
 {
     public class RestaurantController : BaseApiController
     {
-        // GET api/Restaurant/GetAll
+        // GET api/Restaurant/Search
         [Authorize(Roles = RolesNames.WebsiteAdmin)]
         [HttpGet]
-        public IHttpActionResult GetAll()
+        public IHttpActionResult Search(SearchCriteria searchCriteria)
         {
             try
             {
-                var resturants = new List<Restaurant>();
-                return ReturnValidatedResult(resturants);
+                var pagedListResult = new RestaurantService().Search(searchCriteria);
+                return ReturnValidatedResult(pagedListResult);
             }
             catch (Exception ex)
             {
@@ -32,12 +33,12 @@ namespace Otlobli.Controllers
         // GET api/Restaurant/GetAllSummary
         [AllowAnonymous]
         [HttpGet]
-        public IHttpActionResult GetAllSummary()
+        public IHttpActionResult SearchSummary(SearchCriteria searchCriteria)
         {
             try
             {
-                var resturants = new List<RestaurantSummary>();
-                return ReturnValidatedResult(resturants);
+                var pagedListResult = new RestaurantService().SearchSummary(searchCriteria);
+                return ReturnValidatedResult(pagedListResult);
             }
             catch (Exception ex)
             {
@@ -63,9 +64,8 @@ namespace Otlobli.Controllers
                     return ReturnValidatedResult(ModelState, HttpStatusCode.BadRequest);
                 }
 
-
-
-                return ReturnValidatedResult(HttpStatusCode.NotFound);
+                var resturant = new RestaurantService().GetById(id);
+                return ReturnValidatedResult(resturant);
             }
             catch (Exception ex)
             {
@@ -87,8 +87,8 @@ namespace Otlobli.Controllers
                 if (!ModelState.IsValid)
                     return ReturnValidatedResult(ModelState);
 
-
-                return ReturnValidatedResult(new Restaurant());
+                var resturant = new RestaurantService().AddNew(restaurant);
+                return ReturnValidatedResult(resturant);
             }
             catch (Exception ex)
             {
@@ -110,8 +110,8 @@ namespace Otlobli.Controllers
                 if (!ModelState.IsValid)
                     return ReturnValidatedResult(ModelState);
 
-
-                return ReturnValidatedResult(new Restaurant());
+                var resturant = new RestaurantService().Update(restaurant);
+                return ReturnValidatedResult(resturant);
             }
             catch (Exception ex)
             {
@@ -137,7 +137,8 @@ namespace Otlobli.Controllers
                     return ReturnValidatedResult(ModelState, HttpStatusCode.BadRequest);
                 }
 
-                return ReturnValidatedResult(new Restaurant());
+                var resturant = new RestaurantService().DeleteById(id);
+                return ReturnValidatedResult(resturant);
             }
             catch (Exception ex)
             {

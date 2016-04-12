@@ -122,9 +122,9 @@
   <ItemGroup>
     <Compile Include="Controllers\RestaurantController.cs" />
     <Compile Include="Controllers\RolesController.cs" />
-    <Compile Include="Infrastructure\PagingHelper.cs" />
     <Compile Include="Infrastructure\Mapping\RoleMappingExtenstions.cs" />
     <Compile Include="Infrastructure\Mapping\UserMappingExtenstions.cs" />
+    <Compile Include="Infrastructure\PagingHelper.cs" />
     <Compile Include="Infrastructure\ResultWithMetaData.cs" />
     <Compile Include="App_Start\WebApiConfig.cs" />
     <Compile Include="Controllers\AccountController.cs" />
@@ -163,6 +163,10 @@
     <ProjectReference Include="..\Otlobli.Model\Otlobli.Model.csproj">
       <Project>{05F92A4B-EB00-4B33-8874-4E1E4D7AD398}</Project>
       <Name>Otlobli.Model</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\Otlobli.Services\Otlobli.Services.csproj">
+      <Project>{3CD52516-DEF8-4446-89B7-25C69F26D3FE}</Project>
+      <Name>Otlobli.Services</Name>
     </ProjectReference>
   </ItemGroup>
   <PropertyGroup>

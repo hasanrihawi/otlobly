@@ -6,6 +6,7 @@ using System.Security.Principal;
 using System.Web.Http;
 using System.Web.Http.ModelBinding;
 using Otlobli.Authentication;
+using Otlobli.DataAccess;
 
 namespace Otlobli.Infrastructure
 {
@@ -43,8 +44,10 @@ namespace Otlobli.Infrastructure
             HttpStatusCode status;
             if (httpStatusCode.HasValue)
                 status = httpStatusCode.Value;
-            else if (result == null || (errors != null && errors.Any()))
+            else if (result == null && errors != null && errors.Any())
                 status = HttpStatusCode.InternalServerError;
+            else if (result == null && method == HttpMethod.Get.Method)
+                status = HttpStatusCode.NotFound;
             else if (method == HttpMethod.Post.Method)
                 status = HttpStatusCode.Created;
             else if (method == HttpMethod.Delete.Method)
@@ -53,6 +56,28 @@ namespace Otlobli.Infrastructure
                 status = HttpStatusCode.OK;
 
             return new ResultWithMetaData<T>(Request, status, result, metaData, errors);
+        }
+
+        protected IHttpActionResult ReturnValidatedResult<T>(PagedListResult<T> result)
+        {
+            return ReturnValidatedResult(result.Entities, new List<MetaData>()
+            {
+                new MetaData()
+                {
+                    Key = "Count",
+                    Value = result.Count.ToString(),
+                },
+                new MetaData()
+                {
+                    Key = "HasNext",
+                    Value = result.HasNext.ToString(),
+                },
+                new MetaData()
+                {
+                    Key = "HasPrevious",
+                    Value = result.HasPrevious.ToString(),
+                },
+            }, null, null);
         }
 
         protected IHttpActionResult ReturnValidatedResult<T>(T result)
