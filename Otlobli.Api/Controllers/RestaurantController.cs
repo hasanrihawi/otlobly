@@ -2,9 +2,9 @@
 using System.Collections.Generic;
 using System.Net;
 using System.Web.Http;
+using Otlobli.DataAccess;
 using Otlobli.Infrastructure;
 using Otlobli.Model;
-using Otlobli.Services;
 
 namespace Otlobli.Controllers
 {
@@ -87,8 +87,8 @@ namespace Otlobli.Controllers
                 if (!ModelState.IsValid)
                     return ReturnValidatedResult(ModelState);
 
-                var resturant = new RestaurantService().AddNew(restaurant);
-                return ReturnValidatedResult(resturant);
+                new RestaurantService().AddNew(restaurant);
+                return ReturnValidatedResult(restaurant);
             }
             catch (Exception ex)
             {
@@ -110,8 +110,8 @@ namespace Otlobli.Controllers
                 if (!ModelState.IsValid)
                     return ReturnValidatedResult(ModelState);
 
-                var resturant = new RestaurantService().Update(restaurant);
-                return ReturnValidatedResult(resturant);
+                new RestaurantService().Update(restaurant);
+                return ReturnValidatedResult(restaurant);
             }
             catch (Exception ex)
             {

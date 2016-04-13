@@ -57,7 +57,7 @@ namespace Otlobli.Services
         public PagedListResult<RestaurantSummary> SearchSummary(SearchCriteria searchCriteria)
         {
             var pagedListResult = Search(searchCriteria);
-            var sumuries = pagedListResult.Entities.Select(GetSummaryById);
+            var sumuries = pagedListResult.Entities.Select(GetSummary);
             return new PagedListResult<RestaurantSummary>()
             {
                 Count = pagedListResult.Count,
@@ -67,16 +67,19 @@ namespace Otlobli.Services
             };
         }
 
-        private RestaurantSummary GetSummaryById(Restaurant x)
+        private RestaurantSummary GetSummary(Restaurant res)
         {
-            RestaurantSummary des = new RestaurantSummary();
-            Mapper.Map(x, des);
+            var des = new RestaurantSummary();
+            Mapper.Map(res, des);
             return des;
         }
 
         public Restaurant GetById(string id)
         {
-            throw new NotImplementedException();
+            using (var context = new ApplicationDbContext())
+            {
+                return context.Resturants.FirstOrDefault(it => it.Id == id);
+            }
         }
 
         public RestaurantSummary GetSummaryById(string id)

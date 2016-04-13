@@ -164,10 +164,6 @@
       <Project>{05F92A4B-EB00-4B33-8874-4E1E4D7AD398}</Project>
       <Name>Otlobli.Model</Name>
     </ProjectReference>
-    <ProjectReference Include="..\Otlobli.Services\Otlobli.Services.csproj">
-      <Project>{3CD52516-DEF8-4446-89B7-25C69F26D3FE}</Project>
-      <Name>Otlobli.Services</Name>
-    </ProjectReference>
   </ItemGroup>
   <PropertyGroup>
     <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
