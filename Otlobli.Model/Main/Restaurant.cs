@@ -89,7 +89,7 @@ namespace Otlobli.Model
 
         public virtual ICollection<Coupon> Coupons { get; set; }
 
-        public virtual ICollection<Menus> Menus { get; set; }
+        public virtual ICollection<Menu> Menus { get; set; }
 
     }
 }

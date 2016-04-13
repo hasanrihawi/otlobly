@@ -78,7 +78,7 @@ namespace Otlobli.DataAccess
         {
             using (var context = new ApplicationDbContext())
             {
-                return context.Resturants.SingleOrDefault(it => it.Id == id);
+                return context.Restaurants.SingleOrDefault(it => it.Id == id);
             }
         }
 
@@ -91,7 +91,7 @@ namespace Otlobli.DataAccess
         {
             using (var context = new ApplicationDbContext())
             {
-                context.Resturants.Add(restaurant);
+                context.Restaurants.Add(restaurant);
                 context.SaveChanges();
             }
         }
@@ -100,7 +100,7 @@ namespace Otlobli.DataAccess
         {
             using (var context = new ApplicationDbContext())
             {
-                context.Resturants.Attach(restaurant);
+                context.Restaurants.Attach(restaurant);
                 context.Entry(restaurant).State = EntityState.Modified;
                 context.SaveChanges();
             }
@@ -110,8 +110,8 @@ namespace Otlobli.DataAccess
         {
             using (var context = new ApplicationDbContext())
             {
-                var itemToDelete = context.Resturants.SingleOrDefault(it => it.Id == id);
-                context.Resturants.Remove(itemToDelete);
+                var itemToDelete = context.Restaurants.SingleOrDefault(it => it.Id == id);
+                context.Restaurants.Remove(itemToDelete);
                 context.SaveChanges();
             }
         }

@@ -37,7 +37,7 @@ namespace Otlobli.Model
         public DateTime DiscountEndDateTime { get; set; }
 
         [Required]
-        public virtual Menus Menu { get; set; }
+        public virtual Menu Menu { get; set; }
 
         [Required]
         public virtual ICollection<Image> Images { get; set; }

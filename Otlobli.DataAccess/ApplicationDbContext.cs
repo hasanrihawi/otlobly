@@ -35,9 +35,13 @@ namespace Otlobli.DataAccess
         public DbSet<Device> Devices { get; set; }
         public DbSet<Image> Images { get; set; }
         public DbSet<Meal> Meals { get; set; }
-        public DbSet<OrderDetail> OrderDetails { get; set; }
+        public DbSet<Menu> Menus { get; set; }
+        public DbSet<MenuCategory> MenuCategories { get; set; }
         public DbSet<Order> Orders { get; set; }
-        public DbSet<Restaurant> Resturants { get; set; }
+        public DbSet<OrderDetail> OrderDetails { get; set; }
+        public DbSet<Rating> Ratings { get; set; }
+        public DbSet<Restaurant> Restaurants { get; set; }
         public DbSet<Setting> Settings { get; set; }
+        public DbSet<WebsiteInformation> WebsiteInformations { get; set; }
     }
 }

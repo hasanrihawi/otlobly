@@ -1,5 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.Net;
 using System.Web.Http;
 using Otlobli.DataAccess;
@@ -57,14 +56,14 @@ namespace Otlobli.Controllers
         {
             try
             {
-                Guid resId;
-                if (!Guid.TryParse(id, out resId))
+                Guid parsedId;
+                if (!Guid.TryParse(id, out parsedId))
                 {
                     ModelState.AddModelError("id", "Resturant id is required as a valid guid");
                     return ReturnValidatedResult(ModelState, HttpStatusCode.BadRequest);
                 }
 
-                var resturant = new RestaurantService().GetById(id);
+                var resturant = new RestaurantService().GetById(parsedId);
                 return ReturnValidatedResult(resturant);
             }
             catch (Exception ex)
@@ -130,15 +129,15 @@ namespace Otlobli.Controllers
         {
             try
             {
-                Guid resId;
-                if (!Guid.TryParse(id, out resId))
+                Guid parsedId;
+                if (!Guid.TryParse(id, out parsedId))
                 {
                     ModelState.AddModelError("id", "Resturant id is required as a valid guid");
                     return ReturnValidatedResult(ModelState, HttpStatusCode.BadRequest);
                 }
 
-                var resturant = new RestaurantService().DeleteById(id);
-                return ReturnValidatedResult(resturant);
+                new RestaurantService().DeleteById(parsedId);
+                return ReturnValidatedResult(HttpStatusCode.OK);
             }
             catch (Exception ex)
             {
