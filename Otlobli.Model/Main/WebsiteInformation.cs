@@ -3,9 +3,9 @@ using System.ComponentModel.DataAnnotations;
 
 namespace Otlobli.Model
 {
-    public class WebsiteInformation
+    public class WebsiteInfo
     {
-        public WebsiteInformation()
+        public WebsiteInfo()
         {
             Id = Guid.NewGuid();
             CreatedDateTime = DateTime.Now;

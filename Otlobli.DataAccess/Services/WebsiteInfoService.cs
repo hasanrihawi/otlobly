@@ -6,18 +6,18 @@ using Otlobli.Model;
 
 namespace Otlobli.DataAccess
 {
-    public class WebsiteInformationService
+    public class WebsiteInfoService
     {
-        public PagedListResult<WebsiteInformation> Search(SearchCriteria searchCriteria)
+        public PagedListResult<WebsiteInfo> Search(SearchCriteria searchCriteria)
         {
             var query = getQueryFromSearchCriteria(searchCriteria);
-            var productRepository = new Repository<WebsiteInformation>();
+            var productRepository = new Repository<WebsiteInfo>();
             return productRepository.Search(query);
         }
 
-        private static SearchQuery<WebsiteInformation> getQueryFromSearchCriteria(SearchCriteria searchCriteria)
+        private static SearchQuery<WebsiteInfo> getQueryFromSearchCriteria(SearchCriteria searchCriteria)
         {
-            var query = new SearchQuery<WebsiteInformation>
+            var query = new SearchQuery<WebsiteInfo>
             {
                 Take = searchCriteria.DisplayCount,
                 Skip = searchCriteria.DisplayStart
@@ -27,29 +27,29 @@ namespace Otlobli.DataAccess
             return query;
         }
 
-        public WebsiteInformation GetById(Guid id)
+        public WebsiteInfo GetById(Guid id)
         {
             using (var context = new ApplicationDbContext())
             {
-                return context.WebsiteInformations.SingleOrDefault(it => it.Id == id);
+                return context.WebsiteInfos.SingleOrDefault(it => it.Id == id);
             }
         }
 
-        public void AddNew(WebsiteInformation WebsiteInformation)
+        public void AddNew(WebsiteInfo WebsiteInfo)
         {
             using (var context = new ApplicationDbContext())
             {
-                context.WebsiteInformations.Add(WebsiteInformation);
+                context.WebsiteInfos.Add(WebsiteInfo);
                 context.SaveChanges();
             }
         }
 
-        public void Update(WebsiteInformation WebsiteInformation)
+        public void Update(WebsiteInfo WebsiteInfo)
         {
             using (var context = new ApplicationDbContext())
             {
-                context.WebsiteInformations.Attach(WebsiteInformation);
-                context.Entry(WebsiteInformation).State = EntityState.Modified;
+                context.WebsiteInfos.Attach(WebsiteInfo);
+                context.Entry(WebsiteInfo).State = EntityState.Modified;
                 context.SaveChanges();
             }
         }

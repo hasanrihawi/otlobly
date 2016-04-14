@@ -73,7 +73,7 @@
     <Compile Include="Migrations\Configuration.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Services\MenuCategoryService.cs" />
-    <Compile Include="Services\WebsiteInformationService.cs" />
+    <Compile Include="Services\WebsiteInfoService.cs" />
     <Compile Include="Services\SettingService.cs" />
     <Compile Include="Services\RatingService.cs" />
     <Compile Include="Services\OrderDetailService.cs" />

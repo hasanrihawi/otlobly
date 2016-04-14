@@ -1,0 +1,133 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Net;
+using System.Web.Http;
+using Otlobli.DataAccess;
+using Otlobli.Infrastructure;
+using Otlobli.Model;
+
+namespace Otlobli.Controllers
+{
+    public class MenuCategoryController : BaseApiController
+    {
+        // GET api/MenuCategory/Search
+        [Authorize(Roles = RolesNames.WebsiteAdmin)]
+        [HttpGet]
+        public IHttpActionResult Search(SearchCriteria searchCriteria)
+        {
+            try
+            {
+                var pagedListResult = new MenuCategoryService().Search(searchCriteria);
+                return ReturnValidatedResult(pagedListResult);
+            }
+            catch (Exception ex)
+            {
+                return ReturnValidatedResult(new Error()
+                {
+                    Message = ex.Message,
+                    StackTrace = ex.StackTrace,
+                });
+            }
+        }
+
+        // GET api/MenuCategory/Get
+        [HttpGet]
+        [Authorize(Roles = RolesNames.AnyAdmin)]
+        public IHttpActionResult Get(string id)
+        {
+            try
+            {
+                Guid resId;
+                if (!Guid.TryParse(id, out resId))
+                {
+                    ModelState.AddModelError("id", "MenuCategory id is required as a valid guid");
+                    return ReturnValidatedResult(ModelState, HttpStatusCode.BadRequest);
+                }
+
+                var MenuCategory = new MenuCategoryService().GetById(resId);
+                return ReturnValidatedResult(MenuCategory);
+            }
+            catch (Exception ex)
+            {
+                return ReturnValidatedResult(new Error()
+                {
+                    Message = ex.Message,
+                    StackTrace = ex.StackTrace,
+                });
+            }
+        }
+
+        // POST api/MenuCategory/Add
+        [HttpPost]
+        [Authorize(Roles = RolesNames.Admins)]
+        public IHttpActionResult Add(MenuCategory MenuCategory)
+        {
+            try
+            {
+                if (!ModelState.IsValid)
+                    return ReturnValidatedResult(ModelState);
+
+                new MenuCategoryService().AddNew(MenuCategory);
+                return ReturnValidatedResult(MenuCategory);
+            }
+            catch (Exception ex)
+            {
+                return ReturnValidatedResult(new Error()
+                {
+                    Message = ex.Message,
+                    StackTrace = ex.StackTrace,
+                });
+            }
+        }
+
+        // POST api/MenuCategory/Update
+        [HttpPost]
+        [Authorize(Roles = RolesNames.AdminsAndOwner)]
+        public IHttpActionResult Update(MenuCategory MenuCategory)
+        {
+            try
+            {
+                if (!ModelState.IsValid)
+                    return ReturnValidatedResult(ModelState);
+
+                new MenuCategoryService().Update(MenuCategory);
+                return ReturnValidatedResult(MenuCategory);
+            }
+            catch (Exception ex)
+            {
+                return ReturnValidatedResult(new Error()
+                {
+                    Message = ex.Message,
+                    StackTrace = ex.StackTrace,
+                });
+            }
+        }
+
+        // DELETE api/MenuCategory/Delete/5
+        [HttpPost]
+        [Authorize(Roles = RolesNames.WebsiteAdmin)]
+        public IHttpActionResult Delete(string id)
+        {
+            try
+            {
+                Guid parsedId;
+                if (!Guid.TryParse(id, out parsedId))
+                {
+                    ModelState.AddModelError("id", "MenuCategory id is required as a valid guid");
+                    return ReturnValidatedResult(ModelState, HttpStatusCode.BadRequest);
+                }
+
+                new MenuCategoryService().DeleteById(parsedId);
+                return ReturnValidatedResult(HttpStatusCode.OK);
+            }
+            catch (Exception ex)
+            {
+                return ReturnValidatedResult(new Error()
+                {
+                    Message = ex.Message,
+                    StackTrace = ex.StackTrace,
+                });
+            }
+        }
+    }
+}
