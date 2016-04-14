@@ -21,7 +21,7 @@ namespace Otlobli.Model
 
         public string Comment { get; set; }
 
-        [Required]
+        //[Required]
         public virtual User User { get; set; }
 
         [Required]
