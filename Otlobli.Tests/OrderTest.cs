@@ -84,7 +84,7 @@ namespace Otlobli.Tests
         {
             var ress = await getOrders();
             var resToupdate = ress[0];
-            resToupdate.Key = "KeyUpdated";
+            //resToupdate.Key = "KeyUpdated";
             var response = await HttpClient.PostAsJsonAsync(serverUrl + "Order/Update",resToupdate);
             Debug.Print(response.Content.ReadAsStringAsync().Result);
             Assert.AreEqual(HttpStatusCode.Created, response.StatusCode);
