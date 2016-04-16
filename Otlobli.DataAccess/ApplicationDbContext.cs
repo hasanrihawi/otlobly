@@ -12,6 +12,7 @@ namespace Otlobli.DataAccess
         public ApplicationDbContext() : base("OtlobliConnectionString")
         {
             Database.SetInitializer(new MigrateDatabaseToLatestVersion<ApplicationDbContext, Configuration>());
+            this.Configuration.LazyLoadingEnabled = false;
         }
 
         public static ApplicationDbContext Create()

@@ -1,5 +1,4 @@
-﻿using Otlobli.Model.Main;
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 
@@ -55,8 +54,10 @@ namespace Otlobli.Model
 
         public byte[] Logo { get; set; }
 
+        [DataType(DataType.Time)]
         public DateTime StartWorkTime { get; set; }
 
+        [DataType(DataType.Time)]
         public DateTime EndWorkTime { get; set; }
 
         public double MinAmountForFreeDelivery { get; set; }

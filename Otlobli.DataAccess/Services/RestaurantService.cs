@@ -17,6 +17,8 @@ namespace Otlobli.DataAccess
 
         private static SearchQuery<Restaurant> getQueryFromSearchCriteria(SearchCriteria searchCriteria)
         {
+            if (searchCriteria == null)
+                return null;
             var query = new SearchQuery<Restaurant>
             {
                 Take = searchCriteria.DisplayCount,
@@ -38,18 +40,18 @@ namespace Otlobli.DataAccess
             if (!string.IsNullOrWhiteSpace(searchCriteria.AnyWhere))
             {
                 query.AddFilter(restaurant =>
-                    restaurant.NameEnglish.ContainsIgnoreCase(searchCriteria.AnyWhere)
-                    || restaurant.Country.ContainsIgnoreCase(searchCriteria.AnyWhere)
-                    || restaurant.CreatedByUser.ContainsIgnoreCase(searchCriteria.AnyWhere)
-                    || restaurant.Description.ContainsIgnoreCase(searchCriteria.AnyWhere)
-                    || restaurant.Email.ContainsIgnoreCase(searchCriteria.AnyWhere)
-                    || restaurant.FoodType.ContainsIgnoreCase(searchCriteria.AnyWhere)
-                    || restaurant.FullAddress.ContainsIgnoreCase(searchCriteria.AnyWhere)
-                    || restaurant.NameArabic.ContainsIgnoreCase(searchCriteria.AnyWhere)
-                    || restaurant.PhoneNumber1.ContainsIgnoreCase(searchCriteria.AnyWhere)
-                    || restaurant.PhoneNumber2.ContainsIgnoreCase(searchCriteria.AnyWhere)
-                    || restaurant.RestaurantType.ContainsIgnoreCase(searchCriteria.AnyWhere)
-                    || restaurant.Website.ContainsIgnoreCase(searchCriteria.AnyWhere));
+                    restaurant.NameEnglish.ToLower().Contains(searchCriteria.AnyWhere.ToLower())
+                    || restaurant.Country.ToLower().Contains(searchCriteria.AnyWhere.ToLower())
+                    || restaurant.CreatedByUser.ToLower().Contains(searchCriteria.AnyWhere.ToLower())
+                    || restaurant.Description.ToLower().Contains(searchCriteria.AnyWhere.ToLower())
+                    || restaurant.Email.ToLower().Contains(searchCriteria.AnyWhere.ToLower())
+                    || restaurant.FoodType.ToLower().Contains(searchCriteria.AnyWhere.ToLower())
+                    || restaurant.FullAddress.ToLower().Contains(searchCriteria.AnyWhere.ToLower())
+                    || restaurant.NameArabic.ToLower().Contains(searchCriteria.AnyWhere.ToLower())
+                    || restaurant.PhoneNumber1.ToLower().Contains(searchCriteria.AnyWhere.ToLower())
+                    || restaurant.PhoneNumber2.ToLower().Contains(searchCriteria.AnyWhere.ToLower())
+                    || restaurant.RestaurantType.ToLower().Contains(searchCriteria.AnyWhere.ToLower())
+                    || restaurant.Website.ToLower().Contains(searchCriteria.AnyWhere.ToLower()));
             }
             return query;
         }
@@ -57,7 +59,8 @@ namespace Otlobli.DataAccess
         public PagedListResult<RestaurantSummary> SearchSummary(SearchCriteria searchCriteria)
         {
             var pagedListResult = Search(searchCriteria);
-            var sumuries = pagedListResult.Entities.Select(GetSummary);
+            var sumuries = pagedListResult.Entities
+                .Select(e => AutoMapping.Instanse.Map<RestaurantSummary>(e));
             return new PagedListResult<RestaurantSummary>()
             {
                 Count = pagedListResult.Count,
@@ -65,13 +68,6 @@ namespace Otlobli.DataAccess
                 HasPrevious = pagedListResult.HasPrevious,
                 Entities = sumuries.ToList()
             };
-        }
-
-        private RestaurantSummary GetSummary(Restaurant res)
-        {
-            var des = new RestaurantSummary();
-            Mapper.Map(res, des);
-            return des;
         }
 
         public Restaurant GetById(Guid id)
@@ -84,7 +80,7 @@ namespace Otlobli.DataAccess
 
         public RestaurantSummary GetSummaryById(Guid id)
         {
-            return GetSummary(GetById(id));
+            return AutoMapping.Instanse.Map<RestaurantSummary>(GetById(id));
         }
 
         public void AddNew(Restaurant restaurant)

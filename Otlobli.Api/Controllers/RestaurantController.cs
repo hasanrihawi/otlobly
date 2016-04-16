@@ -12,7 +12,7 @@ namespace Otlobli.Controllers
         // GET api/Restaurant/Search
         [Authorize(Roles = RolesNames.WebsiteAdmin)]
         [HttpGet]
-        public IHttpActionResult Search(SearchCriteria searchCriteria)
+        public IHttpActionResult Search([FromUri]SearchCriteria searchCriteria)
         {
             try
             {
@@ -29,10 +29,10 @@ namespace Otlobli.Controllers
             }
         }
 
-        // GET api/Restaurant/GetAllSummary
+        // GET api/Restaurant/SearchSummary
         [AllowAnonymous]
         [HttpGet]
-        public IHttpActionResult SearchSummary(SearchCriteria searchCriteria)
+        public IHttpActionResult SearchSummary([FromUri]SearchCriteria searchCriteria)
         {
             try
             {

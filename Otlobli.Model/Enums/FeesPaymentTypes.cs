@@ -1,4 +1,4 @@
-﻿namespace Otlobli.Model.Main
+﻿namespace Otlobli.Model
 {
     public enum FeesPaymentTypes
     {
