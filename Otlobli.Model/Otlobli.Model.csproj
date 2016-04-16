@@ -92,7 +92,7 @@
     <Compile Include="Main\Order.cs" />
     <Compile Include="Enums\OrderStates.cs" />
     <Compile Include="Main\Rating.cs" />
-    <Compile Include="Main\WebsiteInformation.cs" />
+    <Compile Include="Main\WebsiteInfo.cs" />
     <Compile Include="Mapper\AutoMapperConfiguration.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Main\Restaurant.cs" />

@@ -72,7 +72,18 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="WebsiteInfoTest.cs" />
+    <Compile Include="SettingTest.cs" />
+    <Compile Include="RatingTest.cs" />
+    <Compile Include="OrderDetailTest.cs" />
+    <Compile Include="OrderTest.cs" />
+    <Compile Include="MenuCategoryTest.cs" />
+    <Compile Include="MenuTest.cs" />
+    <Compile Include="MealTest.cs" />
+    <Compile Include="ImageTest.cs" />
+    <Compile Include="DeviceTest.cs" />
     <Compile Include="InMemoryTest.cs" />
+    <Compile Include="CouponTest.cs" />
     <Compile Include="RestaurantTest.cs" />
   </ItemGroup>
   <ItemGroup>
