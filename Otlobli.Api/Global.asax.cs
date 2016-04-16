@@ -1,5 +1,6 @@
 ﻿using System.Web;
 using System.Web.Http;
+using Otlobli.Model;
 
 namespace Otlobli
 {
@@ -8,6 +9,7 @@ namespace Otlobli
         protected void Application_Start()
         {
             GlobalConfiguration.Configure(WebApiConfig.Register);
+            AutoMapping.Configure();
         }
     }
 }

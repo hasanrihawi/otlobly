@@ -1,0 +1,136 @@
+﻿using System;
+using System.Diagnostics;
+using System.Net;
+using System.Net.Http;
+using NUnit.Framework;
+using Otlobli.Model;
+using Assert = NUnit.Framework.Assert;
+using System.Collections.Generic;
+using System.Threading.Tasks;
+using Newtonsoft.Json;
+
+namespace Otlobli.Tests
+{
+    [TestFixture]
+    public class RestaurantTest : InMemoryTest
+    {
+        public static string serverUrl = "http://localhost/OtlobliApi/api/";
+
+        [Test]
+        public async void Add_UnValid_Restaurant_Return_BadRequest()
+        {
+            var response = await HttpClient.PostAsJsonAsync(serverUrl + "Restaurant/Add", new Restaurant());
+            Debug.Print(response.Content.ReadAsStringAsync().Result);
+            Assert.AreEqual(HttpStatusCode.BadRequest, response.StatusCode);
+
+            //Assert.NotNull(response);
+            //    var result = response.Result.StatusCode;
+            //    var result2 = await response.Result.Content.ReadAsAsync<dynamic>();
+            //    Console.WriteLine((object)result2);
+
+            //var body = response.Content.ReadAsStringAsync().Result;
+            //Assert.That(body, Is.StringContaining("5"));
+            //Assert.That(response.IsSuccessStatusCode, Is.False);
+            //Assert.That(body, Is.StringContaining("The request is invalid."));
+        }
+
+        [Test]
+        public async void Add_Valid_Restaurant_Return_Created()
+        {
+            var restaurant = new Restaurant()
+            {
+                ReferenceCode = "542654724456",
+                CreatedByUser = "hasan",
+                NameArabic = "المطبخ الشرقي",
+                NameEnglish = "TurkishRest",
+                Country = "Turkey",
+                Description = "a turkish restaurant",
+                FullAddress = "mersin yenisehir",
+                PhoneNumber1 = "1565477685",
+                PhoneNumber2 = "8756344565",
+                Website = "www.has.com",
+                Email = "hasan@h.com",
+                Logo = new byte[0],
+                StartWorkTime = new DateTime(2016, 1, 1, 8, 0, 0),
+                EndWorkTime = new DateTime(2016, 1, 1, 16, 0, 0),
+                MinAmountForFreeDelivery = 25,
+                DeliveryFees = 5,
+                RestaurantType = "Fast Food",
+                FoodType = "Syrian",
+                GpsLng = "5346",
+                GpsLat = "488",
+                IsAvailable = true,
+                IsSuspended = false,
+                IsAcceptingDelivery = true,
+                Currency = "TL",
+                FeesPaymentType = FeesPaymentTypes.Monthly,
+                Fees = 400,
+            };
+            var response = await HttpClient.PostAsJsonAsync(serverUrl + "Restaurant/Add", restaurant);
+            Debug.Print(response.Content.ReadAsStringAsync().Result);
+            Assert.AreEqual(HttpStatusCode.Created, response.StatusCode);
+        }
+
+        [Test]
+        public async void Seach_Restaurants_Should_Return_All()
+        {
+            var response = await HttpClient.GetAsync(serverUrl + "Restaurant/Search");
+            Debug.Print(response.Content.ReadAsStringAsync().Result);
+            Assert.AreEqual(HttpStatusCode.OK, response.StatusCode);
+        }
+
+        [Test]
+        public async void Seach_Summary_Restaurants_Should_Return_All_Summaries()
+        {
+            var response = await HttpClient.GetAsync(serverUrl + "Restaurant/SearchSummary");
+            Debug.Print(response.Content.ReadAsStringAsync().Result);
+            Assert.AreEqual(HttpStatusCode.OK, response.StatusCode);
+        }
+
+        [Test]
+        public async void GetByID_Not_Valid_Restaurant_Should_Return_NotFound()
+        {
+            var response = await HttpClient.GetAsync(serverUrl + "Restaurant/Get?id=9F9A78B3-00B0-44C5-B6E1-2C668977EE6E");
+            Debug.Print(response.Content.ReadAsStringAsync().Result);
+            Assert.AreEqual(HttpStatusCode.NotFound, response.StatusCode);
+        }
+
+        [Test]
+        public async void GetByID_Valid_Restaurant_Should_Return_Data()
+        {
+            var ress = await getRestaurants();
+            var response = await HttpClient.GetAsync(serverUrl + $"Restaurant/Get?id={ress[0].Id}");
+            Debug.Print(response.Content.ReadAsStringAsync().Result);
+            Assert.AreEqual(HttpStatusCode.OK, response.StatusCode);
+        }
+
+        [Test]
+        public async void Update_Valid_Restaurant_Should_Return_Created()
+        {
+            var ress = await getRestaurants();
+            var resToupdate = ress[0];
+            resToupdate.NameEnglish = "NameUpdated";
+            var response = await HttpClient.PostAsJsonAsync(serverUrl + "Restaurant/Update",resToupdate);
+            Debug.Print(response.Content.ReadAsStringAsync().Result);
+            Assert.AreEqual(HttpStatusCode.Created, response.StatusCode);
+        }
+
+        [Test]
+        public async void Delete_Valid_Restaurant_Should_Return_OK()
+        {
+            var ress = await getRestaurants();
+            var response = await HttpClient.PostAsJsonAsync(serverUrl + "Restaurant/Delete", ress[0].Id.ToString());
+            Debug.Print(response.Content.ReadAsStringAsync().Result);
+            Assert.AreEqual(HttpStatusCode.OK, response.StatusCode);
+        }
+
+        private async Task<List<Restaurant>> getRestaurants()
+        {
+            var resResponse = await HttpClient.GetAsync(serverUrl + "Restaurant/Search");
+            var data = resResponse.Content.ReadAsStringAsync().Result;
+            dynamic jsonResponse = JsonConvert.DeserializeObject<dynamic>(data);
+            List<Restaurant> summaries = JsonConvert.DeserializeObject<List<Restaurant>>(jsonResponse.result.ToString());
+            return summaries;
+        }
+    }
+}

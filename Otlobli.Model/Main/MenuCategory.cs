@@ -24,7 +24,7 @@ namespace Otlobli.Model
         [Required]
         public string NameEnglish { get; set; }
 
-        public virtual ICollection<Menus> Menus { get; set; }
+        public virtual ICollection<Menu> Menus { get; set; }
 
     }
 }

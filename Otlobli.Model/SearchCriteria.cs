@@ -8,9 +8,28 @@ namespace Otlobli.Model
 {
     public class SearchCriteria
     {
-        public int? DisplayLength { get; set; }
-        public int? DisplayStart { get; set; }
-        public string SortFieldName { get; set; }
-        public string SortType { get; set; }
+        public SearchCriteria()
+        {
+            DisplayCount = 20;
+            DisplayStart = 0;
+        }
+
+        public DateTime? DateTimeRangeMin { get; set; }
+
+        public DateTime? DateTimeRangeMax { get; set; }
+
+        public int? PriceRangeMin { get; set; }
+
+        public int? PriceRangeMax { get; set; }
+
+        public string AnyWhere { get; set; }
+
+        public int DisplayCount { get; set; }
+
+        public int DisplayStart { get; set; }
+
+        //public string SortFieldName { get; set; }
+
+        //public string SortType { get; set; }
     }
 }

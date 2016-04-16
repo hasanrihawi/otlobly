@@ -1,7 +1,7 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.Net;
 using System.Web.Http;
+using Otlobli.DataAccess;
 using Otlobli.Infrastructure;
 using Otlobli.Model;
 
@@ -9,15 +9,15 @@ namespace Otlobli.Controllers
 {
     public class RestaurantController : BaseApiController
     {
-        // GET api/Restaurant/GetAll
+        // GET api/Restaurant/Search
         [Authorize(Roles = RolesNames.WebsiteAdmin)]
         [HttpGet]
-        public IHttpActionResult GetAll()
+        public IHttpActionResult Search([FromUri]SearchCriteria searchCriteria)
         {
             try
             {
-                var resturants = new List<Restaurant>();
-                return ReturnValidatedResult(resturants);
+                var pagedListResult = new RestaurantService().Search(searchCriteria);
+                return ReturnValidatedResult(pagedListResult);
             }
             catch (Exception ex)
             {
@@ -29,15 +29,15 @@ namespace Otlobli.Controllers
             }
         }
 
-        // GET api/Restaurant/GetAllSummary
+        // GET api/Restaurant/SearchSummary
         [AllowAnonymous]
         [HttpGet]
-        public IHttpActionResult GetAllSummary()
+        public IHttpActionResult SearchSummary([FromUri]SearchCriteria searchCriteria)
         {
             try
             {
-                var resturants = new List<RestaurantSummary>();
-                return ReturnValidatedResult(resturants);
+                var pagedListResult = new RestaurantService().SearchSummary(searchCriteria);
+                return ReturnValidatedResult(pagedListResult);
             }
             catch (Exception ex)
             {
@@ -56,16 +56,15 @@ namespace Otlobli.Controllers
         {
             try
             {
-                Guid resId;
-                if (!Guid.TryParse(id, out resId))
+                Guid parsedId;
+                if (!Guid.TryParse(id, out parsedId))
                 {
                     ModelState.AddModelError("id", "Resturant id is required as a valid guid");
                     return ReturnValidatedResult(ModelState, HttpStatusCode.BadRequest);
                 }
 
-
-
-                return ReturnValidatedResult(HttpStatusCode.NotFound);
+                var resturant = new RestaurantService().GetById(parsedId);
+                return ReturnValidatedResult(resturant);
             }
             catch (Exception ex)
             {
@@ -87,8 +86,8 @@ namespace Otlobli.Controllers
                 if (!ModelState.IsValid)
                     return ReturnValidatedResult(ModelState);
 
-
-                return ReturnValidatedResult(new Restaurant());
+                new RestaurantService().AddNew(restaurant);
+                return ReturnValidatedResult(restaurant);
             }
             catch (Exception ex)
             {
@@ -110,8 +109,8 @@ namespace Otlobli.Controllers
                 if (!ModelState.IsValid)
                     return ReturnValidatedResult(ModelState);
 
-
-                return ReturnValidatedResult(new Restaurant());
+                new RestaurantService().Update(restaurant);
+                return ReturnValidatedResult(restaurant);
             }
             catch (Exception ex)
             {
@@ -126,18 +125,19 @@ namespace Otlobli.Controllers
         // DELETE api/Restaurant/Delete/5
         [HttpPost]
         [Authorize(Roles = RolesNames.WebsiteAdmin)]
-        public IHttpActionResult Delete(string id)
+        public IHttpActionResult Delete([FromBody]string id)
         {
             try
             {
-                Guid resId;
-                if (!Guid.TryParse(id, out resId))
+                Guid parsedId;
+                if (!Guid.TryParse(id, out parsedId))
                 {
                     ModelState.AddModelError("id", "Resturant id is required as a valid guid");
                     return ReturnValidatedResult(ModelState, HttpStatusCode.BadRequest);
                 }
 
-                return ReturnValidatedResult(new Restaurant());
+                new RestaurantService().DeleteById(parsedId);
+                return ReturnValidatedResult(HttpStatusCode.OK);
             }
             catch (Exception ex)
             {

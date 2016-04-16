@@ -4,9 +4,9 @@ using System.ComponentModel.DataAnnotations;
 
 namespace Otlobli.Model
 {
-    public class Menus
+    public class Menu
     {
-        public Menus()
+        public Menu()
         {
             Id = Guid.NewGuid();
             CreatedDateTime = DateTime.Now;
