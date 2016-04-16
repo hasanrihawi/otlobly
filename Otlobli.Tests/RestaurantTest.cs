@@ -115,6 +115,15 @@ namespace Otlobli.Tests
             Assert.AreEqual(HttpStatusCode.Created, response.StatusCode);
         }
 
+        [Test]
+        public async void Delete_Valid_Restaurant_Should_Return_OK()
+        {
+            var ress = await getRestaurants();
+            var response = await HttpClient.PostAsJsonAsync(serverUrl + "Restaurant/Delete", ress[0].Id.ToString());
+            Debug.Print(response.Content.ReadAsStringAsync().Result);
+            Assert.AreEqual(HttpStatusCode.OK, response.StatusCode);
+        }
+
         private async Task<List<Restaurant>> getRestaurants()
         {
             var resResponse = await HttpClient.GetAsync(serverUrl + "Restaurant/Search");
