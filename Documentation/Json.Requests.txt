@@ -27,7 +27,7 @@ Response:
 ////////////////////////////// users /////////////////////////////////////
 Request:
 ---------------------------------------------------------------------
-GET: http://localhost/OtlobliApi/api/accounts/users
+GET: http://localhost/OtlobliApi/api/account/Search
 
 Response:
 ---------------------------------------------------------------------
@@ -51,7 +51,7 @@ Response:
 ////////////////////////////// Create /////////////////////////////////////
 Request:
 ---------------------------------------------------------------------
-POST: http://localhost/OtlobliApi/api/accounts/create
+POST: http://localhost/OtlobliApi/api/account/Add
 {
     "Email": "h1@h.com",
     "Username": "hasan1",
