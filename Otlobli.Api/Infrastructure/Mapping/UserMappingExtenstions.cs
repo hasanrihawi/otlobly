@@ -5,9 +5,9 @@ namespace Otlobli.Infrastructure
 {
     public static class UserMappingExtenstions
     {
-        public static UserDTOSummary GetUserForReturn(this User user, UserManager appUserManager)
+        public static UserForReturnSummary GetUserForReturn(this User user, UserManager appUserManager)
         {
-            return new UserDTOSummary
+            return new UserForReturnSummary
             {
                 Id = user.Id.ToString(),
                 UserName = user.UserName,

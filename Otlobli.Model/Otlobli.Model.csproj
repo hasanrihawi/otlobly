@@ -61,11 +61,36 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Model\DomainModel\Visitor.cs" />
+    <Compile Include="Model\ReturnModel\CouponForReturn.cs" />
+    <Compile Include="Model\ReturnModel\DeviceForReturn.cs" />
+    <Compile Include="Model\ReturnModel\ImageForMealForReturn.cs" />
+    <Compile Include="Model\ReturnModel\ImageForRestaurantForReturn.cs" />
+    <Compile Include="Model\ReturnModel\MealForReturn.cs" />
+    <Compile Include="Model\ReturnModel\MenuCategoryForReturn.cs" />
+    <Compile Include="Model\ReturnModel\MenuForReturn.cs" />
+    <Compile Include="Model\ReturnModel\OrderDetailForReturn.cs" />
+    <Compile Include="Model\ReturnModel\OrderForReturn.cs" />
+    <Compile Include="Model\ReturnModel\RatingForReturn.cs" />
+    <Compile Include="Model\ReturnModel\RestaurantForReturn.cs" />
+    <Compile Include="Model\ReturnModel\SettingForReturn.cs" />
+    <Compile Include="Model\ReturnModel\WebsiteInfoForReturn.cs" />
+    <Compile Include="Model\AddModel\CouponForAdd.cs" />
+    <Compile Include="Model\AddModel\DeviceForAdd.cs" />
+    <Compile Include="Model\AddModel\ImageForRestaurantForAdd.cs" />
+    <Compile Include="Model\AddModel\ImageForMealForAdd.cs" />
+    <Compile Include="Model\AddModel\MealForAdd.cs" />
+    <Compile Include="Model\AddModel\MenuForAdd.cs" />
+    <Compile Include="Model\AddModel\MenuCategoryForAdd.cs" />
+    <Compile Include="Model\AddModel\OrderForAdd.cs" />
+    <Compile Include="Model\AddModel\OrderDetailForAdd.cs" />
+    <Compile Include="Model\AddModel\RatingForAdd.cs" />
+    <Compile Include="Model\AddModel\RestaurantForAdd.cs" />
     <Compile Include="Extensions\StringExtentions.cs" />
     <Compile Include="Identity\RolesNames.cs" />
-    <Compile Include="DTOSummaryModel\RestaurantSummary.cs" />
-    <Compile Include="DomainModel\Coupon.cs" />
-    <Compile Include="DomainModel\Device.cs" />
+    <Compile Include="Model\ReturnModelSummary\RestaurantForReturnSummary.cs" />
+    <Compile Include="Model\DomainModel\Coupon.cs" />
+    <Compile Include="Model\DomainModel\Device.cs" />
     <Compile Include="Enums\PaymentTypes.cs" />
     <Compile Include="Identity\Claims\Claim.cs" />
     <Compile Include="Identity\Claims\ClaimBindingModel.cs" />
@@ -78,32 +103,30 @@
     <Compile Include="Identity\Roles\Role.cs" />
     <Compile Include="Identity\Roles\RoleReturnModel.cs" />
     <Compile Include="Identity\UserRole.cs" />
-    <Compile Include="Identity\Users\UserDTO.cs" />
+    <Compile Include="Identity\Users\UserForReturn.cs" />
     <Compile Include="Identity\Users\User.cs" />
-    <Compile Include="Identity\Users\UserDTOSummary.cs" />
+    <Compile Include="Identity\Users\UserForReturnSummary.cs" />
     <Compile Include="Identity\UsersInRoleModel.cs" />
     <Compile Include="Enums\FeesPaymentTypes.cs" />
-    <Compile Include="DomainModel\Image.cs" />
-    <Compile Include="DomainModel\Meal.cs" />
-    <Compile Include="DomainModel\MenuCategory.cs" />
-    <Compile Include="DomainModel\Menu.cs" />
-    <Compile Include="DomainModel\OrderDetail.cs" />
-    <Compile Include="DomainModel\Order.cs" />
+    <Compile Include="Model\DomainModel\Image.cs" />
+    <Compile Include="Model\DomainModel\Meal.cs" />
+    <Compile Include="Model\DomainModel\MenuCategory.cs" />
+    <Compile Include="Model\DomainModel\Menu.cs" />
+    <Compile Include="Model\DomainModel\OrderDetail.cs" />
+    <Compile Include="Model\DomainModel\Order.cs" />
     <Compile Include="Enums\OrderStates.cs" />
-    <Compile Include="DomainModel\Rating.cs" />
-    <Compile Include="DomainModel\WebsiteInfo.cs" />
+    <Compile Include="Model\DomainModel\Rating.cs" />
+    <Compile Include="Model\DomainModel\WebsiteInfo.cs" />
     <Compile Include="Mapper\AutoMapperConfiguration.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
-    <Compile Include="DomainModel\Restaurant.cs" />
-    <Compile Include="DomainModel\Setting.cs" />
+    <Compile Include="Model\DomainModel\Restaurant.cs" />
+    <Compile Include="Model\DomainModel\Setting.cs" />
     <Compile Include="SearchCriteria.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="packages.config" />
   </ItemGroup>
-  <ItemGroup>
-    <Folder Include="DTOModel\" />
-  </ItemGroup>
+  <ItemGroup />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
        Other similar extension points exist, see Microsoft.Common.targets.

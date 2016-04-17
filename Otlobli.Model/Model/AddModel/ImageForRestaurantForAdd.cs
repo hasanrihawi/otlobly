@@ -1,0 +1,12 @@
+﻿using System;
+using System.ComponentModel.DataAnnotations;
+
+namespace Otlobli.Model
+{
+    public class ImageForRestaurantForAdd
+    {
+        public int Order { get; set; }
+
+        public byte[] Data { get; set; }
+    }
+}

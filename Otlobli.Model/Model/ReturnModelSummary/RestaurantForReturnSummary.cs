@@ -4,60 +4,34 @@ using System.ComponentModel.DataAnnotations;
 
 namespace Otlobli.Model
 {
-    public class Restaurant
+    public class RestaurantForReturnSummary
     {
-        public Restaurant()
-        {
-            Id = Guid.NewGuid();
-            CreatedDateTime = DateTime.Now;
-        }
-
-        [Key]
         public Guid Id { get; set; }
 
-        [Required]
-        public string ReferenceCode { get; set; }
-
-        [Required]
         public DateTime CreatedDateTime { get; set; }
 
-        [Required]
-        public string CreatedByUser { get; set; }
-
-        [Required]
         public string NameArabic { get; set; }
 
-        [Required]
         public string NameEnglish { get; set; }
 
-        [Required]
         public string Country { get; set; }
 
-        [Required]
         public string Description { get; set; }
 
-        [Required]
         public string FullAddress { get; set; }
 
-        [Required]
         public string PhoneNumber1 { get; set; }
 
-        [Required]
         public string PhoneNumber2 { get; set; }
 
-        [Required]
         public string Website { get; set; }
 
-        [Required]
-        [EmailAddress]
         public string Email { get; set; }
 
         public byte[] Logo { get; set; }
 
-        [DataType(DataType.Time)]
         public DateTime StartWorkTime { get; set; }
 
-        [DataType(DataType.Time)]
         public DateTime EndWorkTime { get; set; }
 
         public double MinAmountForFreeDelivery { get; set; }
@@ -74,23 +48,9 @@ namespace Otlobli.Model
 
         public bool IsAvailable { get; set; }
 
-        public bool IsSuspended { get; set; }
-
         public bool IsAcceptingDelivery { get; set; }
 
         public string Currency { get; set; }
-
-        public FeesPaymentTypes FeesPaymentType { get; set; }
-
-        public double Fees { get; set; }
-
-        public virtual ICollection<User> Managers { get; set; }
-
-        public virtual ICollection<Image> Images { get; set; }
-
-        public virtual ICollection<Coupon> Coupons { get; set; }
-
-        public virtual ICollection<Menu> Menus { get; set; }
 
     }
 }

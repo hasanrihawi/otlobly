@@ -1,0 +1,36 @@
+﻿using System;
+using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
+
+namespace Otlobli.Model
+{
+    public class OrderForAdd
+    {
+        public string ReferenceNumber { get; set; }
+
+        public DateTime CustomDeliveryDateTime { get; set; }
+
+        public PaymentTypes PaymentType { get; set; }
+
+        public string DeliveryAddress { get; set; }
+
+        public string UserNotes { get; set; }
+
+        public string RestaurantNotes { get; set; }
+
+        public OrderStates State { get; set; }
+
+        public double DeliveryFees { get; set; }
+
+        public DateTime ConfirmDateTime { get; set; }
+
+        public Guid UserId { get; set; }
+
+        public Guid RestaurantId { get; set; }
+
+        public Guid CouponId { get; set; }
+
+        public List<OrderDetailForAdd> OrderDetails { get; set; }
+
+    }
+}

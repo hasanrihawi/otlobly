@@ -56,12 +56,12 @@ namespace Otlobli.DataAccess
             return query;
         }
 
-        public PagedListResult<RestaurantSummary> SearchSummary(SearchCriteria searchCriteria)
+        public PagedListResult<RestaurantForReturnSummary> SearchSummary(SearchCriteria searchCriteria)
         {
             var pagedListResult = Search(searchCriteria);
             var sumuries = pagedListResult.Entities
-                .Select(e => AutoMapping.Instanse.Map<RestaurantSummary>(e));
-            return new PagedListResult<RestaurantSummary>()
+                .Select(e => AutoMapping.Instanse.Map<RestaurantForReturnSummary>(e));
+            return new PagedListResult<RestaurantForReturnSummary>()
             {
                 Count = pagedListResult.Count,
                 HasNext = pagedListResult.HasNext,
@@ -78,9 +78,9 @@ namespace Otlobli.DataAccess
             }
         }
 
-        public RestaurantSummary GetSummaryById(Guid id)
+        public RestaurantForReturnSummary GetSummaryById(Guid id)
         {
-            return AutoMapping.Instanse.Map<RestaurantSummary>(GetById(id));
+            return AutoMapping.Instanse.Map<RestaurantForReturnSummary>(GetById(id));
         }
 
         public void AddNew(Restaurant restaurant)

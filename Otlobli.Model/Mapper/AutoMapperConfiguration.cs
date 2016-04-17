@@ -16,7 +16,7 @@ namespace Otlobli.Model
         {
             MapperConfigurationInstanse = new MapperConfiguration(cfg =>
             {
-                cfg.CreateMap<Restaurant, RestaurantSummary>();
+                cfg.CreateMap<Restaurant, RestaurantForReturnSummary>();
             });
             Instanse = MapperConfigurationInstanse.CreateMapper();
         }

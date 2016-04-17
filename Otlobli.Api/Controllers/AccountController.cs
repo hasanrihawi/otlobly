@@ -86,7 +86,7 @@ namespace Otlobli.Controllers
         }
 
         [AllowAnonymous]
-        public async Task<IHttpActionResult> Add(UserDTO userDTO)
+        public async Task<IHttpActionResult> Add(UserForReturn userForReturn)
         {
             try
             {
@@ -95,14 +95,14 @@ namespace Otlobli.Controllers
 
                 var user = new User()
                 {
-                    UserName = userDTO.Username,
-                    Email = userDTO.Email,
-                    FirstName = userDTO.FirstName,
-                    LastName = userDTO.LastName,
+                    UserName = userForReturn.Username,
+                    Email = userForReturn.Email,
+                    FirstName = userForReturn.FirstName,
+                    LastName = userForReturn.LastName,
                     CreatedDateTime = DateTime.Now.Date,
                 };
 
-                await AppUserManager.CreateAsync(user, userDTO.Password);
+                await AppUserManager.CreateAsync(user, userForReturn.Password);
 
                 string code = await AppUserManager.GenerateEmailConfirmationTokenAsync(user.Id);
 
@@ -207,7 +207,7 @@ namespace Otlobli.Controllers
         // POST api/Account/Update
         [HttpPost]
         [Authorize(Roles = RolesNames.AdminsAndUser)]
-        public IHttpActionResult Update(UserDTO userDTO)
+        public IHttpActionResult Update(UserForReturn userForReturn)
         {
             try
             {

@@ -2,7 +2,7 @@
 
 namespace Otlobli.Model
 {
-    public class UserDTO
+    public class UserForReturn
     {
         [Required]
         [EmailAddress]

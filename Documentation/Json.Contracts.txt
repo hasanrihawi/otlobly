@@ -83,7 +83,8 @@ addUser(restaurantId,email)
 methods to add:
 - add menu to restaurant
 - add menu to category
-- 
+- add images for restaurant
+- add images for meal
 
 how to:
 addMeals(menuId) 
