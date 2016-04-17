@@ -5,12 +5,13 @@ namespace Otlobli.Model
 {
     public class OrderDetailForAdd
     {
+        [Required]
         public double Price { get; set; }
 
+        [Required]
         public int Count { get; set; }
 
-        public Guid OrderId { get; set; }
-
+        [Required]
         public Guid MealId { get; set; }
     }
 }

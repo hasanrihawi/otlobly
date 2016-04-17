@@ -7,6 +7,7 @@ namespace Otlobli.Model
     {
         public int Order { get; set; }
 
+        [Required]
         public byte[] Data { get; set; }
     }
 }

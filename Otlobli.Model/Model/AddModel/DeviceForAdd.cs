@@ -7,10 +7,13 @@ namespace Otlobli.Model
     {
         public string OsType { get; set; }
 
+        [Required]
         public string Key { get; set; }
 
+        [Required]
         public string DeviceName { get; set; }
 
+        [Required]
         public Guid UserId { get; set; }
     }
 }

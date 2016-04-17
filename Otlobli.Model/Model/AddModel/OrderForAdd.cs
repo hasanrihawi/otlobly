@@ -6,12 +6,15 @@ namespace Otlobli.Model
 {
     public class OrderForAdd
     {
+        [Required]
         public string ReferenceNumber { get; set; }
 
         public DateTime CustomDeliveryDateTime { get; set; }
 
+        [Required]
         public PaymentTypes PaymentType { get; set; }
 
+        [Required]
         public string DeliveryAddress { get; set; }
 
         public string UserNotes { get; set; }
@@ -24,8 +27,10 @@ namespace Otlobli.Model
 
         public DateTime ConfirmDateTime { get; set; }
 
+        [Required]
         public Guid UserId { get; set; }
 
+        [Required]
         public Guid RestaurantId { get; set; }
 
         public Guid CouponId { get; set; }
