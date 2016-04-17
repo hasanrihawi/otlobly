@@ -8,16 +8,16 @@ namespace Otlobli.DataAccess
 {
     public class OrderService
     {
-        public PagedListResult<Order> Search(SearchCriteria searchCriteria)
+        public PagedListResult<OrderForReturn> Search(SearchCriteria searchCriteria)
         {
             var query = getQueryFromSearchCriteria(searchCriteria);
-            var productRepository = new Repository<Order>();
+            var productRepository = new Repository<Order,OrderForReturn>();
             return productRepository.Search(query);
         }
 
-        private static SearchQuery<Order> getQueryFromSearchCriteria(SearchCriteria searchCriteria)
+        private static SearchQuery<Order, OrderForReturn> getQueryFromSearchCriteria(SearchCriteria searchCriteria)
         {
-            var query = new SearchQuery<Order>
+            var query = new SearchQuery<Order, OrderForReturn>
             {
                 Take = searchCriteria.DisplayCount,
                 Skip = searchCriteria.DisplayStart

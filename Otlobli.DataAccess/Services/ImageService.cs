@@ -8,25 +8,6 @@ namespace Otlobli.DataAccess
 {
     public class ImageService
     {
-        public PagedListResult<Image> Search(SearchCriteria searchCriteria)
-        {
-            var query = getQueryFromSearchCriteria(searchCriteria);
-            var productRepository = new Repository<Image>();
-            return productRepository.Search(query);
-        }
-
-        private static SearchQuery<Image> getQueryFromSearchCriteria(SearchCriteria searchCriteria)
-        {
-            var query = new SearchQuery<Image>
-            {
-                Take = searchCriteria.DisplayCount,
-                Skip = searchCriteria.DisplayStart
-            };
-
-
-            return query;
-        }
-
         public Image GetById(Guid id)
         {
             using (var context = new ApplicationDbContext())

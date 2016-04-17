@@ -8,16 +8,16 @@ namespace Otlobli.DataAccess
 {
     public class DeviceService
     {
-        public PagedListResult<Device> Search(SearchCriteria searchCriteria)
+        public PagedListResult<DeviceForReturn> Search(SearchCriteria searchCriteria)
         {
             var query = getQueryFromSearchCriteria(searchCriteria);
-            var productRepository = new Repository<Device>();
+            var productRepository = new Repository<Device,DeviceForReturn>();
             return productRepository.Search(query);
         }
 
-        private static SearchQuery<Device> getQueryFromSearchCriteria(SearchCriteria searchCriteria)
+        private static SearchQuery<Device, DeviceForReturn> getQueryFromSearchCriteria(SearchCriteria searchCriteria)
         {
-            var query = new SearchQuery<Device>
+            var query = new SearchQuery<Device, DeviceForReturn>
             {
                 Take = searchCriteria.DisplayCount,
                 Skip = searchCriteria.DisplayStart

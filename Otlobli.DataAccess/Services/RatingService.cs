@@ -8,16 +8,16 @@ namespace Otlobli.DataAccess
 {
     public class RatingService
     {
-        public PagedListResult<Rating> Search(SearchCriteria searchCriteria)
+        public PagedListResult<RatingForReturn> Search(SearchCriteria searchCriteria)
         {
             var query = getQueryFromSearchCriteria(searchCriteria);
-            var productRepository = new Repository<Rating>();
+            var productRepository = new Repository<Rating,RatingForReturn>();
             return productRepository.Search(query);
         }
 
-        private static SearchQuery<Rating> getQueryFromSearchCriteria(SearchCriteria searchCriteria)
+        private static SearchQuery<Rating, RatingForReturn> getQueryFromSearchCriteria(SearchCriteria searchCriteria)
         {
-            var query = new SearchQuery<Rating>
+            var query = new SearchQuery<Rating, RatingForReturn>
             {
                 Take = searchCriteria.DisplayCount,
                 Skip = searchCriteria.DisplayStart

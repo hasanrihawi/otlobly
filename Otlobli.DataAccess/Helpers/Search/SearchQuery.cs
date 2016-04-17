@@ -9,7 +9,8 @@ namespace Otlobli.DataAccess
     /// Class used for searching informations.
     /// </summary>
     /// <typeparam name="TEntity"></typeparam>
-public class SearchQuery<TEntity>
+    /// <typeparam name="TReturnEntity"></typeparam>
+    public class SearchQuery<TEntity, TReturnEntity>
 {
     //-----------------------------------------------------------------------
     /// <summary>

@@ -1,3 +1,35 @@
+POST => http://localhost/OtlobliApi/api/Restaurant/Add
+POST JSON OBJECT:
+{
+    "ReferenceCode" : "542654724456",
+    "CreatedByUser" : "hasan",
+    "NameArabic" : "ÇáãØÈÎ ÇáÔÑÞí",
+    "NameEnglish" : "TurkishRest",
+    "Country" : "Turkey",
+    "Description" : "a turkish restaurant",
+    "FullAddress" : "mersin yenisehir",
+    "PhoneNumber1" : "1565477685",
+    "PhoneNumber2" : "8756344565",
+    "Website" : "www.has.com",
+    "Email" : "hasan@h.com",
+    "Logo" : null,
+    "StartWorkTime" : "2012-04-21T18:25:43-05:00"  ,
+    "EndWorkTime" : "2012-04-21T18:25:43-05:00"  ,
+    "MinAmountForFreeDelivery" : 25,
+    "DeliveryFees" : 5,
+    "RestaurantType" : "Fast Food",
+    "FoodType" : "Syrian",
+    "GpsLng" : "5346",
+    "GpsLat" : "488",
+    "IsAvailable" : true,
+    "IsSuspended" : false,
+    "IsAcceptingDelivery" : true,
+    "Currency" : "TL",
+    "FeesPaymentType" : "Monthly",
+    "Fees" : 400,
+}
+----------------------------------------------------------------------
+
 getAllRestaurants()
 GET => http://localhost/OtlobliApi/api/Restaurant/Search?DisplayCount=20&DisplayStart=0
 GET OBJECT[FromUri]: new SearchCriteria();

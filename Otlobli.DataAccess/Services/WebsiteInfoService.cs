@@ -11,13 +11,13 @@ namespace Otlobli.DataAccess
         public PagedListResult<WebsiteInfo> Search(SearchCriteria searchCriteria)
         {
             var query = getQueryFromSearchCriteria(searchCriteria);
-            var productRepository = new Repository<WebsiteInfo>();
+            var productRepository = new Repository<WebsiteInfo, WebsiteInfo>();
             return productRepository.Search(query);
         }
 
-        private static SearchQuery<WebsiteInfo> getQueryFromSearchCriteria(SearchCriteria searchCriteria)
+        private static SearchQuery<WebsiteInfo, WebsiteInfo> getQueryFromSearchCriteria(SearchCriteria searchCriteria)
         {
-            var query = new SearchQuery<WebsiteInfo>
+            var query = new SearchQuery<WebsiteInfo, WebsiteInfo>
             {
                 Take = searchCriteria.DisplayCount,
                 Skip = searchCriteria.DisplayStart

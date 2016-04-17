@@ -10,26 +10,6 @@ namespace Otlobli.Controllers
 {
     public class ImageController : BaseApiController
     {
-        // GET api/Image/Search
-        [Authorize(Roles = RolesNames.WebsiteAdmin)]
-        [HttpGet]
-        public IHttpActionResult Search(SearchCriteria searchCriteria)
-        {
-            try
-            {
-                var pagedListResult = new ImageService().Search(searchCriteria);
-                return ReturnValidatedResult(pagedListResult);
-            }
-            catch (Exception ex)
-            {
-                return ReturnValidatedResult(new Error()
-                {
-                    Message = ex.Message,
-                    StackTrace = ex.StackTrace,
-                });
-            }
-        }
-
         // GET api/Image/Get
         [HttpGet]
         [Authorize(Roles = RolesNames.AnyAdmin)]
