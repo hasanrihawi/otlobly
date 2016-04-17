@@ -16,11 +16,22 @@ namespace Otlobli.DataAccess
             }
         }
 
-        public void AddNew(Image Image)
+        public void AddForRestaurant(ImageForRestaurantForAdd Image)
         {
             using (var context = new ApplicationDbContext())
             {
-                context.Images.Add(Image);
+                var rest = context.Restaurants.SingleOrDefault(r=> r.Id == Image.RestaurantId);
+                rest?.Images.Add(AutoMapping.Instanse.Map<Image>(Image));
+                context.SaveChanges();
+            }
+        }
+
+        public void AddForMeal(ImageForMealForAdd Image)
+        {
+            using (var context = new ApplicationDbContext())
+            {
+                var rest = context.Restaurants.SingleOrDefault(r => r.Id == Image.RestaurantId);
+                rest?.Images.Add(AutoMapping.Instanse.Map<Image>(Image));
                 context.SaveChanges();
             }
         }

@@ -9,5 +9,7 @@ namespace Otlobli.Model
 
         [Required]
         public byte[] Data { get; set; }
+
+        public Guid RestaurantId { get; set; }
     }
 }

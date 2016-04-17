@@ -37,17 +37,40 @@ namespace Otlobli.Controllers
             }
         }
 
-        // POST api/Image/Add
+        // POST api/Image/AddForRestaurant
         [HttpPost]
         [Authorize(Roles = RolesNames.Admins)]
-        public IHttpActionResult Add(Image Image)
+        public IHttpActionResult AddForRestaurant(ImageForRestaurantForAdd Image)
         {
             try
             {
                 if (!ModelState.IsValid)
                     return ReturnValidatedResult(ModelState);
 
-                new ImageService().AddNew(Image);
+                new ImageService().AddForRestaurant(Image);
+                return ReturnValidatedResult(Image);
+            }
+            catch (Exception ex)
+            {
+                return ReturnValidatedResult(new Error()
+                {
+                    Message = ex.Message,
+                    StackTrace = ex.StackTrace,
+                });
+            }
+        }
+
+        // POST api/Image/AddForMeal
+        [HttpPost]
+        [Authorize(Roles = RolesNames.Admins)]
+        public IHttpActionResult AddForMeal(ImageForMealForAdd Image)
+        {
+            try
+            {
+                if (!ModelState.IsValid)
+                    return ReturnValidatedResult(ModelState);
+
+                new ImageService().AddForMeal(Image);
                 return ReturnValidatedResult(Image);
             }
             catch (Exception ex)

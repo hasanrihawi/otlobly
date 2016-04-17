@@ -21,6 +21,13 @@ namespace Otlobli.Model
                 cfg.CreateMap<RestaurantForAdd, Restaurant>();
                 cfg.CreateMap<RestaurantForReturn, Restaurant>();
                 cfg.CreateMap<Restaurant, RestaurantForReturn>();
+
+                cfg.CreateMap<ImageForRestaurantForAdd, Image>();
+                cfg.CreateMap<ImageForMealForAdd, Image>();
+
+                cfg.CreateMap<Image, ImageForMealForReturn>();
+                cfg.CreateMap<Image, ImageForRestaurantForReturn>();
+
             });
             Instanse = MapperConfigurationInstanse.CreateMapper();
         }

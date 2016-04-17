@@ -19,7 +19,7 @@ namespace Otlobli.Tests
         [Test]
         public async void Add_UnValid_Image_Return_BadRequest()
         {
-            var response = await HttpClient.PostAsJsonAsync(serverUrl + "Image/Add", new Image());
+            var response = await HttpClient.PostAsJsonAsync(serverUrl + "Image/Add", new ImageForRestaurantForAdd());
             Debug.Print(response.Content.ReadAsStringAsync().Result);
             Assert.AreEqual(HttpStatusCode.BadRequest, response.StatusCode);
 
@@ -35,13 +35,29 @@ namespace Otlobli.Tests
         }
 
         [Test]
-        public async void Add_Valid_Image_Return_Created()
+        public async void Add_Valid_Image_ForRestaurant_Return_Created()
         {
-            var Image = new Image()
+            var Image = new ImageForRestaurantForAdd()
             {
-                
+                Order = 0,
+                Data = new byte[1],
+                RestaurantId = Guid.Parse("66e262a9-14ab-4809-949c-a66492f15ee4")
             };
-            var response = await HttpClient.PostAsJsonAsync(serverUrl + "Image/Add", Image);
+            var response = await HttpClient.PostAsJsonAsync(serverUrl + "Image/AddForRestaurant", Image);
+            Debug.Print(response.Content.ReadAsStringAsync().Result);
+            Assert.AreEqual(HttpStatusCode.Created, response.StatusCode);
+        }
+
+        [Test]
+        public async void Add_Valid_Image_ForMeal_Return_Created()
+        {
+            var Image = new ImageForRestaurantForAdd()
+            {
+                Order = 0,
+                Data = new byte[1],
+                RestaurantId = Guid.Parse("66e262a9-14ab-4809-949c-a66492f15ee4")
+            };
+            var response = await HttpClient.PostAsJsonAsync(serverUrl + "Image/AddForMeal", Image);
             Debug.Print(response.Content.ReadAsStringAsync().Result);
             Assert.AreEqual(HttpStatusCode.Created, response.StatusCode);
         }

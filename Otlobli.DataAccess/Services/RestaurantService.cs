@@ -77,9 +77,10 @@ namespace Otlobli.DataAccess
         {
             using (var context = new ApplicationDbContext())
             {
-                return AutoMapping.Instanse.Map<RestaurantForReturn>(context.Restaurants.SingleOrDefault(it => it.Id == id));
+                return AutoMapping.Instanse
+                    .Map<RestaurantForReturn>(context.Restaurants.Include("Images").SingleOrDefault(it => it.Id == id));
             }
-        }
+        }      
 
         public RestaurantForReturnSummary GetSummaryById(Guid id)
         {
