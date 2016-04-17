@@ -1,7 +1,7 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
 # Visual Studio 14
-VisualStudioVersion = 14.0.24720.0
+VisualStudioVersion = 14.0.25123.0
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Model", "Model", "{83F2CADD-4FC1-4281-B388-0DFD6B51F5DD}"
 EndProject
@@ -13,7 +13,9 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Backend", "Backend", "{2AAD
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Documentation", "Documentation", "{33F3659F-A066-4D92-BD77-B34C2A6FE733}"
 	ProjectSection(SolutionItems) = preProject
+		Documentation\Json.Contracts.txt = Documentation\Json.Contracts.txt
 		Documentation\Json.Requests.txt = Documentation\Json.Requests.txt
+		Documentation\ResponseErrorExamples.txt = Documentation\ResponseErrorExamples.txt
 	EndProjectSection
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "FrontEnd", "FrontEnd", "{FB7823F3-AE45-4A86-A3D3-2D4196F41BCB}"

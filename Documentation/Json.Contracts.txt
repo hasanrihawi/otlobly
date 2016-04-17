@@ -1,0 +1,89 @@
+getAllRestaurants()
+GET => http://localhost/OtlobliApi/api/Restaurant/Search?DisplayCount=20&DisplayStart=0
+GET OBJECT[FromUri]: new SearchCriteria();
+----------------------------------------------------------------------
+getRestaurantInfo(restaurantId)
+getMapLocation(restaurantId,location) 
+GET => http://localhost/OtlobliApi/api/Restaurant/Get?id=9F9A78B3-00B0-44C5-B6E1-2C668977EE6E
+----------------------------------------------------------------------
+changeRestaurantActivation(restaurantId,state)
+setRestaurantInfo(restaurant) 
+uploadLogo(restaurantId,logo) 
+setMapLocation(restaurantId,location) 
+POST => http://localhost/OtlobliApi/api/Restaurant/Update
+POST OBJECT: new Restaurant();
+----------------------------------------------------------------------
+deleteRestaurant(restaurantId) 
+POST => http://localhost/OtlobliApi/api/Restaurant/Delete
+POST OBJECT: restaurantId
+----------------------------------------------------------------------
+
+
+
+getMenus(restaurantId)
+GET => http://localhost/OtlobliApi/api/Menu/Search?RestaurantId=9F9A78B3-00B0-44C5-B6E1-2C668977EE6E
+GET OBJECT[FromUri]: new SearchCriteria();
+----------------------------------------------------------------------
+getMenuInfo(menuId) 
+GET => http://localhost/OtlobliApi/api/Menu/Get?id=9F9A78B3-00B0-44C5-B6E1-2C668977EE6E
+----------------------------------------------------------------------
+getMenusCategorise()
+GET => http://localhost/OtlobliApi/api/MenuCategory/Search?MenuId=9F9A78B3-00B0-44C5-B6E1-2C668977EE6E
+GET OBJECT[FromUri]: new SearchCriteria();
+----------------------------------------------------------------------
+AddMenus(restaurantId,menu)
+POST => http://localhost/OtlobliApi/api/Menu/Add
+POST OBJECT: new Menu();
+----------------------------------------------------------------------
+editMenus(restaurantId,menu)
+POST => http://localhost/OtlobliApi/api/Menu/Update
+POST OBJECT: new Menu(); no need here for restaurantId,
+----------------------------------------------------------------------
+deleteMenu(restaurantId,menuId)
+POST => http://localhost/OtlobliApi/api/Menu/Delete
+POST OBJECT: menuId
+----------------------------------------------------------------------
+
+
+
+getMeals(restaurantId,menuId)
+GET => http://localhost/OtlobliApi/api/Meal/Search?MenuId=9F9A78B3-00B0-44C5-B6E1-2C668977EE6E
+GET OBJECT[FromUri]: new SearchCriteria(); no need here for restaurantId,
+----------------------------------------------------------------------
+getMealInfo(mealId)
+GET => http://localhost/OtlobliApi/api/Meal/Get?id=9F9A78B3-00B0-44C5-B6E1-2C668977EE6E
+----------------------------------------------------------------------
+addMeals(menuId)
+POST => http://localhost/OtlobliApi/api/Meal/Add
+POST OBJECT: new Meal();
+----------------------------------------------------------------------
+editMeals(mealId) 
+POST => http://localhost/OtlobliApi/api/Meal/Update
+POST OBJECT: new Meal();
+----------------------------------------------------------------------
+deleteMeal(mealId) 
+POST => http://localhost/OtlobliApi/api/Meal/Delete
+POST OBJECT: mealId
+----------------------------------------------------------------------
+
+getPhotos(restaurantId) 
+
+addPhotos(restaurantId) 
+
+editPhotos(photoId) 
+
+
+getUsers(restaurantId) 
+removeUser(userId) 
+addUser(restaurantId,email)
+
+
+
+----------------------------------------------------------------------
+methods to add:
+- add menu to restaurant
+- add menu to category
+- 
+
+how to:
+addMeals(menuId) 
