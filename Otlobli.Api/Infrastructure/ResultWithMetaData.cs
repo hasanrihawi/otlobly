@@ -9,10 +9,10 @@ namespace Otlobli.Infrastructure
 {
     public class ResultWithMetaData<T> : IHttpActionResult
     {
-        public HttpStatusCode Status { get; }
-        public T Result { get; }
-        public HttpRequestMessage Request { get; }
-        public IList<MetaData> MetaData { get; }
+        public HttpStatusCode Status { get; set; }
+        public T Result { get; set; }
+        public HttpRequestMessage Request { get; set; }
+        public IList<MetaData> MetaData { get; set; }
         public IList<Error> Errors { get; private set; }
 
         public ResultWithMetaData(HttpRequestMessage request, HttpStatusCode status, T result, IList<MetaData> metaData, IList<Error> errors)

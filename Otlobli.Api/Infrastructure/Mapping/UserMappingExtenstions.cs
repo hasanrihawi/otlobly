@@ -1,4 +1,5 @@
-﻿using Otlobli.Authentication;
+﻿using System;
+using Otlobli.Authentication;
 using Otlobli.Model;
 
 namespace Otlobli.Infrastructure
@@ -11,7 +12,7 @@ namespace Otlobli.Infrastructure
             {
                 Id = user.Id.ToString(),
                 UserName = user.UserName,
-                FullName = $"{user.FirstName} {user.LastName}",
+                FullName = String.Format("{0} {1}", user.FirstName, user.LastName),
                 Email = user.Email,
                 EmailConfirmed = user.EmailConfirmed,
                 JoinDate = user.CreatedDateTime,

@@ -90,7 +90,7 @@ namespace Otlobli.Tests
         public async void GetByID_Valid_Image_Should_Return_Data()
         {
             var ress = await getImages();
-            var response = await HttpClient.GetAsync(serverUrl + $"Image/Get?id={ress[0].Id}");
+            var response = await HttpClient.GetAsync(string.Format("{0}{1}", serverUrl, "Image/Get?id=" + ress[0].Id));
             Debug.Print(response.Content.ReadAsStringAsync().Result);
             Assert.AreEqual(HttpStatusCode.OK, response.StatusCode);
         }

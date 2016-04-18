@@ -39,7 +39,7 @@ namespace Otlobli.Tests
         {
             var OrderDetail = new OrderDetail()
             {
-                
+
             };
             var response = await HttpClient.PostAsJsonAsync(serverUrl + "OrderDetail/Add", OrderDetail);
             Debug.Print(response.Content.ReadAsStringAsync().Result);
@@ -74,7 +74,7 @@ namespace Otlobli.Tests
         public async void GetByID_Valid_OrderDetail_Should_Return_Data()
         {
             var ress = await getOrderDetails();
-            var response = await HttpClient.GetAsync(serverUrl + $"OrderDetail/Get?id={ress[0].Id}");
+            var response = await HttpClient.GetAsync(string.Format("{0}{1}", serverUrl, "OrderDetail/Get?id=" + ress[0].Id));
             Debug.Print(response.Content.ReadAsStringAsync().Result);
             Assert.AreEqual(HttpStatusCode.OK, response.StatusCode);
         }
@@ -85,7 +85,7 @@ namespace Otlobli.Tests
             var ress = await getOrderDetails();
             var resToupdate = ress[0];
             //resToupdate.Key = "KeyUpdated";
-            var response = await HttpClient.PostAsJsonAsync(serverUrl + "OrderDetail/Update",resToupdate);
+            var response = await HttpClient.PostAsJsonAsync(serverUrl + "OrderDetail/Update", resToupdate);
             Debug.Print(response.Content.ReadAsStringAsync().Result);
             Assert.AreEqual(HttpStatusCode.Created, response.StatusCode);
         }

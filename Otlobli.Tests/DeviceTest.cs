@@ -74,7 +74,7 @@ namespace Otlobli.Tests
         public async void GetByID_Valid_Device_Should_Return_Data()
         {
             var ress = await getDevices();
-            var response = await HttpClient.GetAsync(serverUrl + $"Device/Get?id={ress[0].Id}");
+            var response = await HttpClient.GetAsync(serverUrl + String.Format("Device/Get?id={0}", ress[0].Id));
             Debug.Print(response.Content.ReadAsStringAsync().Result);
             Assert.AreEqual(HttpStatusCode.OK, response.StatusCode);
         }

@@ -110,7 +110,7 @@ namespace Otlobli.Controllers
 
                 await AppUserManager.SendEmailAsync(user.Id,
                     "Confirm your account",
-                    $"Please confirm your account by clicking <a href=\"{callbackUrl}\">here</a>");
+                    String.Format("Please confirm your account by clicking <a href=\"{0}\">here</a>", callbackUrl));
 
                 return ReturnValidatedResult(user.GetUserForReturn(AppUserManager));
             }
@@ -250,7 +250,7 @@ namespace Otlobli.Controllers
 
                 if (rolesNotExists.Any())
                 {
-                    ModelState.AddModelError("", $"Roles '{string.Join(",", rolesNotExists)}' does not exixts in the system");
+                    ModelState.AddModelError("", String.Format("Roles '{0}' does not exixts in the system", string.Join(",", rolesNotExists)));
                     return ReturnValidatedResult(HttpStatusCode.BadRequest);
                 }
 

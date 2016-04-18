@@ -99,7 +99,7 @@ namespace Otlobli.Tests
         public async void GetByID_Valid_Restaurant_Should_Return_Data()
         {
             var ress = await getRestaurants();
-            var response = await HttpClient.GetAsync(serverUrl + $"Restaurant/Get?id={ress[0].Id}");
+            var response = await HttpClient.GetAsync(string.Format("{0}{1}", serverUrl, "Restaurant/Get?id=" + ress[0].Id));
             Debug.Print(response.Content.ReadAsStringAsync().Result);
             Assert.AreEqual(HttpStatusCode.OK, response.StatusCode);
         }

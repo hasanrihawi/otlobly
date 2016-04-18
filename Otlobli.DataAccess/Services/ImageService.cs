@@ -21,7 +21,7 @@ namespace Otlobli.DataAccess
             using (var context = new ApplicationDbContext())
             {
                 var rest = context.Restaurants.SingleOrDefault(r=> r.Id == Image.RestaurantId);
-                rest?.Images.Add(AutoMapping.Instanse.Map<Image>(Image));
+                if (rest != null) rest.Images.Add(AutoMapping.Instanse.Map<Image>(Image));
                 context.SaveChanges();
             }
         }
@@ -31,7 +31,7 @@ namespace Otlobli.DataAccess
             using (var context = new ApplicationDbContext())
             {
                 var rest = context.Restaurants.SingleOrDefault(r => r.Id == Image.RestaurantId);
-                rest?.Images.Add(AutoMapping.Instanse.Map<Image>(Image));
+                if (rest != null) rest.Images.Add(AutoMapping.Instanse.Map<Image>(Image));
                 context.SaveChanges();
             }
         }

@@ -14,17 +14,23 @@ namespace Otlobli.Infrastructure
     {
         private readonly UserManager appUserManager = null;
         protected UserManager AppUserManager
-            => appUserManager ?? UserManager.AppUserManager(Request.GetOwinContext());
+        {
+            get { return appUserManager ?? UserManager.AppUserManager(Request.GetOwinContext()); }
+        }
 
 
         private readonly RoleManager appRoleManager = null;
         protected RoleManager AppRoleManager
-            => appRoleManager ?? RoleManager.AppRoleManager(Request.GetOwinContext());
+        {
+            get { return appRoleManager ?? RoleManager.AppRoleManager(Request.GetOwinContext()); }
+        }
 
 
         private IIdentity currentUser;
         protected IIdentity CurrentUser
-            => currentUser ?? (currentUser = RequestContext.Principal.Identity);
+        {
+            get { return currentUser ?? (currentUser = RequestContext.Principal.Identity); }
+        }
 
         protected IHttpActionResult ReturnValidatedResult<T>(T result, IList<MetaData> metaData, IList<Error> errors, HttpStatusCode? httpStatusCode)
         {
