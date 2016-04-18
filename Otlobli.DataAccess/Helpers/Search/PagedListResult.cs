@@ -6,8 +6,8 @@ namespace Otlobli.DataAccess
     /// <summary>
     /// Used as a return value for methods executing queries.
     /// </summary>
-    /// <typeparam name="TEntity"></typeparam>
-    public class PagedListResult<TEntity>
+    /// <typeparam name="TReturnEntity"></typeparam>
+    public class PagedListResult<TReturnEntity>
     {
         //-----------------------------------------------------------------------
         /// <summary>
@@ -31,6 +31,6 @@ namespace Otlobli.DataAccess
         /// <summary>
         /// Result of the query.
         /// </summary>
-        public IEnumerable<TEntity> Entities { get; set; }
+        public IEnumerable<TReturnEntity> Entities { get; set; }
     }
 }

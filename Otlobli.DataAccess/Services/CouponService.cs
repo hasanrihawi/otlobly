@@ -8,16 +8,16 @@ namespace Otlobli.DataAccess
 {
     public class CouponService
     {
-        public PagedListResult<Coupon> Search(SearchCriteria searchCriteria)
+        public PagedListResult<CouponForReturn> Search(SearchCriteria searchCriteria)
         {
             var query = getQueryFromSearchCriteria(searchCriteria);
-            var productRepository = new Repository<Coupon>();
+            var productRepository = new Repository<Coupon,CouponForReturn>();
             return productRepository.Search(query);
         }
 
-        private static SearchQuery<Coupon> getQueryFromSearchCriteria(SearchCriteria searchCriteria)
+        private static SearchQuery<Coupon,CouponForReturn> getQueryFromSearchCriteria(SearchCriteria searchCriteria)
         {
-            var query = new SearchQuery<Coupon>
+            var query = new SearchQuery<Coupon,CouponForReturn>
             {
                 Take = searchCriteria.DisplayCount,
                 Skip = searchCriteria.DisplayStart

@@ -39,7 +39,7 @@ namespace Otlobli.Tests
         {
             var Rating = new Rating()
             {
-                
+
             };
             var response = await HttpClient.PostAsJsonAsync(serverUrl + "Rating/Add", Rating);
             Debug.Print(response.Content.ReadAsStringAsync().Result);
@@ -74,7 +74,7 @@ namespace Otlobli.Tests
         public async void GetByID_Valid_Rating_Should_Return_Data()
         {
             var ress = await getRatings();
-            var response = await HttpClient.GetAsync(serverUrl + $"Rating/Get?id={ress[0].Id}");
+            var response = await HttpClient.GetAsync(string.Format("{0}{1}", serverUrl, "Rating/Get?id=" + ress[0].Id));
             Debug.Print(response.Content.ReadAsStringAsync().Result);
             Assert.AreEqual(HttpStatusCode.OK, response.StatusCode);
         }
@@ -84,8 +84,8 @@ namespace Otlobli.Tests
         {
             var ress = await getRatings();
             var resToupdate = ress[0];
-            resToupdate.Key = "KeyUpdated";
-            var response = await HttpClient.PostAsJsonAsync(serverUrl + "Rating/Update",resToupdate);
+            //resToupdate.Key = "KeyUpdated";
+            var response = await HttpClient.PostAsJsonAsync(serverUrl + "Rating/Update", resToupdate);
             Debug.Print(response.Content.ReadAsStringAsync().Result);
             Assert.AreEqual(HttpStatusCode.Created, response.StatusCode);
         }

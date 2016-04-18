@@ -8,16 +8,16 @@ namespace Otlobli.DataAccess
 {
     public class MenuCategoryService
     {
-        public PagedListResult<MenuCategory> Search(SearchCriteria searchCriteria)
+        public PagedListResult<MealForReturn> Search(SearchCriteria searchCriteria)
         {
             var query = getQueryFromSearchCriteria(searchCriteria);
-            var productRepository = new Repository<MenuCategory>();
+            var productRepository = new Repository<MenuCategory,MealForReturn>();
             return productRepository.Search(query);
         }
 
-        private static SearchQuery<MenuCategory> getQueryFromSearchCriteria(SearchCriteria searchCriteria)
+        private static SearchQuery<MenuCategory, MealForReturn> getQueryFromSearchCriteria(SearchCriteria searchCriteria)
         {
-            var query = new SearchQuery<MenuCategory>
+            var query = new SearchQuery<MenuCategory, MealForReturn>
             {
                 Take = searchCriteria.DisplayCount,
                 Skip = searchCriteria.DisplayStart

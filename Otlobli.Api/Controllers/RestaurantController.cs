@@ -79,7 +79,7 @@ namespace Otlobli.Controllers
         // POST api/Restaurant/Add
         [HttpPost]
         [Authorize(Roles = RolesNames.Admins)]
-        public IHttpActionResult Add(Restaurant restaurant)
+        public IHttpActionResult Add(RestaurantForAdd restaurant)
         {
             try
             {
@@ -102,7 +102,7 @@ namespace Otlobli.Controllers
         // POST api/Restaurant/Update
         [HttpPost]
         [Authorize(Roles = RolesNames.AdminsAndOwner)]
-        public IHttpActionResult Update(Restaurant restaurant)
+        public IHttpActionResult Update(RestaurantForReturn restaurant)
         {
             try
             {

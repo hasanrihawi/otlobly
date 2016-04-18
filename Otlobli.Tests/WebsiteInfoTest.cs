@@ -39,7 +39,7 @@ namespace Otlobli.Tests
         {
             var websiteInfo = new WebsiteInfo()
             {
-                
+
             };
             var response = await HttpClient.PostAsJsonAsync(serverUrl + "WebsiteInfo/Add", websiteInfo);
             Debug.Print(response.Content.ReadAsStringAsync().Result);
@@ -74,7 +74,7 @@ namespace Otlobli.Tests
         public async void GetByID_Valid_WebsiteInfo_Should_Return_Data()
         {
             var ress = await getWebsiteInfos();
-            var response = await HttpClient.GetAsync(serverUrl + $"WebsiteInfo/Get?id={ress[0].Id}");
+            var response = await HttpClient.GetAsync(string.Format("{0}{1}", serverUrl, "WebsiteInfo/Get?id=" + ress[0].Id));
             Debug.Print(response.Content.ReadAsStringAsync().Result);
             Assert.AreEqual(HttpStatusCode.OK, response.StatusCode);
         }
@@ -85,7 +85,7 @@ namespace Otlobli.Tests
             var ress = await getWebsiteInfos();
             var resToupdate = ress[0];
             resToupdate.Key = "KeyUpdated";
-            var response = await HttpClient.PostAsJsonAsync(serverUrl + "WebsiteInfo/Update",resToupdate);
+            var response = await HttpClient.PostAsJsonAsync(serverUrl + "WebsiteInfo/Update", resToupdate);
             Debug.Print(response.Content.ReadAsStringAsync().Result);
             Assert.AreEqual(HttpStatusCode.Created, response.StatusCode);
         }

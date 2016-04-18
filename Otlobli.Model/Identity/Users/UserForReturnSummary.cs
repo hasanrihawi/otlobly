@@ -4,7 +4,7 @@ using System.Security.Claims;
 
 namespace Otlobli.Model
 {
-    public class UserReturnModel
+    public class UserForReturnSummary
     {
         public string Id { get; set; }
         public string UserName { get; set; }

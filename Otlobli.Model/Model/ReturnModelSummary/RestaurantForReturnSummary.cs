@@ -4,7 +4,7 @@ using System.ComponentModel.DataAnnotations;
 
 namespace Otlobli.Model
 {
-    public class RestaurantSummary
+    public class RestaurantForReturnSummary
     {
         public Guid Id { get; set; }
 

@@ -19,7 +19,7 @@ namespace Otlobli.Authentication
         public string Protect(AuthenticationTicket data)
         {
             if (data == null)
-                throw new ArgumentNullException(nameof(data));
+                throw new ArgumentNullException(/*nameof(data)*/);
 
             string audienceId = ConfigurationManager.AppSettings["as:AudienceId"];
 

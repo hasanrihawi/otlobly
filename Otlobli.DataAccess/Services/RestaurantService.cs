@@ -8,18 +8,18 @@ namespace Otlobli.DataAccess
 {
     public class RestaurantService
     {
-        public PagedListResult<Restaurant> Search(SearchCriteria searchCriteria)
+        public PagedListResult<RestaurantForReturn> Search(SearchCriteria searchCriteria)
         {
-            var query = getQueryFromSearchCriteria(searchCriteria);
-            var productRepository = new Repository<Restaurant>();
+            var query = getQueryFromSearchCriteria<RestaurantForReturn>(searchCriteria);
+            var productRepository = new Repository<Restaurant, RestaurantForReturn>();
             return productRepository.Search(query);
         }
 
-        private static SearchQuery<Restaurant> getQueryFromSearchCriteria(SearchCriteria searchCriteria)
+        private static SearchQuery<Restaurant,T> getQueryFromSearchCriteria<T>(SearchCriteria searchCriteria)
         {
             if (searchCriteria == null)
                 return null;
-            var query = new SearchQuery<Restaurant>
+            var query = new SearchQuery<Restaurant, T>
             {
                 Take = searchCriteria.DisplayCount,
                 Skip = searchCriteria.DisplayStart
@@ -56,48 +56,54 @@ namespace Otlobli.DataAccess
             return query;
         }
 
-        public PagedListResult<RestaurantSummary> SearchSummary(SearchCriteria searchCriteria)
+        public PagedListResult<RestaurantForReturnSummary> SearchSummary(SearchCriteria searchCriteria)
         {
-            var pagedListResult = Search(searchCriteria);
-            var sumuries = pagedListResult.Entities
-                .Select(e => AutoMapping.Instanse.Map<RestaurantSummary>(e));
-            return new PagedListResult<RestaurantSummary>()
-            {
-                Count = pagedListResult.Count,
-                HasNext = pagedListResult.HasNext,
-                HasPrevious = pagedListResult.HasPrevious,
-                Entities = sumuries.ToList()
-            };
+            var query = getQueryFromSearchCriteria<RestaurantForReturnSummary>(searchCriteria);
+            var productRepository = new Repository<Restaurant, RestaurantForReturnSummary>();
+            return productRepository.Search(query);
+            //var pagedListResult = Search(searchCriteria);
+            //var sumuries = pagedListResult.Entities
+            //    .Select(e => AutoMapping.Instanse.Map<RestaurantForReturnSummary>(e));
+            //return new PagedListResult<RestaurantForReturnSummary>()
+            //{
+            //    Count = pagedListResult.Count,
+            //    HasNext = pagedListResult.HasNext,
+            //    HasPrevious = pagedListResult.HasPrevious,
+            //    Entities = sumuries.ToList()
+            //};
         }
 
-        public Restaurant GetById(Guid id)
+        public RestaurantForReturn GetById(Guid id)
         {
             using (var context = new ApplicationDbContext())
             {
-                return context.Restaurants.SingleOrDefault(it => it.Id == id);
+                return AutoMapping.Instanse
+                    .Map<RestaurantForReturn>(context.Restaurants.Include("Images").SingleOrDefault(it => it.Id == id));
             }
-        }
+        }      
 
-        public RestaurantSummary GetSummaryById(Guid id)
+        public RestaurantForReturnSummary GetSummaryById(Guid id)
         {
-            return AutoMapping.Instanse.Map<RestaurantSummary>(GetById(id));
+            return AutoMapping.Instanse.Map<RestaurantForReturnSummary>(GetById(id));
         }
 
-        public void AddNew(Restaurant restaurant)
+        public void AddNew(RestaurantForAdd restaurant)
         {
             using (var context = new ApplicationDbContext())
             {
-                context.Restaurants.Add(restaurant);
+                var rest = AutoMapping.Instanse.Map<Restaurant>(restaurant);
+                context.Restaurants.Add(rest);
                 context.SaveChanges();
             }
         }
 
-        public void Update(Restaurant restaurant)
+        public void Update(RestaurantForReturn restaurant)
         {
             using (var context = new ApplicationDbContext())
             {
-                context.Restaurants.Attach(restaurant);
-                context.Entry(restaurant).State = EntityState.Modified;
+                var newRest = AutoMapping.Instanse.Map<Restaurant>(restaurant);
+                context.Restaurants.Attach(newRest);
+                context.Entry(newRest).State = EntityState.Modified;
                 context.SaveChanges();
             }
         }

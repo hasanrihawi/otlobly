@@ -10,14 +10,14 @@ using Otlobli.Model;
 
 namespace Otlobli.Controllers
 {
-    public class AccountsController : BaseApiController
+    public class AccountController : BaseApiController
     {
         [Authorize(Roles = RolesNames.WebsiteAdmin)]
-        public IHttpActionResult GetAll()
+        public IHttpActionResult Search()
         {
             try
             {
-                var users = AppUserManager.Users.ToList().Select(u => u.GetUserReturnModel(AppUserManager));
+                var users = AppUserManager.Users.ToList().Select(u => u.GetUserForReturn(AppUserManager));
                 return ReturnValidatedResult(users);
             }
             catch (Exception ex)
@@ -44,7 +44,7 @@ namespace Otlobli.Controllers
 
                 var user = await AppUserManager.FindByIdAsync(userId);
                 if (user != null)
-                    return ReturnValidatedResult(user.GetUserReturnModel(AppUserManager));
+                    return ReturnValidatedResult(user.GetUserForReturn(AppUserManager));
 
                 return ReturnValidatedResult(HttpStatusCode.NotFound);
             }
@@ -71,7 +71,7 @@ namespace Otlobli.Controllers
 
                 var user = await AppUserManager.FindByNameAsync(username);
                 if (user != null)
-                    return ReturnValidatedResult(user.GetUserReturnModel(AppUserManager));
+                    return ReturnValidatedResult(user.GetUserForReturn(AppUserManager));
 
                 return ReturnValidatedResult(HttpStatusCode.NotFound);
             }
@@ -86,7 +86,7 @@ namespace Otlobli.Controllers
         }
 
         [AllowAnonymous]
-        public async Task<IHttpActionResult> Add(CreateUserBindingModel createUserModel)
+        public async Task<IHttpActionResult> Add(UserForReturn userForReturn)
         {
             try
             {
@@ -95,14 +95,14 @@ namespace Otlobli.Controllers
 
                 var user = new User()
                 {
-                    UserName = createUserModel.Username,
-                    Email = createUserModel.Email,
-                    FirstName = createUserModel.FirstName,
-                    LastName = createUserModel.LastName,
+                    UserName = userForReturn.Username,
+                    Email = userForReturn.Email,
+                    FirstName = userForReturn.FirstName,
+                    LastName = userForReturn.LastName,
                     CreatedDateTime = DateTime.Now.Date,
                 };
 
-                await AppUserManager.CreateAsync(user, createUserModel.Password);
+                await AppUserManager.CreateAsync(user, userForReturn.Password);
 
                 string code = await AppUserManager.GenerateEmailConfirmationTokenAsync(user.Id);
 
@@ -110,9 +110,9 @@ namespace Otlobli.Controllers
 
                 await AppUserManager.SendEmailAsync(user.Id,
                     "Confirm your account",
-                    $"Please confirm your account by clicking <a href=\"{callbackUrl}\">here</a>");
+                    String.Format("Please confirm your account by clicking <a href=\"{0}\">here</a>", callbackUrl));
 
-                return ReturnValidatedResult(user.GetUserReturnModel(AppUserManager));
+                return ReturnValidatedResult(user.GetUserForReturn(AppUserManager));
             }
             catch (Exception ex)
             {
@@ -207,7 +207,7 @@ namespace Otlobli.Controllers
         // POST api/Account/Update
         [HttpPost]
         [Authorize(Roles = RolesNames.AdminsAndUser)]
-        public IHttpActionResult Update(CreateUserBindingModel updateUserModel)
+        public IHttpActionResult Update(UserForReturn userForReturn)
         {
             try
             {
@@ -250,7 +250,7 @@ namespace Otlobli.Controllers
 
                 if (rolesNotExists.Any())
                 {
-                    ModelState.AddModelError("", $"Roles '{string.Join(",", rolesNotExists)}' does not exixts in the system");
+                    ModelState.AddModelError("", String.Format("Roles '{0}' does not exixts in the system", string.Join(",", rolesNotExists)));
                     return ReturnValidatedResult(HttpStatusCode.BadRequest);
                 }
 

@@ -60,10 +60,13 @@ namespace Otlobli.DataAccess.Migrations
             {
                 foreach (var eve in e.EntityValidationErrors)
                 {
-                    var x = $"Entity of type \"{eve.Entry.Entity.GetType().Name}\" in state \"{eve.Entry.State}\" has the following validation errors:";
+                    var x = String.Format(
+                        "Entity of type \"{0}\" in state \"{1}\" has the following validation errors:",
+                        eve.Entry.Entity.GetType().Name, eve.Entry.State);
                     foreach (var ve in eve.ValidationErrors)
                     {
-                        string xx = $"- Property: \"{ve.PropertyName}\", Error: \"{ve.ErrorMessage}\"";
+                        string xx = String.Format("- Property: \"{0}\", Error: \"{1}\"", ve.PropertyName,
+                            ve.ErrorMessage);
                     }
                 }
                 throw;

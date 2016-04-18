@@ -8,25 +8,6 @@ namespace Otlobli.DataAccess
 {
     public class ImageService
     {
-        public PagedListResult<Image> Search(SearchCriteria searchCriteria)
-        {
-            var query = getQueryFromSearchCriteria(searchCriteria);
-            var productRepository = new Repository<Image>();
-            return productRepository.Search(query);
-        }
-
-        private static SearchQuery<Image> getQueryFromSearchCriteria(SearchCriteria searchCriteria)
-        {
-            var query = new SearchQuery<Image>
-            {
-                Take = searchCriteria.DisplayCount,
-                Skip = searchCriteria.DisplayStart
-            };
-
-
-            return query;
-        }
-
         public Image GetById(Guid id)
         {
             using (var context = new ApplicationDbContext())
@@ -35,11 +16,22 @@ namespace Otlobli.DataAccess
             }
         }
 
-        public void AddNew(Image Image)
+        public void AddForRestaurant(ImageForRestaurantForAdd Image)
         {
             using (var context = new ApplicationDbContext())
             {
-                context.Images.Add(Image);
+                var rest = context.Restaurants.SingleOrDefault(r=> r.Id == Image.RestaurantId);
+                if (rest != null) rest.Images.Add(AutoMapping.Instanse.Map<Image>(Image));
+                context.SaveChanges();
+            }
+        }
+
+        public void AddForMeal(ImageForMealForAdd Image)
+        {
+            using (var context = new ApplicationDbContext())
+            {
+                var rest = context.Restaurants.SingleOrDefault(r => r.Id == Image.RestaurantId);
+                if (rest != null) rest.Images.Add(AutoMapping.Instanse.Map<Image>(Image));
                 context.SaveChanges();
             }
         }

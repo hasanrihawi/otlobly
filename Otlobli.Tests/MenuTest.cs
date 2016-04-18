@@ -39,7 +39,7 @@ namespace Otlobli.Tests
         {
             var Menu = new Menu()
             {
-                
+
             };
             var response = await HttpClient.PostAsJsonAsync(serverUrl + "Menu/Add", Menu);
             Debug.Print(response.Content.ReadAsStringAsync().Result);
@@ -74,7 +74,7 @@ namespace Otlobli.Tests
         public async void GetByID_Valid_Menu_Should_Return_Data()
         {
             var ress = await getMenus();
-            var response = await HttpClient.GetAsync(serverUrl + $"Menu/Get?id={ress[0].Id}");
+            var response = await HttpClient.GetAsync(string.Format("{0}{1}", serverUrl, "Menu/Get?id" + ress[0].Id));
             Debug.Print(response.Content.ReadAsStringAsync().Result);
             Assert.AreEqual(HttpStatusCode.OK, response.StatusCode);
         }
@@ -84,8 +84,8 @@ namespace Otlobli.Tests
         {
             var ress = await getMenus();
             var resToupdate = ress[0];
-            resToupdate.Key = "KeyUpdated";
-            var response = await HttpClient.PostAsJsonAsync(serverUrl + "Menu/Update",resToupdate);
+            //resToupdate.Key = "KeyUpdated";
+            var response = await HttpClient.PostAsJsonAsync(serverUrl + "Menu/Update", resToupdate);
             Debug.Print(response.Content.ReadAsStringAsync().Result);
             Assert.AreEqual(HttpStatusCode.Created, response.StatusCode);
         }

@@ -5,6 +5,7 @@ using System.Net.Http.Headers;
 using System.Threading.Tasks;
 using Newtonsoft.Json.Linq;
 using NUnit.Framework;
+using Otlobli.Model;
 
 namespace Otlobli.Tests
 {
@@ -19,6 +20,7 @@ namespace Otlobli.Tests
         public void FixtureSetUp()
         {
             HttpClient = GetAuthenticatedHttpClient();
+            AutoMapping.Configure();
         }
 
         [TestFixtureTearDown]

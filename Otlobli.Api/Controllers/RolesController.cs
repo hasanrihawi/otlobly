@@ -77,7 +77,7 @@ namespace Otlobli.Controllers
 
                     if (appUser == null)
                     {
-                        ModelState.AddModelError("", $"User: {user} does not exists");
+                        ModelState.AddModelError("", String.Format("User: {0} does not exists", user));
                         continue;
                     }
 
@@ -87,7 +87,7 @@ namespace Otlobli.Controllers
 
                         if (!result.Succeeded)
                         {
-                            ModelState.AddModelError("", $"User: {user} could not be added to role");
+                            ModelState.AddModelError("", String.Format("User: {0} could not be added to role", user));
                         }
                     }
                 }
@@ -98,7 +98,7 @@ namespace Otlobli.Controllers
 
                     if (appUser == null)
                     {
-                        ModelState.AddModelError("", $"User: {user} does not exists");
+                        ModelState.AddModelError("", String.Format("User: {0} does not exists", user));
                         continue;
                     }
 
@@ -106,7 +106,7 @@ namespace Otlobli.Controllers
 
                     if (!result.Succeeded)
                     {
-                        ModelState.AddModelError("", $"User: {user} could not be removed from role");
+                        ModelState.AddModelError("", String.Format("User: {0} could not be removed from role", user));
                     }
                 }
 

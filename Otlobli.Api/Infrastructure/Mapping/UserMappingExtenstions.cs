@@ -1,17 +1,18 @@
-﻿using Otlobli.Authentication;
+﻿using System;
+using Otlobli.Authentication;
 using Otlobli.Model;
 
 namespace Otlobli.Infrastructure
 {
     public static class UserMappingExtenstions
     {
-        public static UserReturnModel GetUserReturnModel(this User user, UserManager appUserManager)
+        public static UserForReturnSummary GetUserForReturn(this User user, UserManager appUserManager)
         {
-            return new UserReturnModel
+            return new UserForReturnSummary
             {
                 Id = user.Id.ToString(),
                 UserName = user.UserName,
-                FullName = $"{user.FirstName} {user.LastName}",
+                FullName = String.Format("{0} {1}", user.FirstName, user.LastName),
                 Email = user.Email,
                 EmailConfirmed = user.EmailConfirmed,
                 JoinDate = user.CreatedDateTime,

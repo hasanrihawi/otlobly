@@ -19,7 +19,7 @@ namespace Otlobli.Tests
         [Test]
         public async void Add_UnValid_Restaurant_Return_BadRequest()
         {
-            var response = await HttpClient.PostAsJsonAsync(serverUrl + "Restaurant/Add", new Restaurant());
+            var response = await HttpClient.PostAsJsonAsync(serverUrl + "Restaurant/Add", new RestaurantForAdd());
             Debug.Print(response.Content.ReadAsStringAsync().Result);
             Assert.AreEqual(HttpStatusCode.BadRequest, response.StatusCode);
 
@@ -37,7 +37,7 @@ namespace Otlobli.Tests
         [Test]
         public async void Add_Valid_Restaurant_Return_Created()
         {
-            var restaurant = new Restaurant()
+            var restaurant = new RestaurantForAdd()
             {
                 ReferenceCode = "542654724456",
                 CreatedByUser = "hasan",
@@ -99,7 +99,7 @@ namespace Otlobli.Tests
         public async void GetByID_Valid_Restaurant_Should_Return_Data()
         {
             var ress = await getRestaurants();
-            var response = await HttpClient.GetAsync(serverUrl + $"Restaurant/Get?id={ress[0].Id}");
+            var response = await HttpClient.GetAsync(string.Format("{0}{1}", serverUrl, "Restaurant/Get?id=" + ress[0].Id));
             Debug.Print(response.Content.ReadAsStringAsync().Result);
             Assert.AreEqual(HttpStatusCode.OK, response.StatusCode);
         }
@@ -110,7 +110,8 @@ namespace Otlobli.Tests
             var ress = await getRestaurants();
             var resToupdate = ress[0];
             resToupdate.NameEnglish = "NameUpdated";
-            var response = await HttpClient.PostAsJsonAsync(serverUrl + "Restaurant/Update",resToupdate);
+            var resFinal = AutoMapping.Instanse.Map<RestaurantForReturn>(resToupdate);
+            var response = await HttpClient.PostAsJsonAsync(serverUrl + "Restaurant/Update", resFinal);
             Debug.Print(response.Content.ReadAsStringAsync().Result);
             Assert.AreEqual(HttpStatusCode.Created, response.StatusCode);
         }

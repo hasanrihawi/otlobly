@@ -28,8 +28,11 @@ namespace Otlobli.Model
 
         public int DisplayStart { get; set; }
 
-        //public string SortFieldName { get; set; }
+        public Guid RestaurantId { get; set; }
 
+        public Guid MenuId { get; set; }
+        //public string SortFieldName { get; set; }
+        
         //public string SortType { get; set; }
     }
 }

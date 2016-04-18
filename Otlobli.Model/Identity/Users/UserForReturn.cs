@@ -2,7 +2,7 @@
 
 namespace Otlobli.Model
 {
-    public class CreateUserBindingModel
+    public class UserForReturn
     {
         [Required]
         [EmailAddress]

@@ -1,0 +1,173 @@
+POST => http://localhost/OtlobliApi/api/Restaurant/Add
+POST JSON OBJECT:
+{
+    "ReferenceCode" : "542654724456",
+    "CreatedByUser" : "hasan",
+    "NameArabic" : "ÇáãØÈÎ ÇáÔÑÞí",
+    "NameEnglish" : "TurkishRest",
+    "Country" : "Turkey",
+    "Description" : "a turkish restaurant",
+    "FullAddress" : "mersin yenisehir",
+    "PhoneNumber1" : "1565477685",
+    "PhoneNumber2" : "8756344565",
+    "Website" : "www.has.com",
+    "Email" : "hasan@h.com",
+    "Logo" : null,
+    "StartWorkTime" : "2012-04-21T18:25:43-05:00"  ,
+    "EndWorkTime" : "2012-04-21T18:25:43-05:00"  ,
+    "MinAmountForFreeDelivery" : 25,
+    "DeliveryFees" : 5,
+    "RestaurantType" : "Fast Food",
+    "FoodType" : "Syrian",
+    "GpsLng" : "5346",
+    "GpsLat" : "488",
+    "IsAvailable" : true,
+    "IsSuspended" : false,
+    "IsAcceptingDelivery" : true,
+    "Currency" : "TL",
+    "FeesPaymentType" : "Monthly",
+    "Fees" : 400,
+}
+----------------------------------------------------------------------
+
+getAllRestaurants()
+GET => http://localhost/OtlobliApi/api/Restaurant/Search?DisplayCount=20&DisplayStart=0
+GET OBJECT[FromUri]: new SearchCriteria();
+----------------------------------------------------------------------
+getRestaurantInfo(restaurantId)
+getMapLocation(restaurantId,location) 
+GET => http://localhost/OtlobliApi/api/Restaurant/Get?id=66e262a9-14ab-4809-949c-a66492f15ee4
+RESPONSE:
+{
+  "status": "OK",
+  "result": {
+    "id": "66e262a9-14ab-4809-949c-a66492f15ee4",
+    "referenceCode": "542654724456",
+    "createdDateTime": "2016-04-17T15:53:38.06",
+    "createdByUser": "hasan",
+    "nameArabic": "ÇáãØÈÎ ÇáÔÑÞí",
+    "nameEnglish": "NameUpdated",
+    "country": "Turkey",
+    "description": "a turkish restaurant",
+    "fullAddress": "mersin yenisehir",
+    "phoneNumber1": "1565477685",
+    "phoneNumber2": "8756344565",
+    "website": "www.has.com",
+    "email": "hasan@h.com",
+    "logo": "",
+    "startWorkTime": "2012-04-22T02:25:43",
+    "endWorkTime": "2012-04-22T02:25:43",
+    "minAmountForFreeDelivery": 25,
+    "deliveryFees": 5,
+    "restaurantType": "Fast Food",
+    "foodType": "Syrian",
+    "gpsLng": "5346",
+    "gpsLat": "488",
+    "isAvailable": true,
+    "isSuspended": false,
+    "isAcceptingDelivery": true,
+    "currency": "TL",
+    "feesPaymentType": "Monthly",
+    "fees": 400,
+    "managers": [],
+    "images": [
+      {
+        "id": "062c3a74-8843-402e-bb7b-04fce2a3c62f",
+        "createdDateTime": "2016-04-17T22:23:57.247",
+        "order": 0
+      },
+      {
+        "id": "4d41119d-2735-454f-a0b6-5cc6348502ff",
+        "createdDateTime": "2016-04-17T22:39:45.147",
+        "order": 0
+      }
+    ],
+    "coupons": [],
+    "menus": []
+  },
+  "metaData": null,
+  "errors": null
+}
+----------------------------------------------------------------------
+changeRestaurantActivation(restaurantId,state)
+setRestaurantInfo(restaurant) 
+uploadLogo(restaurantId,logo) 
+setMapLocation(restaurantId,location) 
+POST => http://localhost/OtlobliApi/api/Restaurant/Update
+POST OBJECT: new Restaurant();
+----------------------------------------------------------------------
+deleteRestaurant(restaurantId) 
+POST => http://localhost/OtlobliApi/api/Restaurant/Delete
+POST OBJECT: restaurantId
+----------------------------------------------------------------------
+
+
+
+getMenus(restaurantId)
+GET => http://localhost/OtlobliApi/api/Menu/Search?RestaurantId=9F9A78B3-00B0-44C5-B6E1-2C668977EE6E
+GET OBJECT[FromUri]: new SearchCriteria();
+----------------------------------------------------------------------
+getMenuInfo(menuId) 
+GET => http://localhost/OtlobliApi/api/Menu/Get?id=9F9A78B3-00B0-44C5-B6E1-2C668977EE6E
+----------------------------------------------------------------------
+getMenusCategorise()
+GET => http://localhost/OtlobliApi/api/MenuCategory/Search?MenuId=9F9A78B3-00B0-44C5-B6E1-2C668977EE6E
+GET OBJECT[FromUri]: new SearchCriteria();
+----------------------------------------------------------------------
+AddMenus(restaurantId,menu)
+POST => http://localhost/OtlobliApi/api/Menu/Add
+POST OBJECT: new Menu();
+----------------------------------------------------------------------
+editMenus(restaurantId,menu)
+POST => http://localhost/OtlobliApi/api/Menu/Update
+POST OBJECT: new Menu(); no need here for restaurantId,
+----------------------------------------------------------------------
+deleteMenu(restaurantId,menuId)
+POST => http://localhost/OtlobliApi/api/Menu/Delete
+POST OBJECT: menuId
+----------------------------------------------------------------------
+
+
+
+getMeals(restaurantId,menuId)
+GET => http://localhost/OtlobliApi/api/Meal/Search?MenuId=9F9A78B3-00B0-44C5-B6E1-2C668977EE6E
+GET OBJECT[FromUri]: new SearchCriteria(); no need here for restaurantId,
+----------------------------------------------------------------------
+getMealInfo(mealId)
+GET => http://localhost/OtlobliApi/api/Meal/Get?id=9F9A78B3-00B0-44C5-B6E1-2C668977EE6E
+----------------------------------------------------------------------
+addMeals(menuId)
+POST => http://localhost/OtlobliApi/api/Meal/Add
+POST OBJECT: new Meal();
+----------------------------------------------------------------------
+editMeals(mealId) 
+POST => http://localhost/OtlobliApi/api/Meal/Update
+POST OBJECT: new Meal();
+----------------------------------------------------------------------
+deleteMeal(mealId) 
+POST => http://localhost/OtlobliApi/api/Meal/Delete
+POST OBJECT: mealId
+----------------------------------------------------------------------
+
+getPhotos(restaurantId) 
+
+addPhotos(restaurantId) 
+
+editPhotos(photoId) 
+
+
+getUsers(restaurantId) 
+removeUser(userId) 
+addUser(restaurantId,email)
+
+
+
+----------------------------------------------------------------------
+methods to add:
+- add menu to restaurant
+- add menu to category
+- add images for restaurant
+- add images for meal
+
+how to:
+addMeals(menuId) 

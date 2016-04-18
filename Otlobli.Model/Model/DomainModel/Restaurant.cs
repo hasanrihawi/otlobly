@@ -10,16 +10,17 @@ namespace Otlobli.Model
         {
             Id = Guid.NewGuid();
             CreatedDateTime = DateTime.Now;
+            Images = new List<Image>();
         }
 
         [Key]
         public Guid Id { get; set; }
 
         [Required]
-        public string ReferenceCode { get; set; }
+        public DateTime CreatedDateTime { get; set; }
 
         [Required]
-        public DateTime CreatedDateTime { get; set; }
+        public string ReferenceCode { get; set; }
 
         [Required]
         public string CreatedByUser { get; set; }

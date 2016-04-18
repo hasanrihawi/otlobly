@@ -1,7 +1,7 @@
 ﻿namespace Otlobli.DataAccess
 {
-    public interface IRepository<TEntity> where TEntity : class
+    public interface IRepository<TEntity, TReturnEntity> where TEntity : class
     {
-        PagedListResult<TEntity> Search(SearchQuery<TEntity> searchQuery);
+        PagedListResult<TReturnEntity> Search(SearchQuery<TEntity, TReturnEntity> searchQuery);
     }
 }

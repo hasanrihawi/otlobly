@@ -39,7 +39,7 @@ namespace Otlobli.Tests
         {
             var Setting = new Setting()
             {
-                
+
             };
             var response = await HttpClient.PostAsJsonAsync(serverUrl + "Setting/Add", Setting);
             Debug.Print(response.Content.ReadAsStringAsync().Result);
@@ -74,7 +74,7 @@ namespace Otlobli.Tests
         public async void GetByID_Valid_Setting_Should_Return_Data()
         {
             var ress = await getSettings();
-            var response = await HttpClient.GetAsync(serverUrl + $"Setting/Get?id={ress[0].Id}");
+            var response = await HttpClient.GetAsync(string.Format("{0}{1}", serverUrl, "Setting/Get?id=" + ress[0].Id));
             Debug.Print(response.Content.ReadAsStringAsync().Result);
             Assert.AreEqual(HttpStatusCode.OK, response.StatusCode);
         }
@@ -85,7 +85,7 @@ namespace Otlobli.Tests
             var ress = await getSettings();
             var resToupdate = ress[0];
             resToupdate.Key = "KeyUpdated";
-            var response = await HttpClient.PostAsJsonAsync(serverUrl + "Setting/Update",resToupdate);
+            var response = await HttpClient.PostAsJsonAsync(serverUrl + "Setting/Update", resToupdate);
             Debug.Print(response.Content.ReadAsStringAsync().Result);
             Assert.AreEqual(HttpStatusCode.Created, response.StatusCode);
         }
