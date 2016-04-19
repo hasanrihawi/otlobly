@@ -1,8 +1,8 @@
+﻿
 
-
-<div class="pmb-block">
+<div  class="pmb-block">
     <div class="pmbb-header">
-        <h2><i class="zmdi zmdi-person m-r-5"></i> Basic Information</h2>
+        <h2><i class="zmdi zmdi-person m-r-5"></i><span translate="RestaurantInfo"></span>  </h2>
 
         <ul class="actions" data-ng-if="vm.editInfo === 0">
             <li class="dropdown" uib-dropdown>
@@ -11,7 +11,7 @@
                 </a>
                 <ul class="dropdown-menu dropdown-menu-right">
                     <li>
-                        <a data-ng-click="vm.showEdit('editInfo');" href="">Edit</a>
+                        <a translate="Edit" data-ng-click="vm.showEdit('editInfo');" href="">تعديل</a>
                     </li>
                 </ul>
             </li>
@@ -20,38 +20,39 @@
     <div class="pmbb-body p-l-30">
         <div class="pmbb-view" data-ng-if="vm.editInfo === 0">
             <dl class="dl-horizontal">
-                <dt>Restaurant Name</dt>
+                <dt translate="RestaurantName">Restaurant Name</dt>
                 <dd>{{ vm.restaurantInfo.name }}</dd>
             </dl>
             <dl class="dl-horizontal">
-                <dt>Restaurant Name Arabic</dt>
+                <dt translate="RestaurantNameArabic">Restaurant Name Arabic</dt>
                 <dd>{{ vm.restaurantInfo.arabicName }}</dd>
             </dl>
             <dl class="dl-horizontal">
-                <dt>Country</dt>
+                <dt translate="Country">Country</dt>
                 <dd>{{ vm.restaurantInfo.country }}</dd>
             </dl>
             <dl class="dl-horizontal">
-                <dt>Restaurant Type</dt>
+                <dt translate="RestaurantType">Restaurant Type</dt>
                 <dd>{{ vm.restaurantInfo.restaurantType }}</dd>
             </dl>
             <dl class="dl-horizontal">
-                <dt>Food Type</dt>
+                <dt translate="FoodType">Food Type</dt>
                 <dd>{{ vm.restaurantInfo.foodType }}</dd>
             </dl>
             <dl class="dl-horizontal">
-                <dt>Address</dt>
-                <dd>{{ vm.restaurantInfo.fullAddress }}</dd>
-            </dl>
-            <dl class="dl-horizontal">
-                <dt>Description</dt>
+                <dt translate="Description">Description</dt>
                 <dd>{{ vm.restaurantInfo.description }}</dd>
             </dl>
+            <dl class="dl-horizontal">
+                <dt translate="Address">Address</dt>
+                <dd>{{ vm.restaurantInfo.fullAddress }}</dd>
+            </dl>
+         
         </div>
 
         <form data-ng-submit="vm.submit('profileInfo', 'Profile Information', edit)" class="pmbb-edit" data-ng-if="vm.editInfo === 1">
             <dl class="dl-horizontal">
-                <dt class="p-t-10">Restaurant Name</dt>
+                <dt translate="RestaurantName" class="p-t-10">Restaurant Name</dt>
                 <dd>
                     <div class="fg-line">
                         <input data-ng-model="vm.edit.name"  type="text" class="form-control" value="{{ vm.restaurantInfo.name }}" placeholder="eg.The Super">
@@ -60,7 +61,7 @@
             </dl>
 
             <dl class="dl-horizontal">
-                <dt class="p-t-10">Restaurant Name Arabic</dt>
+                <dt translate="RestaurantNameArabic" class="p-t-10">Restaurant Name Arabic</dt>
                 <dd>
                     <div class="fg-line">
                         <input data-ng-model="vm.edit.arabicName" type="text" class="form-control" value="{{vm.restaurantInfo.arabicName }}">
@@ -70,7 +71,7 @@
            
 
             <dl class="dl-horizontal">
-                <dt class="p-t-10">Country</dt>
+                <dt translate="Country" class="p-t-10">Country</dt>
                 <dd>
                     <div class="fg-line">
                         <select data-ng-model="vm.edit.country" class="form-control">
@@ -82,7 +83,7 @@
                 </dd>
             </dl>
             <dl class="dl-horizontal">
-                <dt class="p-t-10">Restaurant Type</dt>
+                <dt translate="RestaurantType" class="p-t-10">Restaurant Type</dt>
                 <dd>
                     <div class="fg-line">
                         <select data-ng-model="vm.edit.restaurantType" class="form-control">
@@ -95,7 +96,7 @@
                 </dd>
             </dl>
             <dl class="dl-horizontal">
-                <dt class="p-t-10">Food Type</dt>
+                <dt translate="FoodType" class="p-t-10">Food Type</dt>
                 <dd>
                     <div class="fg-line">
                         <select data-ng-model="vm.edit.foodType" class="form-control">
@@ -108,24 +109,26 @@
                 </dd>
             </dl>
             <dl class="dl-horizontal">
-                <dt class="p-t-10">Address</dt>
+                <dt translate="Description" class="p-t-10">Description</dt>
+                <dd>
+                    <div class="fg-line">
+                        <input data-ng-model="vm.edit.description" type="text" class="form-control" value="{{vm.restaurantInfo.description }}">
+                    </div>
+                </dd>
+            </dl>
+            <dl class="dl-horizontal">
+                <dt translate="Address" class="p-t-10">Address</dt>
                 <dd>
                     <div class="fg-line">
                         <textarea data-ng-model="vm.edit.fullAddress" class="form-control" rows="5" placeholder="Address...">{{vm.restaurantInfo.fullAddress}}</textarea>
                     </div>
                 </dd>
             </dl>
-            <dl class="dl-horizontal">
-                <dt class="p-t-10">Description</dt>
-                <dd>
-                    <div class="fg-line">
-                        <textarea data-ng-model="vm.edit.description" class="form-control" rows="5" placeholder="Descriptions...">{{vm.restaurantInfo.description}}</textarea>
-                    </div>
-                </dd>
-            </dl>
+         
+          
             <div class="m-t-30">
-                <button class="btn btn-primary btn-sm" type="submit">Save</button>
-                <button class="btn btn-link btn-sm" data-ng-click="vm.editInfo = 0">Cancel</button>
+                <button translate="Save" class="btn btn-primary btn-sm" type="submit">Save</button>
+                <button translate="Cancel" class="btn btn-link btn-sm" data-ng-click="vm.editInfo = 0">Cancel</button>
             </div>
         </form>
     </div>
@@ -133,7 +136,7 @@
 
 <div class="pmb-block">
     <div class="pmbb-header">
-        <h2><i class="zmdi zmdi-person m-r-5"></i> Restaurant Rules</h2>
+        <h2><i class="zmdi zmdi-person m-r-5"></i><span translate="RestaurantRules">Restaurant Rules</span> </h2>
         <ul class="actions" data-ng-if="vm.editRules === 0">
             <li class="dropdown" uib-dropdown>
                 <a href="" uib-dropdown-toggle>
@@ -141,7 +144,7 @@
                 </a>
                 <ul class="dropdown-menu dropdown-menu-right">
                     <li>
-                        <a data-ng-click="vm.showEdit('editRules');" href="">Edit</a>
+                        <a translate="Edit" data-ng-click="vm.showEdit('editRules');" href="">Edit</a>
                     </li>
                 </ul>
             </li>
@@ -151,30 +154,30 @@
         <div class="pmbb-view" data-ng-if="vm.editRules === 0">
 
             <dl class="dl-horizontal">
-                <dt>Start Work Time</dt>
+                <dt translate="StartWorkTime">Start Work Time</dt>
                 <dd>{{ vm.restaurantInfo.startWorkTime }}</dd>
             </dl>
             <dl class="dl-horizontal">
-                <dt>End Work Time</dt>
+                <dt translate="EndWorkTime">End Work Time</dt>
                 <dd>{{ vm.restaurantInfo.endWorkTime }}</dd>
             </dl>
             <dl class="dl-horizontal">
-                <dt>Minimum Amount for Free Delivery</dt>
+                <dt translate="MinimumAmountforFreeDelivery">Minimum Amount for Free Delivery</dt>
                 <dd>{{ vm.restaurantInfo.minFreeDelivery }}</dd>
             </dl>
             <dl class="dl-horizontal">
-                <dt>Delivery Fee</dt>
+                <dt translate="DeliveryFee">Delivery Fee</dt>
                 <dd>{{ vm.restaurantInfo.deliveryFee }}</dd>
             </dl>
             <dl class="dl-horizontal">
-                <dt>Currency</dt>
+                <dt translate="Currency">Currency</dt>
                 <dd>{{ vm.restaurantInfo.currency }}</dd>
             </dl>
         </div>
 
         <form data-ng-submit="vm.submit('rules', 'Profile Information',edit)" class="pmbb-edit" data-ng-if="vm.editRules === 1">
             <dl class="dl-horizontal">
-                <dt class="p-t-10">Start Work Time</dt>
+                <dt translate="StartWorkTime" class="p-t-10">Start Work Time</dt>
                 <dd>
                     <div class="fg-line">
                         <input data-ng-model="vm.edit.startWorkTime" data-input-mask="{mask: '00:00'}" type="text" class="form-control" value="{{ vm.restaurantInfo.startWorkTime }}" placeholder="eg: 08:30">
@@ -182,7 +185,7 @@
                 </dd>
             </dl>
             <dl class="dl-horizontal">
-                <dt class="p-t-10">End Work Time</dt>
+                <dt translate="EndWorkTime" class="p-t-10">End Work Time</dt>
                 <dd>
                     <div class="fg-line">
                         <input data-ng-model="vm.edit.endWorkTime" type="text" data-input-mask="{mask: '00:00'}" class="form-control" value="{{ vm.restaurantInfo.endWorkTime }}" placeholder="eg: 23:30">
@@ -191,7 +194,7 @@
             </dl>
 
             <dl class="dl-horizontal">
-                <dt class="p-t-10">Minimum Amount for Free Delivery</dt>
+                <dt translate="MinimumAmountforFreeDelivery" class="p-t-10">Minimum Amount for Free Delivery</dt>
                 <dd>
                     <div class="fg-line">
                         <input data-ng-model="vm.edit.minFreeDelivery" type="text" class="form-control" value="{{ vm.restaurantInfo.minFreeDelivery }}">
@@ -199,7 +202,7 @@
                 </dd>
             </dl>
             <dl class="dl-horizontal">
-                <dt class="p-t-10">Delivery Fee</dt>
+                <dt translate="DeliveryFee" class="p-t-10">Delivery Fee</dt>
                 <dd>
                     <div class="fg-line">
                         <input data-ng-model="vm.edit.deliveryFee" type="text" class="form-control" value="{{ vm.restaurantInfo.deliveryFee }}">
@@ -207,7 +210,7 @@
                 </dd>
             </dl>
             <dl class="dl-horizontal">
-                <dt class="p-t-10">Currency</dt>
+                <dt translate="Currency" class="p-t-10">Currency</dt>
                 <dd>
                     <div class="fg-line">
                         <select data-ng-model="vm.edit.currency" class="form-control">
@@ -221,8 +224,8 @@
             </dl>
 
             <div class="m-t-30">
-                <button class="btn btn-primary btn-sm" type="submit">Save</button>
-                <button class="btn btn-link btn-sm" data-ng-click="vm.editRules = 0">Cancel</button>
+                <button translate="Save"  class="btn btn-primary btn-sm" type="submit">Save</button>
+                <button translate="Cancel" class="btn btn-link btn-sm" data-ng-click="vm.editRules = 0">Cancel</button>
             </div>
         </form>
     </div>
@@ -230,7 +233,7 @@
 
 <div class="pmb-block">
     <div class="pmbb-header">
-        <h2><i class="zmdi zmdi-phone m-r-5"></i> Contact Information</h2>
+        <h2><i class="zmdi zmdi-phone m-r-5"></i> <span translate="ContactInformation">Contact Information</span></h2>
 
         <ul class="actions" data-ng-if="vm.editContact === 0">
             <li class="dropdown" uib-dropdown>
@@ -240,7 +243,7 @@
 
                 <ul class="dropdown-menu dropdown-menu-right">
                     <li>
-                        <a data-ng-click="vm.showEdit('editContact')" href="">Edit</a>
+                        <a translate="Edit" data-ng-click="vm.showEdit('editContact')" href="">Edit</a>
                     </li>
                 </ul>
             </li>
@@ -249,26 +252,19 @@
     <div class="pmbb-body p-l-30">
         <div class="pmbb-view" data-ng-if="vm.editContact === 0">
             <dl class="dl-horizontal">
-                <dt>Mobile Phone</dt>
+                <dt translate="MobilePhone">Mobile Phone</dt>
                 <dd>{{ vm.restaurantInfo.mobileNumber }}</dd>
             </dl>
             <dl class="dl-horizontal">
-                <dt>Email Address</dt>
+                <dt translate="EmailAddress">Email Address</dt>
                 <dd>{{ vm.restaurantInfo.emailAddress }}</dd>
             </dl>
-            <dl class="dl-horizontal">
-                <dt>Twitter</dt>
-                <dd>{{ vm.restaurantInfo.twitter }}</dd>
-            </dl>
-            <dl class="dl-horizontal">
-                <dt>Skype</dt>
-                <dd>{{ vm.restaurantInfo.skype }}</dd>
-            </dl>
+            
         </div>
 
         <form data-ng-submit="vm.submit('profileContact', 'Profile Contact Information')" class="pmbb-edit" data-ng-if="vm.editContact === 1">
             <dl class="dl-horizontal">
-                <dt class="p-t-10">Mobile Phone</dt>
+                <dt translate="MobilePhone" class="p-t-10">Mobile Phone</dt>
                 <dd>
                     <div class="fg-line">
                         <input data-ng-model="vm.edit.mobileNumber" type="text" class="form-control" placeholder="eg. 00971 12345678 9">
@@ -276,33 +272,17 @@
                 </dd>
             </dl>
             <dl class="dl-horizontal">
-                <dt class="p-t-10">Email Address</dt>
+                <dt translate="EmailAddress" class="p-t-10">Email Address</dt>
                 <dd>
                     <div class="fg-line">
                         <input data-ng-model="vm.edit.emailAddress" type="email" class="form-control" placeholder="eg. malinda.h@gmail.com">
                     </div>
                 </dd>
             </dl>
-            <dl class="dl-horizontal">
-                <dt class="p-t-10">Twitter</dt>
-                <dd>
-                    <div class="fg-line">
-                        <input data-ng-model="vm.edit.twitter" type="text" class="form-control" placeholder="eg. @malinda">
-                    </div>
-                </dd>
-            </dl>
-            <dl class="dl-horizontal">
-                <dt class="p-t-10">Skype</dt>
-                <dd>
-                    <div class="fg-line">
-                        <input data-ng-model="vm.edit.skype" type="text" class="form-control" placeholder="eg. malinda.hollaway">
-                    </div>
-                </dd>
-            </dl>
-
+            
             <div class="m-t-30">
-                <button class="btn btn-primary btn-sm" type="submit">Save</button>
-                <button class="btn btn-link btn-sm" data-ng-click="vm.editContact = 0">Cancel</button>
+                <button translate="Save"  class="btn btn-primary btn-sm" type="submit">Save</button>
+                <button translate="Cancel" class="btn btn-link btn-sm" data-ng-click="vm.editContact = 0">Cancel</button>
             </div>
         </form>
     </div>

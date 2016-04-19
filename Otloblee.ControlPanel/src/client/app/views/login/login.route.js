@@ -19,7 +19,7 @@
                 config: {
                     url: '/login',
                     views: {
-                        'content@': {
+                        'all@': {
                             templateUrl: 'app/views/login/login.html',
                             controller: 'loginController',
                             controllerAs: 'vm'

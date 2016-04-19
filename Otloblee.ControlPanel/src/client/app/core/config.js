@@ -42,7 +42,7 @@
             Settings: 'الاعدادات',
             Logout: 'تسجيل خروج',
             DashBoard: 'لوحة التحكم',
-            WebsiteInformation: 'معلومات الموقع',
+            WebsiteInformation: 'ادارة موقع اطلبلي',
             UserManagement: 'ادارة المستخدمين',
             RestaurantsManagement: 'ادارة المطاعم',
             Reports: 'التقارير',
@@ -61,10 +61,31 @@
                     PaymentType:'نوعية الاشتراك',
                     State:'الحالة',
                     IsSuspended:'هل هو متوقف',
-                }
+                },
+
             }
 
-        }
+        },
+        RestaurantName                     : 'اسم المطعم بالانجليزي',
+        RestaurantNameArabic               : 'اسم المعطم بالعربي',
+        Country                            : 'الدولة',
+        RestaurantType                     : 'نعو المطعم',
+        FoodType                           : 'نوع الطعام',
+        Address                            : 'العنوان',
+        Description                        : 'وصف المطعم',
+        StartWorkTime                      : 'وقت بدأ العمل',
+        EndWorkTime                        : 'وقت نهاية العمل',
+        MinimumAmountforFreeDelivery       : 'اقل قيمة فاتورة للتوصيل المجاني',
+        DeliveryFee                        : 'سعر التوصيل',
+        Currency                           : 'العملة',
+        MobilePhone                        : 'رقم الموبايل',
+        EmailAddress                       : 'البريد الالكتروني',
+        RestaurantInfo                     : 'معلومات المطعم',
+        ContactInformation                 : 'معلومات الاتصال',
+        RestaurantRules                    : 'قوانين المطعم',
+        Save                               : 'حفظ',
+        Cancel                             : 'الغاء',
+        Edit                               : 'تعديل'
 
     };
 

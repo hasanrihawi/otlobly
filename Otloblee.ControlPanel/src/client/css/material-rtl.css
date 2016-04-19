@@ -202,10 +202,54 @@ body.sw-toggled #content {
     top: 0;
 }
   #profile-main .pmb-block .pmbb-header .actions {
-    left: 0;
-    right:auto;
+     margin-right: -30px;
+    right:0px;
     position: absolute;
     top: -2px;
 }
   .angular-google-map-container { height: 400px; }
 /*# sourceMappingURL=material-rtl.css.map */
+
+.pt-line {
+    left:auto;
+    right: 0;
+}
+.pt-line::after {
+    left: -26px;
+    right:auto;
+}
+.pt-line::before {
+    left: -20px;
+    right:auto;
+
+}
+.pt-body {
+
+    margin-right:30px;
+}
+
+.p-timeline [data-src] {
+    float: right;
+}
+
+.t-view::before {
+    right: -45px;
+    left:auto;
+    top:20px;
+}
+.t-view::after {
+    right: -26px;
+    left:auto;
+    top:20px;
+
+}
+
+.t-view .tv-header .actions {
+    left: 10px;
+    right: auto;
+    position: absolute;
+    top: 5px;
+}
+th {
+    text-align: right;
+}

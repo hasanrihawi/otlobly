@@ -1,34 +1,17 @@
 ﻿
 
     <div class="block-header">
-        <h2>Restaurants<small>Display all resturants in this page</small></h2>
-
-        <ul class="actions m-t-20 hidden-xs">
-            <li class="dropdown" uib-dropdown>
-                <a href="" uib-dropdown-toggle>
-                    <i class="zmdi zmdi-more-vert"></i>
-                </a>
-
-                <ul class="dropdown-menu dropdown-menu-right">
-                    <li>
-                        <a href="">Privacy Settings</a>
-                    </li>
-                    <li>
-                        <a href="">Account Settings</a>
-                    </li>
-                    <li>
-                        <a href="">Other Settings</a>
-                    </li>
-                </ul>
-            </li>
-        </ul>
+       <!-- <h2>Restaurants<small>Display all resturants in this page</small></h2>-->
+        <h2>المطاعم<small>عرض جميع المطاعم المسجلة في الموقع</small></h2>
+     
     </div>
 
 
 
     <div class="card">
         <div class="card-header">
-            <h2>Restaurants Users <small>you can edit and view the details for each user</small></h2>
+        <!--    <h2>Restaurants Users <small>you can edit and view the details for each user</small></h2>-->
+            <h2>المطاعم المسجلة<small>يمكنك عرض وتعديل تفاصيل اي مطعم</small></h2>
         </div>
 
         <div class="card-body">
@@ -58,7 +41,7 @@
                             {{ w.isSuspended === true ? 'Active': 'Not Active' }}
                         </td>
                         <td  >
-                            <button type="button" class="btn btn-default"><i class="zmdi zmdi-edit"></i></button>
+                            <button type="button" data-ui-sref="restaurants.profile.information" class="btn btn-default"><i class="zmdi zmdi-edit"></i></button>
                             <button ng-show="w.status" type="button" ng-click="vm.changeStatus(w.id,false)" class="btn btn-default"><i class="zmdi zmdi-block"></i></button>
                             <button ng-show="!w.status" type="button" ng-click="vm.changeStatus(w.id,true)" class="btn btn-default"><i class="zmdi zmdi-check"></i></button>
                             
