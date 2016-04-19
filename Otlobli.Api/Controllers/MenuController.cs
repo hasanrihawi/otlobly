@@ -37,15 +37,15 @@ namespace Otlobli.Controllers
         {
             try
             {
-                Guid resId;
-                if (!Guid.TryParse(id, out resId))
+                Guid parsedId;
+                if (!Guid.TryParse(id, out parsedId))
                 {
-                    ModelState.AddModelError("id", "Menu id is required as a valid guid");
+                    ModelState.AddModelError("id", "Resturant id is required as a valid guid");
                     return ReturnValidatedResult(ModelState, HttpStatusCode.BadRequest);
                 }
 
-                var Menu = new MenuService().GetById(resId);
-                return ReturnValidatedResult(Menu);
+                var resturant = new MenuService().GetById(parsedId);
+                return ReturnValidatedResult(resturant);
             }
             catch (Exception ex)
             {
@@ -60,7 +60,7 @@ namespace Otlobli.Controllers
         // POST api/Menu/Add
         [HttpPost]
         [Authorize(Roles = RolesNames.Admins)]
-        public IHttpActionResult Add(Menu Menu)
+        public IHttpActionResult Add(MenuForAdd Menu)
         {
             try
             {
@@ -83,7 +83,7 @@ namespace Otlobli.Controllers
         // POST api/Menu/Update
         [HttpPost]
         [Authorize(Roles = RolesNames.AdminsAndOwner)]
-        public IHttpActionResult Update(Menu Menu)
+        public IHttpActionResult Update(MenuForReturn Menu)
         {
             try
             {
@@ -91,7 +91,7 @@ namespace Otlobli.Controllers
                     return ReturnValidatedResult(ModelState);
 
                 new MenuService().Update(Menu);
-                return ReturnValidatedResult(Menu);
+                return ReturnValidatedResult(HttpStatusCode.Created);
             }
             catch (Exception ex)
             {
@@ -113,11 +113,12 @@ namespace Otlobli.Controllers
                 Guid parsedId;
                 if (!Guid.TryParse(id, out parsedId))
                 {
-                    ModelState.AddModelError("id", "Menu id is required as a valid guid");
+                    ModelState.AddModelError("id", "Resturant id is required as a valid guid");
                     return ReturnValidatedResult(ModelState, HttpStatusCode.BadRequest);
                 }
 
-                new MenuService().DeleteById(parsedId);
+                if (!new MenuService().DeleteById(parsedId))
+                    return ReturnValidatedResult(HttpStatusCode.NotFound);
                 return ReturnValidatedResult(HttpStatusCode.OK);
             }
             catch (Exception ex)

@@ -33,6 +33,12 @@ namespace Otlobli.Model
                 cfg.CreateMap<MenuCategoryForReturn, MenuCategory>();
                 cfg.CreateMap<MenuCategory, MenuCategoryForReturn>();
 
+                cfg.CreateMap<MenuForAdd, Menu>();
+                cfg.CreateMap<MenuForReturn, Menu>();
+                cfg.CreateMap<Menu, MenuForReturn>()
+                .ForMember(d => d.CategoryId, y => y.MapFrom(s => s.Category.Id))
+                .ForMember(d => d.RestaurantId, y => y.MapFrom(s => s.Restaurant.Id));
+
             });
             Instanse = MapperConfigurationInstanse.CreateMapper();
         }

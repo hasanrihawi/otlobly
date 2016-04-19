@@ -10,6 +10,7 @@ namespace Otlobli.Model
         {
             Id = Guid.NewGuid();
             CreatedDateTime = DateTime.Now;
+            Menus = new List<Menu>();
         }
 
         [Key]

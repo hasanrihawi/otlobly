@@ -10,6 +10,7 @@ namespace Otlobli.Model
         {
             Id = Guid.NewGuid();
             CreatedDateTime = DateTime.Now;
+            OrderDetails = new List<OrderDetail>();
         }
 
         [Key]

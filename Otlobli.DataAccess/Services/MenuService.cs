@@ -11,7 +11,7 @@ namespace Otlobli.DataAccess
         public PagedListResult<MenuForReturn> Search(SearchCriteria searchCriteria)
         {
             var query = getQueryFromSearchCriteria(searchCriteria);
-            var productRepository = new Repository<Menu,MenuForReturn>();
+            var productRepository = new Repository<Menu, MenuForReturn>();
             return productRepository.Search(query);
         }
 
@@ -20,47 +20,67 @@ namespace Otlobli.DataAccess
             var query = new SearchQuery<Menu, MenuForReturn>
             {
                 Take = searchCriteria.DisplayCount,
-                Skip = searchCriteria.DisplayStart
+                Skip = searchCriteria.DisplayStart,
+                IncludeProperties = "Restaurant,Category",
             };
-
-
             return query;
         }
 
-        public Menu GetById(Guid id)
+        public MenuForReturn GetById(Guid id)
         {
             using (var context = new ApplicationDbContext())
             {
-                return context.Menus.SingleOrDefault(it => it.Id == id);
+                var menu = context.Menus.Include("Restaurant").Include("Category").Include("Meals").SingleOrDefault(it => it.Id == id);
+                var menuForReturn = AutoMapping.Instanse.Map<MenuForReturn>(menu);
+                //TODO: return meals also
+                return menuForReturn;
             }
         }
 
-        public void AddNew(Menu Menu)
+        public void AddNew(MenuForAdd MenuForAdd)
         {
             using (var context = new ApplicationDbContext())
             {
-                context.Menus.Add(Menu);
+                var itemToAdd = AutoMapping.Instanse.Map<Menu>(MenuForAdd);
+                context.Menus.Add(itemToAdd);
+
+                var rest = context.Restaurants.Single(r => r.Id == MenuForAdd.RestaurantId);
+                rest.Menus.Add(itemToAdd);
+
+                var catg = context.MenuCategories.Single(r => r.Id == MenuForAdd.CategoryId);
+                catg.Menus.Add(itemToAdd);
+
                 context.SaveChanges();
             }
         }
 
-        public void Update(Menu Menu)
+        public void Update(MenuForReturn menuForReturn)
         {
             using (var context = new ApplicationDbContext())
             {
-                context.Menus.Attach(Menu);
-                context.Entry(Menu).State = EntityState.Modified;
+                var menu = AutoMapping.Instanse.Map<Menu>(menuForReturn);
+
+                var rest = context.Restaurants.Single(r => r.Id == menuForReturn.RestaurantId);
+                menu.Restaurant = rest;
+                var catg = context.MenuCategories.Single(r => r.Id == menuForReturn.CategoryId);
+                menu.Category = catg;
+
+                context.Menus.Attach(menu);
+                context.Entry(menu).State = EntityState.Modified;
                 context.SaveChanges();
             }
         }
 
-        public void DeleteById(Guid id)
+        public bool DeleteById(Guid id)
         {
             using (var context = new ApplicationDbContext())
             {
-                var itemToDelete = context.Restaurants.SingleOrDefault(it => it.Id == id);
-                context.Restaurants.Remove(itemToDelete);
+                var itemToDelete = context.Menus.SingleOrDefault(it => it.Id == id);
+                if (itemToDelete == null)
+                    return false;
+                context.Menus.Remove(itemToDelete);
                 context.SaveChanges();
+                return true;
             }
         }
     }

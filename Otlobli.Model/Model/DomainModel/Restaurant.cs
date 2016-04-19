@@ -11,6 +11,9 @@ namespace Otlobli.Model
             Id = Guid.NewGuid();
             CreatedDateTime = DateTime.Now;
             Images = new List<Image>();
+            Managers = new List<User>();
+            Coupons = new List<Coupon>();
+            Menus = new List<Menu>();
         }
 
         [Key]
