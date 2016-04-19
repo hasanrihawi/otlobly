@@ -13,7 +13,7 @@ namespace Otlobli.Controllers
         // GET api/Order/Search
         [Authorize(Roles = RolesNames.WebsiteAdmin)]
         [HttpGet]
-        public IHttpActionResult Search(SearchCriteria searchCriteria)
+        public IHttpActionResult Search([FromUri]SearchCriteria searchCriteria)
         {
             try
             {
@@ -106,7 +106,7 @@ namespace Otlobli.Controllers
         // DELETE api/Order/Delete/5
         [HttpPost]
         [Authorize(Roles = RolesNames.WebsiteAdmin)]
-        public IHttpActionResult Delete(string id)
+        public IHttpActionResult Delete([FromBody]string id)
         {
             try
             {

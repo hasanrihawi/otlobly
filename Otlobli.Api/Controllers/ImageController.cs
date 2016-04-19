@@ -109,7 +109,7 @@ namespace Otlobli.Controllers
         // DELETE api/Image/Delete/5
         [HttpPost]
         [Authorize(Roles = RolesNames.WebsiteAdmin)]
-        public IHttpActionResult Delete(string id)
+        public IHttpActionResult Delete([FromBody]string id)
         {
             try
             {

@@ -110,7 +110,7 @@ namespace Otlobli.Controllers
                     return ReturnValidatedResult(ModelState);
 
                 new RestaurantService().Update(restaurant);
-                return ReturnValidatedResult(restaurant);
+                return ReturnValidatedResult(HttpStatusCode.Created);
             }
             catch (Exception ex)
             {
@@ -136,7 +136,8 @@ namespace Otlobli.Controllers
                     return ReturnValidatedResult(ModelState, HttpStatusCode.BadRequest);
                 }
 
-                new RestaurantService().DeleteById(parsedId);
+                if (!new RestaurantService().DeleteById(parsedId))
+                    return ReturnValidatedResult(HttpStatusCode.NotFound);
                 return ReturnValidatedResult(HttpStatusCode.OK);
             }
             catch (Exception ex)

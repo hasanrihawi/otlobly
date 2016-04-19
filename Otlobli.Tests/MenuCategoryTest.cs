@@ -19,7 +19,7 @@ namespace Otlobli.Tests
         [Test]
         public async void Add_UnValid_MenuCategory_Return_BadRequest()
         {
-            var response = await HttpClient.PostAsJsonAsync(serverUrl + "MenuCategory/Add", new MenuCategory());
+            var response = await HttpClient.PostAsJsonAsync(serverUrl + "MenuCategory/Add", new MenuCategoryForAdd());
             Debug.Print(response.Content.ReadAsStringAsync().Result);
             Assert.AreEqual(HttpStatusCode.BadRequest, response.StatusCode);
 
@@ -37,9 +37,10 @@ namespace Otlobli.Tests
         [Test]
         public async void Add_Valid_MenuCategory_Return_Created()
         {
-            var MenuCategory = new MenuCategory()
+            var MenuCategory = new MenuCategoryForAdd()
             {
-
+                NameEnglish = "Pizza",
+                NameArabic = "بيتزا",
             };
             var response = await HttpClient.PostAsJsonAsync(serverUrl + "MenuCategory/Add", MenuCategory);
             Debug.Print(response.Content.ReadAsStringAsync().Result);
@@ -50,14 +51,6 @@ namespace Otlobli.Tests
         public async void Seach_MenuCategorys_Should_Return_All()
         {
             var response = await HttpClient.GetAsync(serverUrl + "MenuCategory/Search");
-            Debug.Print(response.Content.ReadAsStringAsync().Result);
-            Assert.AreEqual(HttpStatusCode.OK, response.StatusCode);
-        }
-
-        [Test]
-        public async void Seach_Summary_MenuCategorys_Should_Return_All_Summaries()
-        {
-            var response = await HttpClient.GetAsync(serverUrl + "MenuCategory/SearchSummary");
             Debug.Print(response.Content.ReadAsStringAsync().Result);
             Assert.AreEqual(HttpStatusCode.OK, response.StatusCode);
         }
@@ -82,29 +75,38 @@ namespace Otlobli.Tests
         [Test]
         public async void Update_Valid_MenuCategory_Should_Return_Created()
         {
-            var ress = await getMenuCategorys();
-            var resToupdate = ress[0];
-            //resToupdate.Key = "KeyUpdated";
-            var response = await HttpClient.PostAsJsonAsync(serverUrl + "MenuCategory/Update", resToupdate);
+            var items = await getMenuCategorys();
+            var itemToupdate = items[0];
+            itemToupdate.NameEnglish = "Pizza Updated";
+            //var itemFinal = AutoMapping.Instanse.Map<MenuCategoryForReturn>(itemToupdate);
+            var response = await HttpClient.PostAsJsonAsync(serverUrl + "MenuCategory/Update", itemToupdate);
             Debug.Print(response.Content.ReadAsStringAsync().Result);
             Assert.AreEqual(HttpStatusCode.Created, response.StatusCode);
         }
 
         [Test]
+        public async void Delete_Not_Valid_MenuCategory_Should_Return_NotFound()
+        {
+            var response = await HttpClient.PostAsJsonAsync(serverUrl + "MenuCategory/Delete", "F8F56CE2-AB65-4732-B98E-CAED51CD5D00");
+            Debug.Print(response.Content.ReadAsStringAsync().Result);
+            Assert.AreEqual(HttpStatusCode.NotFound, response.StatusCode);
+        }
+
+        [Test]
         public async void Delete_Valid_MenuCategory_Should_Return_OK()
         {
-            var ress = await getMenuCategorys();
-            var response = await HttpClient.PostAsJsonAsync(serverUrl + "MenuCategory/Delete", ress[0].Id.ToString());
+            var items = await getMenuCategorys();
+            var response = await HttpClient.PostAsJsonAsync(serverUrl + "MenuCategory/Delete", items[0].Id.ToString());
             Debug.Print(response.Content.ReadAsStringAsync().Result);
             Assert.AreEqual(HttpStatusCode.OK, response.StatusCode);
         }
 
-        private async Task<List<MenuCategory>> getMenuCategorys()
+        private async Task<List<MenuCategoryForReturn>> getMenuCategorys()
         {
             var resResponse = await HttpClient.GetAsync(serverUrl + "MenuCategory/Search");
             var data = resResponse.Content.ReadAsStringAsync().Result;
             dynamic jsonResponse = JsonConvert.DeserializeObject<dynamic>(data);
-            List<MenuCategory> summaries = JsonConvert.DeserializeObject<List<MenuCategory>>(jsonResponse.result.ToString());
+            List<MenuCategoryForReturn> summaries = JsonConvert.DeserializeObject<List<MenuCategoryForReturn>>(jsonResponse.result.ToString());
             return summaries;
         }
     }

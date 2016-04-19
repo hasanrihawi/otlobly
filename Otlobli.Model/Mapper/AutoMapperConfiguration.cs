@@ -28,6 +28,11 @@ namespace Otlobli.Model
                 cfg.CreateMap<Image, ImageForMealForReturn>();
                 cfg.CreateMap<Image, ImageForRestaurantForReturn>();
 
+
+                cfg.CreateMap<MenuCategoryForAdd, MenuCategory>();
+                cfg.CreateMap<MenuCategoryForReturn, MenuCategory>();
+                cfg.CreateMap<MenuCategory, MenuCategoryForReturn>();
+
             });
             Instanse = MapperConfigurationInstanse.CreateMapper();
         }
