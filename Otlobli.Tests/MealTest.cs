@@ -19,27 +19,30 @@ namespace Otlobli.Tests
         [Test]
         public async void Add_UnValid_Meal_Return_BadRequest()
         {
-            var response = await HttpClient.PostAsJsonAsync(serverUrl + "Meal/Add", new Meal());
+            var response = await HttpClient.PostAsJsonAsync(serverUrl + "Meal/Add", new MealForAdd());
             Debug.Print(response.Content.ReadAsStringAsync().Result);
             Assert.AreEqual(HttpStatusCode.BadRequest, response.StatusCode);
-
-            //Assert.NotNull(response);
-            //    var result = response.Result.StatusCode;
-            //    var result2 = await response.Result.Content.ReadAsAsync<dynamic>();
-            //    Console.WriteLine((object)result2);
-
-            //var body = response.Content.ReadAsStringAsync().Result;
-            //Assert.That(body, Is.StringContaining("5"));
-            //Assert.That(response.IsSuccessStatusCode, Is.False);
-            //Assert.That(body, Is.StringContaining("The request is invalid."));
         }
 
         [Test]
         public async void Add_Valid_Meal_Return_Created()
         {
-            var Meal = new Meal()
+            var menues = await getMenues();
+            var Meal = new MealForAdd()
             {
-                
+                NameEnglish = "two person pizza menu",
+                NameArabic = "قائمة بيتزا شخصين",
+                Description = "جبنة ,سجق ,فطر ,صلصة الطماطم, صلصة حارة",
+                Price = 21.5,
+                MenuId = menues[0].Id,
+                Images = new List<ImageForMealForAdd>()
+                {
+                    new ImageForMealForAdd()
+                    {
+                        Order = 0,
+                        Data = new byte[1],
+                    }
+                },
             };
             var response = await HttpClient.PostAsJsonAsync(serverUrl + "Meal/Add", Meal);
             Debug.Print(response.Content.ReadAsStringAsync().Result);
@@ -50,14 +53,6 @@ namespace Otlobli.Tests
         public async void Seach_Meals_Should_Return_All()
         {
             var response = await HttpClient.GetAsync(serverUrl + "Meal/Search");
-            Debug.Print(response.Content.ReadAsStringAsync().Result);
-            Assert.AreEqual(HttpStatusCode.OK, response.StatusCode);
-        }
-
-        [Test]
-        public async void Seach_Summary_Meals_Should_Return_All_Summaries()
-        {
-            var response = await HttpClient.GetAsync(serverUrl + "Meal/SearchSummary");
             Debug.Print(response.Content.ReadAsStringAsync().Result);
             Assert.AreEqual(HttpStatusCode.OK, response.StatusCode);
         }
@@ -74,7 +69,7 @@ namespace Otlobli.Tests
         public async void GetByID_Valid_Meal_Should_Return_Data()
         {
             var ress = await getMeals();
-            var response = await HttpClient.GetAsync(string.Format("{0}{1}", serverUrl, "Meal/Get?id=" +ress[0].Id));
+            var response = await HttpClient.GetAsync(string.Format("{0}{1}", serverUrl, "Meal/Get?id=" + ress[0].Id));
             Debug.Print(response.Content.ReadAsStringAsync().Result);
             Assert.AreEqual(HttpStatusCode.OK, response.StatusCode);
         }
@@ -82,29 +77,56 @@ namespace Otlobli.Tests
         [Test]
         public async void Update_Valid_Meal_Should_Return_Created()
         {
-            var ress = await getMeals();
-            var resToupdate = ress[0];
-            //resToupdate.Key = "KeyUpdated";
-            var response = await HttpClient.PostAsJsonAsync(serverUrl + "Meal/Update",resToupdate);
+            var items = await getMeals();
+            var itemToupdate = items[0];
+            itemToupdate.NameEnglish = "Pizza Updated";
+            //var itemFinal = AutoMapping.Instanse.Map<MealForReturn>(itemToupdate);
+            var response = await HttpClient.PostAsJsonAsync(serverUrl + "Meal/Update", itemToupdate);
             Debug.Print(response.Content.ReadAsStringAsync().Result);
             Assert.AreEqual(HttpStatusCode.Created, response.StatusCode);
         }
 
         [Test]
+        public async void Delete_Not_Valid_Meal_Should_Return_NotFound()
+        {
+            var response = await HttpClient.PostAsJsonAsync(serverUrl + "Meal/Delete", "F8F56CE2-AB65-4732-B98E-CAED51CD5D00");
+            Debug.Print(response.Content.ReadAsStringAsync().Result);
+            Assert.AreEqual(HttpStatusCode.NotFound, response.StatusCode);
+        }
+
+        [Test]
         public async void Delete_Valid_Meal_Should_Return_OK()
         {
-            var ress = await getMeals();
-            var response = await HttpClient.PostAsJsonAsync(serverUrl + "Meal/Delete", ress[0].Id.ToString());
+            var items = await getMeals();
+            var response = await HttpClient.PostAsJsonAsync(serverUrl + "Meal/Delete", items[0].Id.ToString());
             Debug.Print(response.Content.ReadAsStringAsync().Result);
             Assert.AreEqual(HttpStatusCode.OK, response.StatusCode);
         }
 
-        private async Task<List<Meal>> getMeals()
+        private async Task<List<MealForReturn>> getMeals()
         {
             var resResponse = await HttpClient.GetAsync(serverUrl + "Meal/Search");
             var data = resResponse.Content.ReadAsStringAsync().Result;
             dynamic jsonResponse = JsonConvert.DeserializeObject<dynamic>(data);
-            List<Meal> summaries = JsonConvert.DeserializeObject<List<Meal>>(jsonResponse.result.ToString());
+            List<MealForReturn> summaries = JsonConvert.DeserializeObject<List<MealForReturn>>(jsonResponse.result.ToString());
+            return summaries;
+        }
+
+        private async Task<List<Restaurant>> getRestaurants()
+        {
+            var resResponse = await HttpClient.GetAsync(serverUrl + "Restaurant/Search");
+            var data = resResponse.Content.ReadAsStringAsync().Result;
+            dynamic jsonResponse = JsonConvert.DeserializeObject<dynamic>(data);
+            List<Restaurant> summaries = JsonConvert.DeserializeObject<List<Restaurant>>(jsonResponse.result.ToString());
+            return summaries;
+        }
+
+        private async Task<List<MenuForReturn>> getMenues()
+        {
+            var resResponse = await HttpClient.GetAsync(serverUrl + "Menu/Search");
+            var data = resResponse.Content.ReadAsStringAsync().Result;
+            dynamic jsonResponse = JsonConvert.DeserializeObject<dynamic>(data);
+            List<MenuForReturn> summaries = JsonConvert.DeserializeObject<List<MenuForReturn>>(jsonResponse.result.ToString());
             return summaries;
         }
     }

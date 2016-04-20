@@ -10,6 +10,8 @@ namespace Otlobli.Model
         {
             Id = Guid.NewGuid();
             CreatedDateTime = DateTime.Now;
+            DiscountStartDateTime = DateTime.Now.AddDays(-1);
+            DiscountEndDateTime = DateTime.Now.AddDays(-1);
             Images = new List<Image>();
         }
 

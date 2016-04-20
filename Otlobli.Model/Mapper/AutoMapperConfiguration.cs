@@ -39,6 +39,11 @@ namespace Otlobli.Model
                 .ForMember(d => d.CategoryId, y => y.MapFrom(s => s.Category.Id))
                 .ForMember(d => d.RestaurantId, y => y.MapFrom(s => s.Restaurant.Id));
 
+                cfg.CreateMap<MealForAdd, Meal>();
+                cfg.CreateMap<MealForReturn, Meal>();
+                cfg.CreateMap<Meal, MealForReturn>()
+                .ForMember(d => d.MenuId, y => y.MapFrom(s => s.Menu.Id));
+
             });
             Instanse = MapperConfigurationInstanse.CreateMapper();
         }

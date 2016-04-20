@@ -18,12 +18,6 @@ namespace Otlobli.Model
         [Required]
         public double Price { get; set; }
 
-        public double DiscountPrice { get; set; }
-
-        public DateTime DiscountStartDateTime { get; set; }
-
-        public DateTime DiscountEndDateTime { get; set; }
-
         [Required]
         public Guid MenuId { get; set; }
 
