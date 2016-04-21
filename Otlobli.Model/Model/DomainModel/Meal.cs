@@ -12,7 +12,7 @@ namespace Otlobli.Model
             CreatedDateTime = DateTime.Now;
             DiscountStartDateTime = DateTime.Now.AddDays(-1);
             DiscountEndDateTime = DateTime.Now.AddDays(-1);
-            Images = new List<Image>();
+            Images = new List<ImageForMeal>();
         }
 
         [Key]
@@ -43,7 +43,7 @@ namespace Otlobli.Model
         public virtual Menu Menu { get; set; }
 
         [Required]
-        public virtual ICollection<Image> Images { get; set; }
+        public virtual ICollection<ImageForMeal> Images { get; set; }
 
     }
 }

@@ -36,19 +36,20 @@ namespace Otlobli.DataAccess
                 .WillCascadeOnDelete(true);
 
             modelBuilder.Entity<Restaurant>()
-                .HasMany<Image>(c => c.Images)
+                .HasMany<ImageForRestaurant>(c => c.Images)
                 .WithOptional(x => x.Restaurant)
                 .WillCascadeOnDelete(true);
 
             modelBuilder.Entity<Meal>()
-            .HasMany<Image>(c => c.Images)
+            .HasMany<ImageForMeal>(c => c.Images)
             .WithOptional(x => x.Meal)
             .WillCascadeOnDelete(false);
         }
 
         public DbSet<Coupon> Coupons { get; set; }
         public DbSet<Device> Devices { get; set; }
-        public DbSet<Image> Images { get; set; }
+        public DbSet<ImageForRestaurant> ImagesForRestaurant { get; set; }
+        public DbSet<ImageForMeal> ImagesForMeal { get; set; }
         public DbSet<Meal> Meals { get; set; }
         public DbSet<Menu> Menus { get; set; }
         public DbSet<MenuCategory> MenuCategories { get; set; }

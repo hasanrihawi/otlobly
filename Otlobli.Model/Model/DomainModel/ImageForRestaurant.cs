@@ -3,9 +3,9 @@ using System.ComponentModel.DataAnnotations;
 
 namespace Otlobli.Model
 {
-    public class Image
+    public class ImageForRestaurant
     {
-        public Image()
+        public ImageForRestaurant()
         {
             Id = Guid.NewGuid();
             CreatedDateTime = DateTime.Now;
@@ -24,6 +24,5 @@ namespace Otlobli.Model
 
         public virtual Restaurant Restaurant { get; set; }
 
-        public virtual Meal Meal { get; set; }
     }
 }

@@ -8,9 +8,9 @@ using Otlobli.Model;
 
 namespace Otlobli.Controllers
 {
-    public class ImageController : BaseApiController
+    public class ImageForRestaurantController : BaseApiController
     {
-        // GET api/Image/Get
+        // GET api/ImageForRestaurant/Get
         [HttpGet]
         [Authorize(Roles = RolesNames.AnyAdmin)]
         public IHttpActionResult Get(string id)
@@ -24,7 +24,7 @@ namespace Otlobli.Controllers
                     return ReturnValidatedResult(ModelState, HttpStatusCode.BadRequest);
                 }
 
-                var Image = new ImageService().GetById(resId);
+                var Image = new ImageForRestaurantService().GetById(resId);
                 return ReturnValidatedResult(Image);
             }
             catch (Exception ex)
@@ -37,17 +37,17 @@ namespace Otlobli.Controllers
             }
         }
 
-        // POST api/Image/AddForRestaurant
+        // POST api/ImageForRestaurant/Add
         [HttpPost]
         [Authorize(Roles = RolesNames.Admins)]
-        public IHttpActionResult AddForRestaurant(ImageForRestaurantForAdd Image)
+        public IHttpActionResult Add(ImageForRestaurantForAdd Image)
         {
             try
             {
                 if (!ModelState.IsValid)
                     return ReturnValidatedResult(ModelState);
 
-                new ImageService().AddForRestaurant(Image);
+                new ImageForRestaurantService().AddForRestaurant(Image);
                 return ReturnValidatedResult(Image);
             }
             catch (Exception ex)
@@ -60,40 +60,17 @@ namespace Otlobli.Controllers
             }
         }
 
-        // POST api/Image/AddForMeal
-        [HttpPost]
-        [Authorize(Roles = RolesNames.Admins)]
-        public IHttpActionResult AddForMeal(ImageForMealForAdd Image)
-        {
-            try
-            {
-                if (!ModelState.IsValid)
-                    return ReturnValidatedResult(ModelState);
-
-                new ImageService().AddForMeal(Image);
-                return ReturnValidatedResult(Image);
-            }
-            catch (Exception ex)
-            {
-                return ReturnValidatedResult(new Error()
-                {
-                    Message = ex.Message,
-                    StackTrace = ex.StackTrace,
-                });
-            }
-        }
-
-        // POST api/Image/Update
+        // POST api/ImageForRestaurant/Update
         [HttpPost]
         [Authorize(Roles = RolesNames.AdminsAndOwner)]
-        public IHttpActionResult Update(Image Image)
+        public IHttpActionResult Update(ImageForRestaurant Image)
         {
             try
             {
                 if (!ModelState.IsValid)
                     return ReturnValidatedResult(ModelState);
 
-                new ImageService().Update(Image);
+                new ImageForRestaurantService().Update(Image);
                 return ReturnValidatedResult(Image);
             }
             catch (Exception ex)
@@ -106,7 +83,7 @@ namespace Otlobli.Controllers
             }
         }
 
-        // DELETE api/Image/Delete/5
+        // DELETE api/ImageForRestaurant/Delete/5
         [HttpPost]
         [Authorize(Roles = RolesNames.WebsiteAdmin)]
         public IHttpActionResult Delete([FromBody]string id)
@@ -120,7 +97,7 @@ namespace Otlobli.Controllers
                     return ReturnValidatedResult(ModelState, HttpStatusCode.BadRequest);
                 }
 
-                new ImageService().DeleteById(parsedId);
+                new ImageForRestaurantService().DeleteById(parsedId);
                 return ReturnValidatedResult(HttpStatusCode.OK);
             }
             catch (Exception ex)

@@ -22,11 +22,11 @@ namespace Otlobli.Model
                 cfg.CreateMap<RestaurantForReturn, Restaurant>();
                 cfg.CreateMap<Restaurant, RestaurantForReturn>();
 
-                cfg.CreateMap<ImageForRestaurantForAdd, Image>();
-                cfg.CreateMap<ImageForMealForAdd, Image>();
+                cfg.CreateMap<ImageForRestaurantForAdd, ImageForRestaurant>();
+                cfg.CreateMap<ImageForMealForAdd, ImageForRestaurant>();
 
-                cfg.CreateMap<Image, ImageForMealForReturn>();
-                cfg.CreateMap<Image, ImageForRestaurantForReturn>();
+                cfg.CreateMap<ImageForMeal, ImageForMealForReturn>();
+                cfg.CreateMap<ImageForMeal, ImageForRestaurantForReturn>();
 
 
                 cfg.CreateMap<MenuCategoryForAdd, MenuCategory>();
