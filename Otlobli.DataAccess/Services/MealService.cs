@@ -67,16 +67,13 @@ namespace Otlobli.DataAccess
             }
         }
 
-        public bool DeleteById(Guid id)
+        public void DeleteById(Guid id)
         {
             using (var context = new ApplicationDbContext())
             {
-                var itemToDelete = context.Meals.SingleOrDefault(it => it.Id == id);
-                if (itemToDelete == null)
-                    return false;
+                var itemToDelete = context.Meals.Single(it => it.Id == id);
                 context.Meals.Remove(itemToDelete);
                 context.SaveChanges();
-                return true;
             }
         }
     }
