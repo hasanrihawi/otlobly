@@ -47,6 +47,10 @@
     <Reference Include="nunit.framework">
       <HintPath>..\..\packages\NUnit.2.6.3\lib\nunit.framework.dll</HintPath>
     </Reference>
+    <Reference Include="Otlobli.Model, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>..\..\Otlobli.Model\bin\Debug\Otlobli.Model.dll</HintPath>
+    </Reference>
     <Reference Include="System" />
     <Reference Include="System.Core" />
     <Reference Include="System.Net" />
@@ -101,12 +105,6 @@
     <None Include="Web.Release.config">
       <DependentUpon>App.config</DependentUpon>
     </None>
-  </ItemGroup>
-  <ItemGroup>
-    <ProjectReference Include="..\Otlobli.Model\Otlobli.Model.csproj">
-      <Project>{05F92A4B-EB00-4B33-8874-4E1E4D7AD398}</Project>
-      <Name>Otlobli.Model</Name>
-    </ProjectReference>
   </ItemGroup>
   <ItemGroup>
     <Folder Include="Properties\" />
