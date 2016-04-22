@@ -58,7 +58,9 @@ namespace Otlobli.DataAccess
             bool hasNext = (searchQuery.Skip > 0 || searchQuery.Take > 0) && (searchQuery.Skip + searchQuery.Take < resultCount);
             return new PagedListResult<TReturn>()
             {
-                Entities = result.Select(r => AutoMapping.Instanse.Map<TReturn>(r)).ToList(),
+                Entities = searchQuery.LanguageFilter == LanguageTypes.En ?
+                result.Select(r => AutoMapping.InstanseEnglish.Map<TReturn>(r)).ToList() :
+                result.Select(r => AutoMapping.InstanseArabic.Map<TReturn>(r)).ToList(),
                 HasNext = hasNext,
                 HasPrevious = (searchQuery.Skip > 0),
                 Count = resultCount

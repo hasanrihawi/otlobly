@@ -66,6 +66,8 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Extensions\DbEntityValidationExceptionExtentions.cs" />
+    <Compile Include="Enums\LanguageFilters.cs" />
+    <Compile Include="Mapper\AutoMapping.cs" />
     <Compile Include="Model\DomainModel\ImageForRestaurant.cs" />
     <Compile Include="Model\DomainModel\Visitor.cs" />
     <Compile Include="Model\ReturnModel\CouponForReturn.cs" />
@@ -123,10 +125,10 @@
     <Compile Include="Enums\OrderStates.cs" />
     <Compile Include="Model\DomainModel\Rating.cs" />
     <Compile Include="Model\DomainModel\WebsiteInfo.cs" />
-    <Compile Include="Mapper\AutoMapperConfiguration.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Model\DomainModel\Restaurant.cs" />
     <Compile Include="Model\DomainModel\Setting.cs" />
+    <Compile Include="GetCriteria.cs" />
     <Compile Include="SearchCriteria.cs" />
   </ItemGroup>
   <ItemGroup>

@@ -22,7 +22,8 @@ namespace Otlobli.DataAccess
             var query = new SearchQuery<Restaurant, T>
             {
                 Take = searchCriteria.DisplayCount,
-                Skip = searchCriteria.DisplayStart
+                Skip = searchCriteria.DisplayStart,
+                LanguageFilter = searchCriteria.Lng,
             };
 
             if (searchCriteria.DateTimeRangeMin.HasValue)
@@ -73,25 +74,30 @@ namespace Otlobli.DataAccess
             //};
         }
 
-        public RestaurantForReturn GetById(Guid id)
+        public RestaurantForReturn GetById(GetCriteria getCriteria)
         {
             using (var context = new ApplicationDbContext())
             {
-                return AutoMapping.Instanse
-                    .Map<RestaurantForReturn>(context.Restaurants.Include("Images").SingleOrDefault(it => it.Id == id));
+                var item = context.Restaurants.Include("Images").SingleOrDefault(it => it.Id == getCriteria.Id);
+                return getCriteria.Lng == LanguageTypes.En
+                    ? AutoMapping.InstanseEnglish.Map<RestaurantForReturn>(item)
+                    : AutoMapping.InstanseArabic.Map<RestaurantForReturn>(item);
             }
         }      
 
-        public RestaurantForReturnSummary GetSummaryById(Guid id)
+        public RestaurantForReturnSummary GetSummaryById(GetCriteria getCriteria)
         {
-            return AutoMapping.Instanse.Map<RestaurantForReturnSummary>(GetById(id));
+            var item = GetById(getCriteria);
+            return getCriteria.Lng == LanguageTypes.En
+                ? AutoMapping.InstanseEnglish.Map<RestaurantForReturnSummary>(item)
+                : AutoMapping.InstanseArabic.Map<RestaurantForReturnSummary>(item);
         }
 
         public void AddNew(RestaurantForAdd restaurant)
         {
             using (var context = new ApplicationDbContext())
             {
-                var rest = AutoMapping.Instanse.Map<Restaurant>(restaurant);
+                var rest = AutoMapping.DefaultInstanse.Map<Restaurant>(restaurant);
                 context.Restaurants.Add(rest);
                 context.SaveChanges();
             }
@@ -101,7 +107,7 @@ namespace Otlobli.DataAccess
         {
             using (var context = new ApplicationDbContext())
             {
-                var newRest = AutoMapping.Instanse.Map<Restaurant>(restaurant);
+                var newRest = AutoMapping.DefaultInstanse.Map<Restaurant>(restaurant);
                 context.Restaurants.Attach(newRest);
                 context.Entry(newRest).State = EntityState.Modified;
                 context.SaveChanges();

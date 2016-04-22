@@ -13,18 +13,17 @@ namespace Otlobli.Controllers
         // GET api/ImageForRestaurant/Get
         [HttpGet]
         [Authorize(Roles = RolesNames.AnyAdmin)]
-        public IHttpActionResult Get(string id)
+        public IHttpActionResult Get([FromUri]GetCriteria getCriteria)
         {
             try
             {
-                Guid resId;
-                if (!Guid.TryParse(id, out resId))
+                if (getCriteria.Id == Guid.Empty)
                 {
                     ModelState.AddModelError("id", "Image id is required as a valid guid");
                     return ReturnValidatedResult(ModelState, HttpStatusCode.BadRequest);
                 }
 
-                var Image = new ImageForRestaurantService().GetById(resId);
+                var Image = new ImageForRestaurantService().GetById(getCriteria);
                 return ReturnValidatedResult(Image);
             }
             catch (Exception ex)

@@ -33,18 +33,17 @@ namespace Otlobli.Controllers
         // GET api/Setting/Get
         [HttpGet]
         [Authorize(Roles = RolesNames.AnyAdmin)]
-        public IHttpActionResult Get(string id)
+        public IHttpActionResult Get([FromUri]GetCriteria getCriteria)
         {
             try
             {
-                Guid resId;
-                if (!Guid.TryParse(id, out resId))
+                if (getCriteria.Id == Guid.Empty)
                 {
                     ModelState.AddModelError("id", "Setting id is required as a valid guid");
                     return ReturnValidatedResult(ModelState, HttpStatusCode.BadRequest);
                 }
 
-                var Setting = new SettingService().GetById(resId);
+                var Setting = new SettingService().GetById(getCriteria);
                 return ReturnValidatedResult(Setting);
             }
             catch (Exception ex)

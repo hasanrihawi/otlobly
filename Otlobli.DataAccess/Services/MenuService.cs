@@ -26,12 +26,14 @@ namespace Otlobli.DataAccess
             return query;
         }
 
-        public MenuForReturn GetById(Guid id)
+        public MenuForReturn GetById(GetCriteria getCriteria)
         {
             using (var context = new ApplicationDbContext())
             {
-                var menu = context.Menus.Include("Restaurant").Include("Category").Include("Meals").SingleOrDefault(it => it.Id == id);
-                var menuForReturn = AutoMapping.Instanse.Map<MenuForReturn>(menu);
+                var menu = context.Menus.Include("Restaurant").Include("Category").Include("Meals").SingleOrDefault(it => it.Id == getCriteria.Id);
+                var menuForReturn = getCriteria.Lng == LanguageTypes.En
+                    ? AutoMapping.InstanseEnglish.Map<MenuForReturn>(menu)
+                    : AutoMapping.InstanseArabic.Map<MenuForReturn>(menu);
                 //TODO: return meals also
                 return menuForReturn;
             }
@@ -41,7 +43,7 @@ namespace Otlobli.DataAccess
         {
             using (var context = new ApplicationDbContext())
             {
-                var itemToAdd = AutoMapping.Instanse.Map<Menu>(MenuForAdd);
+                var itemToAdd = AutoMapping.DefaultInstanse.Map<Menu>(MenuForAdd);
                 context.Menus.Add(itemToAdd);
 
                 var rest = context.Restaurants.Single(r => r.Id == MenuForAdd.RestaurantId);
@@ -58,7 +60,7 @@ namespace Otlobli.DataAccess
         {
             using (var context = new ApplicationDbContext())
             {
-                var menu = AutoMapping.Instanse.Map<Menu>(menuForReturn);
+                var menu = AutoMapping.DefaultInstanse.Map<Menu>(menuForReturn);
 
                 var rest = context.Restaurants.Single(r => r.Id == menuForReturn.RestaurantId);
                 menu.Restaurant = rest;

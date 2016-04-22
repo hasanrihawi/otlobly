@@ -27,11 +27,14 @@ namespace Otlobli.DataAccess
             return query;
         }
 
-        public MenuCategoryForReturn GetById(Guid id)
+        public MenuCategoryForReturn GetById(GetCriteria getCriteria)
         {
             using (var context = new ApplicationDbContext())
             {
-                return AutoMapping.Instanse.Map<MenuCategoryForReturn>(context.MenuCategories.SingleOrDefault(it => it.Id == id));
+                var item = context.MenuCategories.SingleOrDefault(it => it.Id == getCriteria.Id);
+                return getCriteria.Lng == LanguageTypes.En
+                    ? AutoMapping.InstanseEnglish.Map<MenuCategoryForReturn>(item)
+                    : AutoMapping.InstanseArabic.Map<MenuCategoryForReturn>(item);
             }
         }
 
@@ -39,7 +42,7 @@ namespace Otlobli.DataAccess
         {
             using (var context = new ApplicationDbContext())
             {
-                var menuCat = AutoMapping.Instanse.Map<MenuCategory>(menuCategoryForAdd);
+                var menuCat = AutoMapping.DefaultInstanse.Map<MenuCategory>(menuCategoryForAdd);
                 context.MenuCategories.Add(menuCat);
                 context.SaveChanges();
             }
@@ -49,7 +52,7 @@ namespace Otlobli.DataAccess
         {
             using (var context = new ApplicationDbContext())
             {
-                var menuCategory = AutoMapping.Instanse.Map<MenuCategory>(menuCategoryForReturn);
+                var menuCategory = AutoMapping.DefaultInstanse.Map<MenuCategory>(menuCategoryForReturn);
                 context.MenuCategories.Attach(menuCategory);
                 context.Entry(menuCategory).State = EntityState.Modified;
                 context.SaveChanges();

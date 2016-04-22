@@ -27,11 +27,11 @@ namespace Otlobli.DataAccess
             return query;
         }
 
-        public Device GetById(Guid id)
+        public Device GetById(GetCriteria getCriteria)
         {
             using (var context = new ApplicationDbContext())
             {
-                return context.Devices.SingleOrDefault(it => it.Id == id);
+                return context.Devices.SingleOrDefault(it => it.Id == getCriteria.Id);
             }
         }
 

@@ -8,11 +8,11 @@ namespace Otlobli.DataAccess
 {
     public class ImageForMealService
     {
-        public ImageForMeal GetById(Guid id)
+        public ImageForMeal GetById(GetCriteria getCriteria)
         {
             using (var context = new ApplicationDbContext())
             {
-                return context.ImagesForMeal.SingleOrDefault(it => it.Id == id);
+                return context.ImagesForMeal.SingleOrDefault(it => it.Id == getCriteria.Id);
             }
         }
 
@@ -21,7 +21,7 @@ namespace Otlobli.DataAccess
             using (var context = new ApplicationDbContext())
             {
                 var itemParent = context.Meals.SingleOrDefault(r => r.Id == Image.MealId);
-                if (itemParent != null) itemParent.Images.Add(AutoMapping.Instanse.Map<ImageForMeal>(Image));
+                if (itemParent != null) itemParent.Images.Add(AutoMapping.DefaultInstanse.Map<ImageForMeal>(Image));
                 context.SaveChanges();
             }
         }

@@ -33,18 +33,17 @@ namespace Otlobli.Controllers
         // GET api/Coupon/Get
         [HttpGet]
         [Authorize(Roles = RolesNames.AnyAdmin)]
-        public IHttpActionResult Get(string id)
+        public IHttpActionResult Get([FromUri]GetCriteria getCriteria)
         {
             try
             {
-                Guid resId;
-                if (!Guid.TryParse(id, out resId))
+                if (getCriteria.Id == Guid.Empty)
                 {
                     ModelState.AddModelError("id", "coupon id is required as a valid guid");
                     return ReturnValidatedResult(ModelState, HttpStatusCode.BadRequest);
                 }
 
-                var coupon = new CouponService().GetById(resId);
+                var coupon = new CouponService().GetById(getCriteria);
                 return ReturnValidatedResult(coupon);
             }
             catch (Exception ex)

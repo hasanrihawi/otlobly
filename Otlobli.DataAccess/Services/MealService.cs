@@ -26,12 +26,15 @@ namespace Otlobli.DataAccess
             return query;
         }
 
-        public MealForReturn GetById(Guid id)
+        public MealForReturn GetById(GetCriteria getCriteria)
         {
             using (var context = new ApplicationDbContext())
             {
-                var Meal = context.Meals.Include("Menu").Include("Images").SingleOrDefault(it => it.Id == id);
-                var MealForReturn = AutoMapping.Instanse.Map<MealForReturn>(Meal);
+                var Meal = context.Meals.Include("Menu").Include("Images").SingleOrDefault(it => it.Id == getCriteria.Id);
+
+                var MealForReturn = getCriteria.Lng == LanguageTypes.En
+                    ? AutoMapping.InstanseEnglish.Map<MealForReturn>(Meal)
+                    : AutoMapping.InstanseArabic.Map<MealForReturn>(Meal);
                 return MealForReturn;
             }
         }
@@ -40,7 +43,7 @@ namespace Otlobli.DataAccess
         {
             using (var context = new ApplicationDbContext())
             {
-                var itemToAdd = AutoMapping.Instanse.Map<Meal>(mealForAdd);
+                var itemToAdd = AutoMapping.DefaultInstanse.Map<Meal>(mealForAdd);
                 context.Meals.Add(itemToAdd);
 
                 var menu = context.Menus.Single(r => r.Id == mealForAdd.MenuId);
@@ -54,12 +57,10 @@ namespace Otlobli.DataAccess
         {
             using (var context = new ApplicationDbContext())
             {
-                var Meal = AutoMapping.Instanse.Map<Meal>(MealForReturn);
+                var Meal = AutoMapping.DefaultInstanse.Map<Meal>(MealForReturn);
 
-                //var rest = context.Restaurants.Single(r => r.Id == MealForReturn.RestaurantId);
-                //Meal.Restaurant = rest;
-                //var catg = context.MealCategories.Single(r => r.Id == MealForReturn.CategoryId);
-                //Meal.Category = catg;
+                var parent = context.Menus.Single(r => r.Id == MealForReturn.MenuId);
+                Meal.Menu = parent;
 
                 context.Meals.Attach(Meal);
                 context.Entry(Meal).State = EntityState.Modified;
@@ -75,6 +76,7 @@ namespace Otlobli.DataAccess
                 if (itemToDelete == null)
                     return false;
                 context.Meals.Remove(itemToDelete);
+
                 context.SaveChanges();
                 return true;
             }

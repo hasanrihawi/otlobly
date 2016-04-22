@@ -33,18 +33,17 @@ namespace Otlobli.Controllers
         // GET api/WebsiteInfo/Get
         [HttpGet]
         [Authorize(Roles = RolesNames.AnyAdmin)]
-        public IHttpActionResult Get(string id)
+        public IHttpActionResult Get([FromUri]GetCriteria getCriteria)
         {
             try
             {
-                Guid resId;
-                if (!Guid.TryParse(id, out resId))
+                if (getCriteria.Id == Guid.Empty)
                 {
                     ModelState.AddModelError("id", "WebsiteInfo id is required as a valid guid");
                     return ReturnValidatedResult(ModelState, HttpStatusCode.BadRequest);
                 }
 
-                var WebsiteInfo = new WebsiteInfoService().GetById(resId);
+                var WebsiteInfo = new WebsiteInfoService().GetById(getCriteria);
                 return ReturnValidatedResult(WebsiteInfo);
             }
             catch (Exception ex)

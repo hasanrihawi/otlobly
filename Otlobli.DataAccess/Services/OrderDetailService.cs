@@ -27,11 +27,11 @@ namespace Otlobli.DataAccess
             return query;
         }
 
-        public OrderDetail GetById(Guid id)
+        public OrderDetail GetById(GetCriteria getCriteria)
         {
             using (var context = new ApplicationDbContext())
             {
-                return context.OrderDetails.SingleOrDefault(it => it.Id == id);
+                return context.OrderDetails.SingleOrDefault(it => it.Id == getCriteria.Id);
             }
         }
 

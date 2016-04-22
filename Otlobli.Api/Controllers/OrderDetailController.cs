@@ -33,18 +33,17 @@ namespace Otlobli.Controllers
         // GET api/OrderDetail/Get
         [HttpGet]
         [Authorize(Roles = RolesNames.AnyAdmin)]
-        public IHttpActionResult Get(string id)
+        public IHttpActionResult Get([FromUri]GetCriteria getCriteria)
         {
             try
             {
-                Guid resId;
-                if (!Guid.TryParse(id, out resId))
+                if (getCriteria.Id == Guid.Empty)
                 {
                     ModelState.AddModelError("id", "OrderDetail id is required as a valid guid");
                     return ReturnValidatedResult(ModelState, HttpStatusCode.BadRequest);
                 }
 
-                var OrderDetail = new OrderDetailService().GetById(resId);
+                var OrderDetail = new OrderDetailService().GetById(getCriteria);
                 return ReturnValidatedResult(OrderDetail);
             }
             catch (Exception ex)

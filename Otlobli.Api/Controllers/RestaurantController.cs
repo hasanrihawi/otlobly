@@ -52,18 +52,17 @@ namespace Otlobli.Controllers
         // GET api/Restaurant/Get
         [HttpGet]
         [Authorize(Roles = RolesNames.AnyAdmin)]
-        public IHttpActionResult Get(string id)
+        public IHttpActionResult Get([FromUri]GetCriteria getCriteria)
         {
             try
             {
-                Guid parsedId;
-                if (!Guid.TryParse(id, out parsedId))
+                if (getCriteria.Id == Guid.Empty)
                 {
                     ModelState.AddModelError("id", "Resturant id is required as a valid guid");
                     return ReturnValidatedResult(ModelState, HttpStatusCode.BadRequest);
                 }
 
-                var resturant = new RestaurantService().GetById(parsedId);
+                var resturant = new RestaurantService().GetById(getCriteria);
                 return ReturnValidatedResult(resturant);
             }
             catch (Exception ex)

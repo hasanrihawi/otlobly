@@ -33,18 +33,17 @@ namespace Otlobli.Controllers
         // GET api/Device/Get
         [HttpGet]
         [Authorize(Roles = RolesNames.AnyAdmin)]
-        public IHttpActionResult Get(string id)
+        public IHttpActionResult Get([FromUri]GetCriteria getCriteria)
         {
             try
             {
-                Guid resId;
-                if (!Guid.TryParse(id, out resId))
+                if (getCriteria.Id == Guid.Empty)
                 {
                     ModelState.AddModelError("id", "Device id is required as a valid guid");
                     return ReturnValidatedResult(ModelState, HttpStatusCode.BadRequest);
                 }
 
-                var Device = new DeviceService().GetById(resId);
+                var Device = new DeviceService().GetById(getCriteria);
                 return ReturnValidatedResult(Device);
             }
             catch (Exception ex)
