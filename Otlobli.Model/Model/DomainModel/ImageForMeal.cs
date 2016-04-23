@@ -22,6 +22,7 @@ namespace Otlobli.Model
         [Required]
         public byte[] Data { get; set; }
 
+        [Required]
         public virtual Meal Meal { get; set; }
     }
 }

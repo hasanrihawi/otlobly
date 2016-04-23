@@ -25,23 +25,23 @@ namespace Otlobli.Model
         [MaxLength(50)]
         public string LastName { get; set; }
 
-        [Required]
+        //[Required]
         [MaxLength(50)]
         public string Country { get; set; }
 
-        [Required]
+        //[Required]
         [MaxLength(50)]
         public string City { get; set; }
 
-        [Required]
+        //[Required]
         [MaxLength(50)]
         public string Region { get; set; }
 
-        [Required]
+        //[Required]
         [MaxLength(100)]
         public string FullAddress { get; set; }
 
-        [MaxLength(100)]
+        //[MaxLength(100)]
         public string Description { get; set; }
 
         [Required]

@@ -10,14 +10,16 @@ namespace Otlobli.Model
 
         public DateTime CreatedDateTime { get; set; }
 
+        public string Name { get; set; }
+
         public string NameArabic { get; set; }
 
         public string NameEnglish { get; set; }
 
-        [Required]
+        public string Description { get; set; }
+
         public string DescriptionArabic { get; set; }
 
-        [Required]
         public string DescriptionEnglish { get; set; }
 
         public double Price { get; set; }
