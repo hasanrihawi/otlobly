@@ -5,47 +5,65 @@
             <div class="input-group m-b-20">
                 <span class="input-group-addon"><i class="zmdi zmdi-account"></i></span>
                 <div class="fg-line">
-                    <input type="text" ng-model="login.userName" name="username" class="form-control" placeholder="Username" required>
+                    <input type="text" ng-model="login.userName" name="username" class="form-control" placeholder="{{ 'Login.UserName' | translate }}" required>
                 </div>
             </div>
             <div class="input-group m-b-20">
                 <span class="input-group-addon"><i class="zmdi zmdi-male"></i></span>
                 <div class="fg-line">
-                    <input type="password" ng-model="login.password" class="form-control" placeholder="Password" required>
+                    <input type="password" ng-model="login.password" class="form-control" placeholder="{{ 'Login.Password' | translate }}" required>
                 </div>
             </div>
+         
+                <!--<div class="facebookBtn">
+                    <a href="" class="btn  bgm-blue waves-effect"><i class="zmdi zmdi-facebook"></i> <span>تسجيل دخول باستخدام الفيسبوك</span></a>
+                </div>-->
+
+         
             <div class="clearfix"></div>
-            <div class="checkbox">
-                <label>
-                    <input type="checkbox" value="">
-                    <i class="input-helper"></i>
-                    Keep me signed in
-                </label>
-            </div>
-            <button href=""  class="btn btn-login btn-danger btn-float"><i class="zmdi zmdi-arrow-forward"></i></button>
-            <ul class="login-navigation">
-                <li data-block="#l-register" class="bgm-red" data-ng-click="vm.login = 0; vm.register = 1">Register</li>
-                <li data-block="#l-forget-password" class="bgm-orange" data-ng-click="vm.login = 0; vm.forgot = 1">Forgot Password?</li>
-            </ul>
+            <button href="" class="btn btn-login btn-danger btn-float"><i class="zmdi zmdi-arrow-forward"></i></button>
+           
+                    <ul class="login-navigation">
+                        <li translate="Login.Register" data-block="#l-register" class="bgm-red" data-ng-click="vm.login = 0; vm.register = 1">Register</li>
+                        <li translate="Login.ForgetPassword" data-block="#l-forget-password" class="bgm-orange" data-ng-click="vm.login = 0; vm.forgot = 1">Forgot Password?</li>
+                    </ul>
         </form>
         <!-- Register -->
         <div class="lc-block" id="l-register" data-ng-class="{ 'toggled': vm.register === 1 }" data-ng-if="vm.register === 1">
             <div class="input-group m-b-20">
                 <span class="input-group-addon"><i class="zmdi zmdi-account"></i></span>
                 <div class="fg-line">
-                    <input type="text" class="form-control" placeholder="Username">
+                    <input type="text" ng-model="user.firstName" class="form-control" placeholder="{{ 'Login.FirstName' | translate }}" required>
+                </div>
+            </div>
+            <div class="input-group m-b-20">
+                <span class="input-group-addon"><i class="zmdi zmdi-account"></i></span>
+                <div class="fg-line">
+                    <input type="text" ng-model="user.lastName" class="form-control" placeholder="{{ 'Login.LastName' | translate }}" required>
+                </div>
+            </div>
+            <div class="input-group m-b-20">
+                <span class="input-group-addon"><i class="zmdi zmdi-account"></i></span>
+                <div class="fg-line">
+                    <input ng-model="user.userName" type="text" class="form-control" placeholder="{{ 'Login.UserName' | translate }}" required>
                 </div>
             </div>
             <div class="input-group m-b-20">
                 <span class="input-group-addon"><i class="zmdi zmdi-email"></i></span>
                 <div class="fg-line">
-                    <input type="text" class="form-control" placeholder="Email Address">
+                    <input type="email" ng-model="user.email" class="form-control" placeholder="{{ 'Login.Email' | translate }}" required>
                 </div>
             </div>
             <div class="input-group m-b-20">
                 <span class="input-group-addon"><i class="zmdi zmdi-male"></i></span>
                 <div class="fg-line">
-                    <input type="password" class="form-control" placeholder="Password">
+                    <input type="password" ng-model="user.password" class="form-control" placeholder="{{ 'Login.Password' | translate }}" required>
+                </div>
+            </div>
+            <div class="input-group m-b-20">
+                <span class="input-group-addon"><i class="zmdi zmdi-male"></i></span>
+                <div class="fg-line">
+                    <input type="password" ng-model="user.confirmPassword" class="form-control" placeholder="{{ 'Login.ConfirmPassword' | translate }}" required>
                 </div>
             </div>
             <div class="clearfix"></div>
@@ -56,10 +74,10 @@
                     Accept the license agreement
                 </label>
             </div>
-            <a href="" class="btn btn-login btn-danger btn-float"><i class="zmdi zmdi-arrow-forward"></i></a>
+            <a href="" ng-click="vm.registerUser(user)" class="btn btn-login btn-danger btn-float"><i class="zmdi zmdi-arrow-forward"></i></a>
             <ul class="login-navigation">
-                <li data-block="#l-login" class="bgm-green" data-ng-click="vm.register = 0; vm.login = 1">Login</li>
-                <li data-block="#l-forget-password" class="bgm-orange" data-ng-click="vm.register = 0; vm.forgot = 1">Forgot Password?</li>
+                <li translate="Login.Login" data-block="#l-login" class="bgm-green" data-ng-click="vm.register = 0; vm.login = 1">Login</li>
+                <li translate="Login.ForgetPassword" data-block="#l-forget-password" class="bgm-orange" data-ng-click="vm.register = 0; vm.forgot = 1">Forgot Password?</li>
             </ul>
         </div>
         <!-- Forgot Password -->
@@ -68,13 +86,13 @@
             <div class="input-group m-b-20">
                 <span class="input-group-addon"><i class="zmdi zmdi-email"></i></span>
                 <div class="fg-line">
-                    <input type="text" class="form-control" placeholder="Email Address">
+                    <input type="text" class="form-control" placeholder="{{ 'Login.Email' | translate }}">
                 </div>
             </div>
             <a href="" class="btn btn-login btn-danger btn-float"><i class="zmdi zmdi-arrow-forward"></i></a>
             <ul class="login-navigation">
-                <li data-block="#l-login" class="bgm-green" data-ng-click="vm.forgot = 0; vm.login = 1">Login</li>
-                <li data-block="#l-register" class="bgm-red" data-ng-click="vm.forgot = 0; vm.register = 1">Register</li>
+                <li translate="Login.Login" data-block="#l-login" class="bgm-green" data-ng-click="vm.forgot = 0; vm.login = 1">Login</li>
+                <li translate="Login.Register" data-block="#l-register" class="bgm-red" data-ng-click="vm.forgot = 0; vm.register = 1">Register</li>
             </ul>
         </div>
         <!-- Older IE warning message -->

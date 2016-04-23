@@ -46,6 +46,9 @@
                             controller: 'restaurantProfileController',
                             controllerAs: 'vm'
                         }
+                    },
+                    data: {
+                        access: access.user
                     }
                 }
             },
@@ -60,8 +63,9 @@
                             controllerAs: 'vm'
                         }
                     },
+
                     data: {
-                        access: access.public
+                        access: access.user
                     }
                 }
             } ,

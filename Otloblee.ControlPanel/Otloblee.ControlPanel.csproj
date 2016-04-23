@@ -116,11 +116,13 @@
     <Content Include="src\client\app\views\login\login.controller.js" />
     <Content Include="src\client\app\views\login\login.html" />
     <Content Include="src\client\app\views\login\login.route.js" />
+    <Content Include="src\client\app\views\login\login.service.js" />
     <Content Include="src\client\app\views\restaurants\restaurantProfile\about\restaurantAbout.controller.js" />
     <Content Include="src\client\app\views\restaurants\restaurantProfile\coupons\restaurantCoupons.controller.js" />
     <Content Include="src\client\app\views\restaurants\restaurantProfile\map\map.html" />
     <Content Include="src\client\app\views\restaurants\restaurantProfile\about\about.html" />
     <Content Include="src\client\app\views\restaurants\restaurantProfile\map\restaurantMap.controller.js" />
+    <Content Include="src\client\app\views\restaurants\restaurantProfile\menus\addMeal.html" />
     <Content Include="src\client\app\views\restaurants\restaurantProfile\menus\menus - Copy.html" />
     <Content Include="src\client\app\views\restaurants\restaurantProfile\menus\restaurantMenus.controller.js" />
     <Content Include="src\client\app\views\restaurants\restaurantProfile\photos\restaurantPhotos.controller.js" />

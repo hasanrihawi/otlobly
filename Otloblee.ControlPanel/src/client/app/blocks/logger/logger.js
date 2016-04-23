@@ -16,7 +16,7 @@
             info    : info,
             success : success,
             warning : warning,
-
+            
             // straight to console; bypass toastr
             log     : $log.log
         };
@@ -43,5 +43,6 @@
             toastr.warning(message, title);
             $log.warn('Warning: ' + message, data);
         }
+
     }
 }());

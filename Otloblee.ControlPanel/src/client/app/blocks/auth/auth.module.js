@@ -105,7 +105,7 @@
 (function () {
     'use strict';
 
-    angular.module('blocks.auth', ['ui.router']);
+    angular.module('blocks.auth', []);
 
 
 

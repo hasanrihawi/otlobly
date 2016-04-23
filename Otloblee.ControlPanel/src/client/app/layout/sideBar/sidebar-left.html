@@ -16,7 +16,7 @@
                 <a data-ui-sref="pages.profile.profile-about" data-ng-click="mactrl.sidebarStat($event)"><i class="zmdi zmdi-account"></i><span translate="Slider.ViewProfile">ViewProfile</span> </a>
             </li>
             <li>
-                <a href=""><i class="zmdi zmdi-time-restore"></i><span translate="Slider.Logout">logout</span>  </a>
+                <a ng-click="vm.logout()" href=""><i class="zmdi zmdi-time-restore"></i><span translate="Slider.Logout">logout</span>  </a>
             </li>
         </ul>
     </div>

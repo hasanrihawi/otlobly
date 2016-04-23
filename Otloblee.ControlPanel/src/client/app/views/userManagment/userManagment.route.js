@@ -5,19 +5,22 @@
         .module('app.views')
         .run(appRun);
 
-    appRun.$inject = ['routerHelper'];
+    appRun.$inject = ['routerHelper', 'access'];
     /* @ngInject */
-    function appRun(routerHelper) {
+    function appRun(routerHelper, access) {
         var otherwise = '/';
-        routerHelper.configureStates(getStates(), otherwise);
+        routerHelper.configureStates(getStates(access), otherwise);
     }
 
-    function getStates() {
+    function getStates(access) {
         return [
             {
                 state: 'userManagment',
                 config: {
                     url: '/userManagment',
+                    data: {
+                        access: access.user
+                    },
                     views: {
                         'header': {
                             templateUrl: 'app/layout/header/header.html'

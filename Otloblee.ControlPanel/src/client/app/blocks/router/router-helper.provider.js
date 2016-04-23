@@ -15,16 +15,16 @@
             resolveAlways: {}
         };
 
-       // $locationProvider.html5Mode(true);
+        // $locationProvider.html5Mode(true);
 
         this.configure = function(cfg) {
             angular.extend(config, cfg);
         };
 
         this.$get = RouterHelper;
-        RouterHelper.$inject = ['$location', '$rootScope', '$state', 'logger'];
+        RouterHelper.$inject = ['$location', '$rootScope', '$state', 'logger',  'auth','$translate'];
         /* @ngInject */
-        function RouterHelper($location, $rootScope, $state, logger) {
+        function RouterHelper($location, $rootScope, $state, logger, auth,$translate) {
             var handlingStateChangeError = false;
             var hasOtherwise = false;
             var stateCounts = {
@@ -78,24 +78,50 @@
                     }
                 );
             }
-
-            function init() {
-                handleRoutingErrors();
-                updateDocTitle();
-            }
-
-            function getStates() { return $state.get(); }
-
-            function updateDocTitle() {
-                $rootScope.$on('$stateChangeSuccess',
-                    function(event, toState, toParams, fromState, fromParams) {
-                        stateCounts.changes++;
-                        handlingStateChangeError = false;
-                        var title = config.docTitle + ' ' + (toState.title || '');
-                        $rootScope.title = title; // data bind to <title>
+            function checkAuthOnStateChangeStart() {
+                $rootScope.$on('$stateChangeStart', function (event, toState, toParams, fromState, fromParams) {
+                    if (!('data' in toState) || !('access' in toState.data)) {
+                        logger.warning('Access undefined for this state', [toState]);
+                        event.preventDefault();
                     }
-                );
-            }
+                    else if (!auth.authorize(toState.data.access)) {
+
+                        $translate('Messages.NotAuthrized').then(function(title) {
+                            logger.warning(title, [toState]);
+                    });
+
+                    event.preventDefault();
+
+                    if (fromState.url === '^') {
+                        if (auth.isLoggedIn()) {
+                            $state.go('404');
+                        } else {
+                            $rootScope.error = null;
+                            $state.go('loginApp');
+                        }
+                    }
+                }
+                });
+        }
+
+        function init() {
+            handleRoutingErrors();
+            updateDocTitle();
+            checkAuthOnStateChangeStart();
+        }
+
+        function getStates() { return $state.get(); }
+
+        function updateDocTitle() {
+            $rootScope.$on('$stateChangeSuccess',
+                function(event, toState, toParams, fromState, fromParams) {
+                    stateCounts.changes++;
+                    handlingStateChangeError = false;
+                    var title = config.docTitle + ' ' + (toState.title || '');
+                    $rootScope.title = title; // data bind to <title>
+                }
+            );
         }
     }
+}
 })();

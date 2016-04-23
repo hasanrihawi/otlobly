@@ -16,7 +16,7 @@
     var config = {
         appErrorPrefix: '[app Error] ',
         appTitle: 'Otloblee',
-        basePath: 'http://localhost:3006/'
+        basePath: 'http://localhost/OtlobliApi/'
 
     };
 
@@ -50,6 +50,22 @@
             ViewAllRestaurants: 'عرض المطاعم'
 
         },
+        Messages:{
+            NotAuthrized:'عذرا..لا يوجد لديك صلاحية لدخول هذه الصفحة'
+        
+        },
+        Login:{
+            UserName                           : 'اسم المستخدم',
+            FirstName                          : 'الاسم الاول',
+            LastName                           : 'الكنية',
+            Email                              : 'البريد الالكتروني',
+            Password                           : 'كلمة المرور',
+            ConfirmPassword                    : 'تأكيد كلمة المرور',
+            Login                              :'تسجيل دخول',
+            Register                           : 'تسجيل',
+            ForgetPassword                     : 'نسيت كلمة المرور'
+
+        },
         Pages: {
             Admin: {
                 Restaurants: {
@@ -69,7 +85,7 @@
         RestaurantName                     : 'اسم المطعم بالانجليزي',
         RestaurantNameArabic               : 'اسم المعطم بالعربي',
         Country                            : 'الدولة',
-        RestaurantType                     : 'نعو المطعم',
+        RestaurantType                     : 'نوع المطعم',
         FoodType                           : 'نوع الطعام',
         Address                            : 'العنوان',
         Description                        : 'وصف المطعم',
@@ -85,7 +101,20 @@
         RestaurantRules                    : 'قوانين المطعم',
         Save                               : 'حفظ',
         Cancel                             : 'الغاء',
-        Edit                               : 'تعديل'
+        Edit                               : 'تعديل',
+        Delete                             : 'حذف',
+        RestaurantMap                      : 'خريطة المطعم',
+        ChangeRestaurantMapDescription     : 'يمكنك سحب المؤشر ووضعه فوق مكان مطعمك مباشرة',
+        ArabicName                         : 'الاسم بالعربية',
+        EnglishName                        : 'الاسم بالانجليزية',
+        Description                        : 'الوصف',
+        Price                              : 'السعر',
+        DiscountPrice                      : 'سعر الخصم',
+        DiscountStartDate                  : 'تاريخ بداية الخصم',
+        DiscountEndDate                    : 'تاريخ نهاية الخصم',
+        AddMenu                            : 'اضافة قائمة جديدة',
+        Add                                : 'اضافة',
+      
 
     };
 

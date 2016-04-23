@@ -5,21 +5,23 @@
         .module('app.layout')
         .controller('sideBarController', sideBarController);
 
-    sideBarController.$inject = ['$scope', 'growlService'];
+    sideBarController.$inject = ['$scope', 'growlService','auth','$state'];
     /* @ngInject */
-    function sideBarController( $scope, growlService) {
+    function sideBarController($scope, growlService, auth, $state) {
         var vm = this;
-
+        vm.logout = logout;
         activate();
         vm.user = {
             userName: 'Safwat Ghannoum',
             userimage: '',
         }
-
-
         function activate() {
         }
-
+        function logout() {
+         
+            auth.logout();
+            $state.go('loginApp');
+        }
 
     }
 })();

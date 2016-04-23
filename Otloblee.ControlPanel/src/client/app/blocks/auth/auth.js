@@ -61,12 +61,13 @@
         function login(loginData) {
             var data = 'grant_type=password&username=' + loginData.userName + '&password=' + loginData.password;
 
-            return $http.post('api/token',
+            return $http.post('oauth/token',
                 data,
                 {
                     headers: {'Content-Type': 'application/x-www-form-urlencoded'}
                 })
                 .then(function (userInfo) {
+                    console.log(userInfo);
                     changeUser(userInfo.data);
                     return userInfo.data;
                 })
@@ -77,12 +78,13 @@
         }
 
         function logout() {
-            return $http.post('api/account/signout')
-                .then(function () {
-                    resetUser();
-                }).catch(function (error) {
-                    return exception.catcher('Error in signning out!')(error);
-                });
+            resetUser();
+            //return $http.post('api/account/signout')
+            //    .then(function () {
+            //        resetUser();
+            //    }).catch(function (error) {
+            //        return exception.catcher('Error in signning out!')(error);
+            //    });
         }
 
         function resetUser() {

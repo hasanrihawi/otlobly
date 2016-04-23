@@ -2,7 +2,7 @@
    
     <div class="pmbb-header">
         <ul class="p-menu">
-            <li class="active"><a href=""><i class="zmdi zmdi-pin"></i> Restaurant Map</a></li>
+            <li class="active"><a href=""><i class="zmdi zmdi-pin"></i><span translate="RestaurantMap"></span> </a></li>
 
             <li class="m-r-5"></li>
             <li><button tooltip-placement="bottom" uib-tooltip="تحديد الموقع" ng-click="vm.getLocation()" class="btn bgm-amber btn-icon waves-effect waves-circle"><i class="zmdi  zmdi-my-location"></i> </button></li>
@@ -13,9 +13,9 @@
     <div ng-hide="close" class="alert ng-isolate-scope alert-info alert-dismissible" class='alert-info' role="alert" type="info">
         <button type="button" class="close" ng-click="close= true">
             <span aria-hidden="true">×</span>
-            <span class="sr-only">Close</span>
+  
         </button>
-        <div><span class="ng-binding ng-scope">You can move the marker to be exact at your resturant location</span></div>
+        <div><span translate="ChangeRestaurantMapDescription" class="ng-binding ng-scope">You can move the marker to be exact at your resturant location</span></div>
     </div>
     <marker class="pmbb-body p-l-30">
         <ui-gmap-google-map center='vm.map.center' zoom='vm.map.zoom'>

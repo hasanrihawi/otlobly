@@ -12,10 +12,12 @@
             request: function (configuration) {
                 configuration.headers = configuration.headers || {};
 
+                if (configuration.url.startsWith('oauth/')) {
+                    configuration.url = config.basePath + configuration.url
+                }
                 if (configuration.url.startsWith('api/')) {
                     configuration.url = config.basePath + configuration.url
                 }
-
                 if ($cookieStore.get('user') !== undefined) {
                     configuration.headers.Authorization = 'Bearer ' + $cookieStore.get('user').token;
                 }
