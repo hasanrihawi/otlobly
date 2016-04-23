@@ -1,4 +1,7 @@
-﻿using System.Security.Claims;
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Security.Claims;
 using System.Threading.Tasks;
 using Microsoft.AspNet.Identity.Owin;
 using Microsoft.Owin.Security;
@@ -17,7 +20,7 @@ namespace Otlobli.Authentication
 
         public override async Task GrantResourceOwnerCredentials(OAuthGrantResourceOwnerCredentialsContext context)
         {
-            context.OwinContext.Response.Headers.Add("Access-Control-Allow-Origin", new[] {"*"});
+            context.OwinContext.Response.Headers.Add("Access-Control-Allow-Origin", new[] { "*" });
             var userManager = context.OwinContext.GetUserManager<UserManager>();
             User user = await userManager.FindAsync(context.UserName, context.Password);
             if (user == null)
@@ -25,14 +28,30 @@ namespace Otlobli.Authentication
                 context.SetError("invalid_grant", "The user name or password is incorrect.");
                 return;
             }
-            if (!user.EmailConfirmed)
-            {
-                context.SetError("invalid_grant", "User did not confirm email.");
-                return;
-            }
+            //if (!user.EmailConfirmed)
+            //{
+            //    context.SetError("invalid_grant", "User did not confirm email.");
+            //    return;
+            //}
             ClaimsIdentity oAuthIdentity = await user.GenerateUserIdentityAsync(userManager, "JWT");
-            var ticket = new AuthenticationTicket(oAuthIdentity, null);
+
+            var currentRoles = await userManager.GetRolesAsync(user.Id);
+            var props = new AuthenticationProperties();
+            props.Dictionary.Add("FirstName", user.FirstName);
+            props.Dictionary.Add("LastName", user.LastName);
+            props.Dictionary.Add("EmailConfirmed", user.EmailConfirmed.ToString());
+            props.Dictionary.Add("PhoneNumberConfirmed", user.PhoneNumberConfirmed.ToString());
+            props.Dictionary.Add("Roles", String.Join(",", currentRoles));
+
+            var ticket = new AuthenticationTicket(oAuthIdentity, props);
             context.Validated(ticket);
+        }
+
+        public override Task TokenEndpoint(OAuthTokenEndpointContext context)
+        {
+            foreach (KeyValuePair<string, string> property in context.Properties.Dictionary)
+                context.AdditionalResponseParameters.Add(property.Key, property.Value);
+            return Task.FromResult<object>(null);
         }
     }
 }
