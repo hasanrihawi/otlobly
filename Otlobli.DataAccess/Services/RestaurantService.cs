@@ -22,7 +22,8 @@ namespace Otlobli.DataAccess
             var query = new SearchQuery<Restaurant, T>
             {
                 Take = searchCriteria.DisplayCount,
-                Skip = searchCriteria.DisplayStart
+                Skip = searchCriteria.DisplayStart,
+                LanguageFilter = searchCriteria.Lng,
             };
 
             if (searchCriteria.DateTimeRangeMin.HasValue)
@@ -43,14 +44,18 @@ namespace Otlobli.DataAccess
                     restaurant.NameEnglish.ToLower().Contains(searchCriteria.AnyWhere.ToLower())
                     || restaurant.Country.ToLower().Contains(searchCriteria.AnyWhere.ToLower())
                     || restaurant.CreatedByUser.ToLower().Contains(searchCriteria.AnyWhere.ToLower())
-                    || restaurant.Description.ToLower().Contains(searchCriteria.AnyWhere.ToLower())
+                    || restaurant.DescriptionArabic.ToLower().Contains(searchCriteria.AnyWhere.ToLower())
+                    || restaurant.DescriptionEnglish.ToLower().Contains(searchCriteria.AnyWhere.ToLower())
                     || restaurant.Email.ToLower().Contains(searchCriteria.AnyWhere.ToLower())
-                    || restaurant.FoodType.ToLower().Contains(searchCriteria.AnyWhere.ToLower())
-                    || restaurant.FullAddress.ToLower().Contains(searchCriteria.AnyWhere.ToLower())
+                    || restaurant.FoodTypeArabic.ToLower().Contains(searchCriteria.AnyWhere.ToLower())
+                    || restaurant.FoodTypeEnglish.ToLower().Contains(searchCriteria.AnyWhere.ToLower())
+                    || restaurant.FullAddressArabic.ToLower().Contains(searchCriteria.AnyWhere.ToLower())
+                    || restaurant.FullAddressEnglish.ToLower().Contains(searchCriteria.AnyWhere.ToLower())
                     || restaurant.NameArabic.ToLower().Contains(searchCriteria.AnyWhere.ToLower())
                     || restaurant.PhoneNumber1.ToLower().Contains(searchCriteria.AnyWhere.ToLower())
                     || restaurant.PhoneNumber2.ToLower().Contains(searchCriteria.AnyWhere.ToLower())
-                    || restaurant.RestaurantType.ToLower().Contains(searchCriteria.AnyWhere.ToLower())
+                    || restaurant.RestaurantTypeArabic.ToLower().Contains(searchCriteria.AnyWhere.ToLower())
+                    || restaurant.RestaurantTypeEnglish.ToLower().Contains(searchCriteria.AnyWhere.ToLower())
                     || restaurant.Website.ToLower().Contains(searchCriteria.AnyWhere.ToLower()));
             }
             return query;
@@ -73,25 +78,30 @@ namespace Otlobli.DataAccess
             //};
         }
 
-        public RestaurantForReturn GetById(Guid id)
+        public RestaurantForReturn GetById(GetCriteria getCriteria)
         {
             using (var context = new ApplicationDbContext())
             {
-                return AutoMapping.Instanse
-                    .Map<RestaurantForReturn>(context.Restaurants.Include("Images").SingleOrDefault(it => it.Id == id));
+                var item = context.Restaurants.Include("Images").SingleOrDefault(it => it.Id == getCriteria.Id);
+                return getCriteria.Lng == LanguageTypes.En
+                    ? AutoMapping.InstanseEnglish.Map<RestaurantForReturn>(item)
+                    : AutoMapping.InstanseArabic.Map<RestaurantForReturn>(item);
             }
         }      
 
-        public RestaurantForReturnSummary GetSummaryById(Guid id)
+        public RestaurantForReturnSummary GetSummaryById(GetCriteria getCriteria)
         {
-            return AutoMapping.Instanse.Map<RestaurantForReturnSummary>(GetById(id));
+            var item = GetById(getCriteria);
+            return getCriteria.Lng == LanguageTypes.En
+                ? AutoMapping.InstanseEnglish.Map<RestaurantForReturnSummary>(item)
+                : AutoMapping.InstanseArabic.Map<RestaurantForReturnSummary>(item);
         }
 
         public void AddNew(RestaurantForAdd restaurant)
         {
             using (var context = new ApplicationDbContext())
             {
-                var rest = AutoMapping.Instanse.Map<Restaurant>(restaurant);
+                var rest = AutoMapping.DefaultInstanse.Map<Restaurant>(restaurant);
                 context.Restaurants.Add(rest);
                 context.SaveChanges();
             }
@@ -101,20 +111,23 @@ namespace Otlobli.DataAccess
         {
             using (var context = new ApplicationDbContext())
             {
-                var newRest = AutoMapping.Instanse.Map<Restaurant>(restaurant);
+                var newRest = AutoMapping.DefaultInstanse.Map<Restaurant>(restaurant);
                 context.Restaurants.Attach(newRest);
                 context.Entry(newRest).State = EntityState.Modified;
                 context.SaveChanges();
             }
         }
 
-        public void DeleteById(Guid id)
+        public bool DeleteById(Guid id)
         {
             using (var context = new ApplicationDbContext())
             {
                 var itemToDelete = context.Restaurants.SingleOrDefault(it => it.Id == id);
+                if (itemToDelete == null)
+                    return false;
                 context.Restaurants.Remove(itemToDelete);
                 context.SaveChanges();
+                return true;
             }
         }
     }

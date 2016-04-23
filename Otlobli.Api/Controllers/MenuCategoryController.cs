@@ -13,7 +13,7 @@ namespace Otlobli.Controllers
         // GET api/MenuCategory/Search
         [Authorize(Roles = RolesNames.WebsiteAdmin)]
         [HttpGet]
-        public IHttpActionResult Search(SearchCriteria searchCriteria)
+        public IHttpActionResult Search([FromUri]SearchCriteria searchCriteria)
         {
             try
             {
@@ -33,18 +33,17 @@ namespace Otlobli.Controllers
         // GET api/MenuCategory/Get
         [HttpGet]
         [Authorize(Roles = RolesNames.AnyAdmin)]
-        public IHttpActionResult Get(string id)
+        public IHttpActionResult Get([FromUri]GetCriteria getCriteria)
         {
             try
             {
-                Guid resId;
-                if (!Guid.TryParse(id, out resId))
+                if (getCriteria.Id == Guid.Empty)
                 {
                     ModelState.AddModelError("id", "MenuCategory id is required as a valid guid");
                     return ReturnValidatedResult(ModelState, HttpStatusCode.BadRequest);
                 }
 
-                var MenuCategory = new MenuCategoryService().GetById(resId);
+                var MenuCategory = new MenuCategoryService().GetById(getCriteria);
                 return ReturnValidatedResult(MenuCategory);
             }
             catch (Exception ex)
@@ -60,7 +59,7 @@ namespace Otlobli.Controllers
         // POST api/MenuCategory/Add
         [HttpPost]
         [Authorize(Roles = RolesNames.Admins)]
-        public IHttpActionResult Add(MenuCategory MenuCategory)
+        public IHttpActionResult Add(MenuCategoryForAdd MenuCategory)
         {
             try
             {
@@ -83,15 +82,15 @@ namespace Otlobli.Controllers
         // POST api/MenuCategory/Update
         [HttpPost]
         [Authorize(Roles = RolesNames.AdminsAndOwner)]
-        public IHttpActionResult Update(MenuCategory MenuCategory)
+        public IHttpActionResult Update(MenuCategoryForReturn menuCategoryForReturn)
         {
             try
             {
                 if (!ModelState.IsValid)
                     return ReturnValidatedResult(ModelState);
 
-                new MenuCategoryService().Update(MenuCategory);
-                return ReturnValidatedResult(MenuCategory);
+                new MenuCategoryService().Update(menuCategoryForReturn);
+                return ReturnValidatedResult(HttpStatusCode.Created);
             }
             catch (Exception ex)
             {
@@ -106,7 +105,7 @@ namespace Otlobli.Controllers
         // DELETE api/MenuCategory/Delete/5
         [HttpPost]
         [Authorize(Roles = RolesNames.WebsiteAdmin)]
-        public IHttpActionResult Delete(string id)
+        public IHttpActionResult Delete([FromBody]string id)
         {
             try
             {
@@ -117,7 +116,9 @@ namespace Otlobli.Controllers
                     return ReturnValidatedResult(ModelState, HttpStatusCode.BadRequest);
                 }
 
-                new MenuCategoryService().DeleteById(parsedId);
+                if (!new MenuCategoryService().DeleteById(parsedId))
+                    return ReturnValidatedResult(HttpStatusCode.NotFound);
+
                 return ReturnValidatedResult(HttpStatusCode.OK);
             }
             catch (Exception ex)

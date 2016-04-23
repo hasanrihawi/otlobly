@@ -30,11 +30,26 @@ namespace Otlobli.DataAccess
             modelBuilder.Entity<Login>().ToTable("UserLogin");
             modelBuilder.Entity<UserRole>().ToTable("UserRole");
 
+            modelBuilder.Entity<Restaurant>()
+                .HasMany<Menu>(c => c.Menus)
+                .WithOptional(x => x.Restaurant)
+                .WillCascadeOnDelete(true);
+
+            modelBuilder.Entity<Restaurant>()
+                .HasMany<ImageForRestaurant>(c => c.Images)
+                .WithOptional(x => x.Restaurant)
+                .WillCascadeOnDelete(true);
+
+            modelBuilder.Entity<Meal>()
+            .HasMany<ImageForMeal>(c => c.Images)
+            .WithOptional(x => x.Meal)
+            .WillCascadeOnDelete(false);
         }
 
         public DbSet<Coupon> Coupons { get; set; }
         public DbSet<Device> Devices { get; set; }
-        public DbSet<Image> Images { get; set; }
+        public DbSet<ImageForRestaurant> ImagesForRestaurant { get; set; }
+        public DbSet<ImageForMeal> ImagesForMeal { get; set; }
         public DbSet<Meal> Meals { get; set; }
         public DbSet<Menu> Menus { get; set; }
         public DbSet<MenuCategory> MenuCategories { get; set; }

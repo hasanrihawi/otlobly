@@ -13,7 +13,7 @@ namespace Otlobli.Controllers
         // GET api/OrderDetail/Search
         [Authorize(Roles = RolesNames.WebsiteAdmin)]
         [HttpGet]
-        public IHttpActionResult Search(SearchCriteria searchCriteria)
+        public IHttpActionResult Search([FromUri]SearchCriteria searchCriteria)
         {
             try
             {
@@ -33,18 +33,17 @@ namespace Otlobli.Controllers
         // GET api/OrderDetail/Get
         [HttpGet]
         [Authorize(Roles = RolesNames.AnyAdmin)]
-        public IHttpActionResult Get(string id)
+        public IHttpActionResult Get([FromUri]GetCriteria getCriteria)
         {
             try
             {
-                Guid resId;
-                if (!Guid.TryParse(id, out resId))
+                if (getCriteria.Id == Guid.Empty)
                 {
                     ModelState.AddModelError("id", "OrderDetail id is required as a valid guid");
                     return ReturnValidatedResult(ModelState, HttpStatusCode.BadRequest);
                 }
 
-                var OrderDetail = new OrderDetailService().GetById(resId);
+                var OrderDetail = new OrderDetailService().GetById(getCriteria);
                 return ReturnValidatedResult(OrderDetail);
             }
             catch (Exception ex)
@@ -106,7 +105,7 @@ namespace Otlobli.Controllers
         // DELETE api/OrderDetail/Delete/5
         [HttpPost]
         [Authorize(Roles = RolesNames.WebsiteAdmin)]
-        public IHttpActionResult Delete(string id)
+        public IHttpActionResult Delete([FromBody]string id)
         {
             try
             {

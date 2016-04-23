@@ -6,13 +6,13 @@ using Otlobli.Model;
 
 namespace Otlobli.DataAccess
 {
-    public class ImageService
+    public class ImageForRestaurantService
     {
-        public Image GetById(Guid id)
+        public ImageForRestaurant GetById(GetCriteria getCriteria)
         {
             using (var context = new ApplicationDbContext())
             {
-                return context.Images.SingleOrDefault(it => it.Id == id);
+                return context.ImagesForRestaurant.SingleOrDefault(it => it.Id == getCriteria.Id);
             }
         }
 
@@ -21,26 +21,16 @@ namespace Otlobli.DataAccess
             using (var context = new ApplicationDbContext())
             {
                 var rest = context.Restaurants.SingleOrDefault(r=> r.Id == Image.RestaurantId);
-                if (rest != null) rest.Images.Add(AutoMapping.Instanse.Map<Image>(Image));
+                if (rest != null) rest.Images.Add(AutoMapping.DefaultInstanse.Map<ImageForRestaurant>(Image));
                 context.SaveChanges();
             }
         }
 
-        public void AddForMeal(ImageForMealForAdd Image)
+        public void Update(ImageForRestaurant Image)
         {
             using (var context = new ApplicationDbContext())
             {
-                var rest = context.Restaurants.SingleOrDefault(r => r.Id == Image.RestaurantId);
-                if (rest != null) rest.Images.Add(AutoMapping.Instanse.Map<Image>(Image));
-                context.SaveChanges();
-            }
-        }
-
-        public void Update(Image Image)
-        {
-            using (var context = new ApplicationDbContext())
-            {
-                context.Images.Attach(Image);
+                context.ImagesForRestaurant.Attach(Image);
                 context.Entry(Image).State = EntityState.Modified;
                 context.SaveChanges();
             }

@@ -14,7 +14,11 @@ namespace Otlobli.Model
 
         public string NameEnglish { get; set; }
 
-        public string Description { get; set; }
+        [Required]
+        public string DescriptionArabic { get; set; }
+
+        [Required]
+        public string DescriptionEnglish { get; set; }
 
         public double Price { get; set; }
 
@@ -23,6 +27,8 @@ namespace Otlobli.Model
         public DateTime DiscountStartDateTime { get; set; }
 
         public DateTime DiscountEndDateTime { get; set; }
+
+        public bool IsActive { get; set; }
 
         public Guid MenuId { get; set; }
 

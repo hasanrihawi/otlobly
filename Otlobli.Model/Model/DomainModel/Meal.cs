@@ -10,6 +10,9 @@ namespace Otlobli.Model
         {
             Id = Guid.NewGuid();
             CreatedDateTime = DateTime.Now;
+            DiscountStartDateTime = DateTime.Now.AddDays(-1);
+            DiscountEndDateTime = DateTime.Now.AddDays(-1);
+            Images = new List<ImageForMeal>();
         }
 
         [Key]
@@ -25,7 +28,10 @@ namespace Otlobli.Model
         public string NameEnglish { get; set; }
 
         [Required]
-        public string Description { get; set; }
+        public string DescriptionArabic { get; set; }
+
+        [Required]
+        public string DescriptionEnglish { get; set; }
 
         [Required]
         public double Price { get; set; }
@@ -36,11 +42,13 @@ namespace Otlobli.Model
 
         public DateTime DiscountEndDateTime { get; set; }
 
+        public bool IsActive { get; set; }
+
         [Required]
         public virtual Menu Menu { get; set; }
 
         [Required]
-        public virtual ICollection<Image> Images { get; set; }
+        public virtual ICollection<ImageForMeal> Images { get; set; }
 
     }
 }

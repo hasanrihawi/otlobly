@@ -10,7 +10,10 @@ namespace Otlobli.Model
         {
             Id = Guid.NewGuid();
             CreatedDateTime = DateTime.Now;
-            Images = new List<Image>();
+            Images = new List<ImageForRestaurant>();
+            Managers = new List<User>();
+            Coupons = new List<Coupon>();
+            Menus = new List<Menu>();
         }
 
         [Key]
@@ -35,10 +38,16 @@ namespace Otlobli.Model
         public string Country { get; set; }
 
         [Required]
-        public string Description { get; set; }
+        public string DescriptionArabic { get; set; }
 
         [Required]
-        public string FullAddress { get; set; }
+        public string DescriptionEnglish { get; set; }
+
+        [Required]
+        public string FullAddressArabic { get; set; }
+
+        [Required]
+        public string FullAddressEnglish { get; set; }
 
         [Required]
         public string PhoneNumber1 { get; set; }
@@ -65,17 +74,21 @@ namespace Otlobli.Model
 
         public double DeliveryFees { get; set; }
 
-        public string RestaurantType { get; set; }
+        public string RestaurantTypeArabic { get; set; }
 
-        public string FoodType { get; set; }
+        public string RestaurantTypeEnglish { get; set; }
 
+        public string FoodTypeArabic { get; set; }
+
+        public string FoodTypeEnglish { get; set; }
+        
         public string GpsLng { get; set; }
 
         public string GpsLat { get; set; }
 
         public bool IsAvailable { get; set; }
 
-        public bool IsSuspended { get; set; }
+        public bool IsActive { get; set; }
 
         public bool IsAcceptingDelivery { get; set; }
 
@@ -87,7 +100,7 @@ namespace Otlobli.Model
 
         public virtual ICollection<User> Managers { get; set; }
 
-        public virtual ICollection<Image> Images { get; set; }
+        public virtual ICollection<ImageForRestaurant> Images { get; set; }
 
         public virtual ICollection<Coupon> Coupons { get; set; }
 

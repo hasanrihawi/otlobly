@@ -13,7 +13,7 @@ namespace Otlobli.Controllers
         // GET api/WebsiteInfo/Search
         [Authorize(Roles = RolesNames.WebsiteAdmin)]
         [HttpGet]
-        public IHttpActionResult Search(SearchCriteria searchCriteria)
+        public IHttpActionResult Search([FromUri]SearchCriteria searchCriteria)
         {
             try
             {
@@ -33,18 +33,17 @@ namespace Otlobli.Controllers
         // GET api/WebsiteInfo/Get
         [HttpGet]
         [Authorize(Roles = RolesNames.AnyAdmin)]
-        public IHttpActionResult Get(string id)
+        public IHttpActionResult Get([FromUri]GetCriteria getCriteria)
         {
             try
             {
-                Guid resId;
-                if (!Guid.TryParse(id, out resId))
+                if (getCriteria.Id == Guid.Empty)
                 {
                     ModelState.AddModelError("id", "WebsiteInfo id is required as a valid guid");
                     return ReturnValidatedResult(ModelState, HttpStatusCode.BadRequest);
                 }
 
-                var WebsiteInfo = new WebsiteInfoService().GetById(resId);
+                var WebsiteInfo = new WebsiteInfoService().GetById(getCriteria);
                 return ReturnValidatedResult(WebsiteInfo);
             }
             catch (Exception ex)
@@ -106,7 +105,7 @@ namespace Otlobli.Controllers
         // DELETE api/WebsiteInfo/Delete/5
         [HttpPost]
         [Authorize(Roles = RolesNames.WebsiteAdmin)]
-        public IHttpActionResult Delete(string id)
+        public IHttpActionResult Delete([FromBody]string id)
         {
             try
             {

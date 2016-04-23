@@ -20,9 +20,17 @@ namespace Otlobli.Model
 
         public string Country { get; set; }
 
-        public string Description { get; set; }
+        [Required]
+        public string DescriptionArabic { get; set; }
 
-        public string FullAddress { get; set; }
+        [Required]
+        public string DescriptionEnglish { get; set; }
+
+        [Required]
+        public string FullAddressArabic { get; set; }
+
+        [Required]
+        public string FullAddressEnglish { get; set; }
 
         public string PhoneNumber1 { get; set; }
 
@@ -42,9 +50,14 @@ namespace Otlobli.Model
 
         public double DeliveryFees { get; set; }
 
-        public string RestaurantType { get; set; }
+        public string RestaurantTypeArabic { get; set; }
 
-        public string FoodType { get; set; }
+        public string RestaurantTypeEnglish { get; set; }
+
+        public string FoodTypeArabic { get; set; }
+
+        public string FoodTypeEnglish { get; set; }
+
 
         public string GpsLng { get; set; }
 
@@ -52,7 +65,7 @@ namespace Otlobli.Model
 
         public bool IsAvailable { get; set; }
 
-        public bool IsSuspended { get; set; }
+        public bool IsActive { get; set; }
 
         public bool IsAcceptingDelivery { get; set; }
 

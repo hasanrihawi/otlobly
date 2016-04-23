@@ -110,10 +110,18 @@ namespace Otlobli.Tests
             var ress = await getRestaurants();
             var resToupdate = ress[0];
             resToupdate.NameEnglish = "NameUpdated";
-            var resFinal = AutoMapping.Instanse.Map<RestaurantForReturn>(resToupdate);
+            var resFinal = AutoMapping.DefaultInstanse.Map<RestaurantForReturn>(resToupdate);
             var response = await HttpClient.PostAsJsonAsync(serverUrl + "Restaurant/Update", resFinal);
             Debug.Print(response.Content.ReadAsStringAsync().Result);
             Assert.AreEqual(HttpStatusCode.Created, response.StatusCode);
+        }
+
+        [Test]
+        public async void Delete_Not_Valid_MenuCategory_Should_Return_NotFound()
+        {
+            var response = await HttpClient.PostAsJsonAsync(serverUrl + "Restaurant/Delete", "F8F56CE2-AB65-4732-B98E-CAED51CD5D00");
+            Debug.Print(response.Content.ReadAsStringAsync().Result);
+            Assert.AreEqual(HttpStatusCode.NotFound, response.StatusCode);
         }
 
         [Test]

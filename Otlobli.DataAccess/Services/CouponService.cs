@@ -27,11 +27,11 @@ namespace Otlobli.DataAccess
             return query;
         }
 
-        public Coupon GetById(Guid id)
+        public Coupon GetById(GetCriteria getCriteria)
         {
             using (var context = new ApplicationDbContext())
             {
-                return context.Coupons.SingleOrDefault(it => it.Id == id);
+                return context.Coupons.SingleOrDefault(it => it.Id == getCriteria.Id);
             }
         }
 

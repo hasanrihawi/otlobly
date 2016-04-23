@@ -31,8 +31,13 @@ namespace Otlobli.Model
         public Guid RestaurantId { get; set; }
 
         public Guid MenuId { get; set; }
+
+        public Guid Id { get; set; }
+
+        public LanguageTypes Lng { get; set; }
+
         //public string SortFieldName { get; set; }
-        
+
         //public string SortType { get; set; }
     }
 }

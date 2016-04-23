@@ -72,7 +72,7 @@ namespace Otlobli.Tests
             client.DefaultRequestHeaders.Accept.Clear();
             client.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
 
-            HttpResponseMessage responseMessage = await client.PostAsync("/OtlobliApi/oauth/token", formContent);
+            HttpResponseMessage responseMessage = await client.PostAsync("/OtlobliApi/api/oauth/token", formContent);
             client.Dispose();
             //get access token from response body
             var responseString = await responseMessage.Content.ReadAsStringAsync();

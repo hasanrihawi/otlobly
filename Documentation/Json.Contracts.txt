@@ -169,5 +169,7 @@ methods to add:
 - add images for restaurant
 - add images for meal
 
+return meals with the menu object, api/Menu/Get
+
 how to:
 addMeals(menuId) 

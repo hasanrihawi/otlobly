@@ -11,7 +11,7 @@ namespace Otlobli.DataAccess
         public PagedListResult<MealForReturn> Search(SearchCriteria searchCriteria)
         {
             var query = getQueryFromSearchCriteria(searchCriteria);
-            var productRepository = new Repository<Meal,MealForReturn>();
+            var productRepository = new Repository<Meal, MealForReturn>();
             return productRepository.Search(query);
         }
 
@@ -20,47 +20,65 @@ namespace Otlobli.DataAccess
             var query = new SearchQuery<Meal, MealForReturn>
             {
                 Take = searchCriteria.DisplayCount,
-                Skip = searchCriteria.DisplayStart
+                Skip = searchCriteria.DisplayStart,
+                IncludeProperties = "Menu",
             };
-
-
             return query;
         }
 
-        public Meal GetById(Guid id)
+        public MealForReturn GetById(GetCriteria getCriteria)
         {
             using (var context = new ApplicationDbContext())
             {
-                return context.Meals.SingleOrDefault(it => it.Id == id);
+                var Meal = context.Meals.Include("Menu").Include("Images").SingleOrDefault(it => it.Id == getCriteria.Id);
+
+                var MealForReturn = getCriteria.Lng == LanguageTypes.En
+                    ? AutoMapping.InstanseEnglish.Map<MealForReturn>(Meal)
+                    : AutoMapping.InstanseArabic.Map<MealForReturn>(Meal);
+                return MealForReturn;
             }
         }
 
-        public void AddNew(Meal Meal)
+        public void AddNew(MealForAdd mealForAdd)
         {
             using (var context = new ApplicationDbContext())
             {
-                context.Meals.Add(Meal);
+                var itemToAdd = AutoMapping.DefaultInstanse.Map<Meal>(mealForAdd);
+                context.Meals.Add(itemToAdd);
+
+                var menu = context.Menus.Single(r => r.Id == mealForAdd.MenuId);
+                menu.Meals.Add(itemToAdd);
+
                 context.SaveChanges();
             }
         }
 
-        public void Update(Meal Meal)
+        public void Update(MealForReturn MealForReturn)
         {
             using (var context = new ApplicationDbContext())
             {
+                var Meal = AutoMapping.DefaultInstanse.Map<Meal>(MealForReturn);
+
+                var parent = context.Menus.Single(r => r.Id == MealForReturn.MenuId);
+                Meal.Menu = parent;
+
                 context.Meals.Attach(Meal);
                 context.Entry(Meal).State = EntityState.Modified;
                 context.SaveChanges();
             }
         }
 
-        public void DeleteById(Guid id)
+        public bool DeleteById(Guid id)
         {
             using (var context = new ApplicationDbContext())
             {
-                var itemToDelete = context.Restaurants.SingleOrDefault(it => it.Id == id);
-                context.Restaurants.Remove(itemToDelete);
+                var itemToDelete = context.Meals.SingleOrDefault(it => it.Id == id);
+                if (itemToDelete == null)
+                    return false;
+                context.Meals.Remove(itemToDelete);
+
                 context.SaveChanges();
+                return true;
             }
         }
     }

@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Data.Entity.Validation;
 using System.Net;
 using System.Web.Http;
 using Otlobli.DataAccess;
@@ -13,18 +14,37 @@ namespace Otlobli.Controllers
         // GET api/Meal/Search
         [Authorize(Roles = RolesNames.WebsiteAdmin)]
         [HttpGet]
-        public IHttpActionResult Search(SearchCriteria searchCriteria)
+        public IHttpActionResult Search([FromUri]SearchCriteria searchCriteria)
         {
             try
             {
                 var pagedListResult = new MealService().Search(searchCriteria);
                 return ReturnValidatedResult(pagedListResult);
             }
+            catch (DbEntityValidationException e)
+            {
+                string result = string.Empty;
+                foreach (var eve in e.EntityValidationErrors)
+                {
+                    result+=string.Format("Entity of type \"{0}\" in state \"{1}\" has the following validation errors:",
+                        eve.Entry.Entity.GetType().Name, eve.Entry.State);
+                    foreach (var ve in eve.ValidationErrors)
+                    {
+                        result += string.Format("- Property: \"{0}\", Error: \"{1}\"",
+                            ve.PropertyName, ve.ErrorMessage);
+                    }
+                }
+                return ReturnValidatedResult(new Error()
+                {
+                    Message = result,
+                    StackTrace = e.StackTrace,
+                });
+            }
             catch (Exception ex)
             {
                 return ReturnValidatedResult(new Error()
                 {
-                    Message = ex.Message,
+                    Message = ex.Message + ex.InnerException + ex.InnerException,
                     StackTrace = ex.StackTrace,
                 });
             }
@@ -33,25 +53,33 @@ namespace Otlobli.Controllers
         // GET api/Meal/Get
         [HttpGet]
         [Authorize(Roles = RolesNames.AnyAdmin)]
-        public IHttpActionResult Get(string id)
+        public IHttpActionResult Get([FromUri]GetCriteria getCriteria)
         {
             try
             {
-                Guid resId;
-                if (!Guid.TryParse(id, out resId))
+                if (getCriteria.Id == Guid.Empty)
                 {
-                    ModelState.AddModelError("id", "Meal id is required as a valid guid");
+                    ModelState.AddModelError("id", "Resturant id is required as a valid guid");
                     return ReturnValidatedResult(ModelState, HttpStatusCode.BadRequest);
                 }
 
-                var Meal = new MealService().GetById(resId);
-                return ReturnValidatedResult(Meal);
+                var resturant = new MealService().GetById(getCriteria);
+                return ReturnValidatedResult(resturant);
+            }
+            catch (DbEntityValidationException dbE)
+            {
+                var results = dbE.HandleValidatedResult();
+                return ReturnValidatedResult(new Error()
+                {
+                    Message = results[0],
+                    StackTrace = results[1],
+                });
             }
             catch (Exception ex)
             {
                 return ReturnValidatedResult(new Error()
                 {
-                    Message = ex.Message,
+                    Message = ex.Message + ex.InnerException,
                     StackTrace = ex.StackTrace,
                 });
             }
@@ -60,7 +88,7 @@ namespace Otlobli.Controllers
         // POST api/Meal/Add
         [HttpPost]
         [Authorize(Roles = RolesNames.Admins)]
-        public IHttpActionResult Add(Meal Meal)
+        public IHttpActionResult Add(MealForAdd Meal)
         {
             try
             {
@@ -70,11 +98,20 @@ namespace Otlobli.Controllers
                 new MealService().AddNew(Meal);
                 return ReturnValidatedResult(Meal);
             }
+            catch (DbEntityValidationException dbE)
+            {
+                var results = dbE.HandleValidatedResult();
+                return ReturnValidatedResult(new Error()
+                {
+                    Message = results[0],
+                    StackTrace = results[1],
+                });
+            }
             catch (Exception ex)
             {
                 return ReturnValidatedResult(new Error()
                 {
-                    Message = ex.Message,
+                    Message = ex.Message + ex.InnerException,
                     StackTrace = ex.StackTrace,
                 });
             }
@@ -83,7 +120,7 @@ namespace Otlobli.Controllers
         // POST api/Meal/Update
         [HttpPost]
         [Authorize(Roles = RolesNames.AdminsAndOwner)]
-        public IHttpActionResult Update(Meal Meal)
+        public IHttpActionResult Update(MealForReturn Meal)
         {
             try
             {
@@ -91,13 +128,22 @@ namespace Otlobli.Controllers
                     return ReturnValidatedResult(ModelState);
 
                 new MealService().Update(Meal);
-                return ReturnValidatedResult(Meal);
+                return ReturnValidatedResult(HttpStatusCode.Created);
+            }
+            catch (DbEntityValidationException dbE)
+            {
+                var results = dbE.HandleValidatedResult();
+                return ReturnValidatedResult(new Error()
+                {
+                    Message = results[0],
+                    StackTrace = results[1],
+                });
             }
             catch (Exception ex)
             {
                 return ReturnValidatedResult(new Error()
                 {
-                    Message = ex.Message,
+                    Message = ex.Message + ex.InnerException,
                     StackTrace = ex.StackTrace,
                 });
             }
@@ -106,25 +152,35 @@ namespace Otlobli.Controllers
         // DELETE api/Meal/Delete/5
         [HttpPost]
         [Authorize(Roles = RolesNames.WebsiteAdmin)]
-        public IHttpActionResult Delete(string id)
+        public IHttpActionResult Delete([FromBody]string id)
         {
             try
             {
                 Guid parsedId;
                 if (!Guid.TryParse(id, out parsedId))
                 {
-                    ModelState.AddModelError("id", "Meal id is required as a valid guid");
+                    ModelState.AddModelError("id", "Resturant id is required as a valid guid");
                     return ReturnValidatedResult(ModelState, HttpStatusCode.BadRequest);
                 }
 
-                new MealService().DeleteById(parsedId);
+                if (!new MealService().DeleteById(parsedId))
+                    return ReturnValidatedResult(HttpStatusCode.NotFound);
                 return ReturnValidatedResult(HttpStatusCode.OK);
+            }
+            catch (DbEntityValidationException dbE)
+            {
+                var results = dbE.HandleValidatedResult();
+                return ReturnValidatedResult(new Error()
+                {
+                    Message = results[0],
+                    StackTrace = results[1],
+                });
             }
             catch (Exception ex)
             {
                 return ReturnValidatedResult(new Error()
                 {
-                    Message = ex.Message,
+                    Message = ex.Message + ex.InnerException,
                     StackTrace = ex.StackTrace,
                 });
             }

@@ -9,13 +9,19 @@ namespace Otlobli.Model
 
         public DateTime CreateDateTime { get; set; }
 
-        public string Key { get; set; }
+        public string Code { get; set; }
 
-        public bool IsUsed { get; set; }
+        public DateTime ExpiryDateTime { get; set; }
 
-        public DateTime UsedDateTime { get; set; }
-        
+        public int HitsCount { get; set; }
+
+        public int Limit { get; set; }
+
+        public DateTime LastHitDateTime { get; set; }
+
         public double DiscountValue { get; set; }
+
+        public bool IsActive { get; set; }
 
         public Guid RestaurantId { get; set; }
 

@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 
 namespace Otlobli.Model
@@ -18,20 +19,26 @@ namespace Otlobli.Model
         public DateTime CreateDateTime { get; set; }
 
         [Required]
-        public string Key { get; set; }
-
-        public bool IsUsed { get; set; }
+        public string Code { get; set; }
 
         [Required]
-        public DateTime UsedDateTime { get; set; }
+        public DateTime ExpiryDateTime { get; set; }
+
+        public int HitsCount { get; set; }
+
+        public int Limit { get; set; }
+
+        [Required]
+        public DateTime LastHitDateTime { get; set; }
         
         [Required]
         public double DiscountValue { get; set; }
 
+        public bool IsActive { get; set; }
+
         [Required]
         public virtual Restaurant Restaurant { get; set; }
 
-        //public Guid? UserId { get; set; }
-        public virtual User User { get; set; }
+        public virtual ICollection<User> Users{ get; set; }
     }
 }

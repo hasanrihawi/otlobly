@@ -123,7 +123,8 @@
   <ItemGroup>
     <Compile Include="Controllers\CouponController.cs" />
     <Compile Include="Controllers\DeviceController.cs" />
-    <Compile Include="Controllers\ImageController.cs" />
+    <Compile Include="Controllers\ImageForMealController.cs" />
+    <Compile Include="Controllers\ImageForRestaurantController.cs" />
     <Compile Include="Controllers\MealController.cs" />
     <Compile Include="Controllers\MenuCategoryController.cs" />
     <Compile Include="Controllers\MenuController.cs" />
@@ -159,7 +160,9 @@
       <DependentUpon>Web.config</DependentUpon>
     </Content>
   </ItemGroup>
-  <ItemGroup />
+  <ItemGroup>
+    <Folder Include="Extentions\" />
+  </ItemGroup>
   <ItemGroup>
     <Content Include="packages.config" />
   </ItemGroup>
