@@ -1,0 +1,128 @@
+﻿(function () {
+    'use strict';
+
+    var core = angular.module('app.core');
+
+    core.config(toastrConfig);
+
+    toastrConfig.$inject = ['toastr'];
+    /* @ngInject */
+    function toastrConfig(toastr) {
+        toastr.options.timeOut = 4000;
+        toastr.options.positionClass = 'toast-bottom-right';
+    }
+
+
+    var config = {
+        appErrorPrefix: '[app Error] ',
+        appTitle: 'Otloblee',
+        basePath: 'http://localhost/OtlobliApi/'
+
+    };
+
+    core.value('config', config);
+
+    core.config(configure);
+
+    configure.$inject = ['$logProvider', 'routerHelperProvider', 'exceptionHandlerProvider'];
+    /* @ngInject */
+    function configure($logProvider, routerHelperProvider, exceptionHandlerProvider) {
+        if ($logProvider.debugEnabled) {
+            $logProvider.debugEnabled(true);
+        }
+        exceptionHandlerProvider.configure(config.appErrorPrefix);
+        routerHelperProvider.configure({ docTitle: + ': ' });
+    }
+
+    var translations = {
+        DashBoard: "القائمة الرئيسية",
+        OTLOBLEE: 'اطلبلي',
+        Slider: {
+            ViewProfile: 'عرض الملف الشخصي',
+            Settings: 'الاعدادات',
+            Logout: 'تسجيل خروج',
+            DashBoard: 'لوحة التحكم',
+            WebsiteInformation: 'ادارة موقع اطلبلي',
+            UserManagement: 'ادارة المستخدمين',
+            RestaurantsManagement: 'ادارة المطاعم',
+            Reports: 'التقارير',
+            ViewAllUsers: 'عرض المستخدمين',
+            ViewAllRestaurants: 'عرض المطاعم'
+
+        },
+        Messages:{
+            NotAuthrized:'عذرا..لا يوجد لديك صلاحية لدخول هذه الصفحة'
+        
+        },
+        Login:{
+            UserName                           : 'اسم المستخدم',
+            FirstName                          : 'الاسم الاول',
+            LastName                           : 'الكنية',
+            Email                              : 'البريد الالكتروني',
+            Password                           : 'كلمة المرور',
+            ConfirmPassword                    : 'تأكيد كلمة المرور',
+            Login                              :'تسجيل دخول',
+            Register                           : 'تسجيل',
+            ForgetPassword                     : 'نسيت كلمة المرور'
+
+        },
+        Pages: {
+            Admin: {
+                Restaurants: {
+                    RestaurantMembers: 'المطاعم المشتركة',
+                    RestaurantMemberDescripe:'هذه الصفحة تحوي جميع المطاعم المشتركة',
+                    Name:'الاسم',
+                    Email:'الايميل',
+                    CreatedByUser:'انشئ بواسطة',
+                    PaymentType:'نوعية الاشتراك',
+                    State:'الحالة',
+                    IsSuspended:'هل هو متوقف',
+                },
+
+            }
+
+        },
+        RestaurantName                     : 'اسم المطعم بالانجليزي',
+        RestaurantNameArabic               : 'اسم المعطم بالعربي',
+        Country                            : 'الدولة',
+        RestaurantType                     : 'نوع المطعم',
+        FoodType                           : 'نوع الطعام',
+        Address                            : 'العنوان',
+        Description                        : 'وصف المطعم',
+        StartWorkTime                      : 'وقت بدأ العمل',
+        EndWorkTime                        : 'وقت نهاية العمل',
+        MinimumAmountforFreeDelivery       : 'اقل قيمة فاتورة للتوصيل المجاني',
+        DeliveryFee                        : 'سعر التوصيل',
+        Currency                           : 'العملة',
+        MobilePhone                        : 'رقم الموبايل',
+        EmailAddress                       : 'البريد الالكتروني',
+        RestaurantInfo                     : 'معلومات المطعم',
+        ContactInformation                 : 'معلومات الاتصال',
+        RestaurantRules                    : 'قوانين المطعم',
+        Save                               : 'حفظ',
+        Cancel                             : 'الغاء',
+        Edit                               : 'تعديل',
+        Delete                             : 'حذف',
+        RestaurantMap                      : 'خريطة المطعم',
+        ChangeRestaurantMapDescription     : 'يمكنك سحب المؤشر ووضعه فوق مكان مطعمك مباشرة',
+        ArabicName                         : 'الاسم بالعربية',
+        EnglishName                        : 'الاسم بالانجليزية',
+        Description                        : 'الوصف',
+        Price                              : 'السعر',
+        DiscountPrice                      : 'سعر الخصم',
+        DiscountStartDate                  : 'تاريخ بداية الخصم',
+        DiscountEndDate                    : 'تاريخ نهاية الخصم',
+        AddMenu                            : 'اضافة قائمة جديدة',
+        Add                                : 'اضافة',
+      
+
+    };
+
+    core.config(['$translateProvider', function ($translateProvider) {
+        // add translation table
+        $translateProvider
+          .translations('ar', translations)
+          .preferredLanguage('ar');
+    }]);
+
+})();

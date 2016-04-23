@@ -1,0 +1,154 @@
+﻿(function () {
+    'use strict';
+
+    angular
+        .module('app.views')
+        .run(appRun);
+
+    appRun.$inject = ['routerHelper', 'access'];
+    /* @ngInject */
+    function appRun(routerHelper,access) {
+        var otherwise = '/';
+        routerHelper.configureStates(getStates(access), otherwise);
+    }
+
+    function getStates(access) {
+        return [
+            {
+                state: 'restaurants',
+                config: {
+                    url: '/restaurants',
+                    views: {
+                        'header': {
+                            templateUrl: 'app/layout/header/header.html'
+                        },
+                        'footer': {
+                            templateUrl: 'app/layout/footer/footer.html'
+                        },
+                        'content@': {
+                            templateUrl: 'app/views/restaurants/restaurants.html',
+                            controller: 'restaurantsController',
+                            controllerAs: 'vm'
+                        }
+                    },
+                    data: {
+                        access: access.user
+                    }
+                }
+            },
+            {
+                state: 'restaurants.profile',
+                config: {
+                    url: '/profile',
+                    views: {
+                        'content@': {
+                            templateUrl: 'app/views/restaurants/restaurantProfile/restaurantProfile.html',
+                            controller: 'restaurantProfileController',
+                            controllerAs: 'vm'
+                        }
+                    },
+                    data: {
+                        access: access.user
+                    }
+                }
+            },
+            {
+                state: 'restaurants.profile.information',
+                config: {
+                    url: '/information',
+                    views: {
+                        'details': {
+                            templateUrl: 'app/views/restaurants/restaurantProfile/about/about.html',
+                            controller: 'restaurantAbout',
+                            controllerAs: 'vm'
+                        }
+                    },
+
+                    data: {
+                        access: access.user
+                    }
+                }
+            } ,
+            {
+                state: 'restaurants.profile.map',
+                config: {
+                    url: '/map',
+                    views: {
+                        'details': {
+                            templateUrl: 'app/views/restaurants/restaurantProfile/map/map.html',
+                            controller: 'restaurantMap',
+                            controllerAs: 'vm'
+                        }
+                    },
+                    data: {
+                        access: access.public
+                    }
+                }
+            },
+            {
+                state: 'restaurants.profile.menus',
+                config: {
+                    url: '/menus',
+                    views: {
+                        'details': {
+                            templateUrl: 'app/views/restaurants/restaurantProfile/menus/menus.html',
+                            controller: 'restaurantMenus',
+                            controllerAs: 'vm'
+                        }
+                    },
+                    data: {
+                        access: access.public
+                    }
+                }
+            },
+            {
+                state: 'restaurants.profile.photos',
+                config: {
+                    url: '/photos',
+                    views: {
+                        'details': {
+                            templateUrl: 'app/views/restaurants/restaurantProfile/photos/photos.html',
+                            controller: 'restaurantPhotos',
+                            controllerAs: 'vm'
+                        }
+                    },
+                    data: {
+                        access: access.public
+                    }
+                }
+            },
+            {
+                state: 'restaurants.profile.users',
+                config: {
+                    url: '/users',
+                    views: {
+                        'details': {
+                            templateUrl: 'app/views/restaurants/restaurantProfile/users/users.html',
+                            controller: 'restaurantUsers',
+                            controllerAs: 'vm'
+                        }
+                    },
+                    data: {
+                        access: access.public
+                    }
+                }
+            },
+            {
+                state: 'restaurants.profile.coupons',
+                config: {
+                    url: '/coupons',
+                    views: {
+                        'details': {
+                            templateUrl: 'app/views/restaurants/restaurantProfile/coupons/coupons.html',
+                            controller: 'restaurantCoupons',
+                            controllerAs: 'vm'
+                        }
+                    },
+                    data: {
+                        access: access.public
+                    }
+                }
+            }
+        ];
+    }
+})();
