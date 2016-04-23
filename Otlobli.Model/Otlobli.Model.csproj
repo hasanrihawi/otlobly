@@ -82,7 +82,6 @@
     <Compile Include="Model\ReturnModel\RatingForReturn.cs" />
     <Compile Include="Model\ReturnModel\RestaurantForReturn.cs" />
     <Compile Include="Model\ReturnModel\SettingForReturn.cs" />
-    <Compile Include="Model\ReturnModel\WebsiteInfoForReturn.cs" />
     <Compile Include="Model\AddModel\CouponForAdd.cs" />
     <Compile Include="Model\AddModel\DeviceForAdd.cs" />
     <Compile Include="Model\AddModel\ImageForRestaurantForAdd.cs" />

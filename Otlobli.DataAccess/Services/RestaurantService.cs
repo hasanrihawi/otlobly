@@ -44,14 +44,18 @@ namespace Otlobli.DataAccess
                     restaurant.NameEnglish.ToLower().Contains(searchCriteria.AnyWhere.ToLower())
                     || restaurant.Country.ToLower().Contains(searchCriteria.AnyWhere.ToLower())
                     || restaurant.CreatedByUser.ToLower().Contains(searchCriteria.AnyWhere.ToLower())
-                    || restaurant.Description.ToLower().Contains(searchCriteria.AnyWhere.ToLower())
+                    || restaurant.DescriptionArabic.ToLower().Contains(searchCriteria.AnyWhere.ToLower())
+                    || restaurant.DescriptionEnglish.ToLower().Contains(searchCriteria.AnyWhere.ToLower())
                     || restaurant.Email.ToLower().Contains(searchCriteria.AnyWhere.ToLower())
-                    || restaurant.FoodType.ToLower().Contains(searchCriteria.AnyWhere.ToLower())
-                    || restaurant.FullAddress.ToLower().Contains(searchCriteria.AnyWhere.ToLower())
+                    || restaurant.FoodTypeArabic.ToLower().Contains(searchCriteria.AnyWhere.ToLower())
+                    || restaurant.FoodTypeEnglish.ToLower().Contains(searchCriteria.AnyWhere.ToLower())
+                    || restaurant.FullAddressArabic.ToLower().Contains(searchCriteria.AnyWhere.ToLower())
+                    || restaurant.FullAddressEnglish.ToLower().Contains(searchCriteria.AnyWhere.ToLower())
                     || restaurant.NameArabic.ToLower().Contains(searchCriteria.AnyWhere.ToLower())
                     || restaurant.PhoneNumber1.ToLower().Contains(searchCriteria.AnyWhere.ToLower())
                     || restaurant.PhoneNumber2.ToLower().Contains(searchCriteria.AnyWhere.ToLower())
-                    || restaurant.RestaurantType.ToLower().Contains(searchCriteria.AnyWhere.ToLower())
+                    || restaurant.RestaurantTypeArabic.ToLower().Contains(searchCriteria.AnyWhere.ToLower())
+                    || restaurant.RestaurantTypeEnglish.ToLower().Contains(searchCriteria.AnyWhere.ToLower())
                     || restaurant.Website.ToLower().Contains(searchCriteria.AnyWhere.ToLower()));
             }
             return query;

@@ -21,6 +21,9 @@ namespace Otlobli.Model
         public string Key { get; set; }
 
         [Required]
-        public string Value { get; set; }
+        public string ValueArabic { get; set; }
+
+        [Required]
+        public string ValueEnglish { get; set; }
     }
 }
