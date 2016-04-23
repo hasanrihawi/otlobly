@@ -32,7 +32,8 @@ namespace Otlobli.Tests
             {
                 NameEnglish = "two person pizza menu",
                 NameArabic = "قائمة بيتزا شخصين",
-                Description = "جبنة ,سجق ,فطر ,صلصة الطماطم, صلصة حارة",
+                DescriptionArabic = "جبنة ,سجق ,فطر ,صلصة الطماطم, صلصة حارة",
+                DescriptionEnglish = "cheese, tomates",
                 Price = 21.5,
                 MenuId = menues[0].Id,
                 Images = new List<ImageForMealForAdd>()

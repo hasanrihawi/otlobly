@@ -52,6 +52,9 @@ namespace Otlobli.Model
                 cfg.CreateMap<Meal, MealForReturn>()
                 .ForMember(d => d.MenuId, y => y.MapFrom(s => s.Menu.Id));
 
+                cfg.CreateMap<UserForAdd, User>();
+
+
             });
             mapperConfigurationEnglish = new MapperConfiguration(cfg =>
             {
@@ -82,6 +85,9 @@ namespace Otlobli.Model
                 cfg.CreateMap<MealForReturn, Meal>();
                 cfg.CreateMap<Meal, MealForReturn>()
                 .ForMember(d => d.MenuId, y => y.MapFrom(s => s.Menu.Id));
+
+                cfg.CreateMap<UserForAdd, User>();
+
 
             });
             InstanseArabic = mapperConfigurationArabic.CreateMapper();

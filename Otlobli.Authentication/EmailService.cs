@@ -1,4 +1,10 @@
-﻿using System.Threading.Tasks;
+﻿using System;
+using System.Configuration;
+using System.Globalization;
+using System.IO;
+using System.Net;
+using System.Net.Mail;
+using System.Threading.Tasks;
 using Microsoft.AspNet.Identity;
 
 namespace Otlobli.Authentication
@@ -11,32 +17,38 @@ namespace Otlobli.Authentication
         }
 
         // Use NuGet to install SendGrid (Basic C# client lib) 
-        private async Task configSendGridasync(IdentityMessage message)
+        private async Task configSendGridasync(IdentityMessage identityMessage)
         {
-            //var myMessage = new SendGridMessage();
+            try
+            {
+                SmtpClient emailClient = new SmtpClient();
 
-            //myMessage.AddTo(message.Destination);
-            //myMessage.From = new System.Net.Mail.MailAddress("taiseer@bitoftech.net", "Taiseer Joudeh");
-            //myMessage.Subject = message.Subject;
-            //myMessage.Text = message.Body;
-            //myMessage.Html = message.Body;
+                string senderAccount = "noreply@otloblee.com";
 
-            //var credentials = new NetworkCredential(ConfigurationManager.AppSettings["emailService:Account"],
-            //                                        ConfigurationManager.AppSettings["emailService:Password"]);
+                emailClient.Host = "smtpout.asia.secureserver.net";
+                emailClient.Port = 3535;
+                emailClient.EnableSsl = false;
+                emailClient.Timeout = 80000;
 
-            //// Create a Web transport for sending email.
-            //var transportWeb = new Web(credentials);
+                emailClient.UseDefaultCredentials = false;
+                string smtpUserName = "noreply@otloblee.net";
+                string smtpPassword = "REDACTED";
+                emailClient.Credentials = new NetworkCredential(smtpUserName, smtpPassword);
 
-            //// Send the email.
-            //if (transportWeb != null)
-            //{
-            //    await transportWeb.DeliverAsync(myMessage);
-            //}
-            //else
-            //{
-            //    //Trace.TraceError("Failed to create Web transport.");
-            //    await Task.FromResult(0);
-            //}
+                MailMessage message = new MailMessage
+                {
+                    From = new MailAddress(senderAccount),
+                    Body = identityMessage.Body,
+                    IsBodyHtml = true,
+                    Subject = identityMessage.Subject
+                };
+
+                message.To.Add(identityMessage.Destination);
+                emailClient.Send(message);
+            }
+            catch (Exception ex)
+            {
+            }
             await Task.FromResult(0);
         }
     }

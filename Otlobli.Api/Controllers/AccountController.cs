@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Data.Entity.Validation;
 using System.Linq;
 using System.Net;
 using System.Threading.Tasks;
@@ -86,26 +87,22 @@ namespace Otlobli.Controllers
         }
 
         [AllowAnonymous]
-        [HttpPost]
-
-        public async Task<IHttpActionResult> Add(UserForReturn userForReturn)
+        public async Task<IHttpActionResult> Add(UserForAdd userForAdd)
         {
             try
             {
                 if (!ModelState.IsValid)
                     return ReturnValidatedResult(ModelState);
 
-                var user = new User()
+                var user = AutoMapping.DefaultInstanse.Map<User>(userForAdd);
+                IdentityResult result = await AppUserManager.CreateAsync(user, userForAdd.Password);
+                if (!result.Succeeded)
                 {
-                    UserName = userForReturn.Username,
-                    Email = userForReturn.Email,
-                    FirstName = userForReturn.FirstName,
-                    LastName = userForReturn.LastName,
-                    CreatedDateTime = DateTime.Now.Date,
-                };
-
-                await AppUserManager.CreateAsync(user, userForReturn.Password);
-
+                    return ReturnValidatedResult(new Error()
+                    {
+                        Message = string.Join(",", result.Errors),
+                    });
+                }
                 string code = await AppUserManager.GenerateEmailConfirmationTokenAsync(user.Id);
 
                 var callbackUrl = new Uri(Url.Link("ConfirmEmailRoute", new { userId = user.Id, code = code }));
@@ -115,6 +112,15 @@ namespace Otlobli.Controllers
                     String.Format("Please confirm your account by clicking <a href=\"{0}\">here</a>", callbackUrl));
 
                 return ReturnValidatedResult(user.GetUserForReturn(AppUserManager));
+            }
+            catch (DbEntityValidationException dbE)
+            {
+                var results = dbE.HandleValidatedResult();
+                return ReturnValidatedResult(new Error()
+                {
+                    Message = results[0],
+                    StackTrace = results[1],
+                });
             }
             catch (Exception ex)
             {
@@ -128,6 +134,7 @@ namespace Otlobli.Controllers
 
         [AllowAnonymous]
         [HttpGet]
+        [Route("ConfirmEmail", Name = "ConfirmEmailRoute")]
         public async Task<IHttpActionResult> ConfirmEmail(string userId = "", string code = "")
         {
             try

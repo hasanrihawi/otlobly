@@ -43,7 +43,7 @@ namespace Otlobli.DataAccess
             modelBuilder.Entity<Meal>()
             .HasMany<ImageForMeal>(c => c.Images)
             .WithOptional(x => x.Meal)
-            .WillCascadeOnDelete(false);
+            .WillCascadeOnDelete(true);
         }
 
         public DbSet<Coupon> Coupons { get; set; }

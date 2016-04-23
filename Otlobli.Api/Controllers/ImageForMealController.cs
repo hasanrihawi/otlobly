@@ -10,6 +10,26 @@ namespace Otlobli.Controllers
 {
     public class ImageForMealController : BaseApiController
     {
+        // GET api/ImageForMeal/Search
+        [Authorize(Roles = RolesNames.WebsiteAdmin)]
+        [HttpGet]
+        public IHttpActionResult Search([FromUri]SearchCriteria searchCriteria)
+        {
+            try
+            {
+                var pagedListResult = new ImageForMealService().Search(searchCriteria);
+                return ReturnValidatedResult(pagedListResult);
+            }
+            catch (Exception ex)
+            {
+                return ReturnValidatedResult(new Error()
+                {
+                    Message = ex.Message,
+                    StackTrace = ex.StackTrace,
+                });
+            }
+        }
+
         // GET api/ImageForMeal/Get
         [HttpGet]
         [Authorize(Roles = RolesNames.AnyAdmin)]

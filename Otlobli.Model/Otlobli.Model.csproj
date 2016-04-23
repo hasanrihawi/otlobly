@@ -69,6 +69,7 @@
   <ItemGroup>
     <Compile Include="Extensions\DbEntityValidationExceptionExtentions.cs" />
     <Compile Include="Enums\LanguageFilters.cs" />
+    <Compile Include="Identity\Users\User.cs" />
     <Compile Include="Mapper\AutoMapping.cs" />
     <Compile Include="Model\DomainModel\ImageForRestaurant.cs" />
     <Compile Include="Model\DomainModel\Visitor.cs" />
@@ -113,7 +114,7 @@
     <Compile Include="Identity\Roles\RoleReturnModel.cs" />
     <Compile Include="Identity\UserRole.cs" />
     <Compile Include="Identity\Users\UserForReturn.cs" />
-    <Compile Include="Identity\Users\User.cs" />
+    <Compile Include="Identity\Users\UserForAdd.cs" />
     <Compile Include="Identity\Users\UserForReturnSummary.cs" />
     <Compile Include="Identity\UsersInRoleModel.cs" />
     <Compile Include="Enums\FeesPaymentTypes.cs" />

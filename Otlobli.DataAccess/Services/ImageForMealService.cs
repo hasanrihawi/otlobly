@@ -8,6 +8,27 @@ namespace Otlobli.DataAccess
 {
     public class ImageForMealService
     {
+        public PagedListResult<ImageForMealForReturn> Search(SearchCriteria searchCriteria)
+        {
+            var query = getQueryFromSearchCriteria<ImageForMealForReturn>(searchCriteria);
+            var productRepository = new Repository<ImageForMeal, ImageForMealForReturn>();
+            return productRepository.Search(query);
+        }
+
+        private static SearchQuery<ImageForMeal, T> getQueryFromSearchCriteria<T>(SearchCriteria searchCriteria)
+        {
+            if (searchCriteria == null)
+                return null;
+            var query = new SearchQuery<ImageForMeal, T>
+            {
+                Take = searchCriteria.DisplayCount,
+                Skip = searchCriteria.DisplayStart,
+                LanguageFilter = searchCriteria.Lng,
+            };
+            return query;
+        }
+
+
         public ImageForMeal GetById(GetCriteria getCriteria)
         {
             using (var context = new ApplicationDbContext())
