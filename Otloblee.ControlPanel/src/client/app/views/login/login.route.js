@@ -29,7 +29,23 @@
                         access: access.public
                     }
                 }
-            }
+            },
+             {
+                 state: 'loginApp.confirm',
+                 config: {
+                     url: '/confirm',
+                     views: {
+                         'all@': {
+                             templateUrl: 'app/views/login/confirm.html',
+                             controller: 'loginController',
+                             controllerAs: 'vm'
+                         }
+                     },
+                     data: {
+                         access: access.public
+                     }
+                 }
+             }
          
         ];
     }
