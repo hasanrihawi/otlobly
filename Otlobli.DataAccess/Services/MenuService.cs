@@ -39,7 +39,7 @@ namespace Otlobli.DataAccess
             }
         }
 
-        public void AddNew(MenuForAdd MenuForAdd)
+        public MenuForReturn AddNew(MenuForAdd MenuForAdd)
         {
             using (var context = new ApplicationDbContext())
             {
@@ -53,6 +53,7 @@ namespace Otlobli.DataAccess
                 catg.Menus.Add(itemToAdd);
 
                 context.SaveChanges();
+                return AutoMapping.DefaultInstanse.Map<MenuForReturn>(itemToAdd);
             }
         }
 

@@ -97,13 +97,14 @@ namespace Otlobli.DataAccess
                 : AutoMapping.InstanseArabic.Map<RestaurantForReturnSummary>(item);
         }
 
-        public void AddNew(RestaurantForAdd restaurant)
+        public RestaurantForReturn AddNew(RestaurantForAdd restaurant)
         {
             using (var context = new ApplicationDbContext())
             {
                 var rest = AutoMapping.DefaultInstanse.Map<Restaurant>(restaurant);
                 context.Restaurants.Add(rest);
                 context.SaveChanges();
+                return AutoMapping.DefaultInstanse.Map<RestaurantForReturn>(rest);
             }
         }
 
