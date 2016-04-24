@@ -25,27 +25,14 @@ namespace Otlobli.Tests
         }
 
         [Test]
-        public async void Add_Valid_ImageForRestaurant_ForRestaurant_Return_Created()
+        public async void Add_Valid_ImageForRestaurant_Return_Created()
         {
+            var items = await getRestaurants();
             var Image = new ImageForRestaurantForAdd()
             {
                 Order = 0,
                 Data = new byte[1],
-                RestaurantId = Guid.Parse("66e262a9-14ab-4809-949c-a66492f15ee4")
-            };
-            var response = await HttpClient.PostAsJsonAsync(serverUrl + "ImageForRestaurant/Add", Image);
-            Debug.Print(response.Content.ReadAsStringAsync().Result);
-            Assert.AreEqual(HttpStatusCode.Created, response.StatusCode);
-        }
-
-        [Test]
-        public async void Add_Valid_ImageForRestaurant_ForMeal_Return_Created()
-        {
-            var Image = new ImageForRestaurantForAdd()
-            {
-                Order = 0,
-                Data = new byte[1],
-                RestaurantId = Guid.Parse("66e262a9-14ab-4809-949c-a66492f15ee4")
+                RestaurantId = items[0].Id,
             };
             var response = await HttpClient.PostAsJsonAsync(serverUrl + "ImageForRestaurant/Add", Image);
             Debug.Print(response.Content.ReadAsStringAsync().Result);
@@ -72,20 +59,14 @@ namespace Otlobli.Tests
         public async void GetByID_Valid_ImageForRestaurant_Should_Return_Data()
         {
             var ress = await getImages();
-            var response = await HttpClient.GetAsync(string.Format("{0}{1}", serverUrl, "ImageForRestaurant/Get?id=" + ress[0].Id));
-            Debug.Print(response.Content.ReadAsStringAsync().Result);
-            Assert.AreEqual(HttpStatusCode.OK, response.StatusCode);
-        }
-
-        [Test]
-        public async void Update_Valid_ImageForRestaurant_Should_Return_Created()
-        {
-            var ress = await getImages();
-            var resToupdate = ress[0];
-            //resToupdate.Key = "KeyUpdated";
-            var response = await HttpClient.PostAsJsonAsync(serverUrl + "ImageForRestaurant/Update", resToupdate);
-            Debug.Print(response.Content.ReadAsStringAsync().Result);
-            Assert.AreEqual(HttpStatusCode.Created, response.StatusCode);
+            if (ress.Count > 0)
+            {
+                var response = await HttpClient.GetAsync(string.Format("{0}{1}", serverUrl, "ImageForRestaurant/Get?id=" + ress[0].Id));
+                Debug.Print(response.Content.ReadAsStringAsync().Result);
+                Assert.AreEqual(HttpStatusCode.OK, response.StatusCode);
+            }
+            else
+                Assert.Fail("no items founded");
         }
 
         [Test]
@@ -97,12 +78,21 @@ namespace Otlobli.Tests
             Assert.AreEqual(HttpStatusCode.OK, response.StatusCode);
         }
 
-        private async Task<List<ImageForRestaurant>> getImages()
+        private async Task<List<ImageForRestaurantForReturn>> getImages()
         {
             var resResponse = await HttpClient.GetAsync(serverUrl + "ImageForRestaurant/Search");
             var data = resResponse.Content.ReadAsStringAsync().Result;
             dynamic jsonResponse = JsonConvert.DeserializeObject<dynamic>(data);
-            List<ImageForRestaurant> summaries = JsonConvert.DeserializeObject<List<ImageForRestaurant>>(jsonResponse.result.ToString());
+            List<ImageForRestaurantForReturn> summaries = JsonConvert.DeserializeObject<List<ImageForRestaurantForReturn>>(jsonResponse.result.ToString());
+            return summaries;
+        }
+
+        private async Task<List<RestaurantForReturn>> getRestaurants()
+        {
+            var resResponse = await HttpClient.GetAsync(serverUrl + "Restaurant/Search");
+            var data = resResponse.Content.ReadAsStringAsync().Result;
+            dynamic jsonResponse = JsonConvert.DeserializeObject<dynamic>(data);
+            List<RestaurantForReturn> summaries = JsonConvert.DeserializeObject<List<RestaurantForReturn>>(jsonResponse.result.ToString());
             return summaries;
         }
     }

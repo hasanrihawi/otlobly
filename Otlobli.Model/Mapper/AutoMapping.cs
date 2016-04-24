@@ -31,10 +31,10 @@ namespace Otlobli.Model
                 cfg.CreateMap<Restaurant, RestaurantForReturn>();
 
                 cfg.CreateMap<ImageForRestaurantForAdd, ImageForRestaurant>();
-                cfg.CreateMap<ImageForMealForAdd, ImageForMeal>();
+                cfg.CreateMap<ImageForRestaurant, ImageForRestaurantForReturn>();
 
+                cfg.CreateMap<ImageForMealForAdd, ImageForMeal>();
                 cfg.CreateMap<ImageForMeal, ImageForMealForReturn>();
-                cfg.CreateMap<ImageForMeal, ImageForRestaurantForReturn>();
 
 
                 cfg.CreateMap<MenuCategoryForAdd, MenuCategory>();
@@ -59,17 +59,17 @@ namespace Otlobli.Model
             mapperConfigurationEnglish = new MapperConfiguration(cfg =>
             {
                 cfg.CreateMap<Restaurant, RestaurantForReturn>();
+
                 cfg.CreateMap<Restaurant, RestaurantForReturnSummary>();
                 cfg.CreateMap<RestaurantForAdd, Restaurant>();
                 cfg.CreateMap<RestaurantForReturn, Restaurant>();
                 cfg.CreateMap<Restaurant, RestaurantForReturn>();
 
                 cfg.CreateMap<ImageForRestaurantForAdd, ImageForRestaurant>();
+                cfg.CreateMap<ImageForRestaurant, ImageForRestaurantForReturn>();
+
                 cfg.CreateMap<ImageForMealForAdd, ImageForMeal>();
-
                 cfg.CreateMap<ImageForMeal, ImageForMealForReturn>();
-                cfg.CreateMap<ImageForMeal, ImageForRestaurantForReturn>();
-
 
                 cfg.CreateMap<MenuCategoryForAdd, MenuCategory>();
                 cfg.CreateMap<MenuCategoryForReturn, MenuCategory>();

@@ -79,29 +79,6 @@ namespace Otlobli.Controllers
             }
         }
 
-        // POST api/ImageForMeal/Update
-        [HttpPost]
-        [Authorize(Roles = RolesNames.AdminsAndOwner)]
-        public IHttpActionResult Update(ImageForMeal Image)
-        {
-            try
-            {
-                if (!ModelState.IsValid)
-                    return ReturnValidatedResult(ModelState);
-
-                new ImageForMealService().Update(Image);
-                return ReturnValidatedResult(Image);
-            }
-            catch (Exception ex)
-            {
-                return ReturnValidatedResult(new Error()
-                {
-                    Message = ex.Message,
-                    StackTrace = ex.StackTrace,
-                });
-            }
-        }
-
         // DELETE api/ImageForMeal/Delete/5
         [HttpPost]
         [Authorize(Roles = RolesNames.WebsiteAdmin)]

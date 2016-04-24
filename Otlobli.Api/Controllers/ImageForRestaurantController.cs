@@ -10,6 +10,26 @@ namespace Otlobli.Controllers
 {
     public class ImageForRestaurantController : BaseApiController
     {
+        // GET api/ImageForRestaurant/Search
+        [Authorize(Roles = RolesNames.WebsiteAdmin)]
+        [HttpGet]
+        public IHttpActionResult Search([FromUri]SearchCriteria searchCriteria)
+        {
+            try
+            {
+                var pagedListResult = new ImageForRestaurantService().Search(searchCriteria);
+                return ReturnValidatedResult(pagedListResult);
+            }
+            catch (Exception ex)
+            {
+                return ReturnValidatedResult(new Error()
+                {
+                    Message = ex.Message,
+                    StackTrace = ex.StackTrace,
+                });
+            }
+        }
+
         // GET api/ImageForRestaurant/Get
         [HttpGet]
         [Authorize(Roles = RolesNames.AnyAdmin)]
@@ -47,29 +67,6 @@ namespace Otlobli.Controllers
                     return ReturnValidatedResult(ModelState);
 
                 new ImageForRestaurantService().AddForRestaurant(Image);
-                return ReturnValidatedResult(Image);
-            }
-            catch (Exception ex)
-            {
-                return ReturnValidatedResult(new Error()
-                {
-                    Message = ex.Message,
-                    StackTrace = ex.StackTrace,
-                });
-            }
-        }
-
-        // POST api/ImageForRestaurant/Update
-        [HttpPost]
-        [Authorize(Roles = RolesNames.AdminsAndOwner)]
-        public IHttpActionResult Update(ImageForRestaurant Image)
-        {
-            try
-            {
-                if (!ModelState.IsValid)
-                    return ReturnValidatedResult(ModelState);
-
-                new ImageForRestaurantService().Update(Image);
                 return ReturnValidatedResult(Image);
             }
             catch (Exception ex)
