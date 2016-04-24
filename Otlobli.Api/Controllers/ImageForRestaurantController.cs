@@ -59,15 +59,15 @@ namespace Otlobli.Controllers
         // POST api/ImageForRestaurant/Add
         [HttpPost]
         [Authorize(Roles = RolesNames.Admins)]
-        public IHttpActionResult Add(ImageForRestaurantForAdd Image)
+        public IHttpActionResult Add(ImageForRestaurantForAdd imageForAdd)
         {
             try
             {
                 if (!ModelState.IsValid)
                     return ReturnValidatedResult(ModelState);
 
-                new ImageForRestaurantService().AddForRestaurant(Image);
-                return ReturnValidatedResult(Image);
+                var imgForReturn = new ImageForRestaurantService().Add(imageForAdd);
+                return ReturnValidatedResult(imgForReturn);
             }
             catch (Exception ex)
             {
