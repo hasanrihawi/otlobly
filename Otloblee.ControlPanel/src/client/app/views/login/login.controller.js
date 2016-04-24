@@ -6,9 +6,9 @@
         .module('app.views')
         .controller('loginController', loginController);
 
-    loginController.$inject = ['common', '$location', 'auth', 'loginService'];
+    loginController.$inject = ['common', '$location', 'auth', 'loginService', '$state'];
 
-    function loginController(common, $location, auth, loginService) {
+    function loginController(common, $location, auth, loginService,$state) {
         /* jshint validthis:true */
         var vm = this;
         var logger = common.logger;
@@ -32,14 +32,16 @@
 
 
         function registerUser(user) {
-            loginService.register(user)
-                            .then(loginSuccess, loginField);
-                             function loginSuccess(userInfo) {
-                                 $location.path('/');
-                             }
-                             function loginField() {
-                                 logger.error("please try register again")
-                             }
+            $state.go('loginApp.confirm');
+
+            //loginService.register(user)
+            //                .then(loginSuccess, loginField);
+            //                function loginSuccess(userInfo) {
+            //                    $state.go('loginApp.confirm');
+            //                 }
+            //                 function loginField() {
+            //                     logger.error("please try register again")
+            //                 }
 
         }
         function getlogin(login) {
