@@ -24,6 +24,12 @@ namespace Otlobli.Model
         {
             mapperConfigurationArabic = new MapperConfiguration(cfg =>
             {
+                cfg.CreateMap<User, UserForReturn>()
+                .ForMember(d => d.FullName, y => y.MapFrom(s => String.Format("{0} {1}", s.FirstName, s.LastName)));
+
+                cfg.CreateMap<Role, RoleForReturn>();
+
+
                 cfg.CreateMap<Restaurant, RestaurantForReturn>();
                 cfg.CreateMap<Restaurant, RestaurantForReturnSummary>();
                 cfg.CreateMap<RestaurantForAdd, Restaurant>();
@@ -58,6 +64,12 @@ namespace Otlobli.Model
             });
             mapperConfigurationEnglish = new MapperConfiguration(cfg =>
             {
+                cfg.CreateMap<User, UserForReturn>()
+                .ForMember(d => d.FullName, y => y.MapFrom(s => String.Format("{0} {1}", s.FirstName, s.LastName)));
+
+                cfg.CreateMap<Role, RoleForReturn>();
+
+
                 cfg.CreateMap<Restaurant, RestaurantForReturn>();
 
                 cfg.CreateMap<Restaurant, RestaurantForReturnSummary>();

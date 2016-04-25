@@ -1,11 +1,13 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Data.Entity;
 using System.Data.Entity.Validation;
 using System.Linq;
 using System.Net;
 using System.Threading.Tasks;
 using System.Web.Http;
 using Microsoft.AspNet.Identity;
+using Otlobli.DataAccess;
 using Otlobli.Infrastructure;
 using Otlobli.Model;
 
@@ -14,12 +16,35 @@ namespace Otlobli.Controllers
     public class AccountController : BaseApiController
     {
         [Authorize(Roles = RolesNames.WebsiteAdmin)]
-        public IHttpActionResult Search()
+        [HttpGet]
+        public IHttpActionResult Search([FromUri]SearchCriteria searchCriteria)
         {
             try
             {
-                var users = AppUserManager.Users.ToList().Select(u => u.GetUserForReturn(AppUserManager));
-                return ReturnValidatedResult(users);
+                var usersQuery = AppUserManager.Users.OrderBy(x => (true));
+                var resultCount = usersQuery.Count();
+                var result = (searchCriteria.DisplayCount > 0)
+                                    ? (usersQuery.Skip(searchCriteria.DisplayStart).Take(searchCriteria.DisplayCount).ToList())
+                                    : (usersQuery.ToList());
+
+                bool hasNext = (searchCriteria.DisplayStart > 0 || searchCriteria.DisplayCount > 0) && (searchCriteria.DisplayStart + searchCriteria.DisplayCount < resultCount);
+
+                var mappedResults = new List<UserForReturn>();
+                foreach (var user in result)
+                {
+                    var mappedUser = AutoMapping.DefaultInstanse.Map<UserForReturn>(user);
+                    var roles = AppUserManager.GetRolesAsync(user.Id).Result;
+                    mappedUser.Role = ((roles == null || roles.Count == 0) ? RolesNames.User : roles[0]);
+                    mappedResults.Add(mappedUser);
+                }
+
+                return ReturnValidatedResult(new PagedListResult<UserForReturn>()
+                {
+                    Entities = mappedResults,
+                    HasNext = hasNext,
+                    HasPrevious = (searchCriteria.DisplayStart > 0),
+                    Count = resultCount
+                });
             }
             catch (Exception ex)
             {
@@ -45,7 +70,12 @@ namespace Otlobli.Controllers
 
                 var user = await AppUserManager.FindByIdAsync(userId);
                 if (user != null)
-                    return ReturnValidatedResult(user.GetUserForReturn(AppUserManager));
+                {
+                    var mappedUser = AutoMapping.DefaultInstanse.Map<UserForReturn>(user);
+                    var roles = AppUserManager.GetRolesAsync(user.Id).Result;
+                    mappedUser.Role = roles[0];
+                    return ReturnValidatedResult(mappedUser);
+                }
 
                 return ReturnValidatedResult(HttpStatusCode.NotFound);
             }
@@ -72,7 +102,12 @@ namespace Otlobli.Controllers
 
                 var user = await AppUserManager.FindByNameAsync(username);
                 if (user != null)
-                    return ReturnValidatedResult(user.GetUserForReturn(AppUserManager));
+                {
+                    var mappedUser = AutoMapping.DefaultInstanse.Map<UserForReturn>(user);
+                    var roles = AppUserManager.GetRolesAsync(user.Id).Result;
+                    mappedUser.Role = roles[0];
+                    return ReturnValidatedResult(mappedUser);
+                }
 
                 return ReturnValidatedResult(HttpStatusCode.NotFound);
             }
@@ -103,6 +138,9 @@ namespace Otlobli.Controllers
                         Message = string.Join(",", result.Errors),
                     });
                 }
+
+                await AppUserManager.AddToRoleAsync(user.Id, RolesNames.User);
+
                 string code = await AppUserManager.GenerateEmailConfirmationTokenAsync(user.Id);
 
                 var callbackUrl = new Uri(Url.Link("ConfirmEmailRoute", new { userId = user.Id, code = code }));
@@ -111,7 +149,10 @@ namespace Otlobli.Controllers
                     "Confirm your account",
                     String.Format("Please confirm your account by clicking <a href=\"{0}\">here</a>", callbackUrl));
 
-                return ReturnValidatedResult(user.GetUserForReturn(AppUserManager));
+                var mappedUser = AutoMapping.DefaultInstanse.Map<UserForReturn>(user);
+                var roles = AppUserManager.GetRolesAsync(user.Id).Result;
+                mappedUser.Role = roles[0];
+                return ReturnValidatedResult(mappedUser);
             }
             catch (DbEntityValidationException dbE)
             {
@@ -288,7 +329,7 @@ namespace Otlobli.Controllers
                     Message = ex.Message,
                     StackTrace = ex.StackTrace,
                 });
-            }    
+            }
         }
     }
 }

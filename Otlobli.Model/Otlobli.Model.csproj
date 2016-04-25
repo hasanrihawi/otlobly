@@ -113,9 +113,8 @@
     <Compile Include="Identity\Roles\Role.cs" />
     <Compile Include="Identity\Roles\RoleReturnModel.cs" />
     <Compile Include="Identity\UserRole.cs" />
-    <Compile Include="Identity\Users\UserForReturn.cs" />
     <Compile Include="Identity\Users\UserForAdd.cs" />
-    <Compile Include="Identity\Users\UserForReturnSummary.cs" />
+    <Compile Include="Identity\Users\UserForReturn.cs" />
     <Compile Include="Identity\UsersInRoleModel.cs" />
     <Compile Include="Enums\FeesPaymentTypes.cs" />
     <Compile Include="Model\DomainModel\ImageForMeal.cs" />
