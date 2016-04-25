@@ -57,7 +57,7 @@
     "font-awesome": "~4.3.0",
     "toastr": "~2.1.1",
     "moment": "~2.10.3",
-	"angular-cookies":"~.5.3",
+	"angular-cookies":"~1.5.3",
 	"angular-translate": "~2.11.0",
 	"angular-google-maps":"~2.3.2"
   }

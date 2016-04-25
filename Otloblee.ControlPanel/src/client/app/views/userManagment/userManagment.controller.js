@@ -12,37 +12,54 @@
         var vm = this;
         var logger = common.logger;
         vm.item = {};
-        var data;
+        vm.data;
+        vm.changeRole = changeRole;
         vm.changeStatus = changeStatus;
         activate();
 
         function changeStatus(userid, status) {
             askDialog.confirm(
-                "Are you sure you want to change status of this user", "warning", "Are you sure?", "Ok", "ok, it's changed", function () { console.log("done"); }
+                "Messages.ChangeRoleQ", "warning", "Messages.ChangeRole", function () { console.log("done"); }
                 );
         }
-
-        //Sorting
-        vm.tableSorting = new ngTableParams({
-            page: 1,            // show first page
-            count: 10,           // count per page
-            sorting: {
-                name: 'asc'     // initial sorting
-            }
-        }, {
-            total: data.length, // length of data
-            getData: function ($defer, params) {
-                // use build-in angular filter
-                var orderedData = params.sorting() ? $filter('orderBy')(data, params.orderBy()) : data;
-
-                $defer.resolve(orderedData.slice((params.page() - 1) * params.count(), params.page() * params.count()));
-            }
-        })
+        function changeRole(id, role) {
+            askDialog.confirm(
+                         'Messages.ChangeRoleQ', "warning", "Messages.ChangeRole", function () { console.log("done"); }
+                          );
+        
+        }
+      
 
         function activate() {
-                data = userManagmentService.getAllUsers();
+            vm.roles = userManagmentService.getRoles();
+            getUsers();
         }
 
-       
+        function getUsers() {
+
+            userManagmentService.getAllUsers()
+                  .then(getAllUsersSuccess);
+            function getAllUsersSuccess(result) {
+                vm.data = result;
+
+                //Binding  with Sorting
+                vm.tableSorting = new ngTableParams({
+                    page: 1,            // show first page
+                    count: 10,           // count per page
+                    sorting: {
+                        name: 'asc'     // initial sorting
+                    }
+                }, {
+                    total: vm.data.length, // length of data
+                    getData: function ($defer, params) {
+                        // use build-in angular filter
+                        var orderedData = params.sorting() ? $filter('orderBy')(vm.data, params.orderBy()) : vm.data;
+
+                        $defer.resolve(orderedData.slice((params.page() - 1) * params.count(), params.page() * params.count()));
+                    }
+                });
+            };
+
+        }
     }
 })();

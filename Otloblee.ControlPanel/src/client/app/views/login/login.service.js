@@ -9,23 +9,39 @@
     /* @ngInject */
     function loginService($http, $location, common, exception) {
         var logger = common.logger;
-      
+
         var service = {
-            register: registerNewUser
-          
+            register: registerNewUser,
+            confirmEmail: confirmEmail
+
         };
 
         return service;
 
-        function registerNewUser(user)
-        {
+        function confirmEmail(code,userId) {
+            return $http.get('api/account/ConfirmEmail', {
+                code: code,
+                userId: userId
+            })
+               .then(confirmEmailComplete)
+               .catch(function (message) {
+                   exception.catcher('XHR Failed for Confirm Email')(message);
+               });
+
+            function confirmEmailComplete(data, status, headers, config) {
+                return data.data;
+            }
+
+        }
+
+        function registerNewUser(user) {
             return $http.post('api/account/Add', {
-                    Email:     user.email,
-                    Username: user.userName,
-                    FirstName: user.firstName,
-                    LastName:  user.lastName,
-                    Password: user.password,
-                    ConfirmPassword: user.confirmPassword
+                email: user.email,
+                username: user.userName,
+                firstName: user.firstName,
+                lastName: user.lastName,
+                password: user.password,
+                confirmPassword: user.confirmPassword
             })
                .then(registerComplete)
                .catch(function (message) {
@@ -37,7 +53,7 @@
             }
         }
 
-     
+
 
     }
 })();

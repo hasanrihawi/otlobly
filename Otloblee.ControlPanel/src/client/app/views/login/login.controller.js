@@ -6,9 +6,9 @@
         .module('app.views')
         .controller('loginController', loginController);
 
-    loginController.$inject = ['common', '$location', 'auth', 'loginService', '$state'];
+    loginController.$inject = ['common', '$location', 'auth', 'loginService', '$state', '$stateParams'];
 
-    function loginController(common, $location, auth, loginService,$state) {
+    function loginController(common, $location, auth, loginService, $state, $stateParams) {
         /* jshint validthis:true */
         var vm = this;
         var logger = common.logger;
@@ -19,7 +19,6 @@
         vm.customValidation = false;
         vm.submitted = false;
         vm.submit = submit;
-
         vm.registerUser = registerUser;
         this.login = 1;
         this.register = 0;
@@ -28,10 +27,16 @@
         activate();
         //////////////////////////
         function activate() {
+            if ($stateParams.emailToken && $stateParams.userId) {
+                sendConfirmEmail($stateParams.emailToken, $stateParams.userId)
+             
+            }
         }
 
 
         function registerUser(user) {
+     
+
             $state.go('loginApp.confirm');
 
             //loginService.register(user)
@@ -42,6 +47,8 @@
             //                 function loginField() {
             //                     logger.error("please try register again")
             //                 }
+            //var loginData = { userName: user.userName, password: login.password };
+            //return auth.login(loginData)
 
         }
         function getlogin(login) {
@@ -50,6 +57,7 @@
                 .then(loginSuccess, loginField);
 
             function loginSuccess(userInfo) {
+                console.log(auth.user);
                 $location.path('/');
             }
             function loginField() {
@@ -64,5 +72,12 @@
             return getlogin(login);
         }
 
+        function sendConfirmEmail(code,userid) {
+            loginService.confirmEmail(code, userid)
+                             .then(confirmEmailSuccess);
+            function confirmEmailSuccess(userInfo) {
+                
+                }
+        }
     }
 })();

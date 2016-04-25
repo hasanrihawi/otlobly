@@ -11,10 +11,6 @@
         return {
             request: function (configuration) {
                 configuration.headers = configuration.headers || {};
-
-                if (configuration.url.startsWith('oauth/')) {
-                    configuration.url = config.basePath + configuration.url
-                }
                 if (configuration.url.startsWith('api/')) {
                     configuration.url = config.basePath + configuration.url
                 }

@@ -33,7 +33,7 @@
              {
                  state: 'loginApp.confirm',
                  config: {
-                     url: '/confirm',
+                     url: '/confirm/:userId/:emailToken',
                      views: {
                          'all@': {
                              templateUrl: 'app/views/login/confirm.html',

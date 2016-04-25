@@ -113,6 +113,7 @@
     <Content Include="src\client\app\views\dashboard\dashboard.html" />
     <Content Include="src\client\app\views\dashboard\dashboard.route.js" />
     <Content Include="src\client\app\views\dashboard\dashboard.service.js" />
+    <Content Include="src\client\app\views\login\confirm.html" />
     <Content Include="src\client\app\views\login\login.controller.js" />
     <Content Include="src\client\app\views\login\login.html" />
     <Content Include="src\client\app\views\login\login.route.js" />

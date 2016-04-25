@@ -51,7 +51,11 @@
 
         },
         Messages:{
-            NotAuthrized:'عذرا..لا يوجد لديك صلاحية لدخول هذه الصفحة'
+            NotAuthrized:'عذرا..لا يوجد لديك صلاحية لدخول هذه الصفحة',
+            ChangeRoleQ:'هل بالتأكيد تريد تغيير السماحيات للمستخدم الذي اخترته؟',
+            ChangeRole:'تغيير سماحيات',
+            sucessfulMessage: 'تم تنفيذ الامر بنجاح',
+            Done: 'تم!'
         
         },
         Login:{
@@ -82,6 +86,8 @@
             }
 
         },
+        Ok                                 :'موافق',
+        Cancel                             :'الغاء',
         RestaurantName                     : 'اسم المطعم بالانجليزي',
         RestaurantNameArabic               : 'اسم المعطم بالعربي',
         Country                            : 'الدولة',
@@ -114,7 +120,12 @@
         DiscountEndDate                    : 'تاريخ نهاية الخصم',
         AddMenu                            : 'اضافة قائمة جديدة',
         Add                                : 'اضافة',
-      
+        User                               :'مستخدم عادي',
+        WebsiteAdmin                       :'مدير العام اطلبلي',
+        WebsiteManager                     :'مسؤول اطلبلي',
+        RestaurantAdmin                    :'مدير العام للمطعم',
+        RestaurantManager                  :'مسؤول مطعم',
+        
 
     };
 
