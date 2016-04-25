@@ -37,23 +37,16 @@ namespace Otlobli.DataAccess
             }
         }
 
-        public void AddForMeal(ImageForMealForAdd Image)
+        public ImageForMealForReturn Add(ImageForMealForAdd imageForAdd)
         {
+            var img = AutoMapping.DefaultInstanse.Map<ImageForMeal>(imageForAdd);
             using (var context = new ApplicationDbContext())
             {
-                var itemParent = context.Meals.SingleOrDefault(r => r.Id == Image.MealId);
-                if (itemParent != null) itemParent.Images.Add(AutoMapping.DefaultInstanse.Map<ImageForMeal>(Image));
+                var itemParent = context.Meals.Single(r => r.Id == imageForAdd.MealId);
+                if (itemParent != null)
+                    itemParent.Images.Add(img);
                 context.SaveChanges();
-            }
-        }
-
-        public void Update(ImageForMeal Image)
-        {
-            using (var context = new ApplicationDbContext())
-            {
-                context.ImagesForMeal.Attach(Image);
-                context.Entry(Image).State = EntityState.Modified;
-                context.SaveChanges();
+                return AutoMapping.DefaultInstanse.Map<ImageForMealForReturn>(img);
             }
         }
 
@@ -61,7 +54,7 @@ namespace Otlobli.DataAccess
         {
             using (var context = new ApplicationDbContext())
             {
-                var itemToDelete = context.ImagesForMeal.SingleOrDefault(it => it.Id == id);
+                var itemToDelete = context.ImagesForMeal.Single(it => it.Id == id);
                 context.ImagesForMeal.Remove(itemToDelete);
                 context.SaveChanges();
             }

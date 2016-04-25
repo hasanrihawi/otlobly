@@ -66,8 +66,8 @@ namespace Otlobli.Controllers
                 if (!ModelState.IsValid)
                     return ReturnValidatedResult(ModelState);
 
-                new MenuCategoryService().AddNew(MenuCategory);
-                return ReturnValidatedResult(MenuCategory);
+                var menuCtg = new MenuCategoryService().AddNew(MenuCategory);
+                return ReturnValidatedResult(menuCtg);
             }
             catch (Exception ex)
             {

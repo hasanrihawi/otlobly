@@ -141,8 +141,6 @@
     <Compile Include="Controllers\RolesController.cs" />
     <Compile Include="Controllers\SettingController.cs" />
     <Compile Include="Controllers\WebsiteInfoController.cs" />
-    <Compile Include="Infrastructure\Mapping\RoleMappingExtenstions.cs" />
-    <Compile Include="Infrastructure\Mapping\UserMappingExtenstions.cs" />
     <Compile Include="Infrastructure\PagingHelper.cs" />
     <Compile Include="Infrastructure\ResultWithMetaData.cs" />
     <Compile Include="App_Start\WebApiConfig.cs" />
@@ -166,9 +164,7 @@
       <DependentUpon>Web.config</DependentUpon>
     </Content>
   </ItemGroup>
-  <ItemGroup>
-    <Folder Include="Extentions\" />
-  </ItemGroup>
+  <ItemGroup />
   <ItemGroup>
     <Content Include="packages.config" />
   </ItemGroup>

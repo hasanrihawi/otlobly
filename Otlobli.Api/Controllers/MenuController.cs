@@ -10,7 +10,7 @@ namespace Otlobli.Controllers
 {
     public class MenuController : BaseApiController
     {
-        // GET api/Menu/Search
+        // GET api/menu/Search
         [Authorize(Roles = RolesNames.WebsiteAdmin)]
         [HttpGet]
         public IHttpActionResult Search([FromUri]SearchCriteria searchCriteria)
@@ -30,7 +30,7 @@ namespace Otlobli.Controllers
             }
         }
 
-        // GET api/Menu/Get
+        // GET api/menu/Get
         [HttpGet]
         [Authorize(Roles = RolesNames.AnyAdmin)]
         public IHttpActionResult Get([FromUri]GetCriteria getCriteria)
@@ -56,18 +56,18 @@ namespace Otlobli.Controllers
             }
         }
 
-        // POST api/Menu/Add
+        // POST api/menu/Add
         [HttpPost]
         [Authorize(Roles = RolesNames.Admins)]
-        public IHttpActionResult Add(MenuForAdd Menu)
+        public IHttpActionResult Add(MenuForAdd menu)
         {
             try
             {
                 if (!ModelState.IsValid)
                     return ReturnValidatedResult(ModelState);
 
-                new MenuService().AddNew(Menu);
-                return ReturnValidatedResult(Menu);
+                var menuforReturn = new MenuService().AddNew(menu);
+                return ReturnValidatedResult(menuforReturn);
             }
             catch (Exception ex)
             {
@@ -79,7 +79,7 @@ namespace Otlobli.Controllers
             }
         }
 
-        // POST api/Menu/Update
+        // POST api/menu/Update
         [HttpPost]
         [Authorize(Roles = RolesNames.AdminsAndOwner)]
         public IHttpActionResult Update(MenuForReturn Menu)
@@ -102,7 +102,7 @@ namespace Otlobli.Controllers
             }
         }
 
-        // DELETE api/Menu/Delete/5
+        // DELETE api/menu/Delete/5
         [HttpPost]
         [Authorize(Roles = RolesNames.WebsiteAdmin)]
         public IHttpActionResult Delete([FromBody]string id)

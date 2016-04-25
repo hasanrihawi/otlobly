@@ -136,12 +136,12 @@ namespace Otlobli.Tests
             Assert.AreEqual(HttpStatusCode.OK, response.StatusCode);
         }
 
-        private async Task<List<Restaurant>> getRestaurants()
+        private async Task<List<RestaurantForReturn>> getRestaurants()
         {
             var resResponse = await HttpClient.GetAsync(serverUrl + "Restaurant/Search");
             var data = resResponse.Content.ReadAsStringAsync().Result;
             dynamic jsonResponse = JsonConvert.DeserializeObject<dynamic>(data);
-            List<Restaurant> summaries = JsonConvert.DeserializeObject<List<Restaurant>>(jsonResponse.result.ToString());
+            List<RestaurantForReturn> summaries = JsonConvert.DeserializeObject<List<RestaurantForReturn>>(jsonResponse.result.ToString());
             return summaries;
         }
     }

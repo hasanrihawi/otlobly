@@ -24,6 +24,12 @@ namespace Otlobli.Model
         {
             mapperConfigurationArabic = new MapperConfiguration(cfg =>
             {
+                cfg.CreateMap<User, UserForReturn>()
+                .ForMember(d => d.FullName, y => y.MapFrom(s => String.Format("{0} {1}", s.FirstName, s.LastName)));
+
+                cfg.CreateMap<Role, RoleForReturn>();
+
+
                 cfg.CreateMap<Restaurant, RestaurantForReturn>();
                 cfg.CreateMap<Restaurant, RestaurantForReturnSummary>();
                 cfg.CreateMap<RestaurantForAdd, Restaurant>();
@@ -31,10 +37,10 @@ namespace Otlobli.Model
                 cfg.CreateMap<Restaurant, RestaurantForReturn>();
 
                 cfg.CreateMap<ImageForRestaurantForAdd, ImageForRestaurant>();
-                cfg.CreateMap<ImageForMealForAdd, ImageForMeal>();
+                cfg.CreateMap<ImageForRestaurant, ImageForRestaurantForReturn>();
 
+                cfg.CreateMap<ImageForMealForAdd, ImageForMeal>();
                 cfg.CreateMap<ImageForMeal, ImageForMealForReturn>();
-                cfg.CreateMap<ImageForMeal, ImageForRestaurantForReturn>();
 
 
                 cfg.CreateMap<MenuCategoryForAdd, MenuCategory>();
@@ -58,18 +64,24 @@ namespace Otlobli.Model
             });
             mapperConfigurationEnglish = new MapperConfiguration(cfg =>
             {
+                cfg.CreateMap<User, UserForReturn>()
+                .ForMember(d => d.FullName, y => y.MapFrom(s => String.Format("{0} {1}", s.FirstName, s.LastName)));
+
+                cfg.CreateMap<Role, RoleForReturn>();
+
+
                 cfg.CreateMap<Restaurant, RestaurantForReturn>();
+
                 cfg.CreateMap<Restaurant, RestaurantForReturnSummary>();
                 cfg.CreateMap<RestaurantForAdd, Restaurant>();
                 cfg.CreateMap<RestaurantForReturn, Restaurant>();
                 cfg.CreateMap<Restaurant, RestaurantForReturn>();
 
                 cfg.CreateMap<ImageForRestaurantForAdd, ImageForRestaurant>();
+                cfg.CreateMap<ImageForRestaurant, ImageForRestaurantForReturn>();
+
                 cfg.CreateMap<ImageForMealForAdd, ImageForMeal>();
-
                 cfg.CreateMap<ImageForMeal, ImageForMealForReturn>();
-                cfg.CreateMap<ImageForMeal, ImageForRestaurantForReturn>();
-
 
                 cfg.CreateMap<MenuCategoryForAdd, MenuCategory>();
                 cfg.CreateMap<MenuCategoryForReturn, MenuCategory>();

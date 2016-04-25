@@ -95,8 +95,8 @@ namespace Otlobli.Controllers
                 if (!ModelState.IsValid)
                     return ReturnValidatedResult(ModelState);
 
-                new MealService().AddNew(Meal);
-                return ReturnValidatedResult(Meal);
+                var mealForReturn = new MealService().AddNew(Meal);
+                return ReturnValidatedResult(mealForReturn);
             }
             catch (DbEntityValidationException dbE)
             {

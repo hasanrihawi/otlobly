@@ -38,13 +38,14 @@ namespace Otlobli.DataAccess
             }
         }
 
-        public void AddNew(MenuCategoryForAdd menuCategoryForAdd)
+        public MenuCategoryForReturn AddNew(MenuCategoryForAdd menuCategoryForAdd)
         {
             using (var context = new ApplicationDbContext())
             {
                 var menuCat = AutoMapping.DefaultInstanse.Map<MenuCategory>(menuCategoryForAdd);
                 context.MenuCategories.Add(menuCat);
                 context.SaveChanges();
+                return AutoMapping.DefaultInstanse.Map<MenuCategoryForReturn>(menuCat);
             }
         }
 

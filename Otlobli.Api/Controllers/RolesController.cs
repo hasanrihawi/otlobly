@@ -25,7 +25,7 @@ namespace Otlobli.Controllers
                 var role = await AppRoleManager.FindByIdAsync(userId);
 
                 if (role != null)
-                    return ReturnValidatedResult(role.GetRoleReturnModel());
+                    return ReturnValidatedResult(AutoMapping.DefaultInstanse.Map<RoleForReturn>(role));
 
                 return ReturnValidatedResult(HttpStatusCode.NotFound);
             }
