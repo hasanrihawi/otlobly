@@ -37,8 +37,6 @@ namespace Otlobli.Model
 
         public bool EmailConfirmed { get; set; }
 
-        public DateTime JoinDate { get; set; }
-
         public string Role { get; set; }
     }
 }
