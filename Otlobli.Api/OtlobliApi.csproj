@@ -141,6 +141,7 @@
     <Compile Include="Controllers\RolesController.cs" />
     <Compile Include="Controllers\SettingController.cs" />
     <Compile Include="Controllers\WebsiteInfoController.cs" />
+    <Compile Include="Infrastructure\AppConfiguration.cs" />
     <Compile Include="Infrastructure\PagingHelper.cs" />
     <Compile Include="Infrastructure\ResultWithMetaData.cs" />
     <Compile Include="App_Start\WebApiConfig.cs" />
