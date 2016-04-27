@@ -104,8 +104,7 @@
     <Compile Include="Model\DomainModel\Device.cs" />
     <Compile Include="Enums\PaymentTypes.cs" />
     <Compile Include="Identity\Claims\Claim.cs" />
-    <Compile Include="Identity\Claims\ClaimBindingModel.cs" />
-    <Compile Include="Identity\Login\ChangePasswordBindingModel.cs" />
+    <Compile Include="Identity\Login\ChangePasswordModel.cs" />
     <Compile Include="Identity\Login\ExternalLoginViewModel.cs" />
     <Compile Include="Identity\Login\Login.cs" />
     <Compile Include="Identity\Login\UserLoginInfoViewModel.cs" />

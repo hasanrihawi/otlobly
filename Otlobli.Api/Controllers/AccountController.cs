@@ -200,7 +200,7 @@ namespace Otlobli.Controllers
         }
 
         [Authorize]
-        public async Task<IHttpActionResult> ChangePassword(ChangePasswordBindingModel model)
+        public async Task<IHttpActionResult> ChangePassword(ChangePasswordModel model)
         {
             try
             {
