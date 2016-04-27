@@ -277,13 +277,13 @@ namespace Otlobli.Controllers
         }
 
         [Authorize(Roles = RolesNames.WebsiteAdmin)]
-        [HttpPut]
-        public async Task<IHttpActionResult> AssignRolesToUser([FromUri] string id, [FromBody] string[] rolesToAssign)
+        [HttpPost]
+        public async Task<IHttpActionResult> AssignRolesToUser(RoleForAdd roleForAdd)
         {
             try
             {
                 Guid userId;
-                if (!Guid.TryParse(id, out userId) || rolesToAssign == null || !rolesToAssign.Any())
+                if (!Guid.TryParse(roleForAdd.UserId, out userId) || string.IsNullOrWhiteSpace(roleForAdd.Role))
                 {
                     ModelState.AddModelError("id", "User id is required as a valid guid");
                     ModelState.AddModelError("rolesToAssign", "rolesToAssign is required as a list of roles");
@@ -295,11 +295,10 @@ namespace Otlobli.Controllers
                     return ReturnValidatedResult(HttpStatusCode.NotFound);
 
                 var currentRoles = await AppUserManager.GetRolesAsync(appUser.Id);
-                var rolesNotExists = rolesToAssign.Except(AppRoleManager.Roles.Select(x => x.Name)).ToArray();
-
-                if (rolesNotExists.Any())
+                
+                if (!AppRoleManager.Roles.Any(x => x.Name == roleForAdd.Role))
                 {
-                    ModelState.AddModelError("", String.Format("Roles '{0}' does not exixts in the system", string.Join(",", rolesNotExists)));
+                    ModelState.AddModelError("", String.Format("Roles '{0}' does not exixts in the system", roleForAdd.Role));
                     return ReturnValidatedResult(HttpStatusCode.BadRequest);
                 }
 
@@ -311,7 +310,7 @@ namespace Otlobli.Controllers
                     return ReturnValidatedResult(HttpStatusCode.BadRequest);
                 }
 
-                IdentityResult addResult = await AppUserManager.AddToRolesAsync(appUser.Id, rolesToAssign);
+                IdentityResult addResult = await AppUserManager.AddToRolesAsync(appUser.Id, new string[] { roleForAdd.Role });
 
                 if (!addResult.Succeeded)
                 {
