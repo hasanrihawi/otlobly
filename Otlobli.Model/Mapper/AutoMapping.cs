@@ -1,8 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using AutoMapper;
 
 namespace Otlobli.Model
@@ -19,7 +15,7 @@ namespace Otlobli.Model
 
         public static IMapper InstanseArabic { get; private set; }
         public static IMapper InstanseEnglish { get; private set; }
-        
+
         public static void Configure()
         {
             mapperConfigurationArabic = new MapperConfiguration(cfg =>
@@ -30,11 +26,24 @@ namespace Otlobli.Model
                 cfg.CreateMap<Role, RoleForReturn>();
 
 
-                cfg.CreateMap<Restaurant, RestaurantForReturn>();
-                cfg.CreateMap<Restaurant, RestaurantForReturnSummary>();
-                cfg.CreateMap<RestaurantForAdd, Restaurant>();
-                cfg.CreateMap<RestaurantForReturn, Restaurant>();
-                cfg.CreateMap<Restaurant, RestaurantForReturn>();
+                cfg.CreateMap<Restaurant, RestaurantForReturn>()
+                .ForMember(d => d.StartWorkTime, y => y.MapFrom(s => s.StartWorkTime.GetTime()))
+                .ForMember(d => d.EndWorkTime, y => y.MapFrom(s => s.EndWorkTime.GetTime()));
+
+                cfg.CreateMap<Restaurant, RestaurantForReturnSummary>()
+                .ForMember(d => d.StartWorkTime, y => y.MapFrom(s => s.StartWorkTime.GetTime()))
+                .ForMember(d => d.EndWorkTime, y => y.MapFrom(s => s.EndWorkTime.GetTime()));
+
+
+                cfg.CreateMap<RestaurantForAdd, Restaurant>()
+                .ForMember(d => d.StartWorkTime, y => y.MapFrom(s => s.StartWorkTime.ParseTime()))
+                .ForMember(d => d.EndWorkTime, y => y.MapFrom(s => s.EndWorkTime.ParseTime()));
+
+
+                cfg.CreateMap<RestaurantForReturn, Restaurant>()
+                .ForMember(d => d.StartWorkTime, y => y.MapFrom(s => s.StartWorkTime.ParseTime()))
+                .ForMember(d => d.EndWorkTime, y => y.MapFrom(s => s.EndWorkTime.ParseTime()));
+
 
                 cfg.CreateMap<ImageForRestaurantForAdd, ImageForRestaurant>();
                 cfg.CreateMap<ImageForRestaurant, ImageForRestaurantForReturn>();
@@ -70,12 +79,25 @@ namespace Otlobli.Model
                 cfg.CreateMap<Role, RoleForReturn>();
 
 
-                cfg.CreateMap<Restaurant, RestaurantForReturn>();
 
-                cfg.CreateMap<Restaurant, RestaurantForReturnSummary>();
-                cfg.CreateMap<RestaurantForAdd, Restaurant>();
-                cfg.CreateMap<RestaurantForReturn, Restaurant>();
-                cfg.CreateMap<Restaurant, RestaurantForReturn>();
+                cfg.CreateMap<Restaurant, RestaurantForReturn>()
+                .ForMember(d => d.StartWorkTime, y => y.MapFrom(s => s.StartWorkTime.GetTime()))
+                .ForMember(d => d.EndWorkTime, y => y.MapFrom(s => s.EndWorkTime.GetTime()));
+
+                cfg.CreateMap<Restaurant, RestaurantForReturnSummary>()
+                .ForMember(d => d.StartWorkTime, y => y.MapFrom(s => s.StartWorkTime.GetTime()))
+                .ForMember(d => d.EndWorkTime, y => y.MapFrom(s => s.EndWorkTime.GetTime()));
+
+
+                cfg.CreateMap<RestaurantForAdd, Restaurant>()
+                .ForMember(d => d.StartWorkTime, y => y.MapFrom(s => s.StartWorkTime.ParseTime()))
+                .ForMember(d => d.EndWorkTime, y => y.MapFrom(s => s.EndWorkTime.ParseTime()));
+
+
+                cfg.CreateMap<RestaurantForReturn, Restaurant>()
+                .ForMember(d => d.StartWorkTime, y => y.MapFrom(s => s.StartWorkTime.ParseTime()))
+                .ForMember(d => d.EndWorkTime, y => y.MapFrom(s => s.EndWorkTime.ParseTime()));
+
 
                 cfg.CreateMap<ImageForRestaurantForAdd, ImageForRestaurant>();
                 cfg.CreateMap<ImageForRestaurant, ImageForRestaurantForReturn>();

@@ -62,10 +62,10 @@ namespace Otlobli.Model
         public byte[] Logo { get; set; }
 
         [DataType(DataType.Time)]
-        public DateTime StartWorkTime { get; set; }
+        public int StartWorkTime { get; set; }
 
         [DataType(DataType.Time)]
-        public DateTime EndWorkTime { get; set; }
+        public int EndWorkTime { get; set; }
 
         public double MinAmountForFreeDelivery { get; set; }
 

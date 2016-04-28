@@ -69,6 +69,7 @@
   <ItemGroup>
     <Compile Include="Extensions\DbEntityValidationExceptionExtentions.cs" />
     <Compile Include="Enums\LanguageFilters.cs" />
+    <Compile Include="Extensions\IntExtentions.cs" />
     <Compile Include="Identity\Roles\RoleForAdd.cs" />
     <Compile Include="Identity\Users\User.cs" />
     <Compile Include="Mapper\AutoMapping.cs" />
