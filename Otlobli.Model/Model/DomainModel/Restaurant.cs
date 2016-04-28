@@ -23,9 +23,6 @@ namespace Otlobli.Model
         public DateTime CreatedDateTime { get; set; }
 
         [Required]
-        public string ReferenceCode { get; set; }
-
-        [Required]
         public string CreatedByUser { get; set; }
 
         [Required]

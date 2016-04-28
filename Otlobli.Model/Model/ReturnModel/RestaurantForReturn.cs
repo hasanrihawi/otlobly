@@ -8,8 +8,6 @@ namespace Otlobli.Model
     {
         public Guid Id { get; set; }
 
-        public string ReferenceCode { get; set; }
-
         public DateTime CreatedDateTime { get; set; }
 
         public string CreatedByUser { get; set; }

@@ -7,9 +7,6 @@ namespace Otlobli.Model
     public class RestaurantForAdd
     {
         [Required]
-        public string ReferenceCode { get; set; }
-
-        [Required]
         public string CreatedByUser { get; set; }
 
         [Required]
@@ -21,25 +18,19 @@ namespace Otlobli.Model
         [Required]
         public string Country { get; set; }
 
-        [Required]
         public string DescriptionArabic { get; set; }
 
-        [Required]
         public string DescriptionEnglish { get; set; }
 
-        [Required]
         public string FullAddressArabic { get; set; }
 
-        [Required]
         public string FullAddressEnglish { get; set; }
 
         [Required]
         public string PhoneNumber1 { get; set; }
 
-        [Required]
         public string PhoneNumber2 { get; set; }
 
-        [Required]
         public string Website { get; set; }
 
         [Required]
@@ -78,8 +69,10 @@ namespace Otlobli.Model
 
         public string Currency { get; set; }
 
+        [Required]
         public FeesPaymentTypes FeesPaymentType { get; set; }
 
+        [Required]
         public double Fees { get; set; }
 
         public List<ImageForRestaurantForReturn> Images { get; set; }
