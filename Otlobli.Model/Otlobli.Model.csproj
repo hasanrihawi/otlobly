@@ -69,6 +69,8 @@
   <ItemGroup>
     <Compile Include="Extensions\DbEntityValidationExceptionExtentions.cs" />
     <Compile Include="Enums\LanguageFilters.cs" />
+    <Compile Include="Extensions\IntExtentions.cs" />
+    <Compile Include="Identity\Roles\RoleForAdd.cs" />
     <Compile Include="Identity\Users\User.cs" />
     <Compile Include="Mapper\AutoMapping.cs" />
     <Compile Include="Model\DomainModel\ImageForRestaurant.cs" />
@@ -103,15 +105,14 @@
     <Compile Include="Model\DomainModel\Device.cs" />
     <Compile Include="Enums\PaymentTypes.cs" />
     <Compile Include="Identity\Claims\Claim.cs" />
-    <Compile Include="Identity\Claims\ClaimBindingModel.cs" />
-    <Compile Include="Identity\Login\ChangePasswordBindingModel.cs" />
+    <Compile Include="Identity\Login\ChangePasswordModel.cs" />
     <Compile Include="Identity\Login\ExternalLoginViewModel.cs" />
     <Compile Include="Identity\Login\Login.cs" />
     <Compile Include="Identity\Login\UserLoginInfoViewModel.cs" />
     <Compile Include="Identity\ManageInfoViewModel.cs" />
     <Compile Include="Identity\Roles\CreateRoleBindingModel.cs" />
     <Compile Include="Identity\Roles\Role.cs" />
-    <Compile Include="Identity\Roles\RoleReturnModel.cs" />
+    <Compile Include="Identity\Roles\RoleForReturn.cs" />
     <Compile Include="Identity\UserRole.cs" />
     <Compile Include="Identity\Users\UserForAdd.cs" />
     <Compile Include="Identity\Users\UserForReturn.cs" />

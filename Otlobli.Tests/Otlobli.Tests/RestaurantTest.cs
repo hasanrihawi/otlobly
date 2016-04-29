@@ -39,7 +39,6 @@ namespace Otlobli.Tests
         {
             var restaurant = new RestaurantForAdd()
             {
-                ReferenceCode = "542654724456",
                 CreatedByUser = "hasan",
                 NameArabic = "المطبخ الشرقي",
                 NameEnglish = "TurkishRest",
@@ -53,8 +52,8 @@ namespace Otlobli.Tests
                 Website = "www.has.com",
                 Email = "hasan@h.com",
                 Logo = new byte[0],
-                StartWorkTime = new DateTime(2016, 1, 1, 8, 0, 0),
-                EndWorkTime = new DateTime(2016, 1, 1, 16, 0, 0),
+                StartWorkTime = "8:00",
+                EndWorkTime = "20:01",
                 MinAmountForFreeDelivery = 25,
                 DeliveryFees = 5,
                 RestaurantTypeEnglish = "Fast Food",

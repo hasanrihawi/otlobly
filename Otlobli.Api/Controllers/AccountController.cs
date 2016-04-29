@@ -1,6 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Data.Entity;
+using System.Configuration;
 using System.Data.Entity.Validation;
 using System.Linq;
 using System.Net;
@@ -143,11 +143,15 @@ namespace Otlobli.Controllers
 
                 string code = await AppUserManager.GenerateEmailConfirmationTokenAsync(user.Id);
 
-                var callbackUrl = new Uri(Url.Link("ConfirmEmailRoute", new { userId = user.Id, code = code }));
+                //var confirmEmailUrl = new Uri(Url.Link("ConfirmEmailRoute", new { userId = user.Id, code = code }));
 
+                string confirmEmailUrl = string.Format("{0}?userId={1}&code={2}",
+                    AppConfiguration.Get("Account:ConfirmEmailRedirectUrl"),
+                    user.Id, code);
+                
                 await AppUserManager.SendEmailAsync(user.Id,
                     "Confirm your account",
-                    String.Format("Please confirm your account by clicking <a href=\"{0}\">here</a>", callbackUrl));
+                    String.Format("Please confirm your account by clicking <a href=\"{0}\">here</a>", confirmEmailUrl));
 
                 var mappedUser = AutoMapping.DefaultInstanse.Map<UserForReturn>(user);
                 var roles = AppUserManager.GetRolesAsync(user.Id).Result;
@@ -201,7 +205,7 @@ namespace Otlobli.Controllers
         }
 
         [Authorize]
-        public async Task<IHttpActionResult> ChangePassword(ChangePasswordBindingModel model)
+        public async Task<IHttpActionResult> ChangePassword(ChangePasswordModel model)
         {
             try
             {
@@ -222,8 +226,9 @@ namespace Otlobli.Controllers
             }
         }
 
+        [HttpPost]
         [Authorize(Roles = RolesNames.WebsiteAdmin)]
-        public async Task<IHttpActionResult> Delete(string id)
+        public async Task<IHttpActionResult> Delete([FromBody]string id)
         {
             try
             {
@@ -239,7 +244,7 @@ namespace Otlobli.Controllers
                 if (appUser != null)
                 {
                     IdentityResult result = await AppUserManager.DeleteAsync(appUser);
-                    return ReturnValidatedResult(result);
+                    return ReturnValidatedResult(result,HttpStatusCode.OK);
                 }
 
                 return ReturnValidatedResult(HttpStatusCode.NotFound);
@@ -278,13 +283,13 @@ namespace Otlobli.Controllers
         }
 
         [Authorize(Roles = RolesNames.WebsiteAdmin)]
-        [HttpPut]
-        public async Task<IHttpActionResult> AssignRolesToUser([FromUri] string id, [FromBody] string[] rolesToAssign)
+        [HttpPost]
+        public async Task<IHttpActionResult> AssignRolesToUser(RoleForAdd roleForAdd)
         {
             try
             {
                 Guid userId;
-                if (!Guid.TryParse(id, out userId) || rolesToAssign == null || !rolesToAssign.Any())
+                if (!Guid.TryParse(roleForAdd.UserId, out userId) || string.IsNullOrWhiteSpace(roleForAdd.Role))
                 {
                     ModelState.AddModelError("id", "User id is required as a valid guid");
                     ModelState.AddModelError("rolesToAssign", "rolesToAssign is required as a list of roles");
@@ -296,11 +301,10 @@ namespace Otlobli.Controllers
                     return ReturnValidatedResult(HttpStatusCode.NotFound);
 
                 var currentRoles = await AppUserManager.GetRolesAsync(appUser.Id);
-                var rolesNotExists = rolesToAssign.Except(AppRoleManager.Roles.Select(x => x.Name)).ToArray();
-
-                if (rolesNotExists.Any())
+                
+                if (!AppRoleManager.Roles.Any(x => x.Name == roleForAdd.Role))
                 {
-                    ModelState.AddModelError("", String.Format("Roles '{0}' does not exixts in the system", string.Join(",", rolesNotExists)));
+                    ModelState.AddModelError("", String.Format("Roles '{0}' does not exixts in the system", roleForAdd.Role));
                     return ReturnValidatedResult(HttpStatusCode.BadRequest);
                 }
 
@@ -312,7 +316,7 @@ namespace Otlobli.Controllers
                     return ReturnValidatedResult(HttpStatusCode.BadRequest);
                 }
 
-                IdentityResult addResult = await AppUserManager.AddToRolesAsync(appUser.Id, rolesToAssign);
+                IdentityResult addResult = await AppUserManager.AddToRolesAsync(appUser.Id, new string[] { roleForAdd.Role });
 
                 if (!addResult.Succeeded)
                 {

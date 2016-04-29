@@ -8,8 +8,6 @@ namespace Otlobli.Model
     {
         public Guid Id { get; set; }
 
-        public string ReferenceCode { get; set; }
-
         public DateTime CreatedDateTime { get; set; }
 
         public string CreatedByUser { get; set; }
@@ -44,9 +42,9 @@ namespace Otlobli.Model
 
         public byte[] Logo { get; set; }
 
-        public DateTime StartWorkTime { get; set; }
+        public string StartWorkTime { get; set; }
 
-        public DateTime EndWorkTime { get; set; }
+        public string EndWorkTime { get; set; }
 
         public double MinAmountForFreeDelivery { get; set; }
 

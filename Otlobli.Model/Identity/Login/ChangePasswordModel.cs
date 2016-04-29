@@ -2,7 +2,7 @@
 
 namespace Otlobli.Model
 {
-    public class ChangePasswordBindingModel
+    public class ChangePasswordModel
     {
        
         [Required]
