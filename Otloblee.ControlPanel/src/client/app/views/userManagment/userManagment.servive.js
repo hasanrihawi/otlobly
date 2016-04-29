@@ -20,7 +20,7 @@
         return service;
 
         function getAllUsers() {
-            return $http.post('api/account/search')
+            return $http.get('api/account/search')
            .then(getAllUsersComplete)
            .catch(function (message) {
                exception.catcher('XHR Failed for Confirm Email')(message);
@@ -76,13 +76,15 @@
         }
 
         function changeRole(userId,roleName) {
-            return $http.post('api/account/search')
-         .then(getAllUsersComplete)
+            return $http.put('api/account/AssignRolesToUser?id=' + userId + '&rolesToAssign=' + [roleName], {
+                rolesToAssign: [roleName]
+            })
+         .then(changeRoleComplete)
          .catch(function (message) {
-             exception.catcher('XHR Failed for Confirm Email')(message);
+             exception.catcher('XHR Failed for Change Role')(message);
          });
 
-            function getAllUsersComplete(data, status, headers, config) {
+            function changeRoleComplete(data, status, headers, config) {
                 console.log(data);
                 return data.data.result;
             }

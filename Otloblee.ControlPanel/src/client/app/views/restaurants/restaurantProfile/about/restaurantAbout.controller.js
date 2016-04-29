@@ -31,6 +31,7 @@
         vm.showEdit = function (section) {
             if (section === 'editInfo') {
                 vm.edit = angular.copy(vm.restaurantInfo);
+                
                 vm.editInfo = 1;
             }
             if (section === 'editRules') {
@@ -44,31 +45,57 @@
         }
         vm.submit = function (item, message, edit) {
             console.log(edit);
-            if (item === 'profileSummary') {
-                vm.editSummary = 0;
-            }
-
-            if (item === 'profileInfo') {
+            vm.restaurantInfo = angular.copy(vm.edit);
+            vm.edit = {};
+              if (item === 'profileInfo') {
                 vm.editInfo = 0;
+                restaurantsService.resturantInfo.setRestaurantInfo({
+                    id: vm.restaurantInfo.id,
+                    nameEnglish:  vm.restaurantInfo.nameEnglish,
+                    nameArabic:  vm.restaurantInfo.nameArabic,
+                    country:  vm.restaurantInfo.country,
+                    restaurantType:  vm.restaurantInfo.restaurantType,
+                    foodType:  vm.restaurantInfo.foodType,
+                    descriptionArabic:  vm.restaurantInfo.descriptionArabic,
+                    descriptionEnglish:  vm.restaurantInfo.descriptionEnglish,
+                    fullAddressEnglish:  vm.restaurantInfo.fullAddressEnglish,
+                    fullAddressArabic:  vm.restaurantInfo.fullAddressArabic
+                });
+
             }
 
             if (item === 'profileContact') {
                 vm.editContact = 0;
+                restaurantsService.resturantInfo.setRestaurantInfo({
+                    id: vm.restaurantInfo.id,
+                    phoneNumber1: vm.restaurantInfo.phoneNumber1,
+                    phoneNumber2: vm.restaurantInfo.phoneNumber2,
+                    website: vm.restaurantInfo.website,
+                });
             }
             if (item === 'rules') {
                 vm.editRules = 0;
+                restaurantsService.resturantInfo.setRestaurantInfo({
+                    id: vm.restaurantInfo.id,
+                    startWorkTime:  vm.restaurantInfo.startWorkTime,
+                    endWorkTime:  vm.restaurantInfo.endWorkTime,
+                    minAmountForFreeDelivery:  vm.restaurantInfo.minAmountForFreeDelivery,
+                    deliveryFees:  vm.restaurantInfo.deliveryFees,
+                    currency:  vm.restaurantInfo.currency,
+                });
             }
-            vm.restaurantInfo = angular.copy(vm.edit);
-            vm.edit = {};
-            growlService.growl(message + ' has updated Successfully!', 'inverse');
+
+            growlService.growl('تم التعديل بنجاح', 'inverse');
         }
 
         activate();
 
         function activate() {
+            restaurantsService.resturantInfo.getById($stateParams.resturantId).then(function (result) {
+                console.log(result);
+                vm.restaurantInfo = result;
 
-            vm.restaurantInfo = restaurantsService.resturantInfo.getById($stateParams.id);
-            console.log(vm.restaurantInfo);
+            });
         }
 
     }

@@ -5,9 +5,9 @@
         .module('app.views')
         .controller('restaurantProfileController', restaurantProfileController);
 
-    restaurantProfileController.$inject = ['$filter', 'common', '$stateParams', 'growlService', 'restaurantsService', 'askDialog', '$geolocation'];
+    restaurantProfileController.$inject = ['$state','$filter', 'common', '$stateParams', 'growlService', 'restaurantsService', 'askDialog'];
 
-    function restaurantProfileController($filter, common, $stateParams, growlService, restaurantsService, askDialog, $geolocation) {
+    function restaurantProfileController($state,$filter, common, $stateParams, growlService, restaurantsService, askDialog) {
         /* jshint validthis:true */
         var vm = this;
         var logger = common.logger;
@@ -21,10 +21,22 @@
         activate();
 
         function activate() {
-            vm.restaurantInfo = restaurantsService.resturantInfo.getById($stateParams.id);
+            getRestaurantInfo($stateParams.resturantId);
         }
 
-     
+        function getRestaurantInfo(resturantId) {
+            restaurantsService.resturantInfo.getById($stateParams.resturantId).then(function (result) {
+                if (!result) {
+                    //$state.go();
+                }
+                vm.restaurantInfo = result;
+                console.log(vm.restaurantInfo);
+                $state.go('restaurants.profile.information');
+
+            });
+
+
+        }
 
     }
 })();

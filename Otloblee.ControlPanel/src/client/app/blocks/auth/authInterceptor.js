@@ -23,7 +23,6 @@
                 if (rejection.status === 401 || rejection.status === 403) {
                     var auth = $injector.get('auth');
                     auth.resetUser();
-                    alert("wrong");
                     $location.path('/login');
                 }
                 return $q.reject(rejection);

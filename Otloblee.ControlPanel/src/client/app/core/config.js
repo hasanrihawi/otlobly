@@ -55,7 +55,9 @@
             ChangeRoleQ:'هل بالتأكيد تريد تغيير السماحيات للمستخدم الذي اخترته؟',
             ChangeRole:'تغيير سماحيات',
             sucessfulMessage: 'تم تنفيذ الامر بنجاح',
-            Done: 'تم!'
+            Done: 'تم!',
+            UnderConstruction: 'هذه الصفحة قيد التطوير',
+            Sorry : 'عذراً!'
         
         },
         Login:{
@@ -78,23 +80,40 @@
                     Name:'الاسم',
                     Email:'الايميل',
                     CreatedByUser:'انشئ بواسطة',
-                    PaymentType:'نوعية الاشتراك',
-                    State:'الحالة',
+                    Country: 'الدولة',
+                    FeesPaymentType:'نوعية الاشتراك',
+                    IsAvailable:'الحالة',
                     IsSuspended:'هل هو متوقف',
                 },
-
+                UserManagement:{
+                    UserManagement            : 'إدارة المستخدمين',
+                    UserManagementMessage     : 'ادارة جميع مستخدمين الموقع من المطاعم والمسؤولين والمستخدمين العاديين',
+                    ViewWebsiteUsers          : 'عرض المستخدمين',
+                    ViewWebsiteUsersMessage   : 'عرض وتحرير جميع مستخدمين الموقع',
+                    UserName                  : 'اسم المستخدم',
+                    FullName                  : 'الاسم الكامل',
+                    Email                     : 'البريد الاكتروني',
+                    MobileNumber              : 'رقم الجوال',
+                    CreatedDate               : 'تاريخ الانشاء',
+                    Status                    : 'الحالة',
+                    Role                      : 'السماحيات'
+                    
+                }
             }
 
         },
         Ok                                 :'موافق',
         Cancel                             :'الغاء',
-        RestaurantName                     : 'اسم المطعم بالانجليزي',
-        RestaurantNameArabic               : 'اسم المعطم بالعربي',
+        RestaurantName                     : 'اسم المطعم بالانجليزية',
+        RestaurantNameArabic               : 'اسم المعطم بالعربية',
         Country                            : 'الدولة',
         RestaurantType                     : 'نوع المطعم',
         FoodType                           : 'نوع الطعام',
         Address                            : 'العنوان',
-        Description                        : 'وصف المطعم',
+        AddressEnglish                     : 'العنوان بالانجليزية',
+        AddressArabic                      : 'العنوان بالعربية',
+        DescriptionEnglish                 :'وصف المطعم بالانجليزية',
+        DescriptionArabic                  : 'وصف المطعم بالعربية',
         StartWorkTime                      : 'وقت بدأ العمل',
         EndWorkTime                        : 'وقت نهاية العمل',
         MinimumAmountforFreeDelivery       : 'اقل قيمة فاتورة للتوصيل المجاني',
@@ -125,8 +144,12 @@
         WebsiteManager                     :'مسؤول اطلبلي',
         RestaurantAdmin                    :'مدير العام للمطعم',
         RestaurantManager                  :'مسؤول مطعم',
-        
-
+        FeesPaymentType                    : 'نوعية الاشتراك',
+        Fees                               : 'مقدار الدفع',
+        SubscribingType                    : 'اعدادات الاشتراك',
+        Website                            : 'الموقع الالكتروني',
+        PhoneNumber1                       : 'رقم الهاتف 1',
+        PhoneNumber2                        :'رقم الهاتف 2'
     };
 
     core.config(['$translateProvider', function ($translateProvider) {

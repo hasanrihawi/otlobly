@@ -1,4 +1,4 @@
-<div class="sidebar-inner c-overflow">    
+﻿<div class="sidebar-inner c-overflow">    
     <div class="profile-menu">
         <a href="" toggle-submenu>
             <div class="profile-pic">
@@ -24,22 +24,17 @@
     <ul class="main-menu">
         
         <li data-ui-sref-active="active">
-            <a data-ui-sref="home" data-ng-click="mactrl.sidebarStat($event)"><i class="zmdi zmdi-home"></i><span translate="Slider.DashBoard">DashBoard</span> </a>
+            <a data-ui-sref="dashboard" data-ng-click="mactrl.sidebarStat($event)"><i class="zmdi zmdi-home"></i><span translate="Slider.DashBoard">DashBoard</span> </a>
         </li>
         <li class="sub-menu" data-ng-class="{ 'active toggled': mactrl.$state.includes('headers') }">
-            <a href="" toggle-submenu><i class="zmdi zmdi-view-compact"></i><span translate="Slider.WebsiteInformation">Website Information</span> </a>
-
-            <ul>
-                <li><a data-ui-sref-active="active" data-ui-sref="headers.textual-menu" data-ng-click="mactrl.sidebarStat($event)">Textual menu</a></li>
-                <li><a data-ui-sref-active="active" data-ui-sref="headers.image-logo" data-ng-click="mactrl.sidebarStat($event)">Image logo</a></li>
-                <li><a data-ui-sref-active="active" data-ui-sref="headers.mainmenu-on-top" data-ng-click="mactrl.sidebarStat($event)">Mainmenu on top</a></li>
-            </ul>
+            <a ui-serf="underConstraction" href="" toggle-submenu><i class="zmdi zmdi-view-compact"></i><span translate="Slider.WebsiteInformation">Website Information</span> </a>
+                    
         </li>
         <li data-ui-sref-active="active">
-            <a data-ui-sref="typography" data-ng-click="mactrl.sidebarStat($event)"><i class="zmdi zmdi-format-underlined"></i><span translate="Slider.Settings">Settings</span>  </a>
+            <a data-ui-sref="underConstraction" data-ng-click="mactrl.sidebarStat($event)"><i class="zmdi zmdi-format-underlined"></i><span translate="Slider.Settings">Settings</span>  </a>
         </li>
         <li class="sub-menu" data-ng-class="{ 'active toggled': mactrl.$state.includes('widgets') }">
-            <a href="" toggle-submenu><i class="zmdi zmdi-widgets"></i><span translate="Slider.UserManagement">Users Management</span></a>
+            <a href="" toggle-submenu><i class="zmdi zmdi-widgets"></i><span translate="Slider.UserManagement"></span></a>
 
             <ul>
                 <li><a data-ui-sref-active="active" data-ui-sref="userManagment" data-ng-click="mactrl.sidebarStat($event)" translate="Slider.ViewAllUsers">View All Users</a></li>
@@ -47,21 +42,20 @@
         </li>
         
         <li class="sub-menu" data-ng-class="{ 'active toggled': mactrl.$state.includes('tables') }">
-            <a href="" toggle-submenu><i class="zmdi zmdi-view-list"></i> <span translate="Slider.RestaurantsManagement">Restaurant Management</span></a>
+            <a href="" toggle-submenu><i class="zmdi zmdi-view-list"></i> <span translate="Slider.RestaurantsManagement"></span></a>
 
             <ul>
-                <li><a data-ui-sref-active="active" data-ui-sref="restaurants" data-ng-click="mactrl.sidebarStat($event)" translate="Slider.ViewAllRestaurants">��� �������</a></li>
+                <li><a data-ui-sref-active="active" data-ui-sref="restaurants" data-ng-click="mactrl.sidebarStat($event)" translate="Slider.ViewAllRestaurants">عرض المطاعم</a></li>
             </ul>
         </li>
         
         <li class="sub-menu" data-ng-class="{ 'active toggled': mactrl.$state.includes('form') }">
-            <a href="" toggle-submenu><i class="zmdi zmdi-collection-text"></i><span translate="Slider.Reports">Users Management</span> </a>
+            <a href="" toggle-submenu><i class="zmdi zmdi-collection-text"></i><span translate="Slider.Reports"></span> </a>
 
             <ul>
-                <li><a data-ui-sref-active="active" data-ui-sref="form.basic-form-elements" data-ng-click="mactrl.sidebarStat($event)">Basic Form Elements</a></li>
-                <li><a data-ui-sref-active="active" data-ui-sref="form.form-components" data-ng-click="mactrl.sidebarStat($event)">Form Components</a></li>
-                <li><a data-ui-sref-active="active" data-ui-sref="form.form-examples" data-ng-click="mactrl.sidebarStat($event)">Form Examples</a></li>
-                <li><a data-ui-sref-active="active" data-ui-sref="form.form-validations" data-ng-click="mactrl.sidebarStat($event)">Form Validation</a></li>
+                <li><a data-ui-sref-active="active" data-ui-sref="underConstraction" data-ng-click="mactrl.sidebarStat($event)">تقارير عن المطاعم</a></li>
+                <li><a data-ui-sref-active="active" data-ui-sref="underConstraction" data-ng-click="mactrl.sidebarStat($event)">تقارير عن المستخدمين</a></li>
+         
             </ul>
         </li>
 

@@ -16,6 +16,6 @@
     function appRun(common) {
         var logger = common.logger;
 
-        logger.success('Main App Run.');
+        //logger.success('Welcome To Ot');
     }
 })();

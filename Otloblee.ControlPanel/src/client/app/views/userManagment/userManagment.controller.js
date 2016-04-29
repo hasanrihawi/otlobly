@@ -24,12 +24,12 @@
         }
         function changeRole(id, role) {
             askDialog.confirm(
-                         'Messages.ChangeRoleQ', "warning", "Messages.ChangeRole", function () { console.log("done"); }
+                         'Messages.ChangeRoleQ', "warning", "Messages.ChangeRole", function () {
+                             userManagmentService.changeRole(id, role);
+                         }
                           );
-        
         }
-      
-
+        
         function activate() {
             vm.roles = userManagmentService.getRoles();
             getUsers();
