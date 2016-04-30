@@ -11,7 +11,7 @@ namespace Otlobli.Controllers
     public class MenuController : BaseApiController
     {
         // GET api/menu/Search
-        [Authorize(Roles = RolesNames.WebsiteAdmin)]
+        [AllowAnonymous]
         [HttpGet]
         public IHttpActionResult Search([FromUri]SearchCriteria searchCriteria)
         {
