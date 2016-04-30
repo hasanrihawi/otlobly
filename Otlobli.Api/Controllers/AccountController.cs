@@ -284,7 +284,7 @@ namespace Otlobli.Controllers
 
         [Authorize(Roles = RolesNames.WebsiteAdmin)]
         [HttpPost]
-        public async Task<IHttpActionResult> AssignRolesToUser(RoleForAdd roleForAdd)
+        public async Task<IHttpActionResult> AssignRolesToUser(RoleForAssign roleForAdd)
         {
             try
             {

@@ -9,5 +9,7 @@ namespace Otlobli.Model
         {
             Id = Guid.NewGuid();
         }
+
+        public string NameArabic { get; set; }
     }
 }
