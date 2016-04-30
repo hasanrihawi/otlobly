@@ -70,6 +70,7 @@ namespace Otlobli.Tests
             };
             var response = await HttpClient.PostAsJsonAsync(serverUrl + "Restaurant/Add", restaurant);
             var response1 = await HttpClient.PostAsJsonAsync(serverUrl + "Restaurant/Add", restaurant);
+            var response2 = await HttpClient.PostAsJsonAsync(serverUrl + "Restaurant/Add", restaurant);
             Debug.Print(response.Content.ReadAsStringAsync().Result);
             Assert.AreEqual(HttpStatusCode.Created, response.StatusCode);
         }

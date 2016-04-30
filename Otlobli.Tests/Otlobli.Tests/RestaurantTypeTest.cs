@@ -34,6 +34,7 @@ namespace Otlobli.Tests
             };
             var response = await HttpClient.PostAsJsonAsync(serverUrl + "RestaurantType/Add", RestaurantType);
             var response2 = await HttpClient.PostAsJsonAsync(serverUrl + "RestaurantType/Add", RestaurantType);
+            var response3 = await HttpClient.PostAsJsonAsync(serverUrl + "RestaurantType/Add", RestaurantType);
             Debug.Print(response.Content.ReadAsStringAsync().Result);
             Assert.AreEqual(HttpStatusCode.Created, response.StatusCode);
         }
