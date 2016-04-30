@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html ng-app="app">
 <head>
     <meta charset='utf-8'>
@@ -7,6 +7,8 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>OTLOBLEE.COM</title>
+    <link rel="stylesheet" href="/bower_components/angular-loading-bar/build/loading-bar.css" />
+
     <link href="css/app.min.1.css" rel="stylesheet" />
     <link href="css/app.min.2.css" rel="stylesheet" />
     <link href="css/demo.css" rel="stylesheet" />
@@ -14,13 +16,11 @@
     <!-- bower:css -->
     <link rel="stylesheet" href="/bower_components/sweetalert/dist/sweetalert.css" />
     <link rel="stylesheet" href="/bower_components/chosen/chosen.css" />
-    <link rel="stylesheet" href="/bower_components/angular-loading-bar/build/loading-bar.css" />
     <link rel="stylesheet" href="/bower_components/nouislider/jquery.nouislider.css" />
     <link rel="stylesheet" href="/bower_components/animate.css/animate.css" />
     <link rel="stylesheet" href="/bower_components/bootstrap-sweetalert/lib/sweet-alert.css" />
     <link rel="stylesheet" href="/bower_components/eonasdan-bootstrap-datetimepicker/build/css/bootstrap-datetimepicker.min.css" />
     <link rel="stylesheet" href="/bower_components/fullcalendar/dist/fullcalendar.css" />
-    <link rel="stylesheet" href="/bower_components/Waves/dist/waves.min.css" />
     <link rel="stylesheet" href="/bower_components/lightgallery/light-gallery/css/lightGallery.css" />
     <link rel="stylesheet" href="/bower_components/malihu-custom-scrollbar-plugin/jquery.mCustomScrollbar.css" />
     <link rel="stylesheet" href="/bower_components/material-design-iconic-font/dist/css/material-design-iconic-font.min.css" />
@@ -30,6 +30,7 @@
     <link rel="stylesheet" href="/bower_components/toastr/toastr.css" />
     <!-- endbower-->
     <link href="../../bower_components/ng-table/dist/ng-table.min.css" rel="stylesheet" />
+
     <!-- inject:css -->
     <!-- endinject-->
     <script type="text/javascript" src="http://ajax.googleapis.com/ajax/libs/jquery/1.10.1/jquery.js"></script>
@@ -74,7 +75,6 @@
     <script src="/bower_components/Waves/dist/waves.min.js"></script>
     <script src="/bower_components/lightgallery/light-gallery/js/lightGallery.min.js"></script>
     <script src="/bower_components/jquery-mousewheel/jquery.mousewheel.js"></script>
-    <script src="/bower_components/malihu-custom-scrollbar-plugin/jquery.mCustomScrollbar.js"></script>
     <script src="/bower_components/mediaelement/build/mediaelement-and-player.js"></script>
     <script src="/bower_components/nouislider-angular/nouislider.js"></script>
     <script src="/bower_components/oclazyload/dist/ocLazyLoad.js"></script>
@@ -93,10 +93,11 @@
     <script src="/bower_components/lodash/lodash.js"></script>
     <script src="/bower_components/angular-google-maps/dist/angular-google-maps.js"></script>
     <!-- endbower -->
-    <script src="../../bower_components/ng-table/dist/ng-table.min.js"></script>
+    <script src="/bower_components/ng-table/dist/ng-table.min.js"></script>
     <script src="vendors/sparklines/jquery.sparkline.min.js"></script>
     <script src="vendors/ngGeolocation/ngGeolocation.js"></script>
     <!-- endbuild -->
+    <script src="/bower_components/malihu-custom-scrollbar-plugin/jquery.mCustomScrollbar.concat.min.js"></script>
 
     <script src="vendors/bootstrap-growl/bootstrap-growl.min.js"></script>
 
@@ -327,6 +328,10 @@
 
 
 
+    <script src="/src/client/app/views/underConstraction/underConstraction.route.js"></script>
+
+
+
     <script src="/src/client/app/views/userManagment/userManagment.controller.js"></script>
 
 
@@ -355,10 +360,6 @@
 
 
 
-    <script src="/src/client/app/views/restaurants/restaurantProfile/coupons/restaurantCoupons.controller.js"></script>
-
-
-
     <script src="/src/client/app/views/restaurants/restaurantProfile/map/restaurantMap.controller.js"></script>
 
 
@@ -371,7 +372,15 @@
 
 
 
+    <script src="/src/client/app/views/restaurants/restaurantProfile/subscribingType/subscribingType.controller.js"></script>
+
+
+
     <script src="/src/client/app/views/restaurants/restaurantProfile/users/restaurantUsers.controller.js"></script>
+
+
+
+    <script src="/src/client/app/views/restaurants/restaurantProfile/coupons/restaurantCoupons.controller.js"></script>
 
 
 

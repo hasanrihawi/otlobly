@@ -5,14 +5,14 @@
         .module('blocks.auth')
         .factory('auth', auth);
 
-    auth.$inject = ['$http', '$cookieStore', 'exception'];
+    auth.$inject = ['$http', '$cookieStore', 'exception', '$filter'];
 
-    function auth($http, $cookieStore, exception) {
+    function auth($http, $cookieStore, exception, $filter) {
 
         var accessLevels = routingConfig.accessLevels,
             userRoles = routingConfig.userRoles,
-            currentUser = $cookieStore.get('user') || { id: '', username: '', email: '', token: '', role: userRoles.public };
-
+            currentUser = $cookieStore.get('user') || { id: '', username: '', email: '', token: '', firstName: '', lastName: '', expired: '', role: userRoles.public };
+        console.log(getRole('user'));
         //$cookieStore.remove('user');
 
         var service = {
@@ -29,10 +29,11 @@
 
         return service;
         ///////////////
-
+        function getRole(roleName) {
+            return userRoles[roleName]
+        }
         function changeUser(userInfo) {
-
-            var _user = { id: userInfo.Id, username: userInfo.fullName, email: userInfo.email, token: userInfo.access_token, role: { title: 'admin', bitMask: 4 } };
+            var _user = { firstName: userInfo.firstName,lastName:userInfo.lastName,expired: userInfo.expires_in, token: userInfo.access_token, role: getRole(userInfo.Roles) };
             $cookieStore.put('user', _user);
             angular.extend(currentUser, _user);
         }
@@ -48,7 +49,7 @@
             if (user === undefined) {
                 user = currentUser;
             }
-            return user.role.title === userRoles.user.title || user.role.title === userRoles.admin.title;
+            return user.role.title === userRoles.user.title || user.role.title === userRoles.user.title;
         }
 
         function register(user, success, error) {
@@ -60,8 +61,9 @@
 
         function login(loginData) {
             var data = 'grant_type=password&username=' + loginData.userName + '&password=' + loginData.password;
+            resetUser();
 
-            return $http.post('oauth/token',
+            return $http.post('api/oauth/token',
                 data,
                 {
                     headers: {'Content-Type': 'application/x-www-form-urlencoded'}

@@ -5,22 +5,32 @@
         .module('app.widgets')
         .service('askDialog', askDialog);
 
-    askDialog.$inject = ['exception'];
+    askDialog.$inject = ['exception', '$translate', '$filter'];
     /* @ngInject */
-    function askDialog(exception) {
+    function askDialog(exception, $translate, $filter) {
         var gs = {};
-        gs.confirm = function (message, type, title, confirmButtonText, sucessfulMessage, functionAfterConfirm) {
+        gs.confirm = function (messageTag, type, titleTag, functionAfterConfirm) {
+            var message, title, confirmButtonText, cancelButtonText, sucessfulMessage;
+            console.log(messageTag);
+
             swal({
-                title: title,
-                text: message,
+                title: $filter('translate')(titleTag),
+                text: $filter('translate')(messageTag),
                 type: type,
                 showCancelButton: true,
                 confirmButtonColor: "#F44336",
-                confirmButtonText: confirmButtonText,
+                confirmButtonText: $filter('translate')('Ok'),
+                cancelButtonText: $filter('translate')('Cancel'),
                 closeOnConfirm: false
             }, function () {
                 functionAfterConfirm();
-                swal("Done!", sucessfulMessage, "success");
+                
+                swal({
+                    title: $filter('translate')('Messages.Done'),
+                    text: $filter('translate')('Messages.sucessfulMessage'),
+                    type: "success",
+                    confirmButtonText: $filter('translate')('Ok')
+                });
             });
         }
 

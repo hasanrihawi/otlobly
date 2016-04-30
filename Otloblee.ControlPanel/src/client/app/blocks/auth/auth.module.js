@@ -9,7 +9,11 @@
         roles: [
             'public',
             'user',
-            'admin'],
+            'WebsiteAdmin',
+            'WebsiteManager',
+            'RestaurantAdmin',
+            'RestaurantManager'
+        ],
 
         /*
         Build out all the access levels you want referencing the roles listed above
@@ -21,8 +25,11 @@
         accessLevels: {
             'public': '*',
             'anon': ['public'],
-            'user': ['user', 'admin'],
-            'admin': ['admin']
+            'user': ['user', 'WebsiteAdmin', 'RestaurantAdmin', 'WebsiteManager', 'RestaurantManager'],
+            'WebsiteAdmin': ['WebsiteAdmin'],
+            'WebsiteManager': ['WebsiteAdmin', 'WebsiteManager'],
+            'RestaurantAdmin': ['RestaurantAdmin', 'WebsiteManager', 'WebsiteAdmin'],
+            'RestaurantManager': ['RestaurantAdmin', 'RestaurantManager', 'WebsiteAdmin', 'WebsiteManager'],
         }
 
     }

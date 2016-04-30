@@ -73,7 +73,6 @@
     <Content Include="src\client\app\blocks\logger\logger.module.js" />
     <Content Include="src\client\app\blocks\router\router-helper.provider.js" />
     <Content Include="src\client\app\blocks\router\router.module.js" />
-    <Content Include="src\client\app\core\404.html" />
     <Content Include="src\client\app\core\common.js" />
     <Content Include="src\client\app\core\config.js" />
     <Content Include="src\client\app\core\constants.js" />
@@ -113,6 +112,7 @@
     <Content Include="src\client\app\views\dashboard\dashboard.html" />
     <Content Include="src\client\app\views\dashboard\dashboard.route.js" />
     <Content Include="src\client\app\views\dashboard\dashboard.service.js" />
+    <Content Include="src\client\app\views\login\confirm.html" />
     <Content Include="src\client\app\views\login\login.controller.js" />
     <Content Include="src\client\app\views\login\login.html" />
     <Content Include="src\client\app\views\login\login.route.js" />
@@ -130,6 +130,8 @@
     <Content Include="src\client\app\views\restaurants\restaurantProfile\coupons\coupons.html" />
     <Content Include="src\client\app\views\restaurants\restaurantProfile\menus\menus.html" />
     <Content Include="src\client\app\views\restaurants\restaurantProfile\photos\photos.html" />
+    <Content Include="src\client\app\views\restaurants\restaurantProfile\subscribingType\subscribingType.html" />
+    <Content Include="src\client\app\views\restaurants\restaurantProfile\subscribingType\subscribingType.controller.js" />
     <Content Include="src\client\app\views\restaurants\restaurantProfile\users\users.html" />
     <Content Include="src\client\app\views\restaurants\restaurantProfile\restaurantProfile.controller.js" />
     <Content Include="src\client\app\views\restaurants\restaurantProfile\restaurantProfile.html" />
@@ -138,6 +140,8 @@
     <Content Include="src\client\app\views\restaurants\restaurants.html" />
     <Content Include="src\client\app\views\restaurants\restaurants.route.js" />
     <Content Include="src\client\app\views\restaurants\restaurants.servive.js" />
+    <Content Include="src\client\app\views\underConstraction\underConstraction.html" />
+    <Content Include="src\client\app\views\underConstraction\underConstraction.route.js" />
     <Content Include="src\client\app\views\userManagment\userManagment.route.js" />
     <Content Include="src\client\app\views\views.module.js" />
     <Content Include="src\client\app\widgets\askDialog\askDialog.service.js" />

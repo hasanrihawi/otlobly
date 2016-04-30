@@ -11,10 +11,6 @@
         return {
             request: function (configuration) {
                 configuration.headers = configuration.headers || {};
-
-                if (configuration.url.startsWith('oauth/')) {
-                    configuration.url = config.basePath + configuration.url
-                }
                 if (configuration.url.startsWith('api/')) {
                     configuration.url = config.basePath + configuration.url
                 }
@@ -27,7 +23,6 @@
                 if (rejection.status === 401 || rejection.status === 403) {
                     var auth = $injector.get('auth');
                     auth.resetUser();
-                    alert("wrong");
                     $location.path('/login');
                 }
                 return $q.reject(rejection);

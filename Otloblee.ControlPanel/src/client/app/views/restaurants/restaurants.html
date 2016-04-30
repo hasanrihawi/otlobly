@@ -6,6 +6,15 @@
      
     </div>
 
+  <div class="pmbb-header">
+    <ul class="p-menu">
+       
+
+        <li><button  ng-click="vm.getLocation()" class="btn bgm-green waves-effect"><i class="zmdi  zmdi-plus"></i> اضافة مطعم جديد </button></li>
+      
+    </ul>
+
+</div>
 
 
     <div class="card">
@@ -19,34 +28,34 @@
                 <table ng-table="vm.tableSorting" class="table table-striped table-vmiddle">
                     <tr ng-repeat="w in $data">
                      
-                        <td data-title="'Name'" sortable="'name'">
-                            {{ w.name }}
+                        <td data-title="'Pages.Admin.Restaurants.Name' | translate" sortable=" 'name' ">
+                            {{ w.nameArabic }}
                         </td>
-                        <td data-title="'Email'" sortable="'email'">
+                        <td data-title="'Pages.Admin.Restaurants.Email' | translate" sortable=" 'email' ">
                             {{ w.email }}
                         </td>
-                        <td data-title="'Created By User'" sortable="'createdByUser'">
+                        <td data-title="'Pages.Admin.Restaurants.CreatedByUser' | translate" sortable=" 'createdByUser' ">
                             {{ w.createdByUser }}
                         </td>
-                        <td data-title="'Country'" sortable="'country'">
+                        <td data-title="'Pages.Admin.Restaurants.Country' | translate" sortable=" 'country' ">
                             {{ w.country }}
                         </td>
-                        <td data-title="'Fees Payment Type'" sortable="'feesPaymentType'">
+                        <td data-title="'Pages.Admin.Restaurants.FeesPaymentType' | translate" sortable=" 'feesPaymentType' ">
                             {{ w.feesPaymentType }}
                         </td>
-                        <td data-title="'State'" sortable="'state'">
+                        <td data-title="'Pages.Admin.Restaurants.IsAvailable' | translate" sortable=" 'state' ">
                             {{ w.isAvailable === true ? 'Active': 'Not Active' }}
                         </td>
-                        <td data-title="'is Suspended'" sortable="'isSuspended'">
-                            {{ w.isSuspended === true ? 'Active': 'Not Active' }}
+                        <td data-title="'Pages.Admin.Restaurants.IsSuspended' | translate" sortable=" 'isSuspended' ">
+                            {{ w.isSuspended === false ? 'Working': 'Suspended' }}
                         </td>
-                        <td  >
-                            <button type="button" data-ui-sref="restaurants.profile.information" class="btn btn-default"><i class="zmdi zmdi-edit"></i></button>
-                            <button ng-show="w.status" type="button" ng-click="vm.changeStatus(w.id,false)" class="btn btn-default"><i class="zmdi zmdi-block"></i></button>
-                            <button ng-show="!w.status" type="button" ng-click="vm.changeStatus(w.id,true)" class="btn btn-default"><i class="zmdi zmdi-check"></i></button>
-                            
-                        </td>
-                    </tr>
+                            <td>
+                                <button type="button" data-ui-sref="restaurants.profile({resturantId:w.id})" class="btn btn-default"><i class="zmdi zmdi-edit"></i></button>
+                                <button ng-show="w.status" type="button" ng-click="vm.changeStatus(w.id,false)" class="btn btn-default"><i class="zmdi zmdi-block"></i></button>
+                                <button ng-show="!w.status" type="button" ng-click="vm.changeStatus(w.id,true)" class="btn btn-default"><i class="zmdi zmdi-check"></i></button>
+
+                            </td>
+</tr>
                 </table>
             </div>
         </div>

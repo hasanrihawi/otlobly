@@ -39,7 +39,7 @@
             {
                 state: 'restaurants.profile',
                 config: {
-                    url: '/profile',
+                    url: '/profile/:resturantId',
                     views: {
                         'content@': {
                             templateUrl: 'app/views/restaurants/restaurantProfile/restaurantProfile.html',
@@ -146,6 +146,23 @@
                     },
                     data: {
                         access: access.public
+                    }
+                }
+            },
+            {
+                state: 'restaurants.profile.subscribingType',
+                config: {
+                    url: '/subscribingType',
+                    views: {
+                        'details': {
+                            templateUrl: 'app/views/restaurants/restaurantProfile/subscribingType/subscribingType.html',
+                            controller: 'subscribingType',
+                            controllerAs: 'vm'
+                        }
+                    },
+
+                    data: {
+                        access: access.user
                     }
                 }
             }
