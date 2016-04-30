@@ -121,6 +121,29 @@ namespace Otlobli.Controllers
             }
         }
 
+        // POST api/Restaurant/RemoveAdmin
+        [HttpPost]
+        [Authorize(Roles = RolesNames.Admins)]
+        public IHttpActionResult RemoveAdmin(RestaurantUserForRemove resUserForRemove)
+        {
+            try
+            {
+                if (!ModelState.IsValid)
+                    return ReturnValidatedResult(ModelState);
+
+                new RestaurantService().RemoveAdmin(resUserForRemove);
+                return ReturnValidatedResult(HttpStatusCode.OK);
+            }
+            catch (Exception ex)
+            {
+                return ReturnValidatedResult(new Error()
+                {
+                    Message = ex.Message,
+                    StackTrace = ex.StackTrace,
+                });
+            }
+        }
+
         // POST api/Restaurant/Update
         [HttpPost]
         [Authorize(Roles = RolesNames.AdminsAndOwner)]

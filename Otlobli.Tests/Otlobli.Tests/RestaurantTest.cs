@@ -92,6 +92,20 @@ namespace Otlobli.Tests
         }
 
         [Test]
+        public async void RemoveAdmin_From_Restaurant_Should_Return_OK()
+        {
+            var ress = await getRestaurants();
+            var item = new RestaurantUserForRemove()
+            {
+                ResturantId = ress[0].Id,
+                UserEmail = "h.rihawi60@idscan.eu",
+            };
+            var response = await HttpClient.PostAsJsonAsync(serverUrl + "Restaurant/RemoveAdmin", item);
+            Debug.Print(response.Content.ReadAsStringAsync().Result);
+            Assert.AreEqual(HttpStatusCode.OK, response.StatusCode);
+        }
+
+        [Test]
         public async void Seach_Restaurants_Should_Return_All()
         {
             var response = await HttpClient.GetAsync(serverUrl + "Restaurant/Search");

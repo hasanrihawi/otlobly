@@ -153,5 +153,37 @@ namespace Otlobli.DataAccess
                 context.SaveChanges();
             }
         }
+
+        public void RemoveAdmin(RestaurantUserForRemove resUserForRemove)
+        {
+            using (var context = new ApplicationDbContext())
+            {
+                var itemToUpdate = context.Restaurants.Single(it => it.Id == resUserForRemove.ResturantId);
+                var user = context.Users.Single(it => it.Email == resUserForRemove.UserEmail);
+
+                //var currentRoles = context.Roles.ToList();
+                //var userRole = currentRoles.Single(x => x.Name == RolesNames.User);
+                //var websiteAdminRole = currentRoles.Single(x => x.Name == RolesNames.WebsiteAdmin);
+                //var websiteManagerRole = currentRoles.Single(x => x.Name == RolesNames.WebsiteManager);
+                //var restaurantAdminRole = currentRoles.Single(x => x.Name == RolesNames.RestaurantAdmin);
+
+                //var userAdminC = context.Restaurants.Include("Managers").Where(r => r.Managers.)
+
+                //if (user.Roles.All(r => r.RoleId != websiteAdminRole.Id 
+                //                || r.RoleId != websiteManagerRole.Id
+                //                || r.RoleId != restaurantAdminRole.Id))
+                //{
+                //    user.Roles.Clear();
+                //    user.Roles.Add(new UserRole()
+                //    {
+                //        UserId = user.Id,
+                //        RoleId = userRole.Id,
+                //    });
+                //}
+
+                itemToUpdate.Managers.Remove(user);
+                context.SaveChanges();
+            }
+        }
     }
 }
