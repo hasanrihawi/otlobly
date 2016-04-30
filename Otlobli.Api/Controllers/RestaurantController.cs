@@ -98,6 +98,29 @@ namespace Otlobli.Controllers
             }
         }
 
+        // POST api/Restaurant/AssignAdmin
+        [HttpPost]
+        [Authorize(Roles = RolesNames.Admins)]
+        public IHttpActionResult AssignAdmin(RestaurantUserForAdd resUserForAdd)
+        {
+            try
+            {
+                if (!ModelState.IsValid)
+                    return ReturnValidatedResult(ModelState);
+
+                new RestaurantService().AssignAdmin(resUserForAdd);
+                return ReturnValidatedResult(HttpStatusCode.Created);
+            }
+            catch (Exception ex)
+            {
+                return ReturnValidatedResult(new Error()
+                {
+                    Message = ex.Message,
+                    StackTrace = ex.StackTrace,
+                });
+            }
+        }
+
         // POST api/Restaurant/Update
         [HttpPost]
         [Authorize(Roles = RolesNames.AdminsAndOwner)]

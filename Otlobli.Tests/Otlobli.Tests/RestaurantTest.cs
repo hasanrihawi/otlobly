@@ -75,6 +75,22 @@ namespace Otlobli.Tests
             Assert.AreEqual(HttpStatusCode.Created, response.StatusCode);
         }
 
+
+        [Test]
+        public async void AssignAdmin_For_Restaurant_Should_Return_Created()
+        {
+            var ress = await getRestaurants();
+            var item = new RestaurantUserForAdd()
+            {
+                ResturantId = ress[0].Id,
+                UserEmail = "h.rihawi60@idscan.eu",
+                Role = "RestaurantAdmin",
+            };
+            var response = await HttpClient.PostAsJsonAsync(serverUrl + "Restaurant/AssignAdmin", item);
+            Debug.Print(response.Content.ReadAsStringAsync().Result);
+            Assert.AreEqual(HttpStatusCode.Created, response.StatusCode);
+        }
+
         [Test]
         public async void Seach_Restaurants_Should_Return_All()
         {

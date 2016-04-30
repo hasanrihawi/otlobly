@@ -74,6 +74,7 @@
     <Compile Include="Identity\Users\User.cs" />
     <Compile Include="Mapper\AutoMapping.cs" />
     <Compile Include="Model\AddModel\RestaurantTypeForAdd.cs" />
+    <Compile Include="Model\AddModel\RestaurantUserForAdd.cs" />
     <Compile Include="Model\DomainModel\ImageForRestaurant.cs" />
     <Compile Include="Model\DomainModel\RestaurantType.cs" />
     <Compile Include="Model\DomainModel\Visitor.cs" />

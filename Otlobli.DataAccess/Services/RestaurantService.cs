@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Data.Entity;
 using System.Linq;
+using System.Management.Instrumentation;
 using AutoMapper;
 using Otlobli.Model;
 
@@ -129,6 +130,27 @@ namespace Otlobli.DataAccess
                 context.Restaurants.Remove(itemToDelete);
                 context.SaveChanges();
                 return true;
+            }
+        }
+
+        public void AssignAdmin(RestaurantUserForAdd resUserForAdd)
+        {
+            using (var context = new ApplicationDbContext())
+            {
+                var itemToUpdate = context.Restaurants.Single(it => it.Id == resUserForAdd.ResturantId);
+                var user = context.Users.Include("Roles").Single(it => it.Email == resUserForAdd.UserEmail);
+
+                var currentRoles = context.Roles.ToList();
+                var newRole = currentRoles.Single(x => x.Name == resUserForAdd.Role);
+
+                user.Roles.Clear();
+                user.Roles.Add(new UserRole()
+                {
+                    UserId = user.Id,
+                    RoleId = newRole.Id,
+                });
+                itemToUpdate.Managers.Add(user);
+                context.SaveChanges();
             }
         }
     }

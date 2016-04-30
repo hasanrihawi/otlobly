@@ -304,7 +304,7 @@ namespace Otlobli.Controllers
                 
                 if (!AppRoleManager.Roles.Any(x => x.Name == roleForAdd.Role))
                 {
-                    ModelState.AddModelError("", String.Format("Roles '{0}' does not exixts in the system", roleForAdd.Role));
+                    ModelState.AddModelError("", String.Format("Role '{0}' does not exixts in the system", roleForAdd.Role));
                     return ReturnValidatedResult(HttpStatusCode.BadRequest);
                 }
 
