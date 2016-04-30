@@ -53,6 +53,11 @@ namespace Otlobli.Model
                 cfg.CreateMap<RestaurantTypeForReturn, RestaurantType>();
                 cfg.CreateMap<RestaurantTypeForAdd, RestaurantType>();
 
+                cfg.CreateMap<FoodType, FoodTypeForReturn>()
+                    .ForMember(d => d.Name, y => y.MapFrom(s => s.NameArabic));
+                cfg.CreateMap<FoodTypeForReturn, FoodType>();
+                cfg.CreateMap<FoodTypeForAdd, FoodType>();
+
                 cfg.CreateMap<ImageForRestaurantForAdd, ImageForRestaurant>();
                 cfg.CreateMap<ImageForRestaurant, ImageForRestaurantForReturn>();
 
@@ -110,9 +115,14 @@ namespace Otlobli.Model
                 .ForMember(d => d.EndWorkTime, y => y.MapFrom(s => s.EndWorkTime.ParseTime()));
 
                 cfg.CreateMap<RestaurantType, RestaurantTypeForReturn>()
-                    .ForMember(d => d.Name, y => y.MapFrom(s => s.NameArabic));
+                    .ForMember(d => d.Name, y => y.MapFrom(s => s.NameEnglish));
                 cfg.CreateMap<RestaurantTypeForReturn, RestaurantType>();
                 cfg.CreateMap<RestaurantTypeForAdd, RestaurantType>();
+
+                cfg.CreateMap<FoodType, FoodTypeForReturn>()
+                    .ForMember(d => d.Name, y => y.MapFrom(s => s.NameEnglish));
+                cfg.CreateMap<FoodTypeForReturn, FoodType>();
+                cfg.CreateMap<FoodTypeForAdd, FoodType>();
 
                 cfg.CreateMap<ImageForRestaurantForAdd, ImageForRestaurant>();
                 cfg.CreateMap<ImageForRestaurant, ImageForRestaurantForReturn>();

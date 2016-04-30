@@ -10,7 +10,7 @@ namespace Otlobli.Controllers
     public class RestaurantTypeController : BaseApiController
     {
         // GET api/RestaurantType/Search
-        [Authorize(Roles = RolesNames.WebsiteAdmin)]
+        [AllowAnonymous]
         [HttpGet]
         public IHttpActionResult Search([FromUri]SearchCriteria searchCriteria)
         {

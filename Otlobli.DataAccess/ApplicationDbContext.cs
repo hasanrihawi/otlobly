@@ -58,6 +58,7 @@ namespace Otlobli.DataAccess
         public DbSet<Rating> Ratings { get; set; }
         public DbSet<Restaurant> Restaurants { get; set; }
         public DbSet<RestaurantType> RestaurantTypes { get; set; }
+        public DbSet<FoodType> FoodTypes { get; set; }
         public DbSet<Setting> Settings { get; set; }
         public DbSet<WebsiteInfo> WebsiteInfos { get; set; }
     }
