@@ -35,17 +35,19 @@ namespace Otlobli.Model
                 cfg.CreateMap<Restaurant, RestaurantForReturnSummary>()
                 .ForMember(d => d.StartWorkTime, y => y.MapFrom(s => s.StartWorkTime.GetTime()))
                 .ForMember(d => d.EndWorkTime, y => y.MapFrom(s => s.EndWorkTime.GetTime()));
-
-
+                
                 cfg.CreateMap<RestaurantForAdd, Restaurant>()
                 .ForMember(d => d.StartWorkTime, y => y.MapFrom(s => s.StartWorkTime.ParseTime()))
                 .ForMember(d => d.EndWorkTime, y => y.MapFrom(s => s.EndWorkTime.ParseTime()));
-
-
+                
                 cfg.CreateMap<RestaurantForReturn, Restaurant>()
                 .ForMember(d => d.StartWorkTime, y => y.MapFrom(s => s.StartWorkTime.ParseTime()))
                 .ForMember(d => d.EndWorkTime, y => y.MapFrom(s => s.EndWorkTime.ParseTime()));
 
+                cfg.CreateMap<RestaurantType, RestaurantTypeForReturn>()
+                    .ForMember(d => d.Name, y => y.MapFrom(s => s.NameArabic));
+                cfg.CreateMap<RestaurantTypeForReturn, RestaurantType>();
+                cfg.CreateMap<RestaurantTypeForAdd, RestaurantType>();
 
                 cfg.CreateMap<ImageForRestaurantForAdd, ImageForRestaurant>();
                 cfg.CreateMap<ImageForRestaurant, ImageForRestaurantForReturn>();
@@ -90,17 +92,19 @@ namespace Otlobli.Model
                 cfg.CreateMap<Restaurant, RestaurantForReturnSummary>()
                 .ForMember(d => d.StartWorkTime, y => y.MapFrom(s => s.StartWorkTime.GetTime()))
                 .ForMember(d => d.EndWorkTime, y => y.MapFrom(s => s.EndWorkTime.GetTime()));
-
-
+                
                 cfg.CreateMap<RestaurantForAdd, Restaurant>()
                 .ForMember(d => d.StartWorkTime, y => y.MapFrom(s => s.StartWorkTime.ParseTime()))
                 .ForMember(d => d.EndWorkTime, y => y.MapFrom(s => s.EndWorkTime.ParseTime()));
-
-
+                
                 cfg.CreateMap<RestaurantForReturn, Restaurant>()
                 .ForMember(d => d.StartWorkTime, y => y.MapFrom(s => s.StartWorkTime.ParseTime()))
                 .ForMember(d => d.EndWorkTime, y => y.MapFrom(s => s.EndWorkTime.ParseTime()));
 
+                cfg.CreateMap<RestaurantType, RestaurantTypeForReturn>()
+                    .ForMember(d => d.Name, y => y.MapFrom(s => s.NameArabic));
+                cfg.CreateMap<RestaurantTypeForReturn, RestaurantType>();
+                cfg.CreateMap<RestaurantTypeForAdd, RestaurantType>();
 
                 cfg.CreateMap<ImageForRestaurantForAdd, ImageForRestaurant>();
                 cfg.CreateMap<ImageForRestaurant, ImageForRestaurantForReturn>();
