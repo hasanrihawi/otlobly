@@ -79,7 +79,7 @@ namespace Otlobli.Model
 
         public double Fees { get; set; }
 
-        public List<UserForReturn> Managers { get; set; }
+        public List<UserForReturnSummary> Managers { get; set; }
 
         public List<ImageForRestaurantForReturn> Images { get; set; }
 

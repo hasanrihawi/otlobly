@@ -67,23 +67,13 @@ namespace Otlobli.DataAccess
             var query = getQueryFromSearchCriteria<RestaurantForReturnSummary>(searchCriteria);
             var productRepository = new Repository<Restaurant, RestaurantForReturnSummary>();
             return productRepository.Search(query);
-            //var pagedListResult = Search(searchCriteria);
-            //var sumuries = pagedListResult.Entities
-            //    .Select(e => AutoMapping.Instanse.Map<RestaurantForReturnSummary>(e));
-            //return new PagedListResult<RestaurantForReturnSummary>()
-            //{
-            //    Count = pagedListResult.Count,
-            //    HasNext = pagedListResult.HasNext,
-            //    HasPrevious = pagedListResult.HasPrevious,
-            //    Entities = sumuries.ToList()
-            //};
         }
 
         public RestaurantForReturn GetById(GetCriteria getCriteria)
         {
             using (var context = new ApplicationDbContext())
             {
-                var item = context.Restaurants.Include("Images").SingleOrDefault(it => it.Id == getCriteria.Id);
+                var item = context.Restaurants.Include("Images").Include("Managers").SingleOrDefault(it => it.Id == getCriteria.Id);
                 return getCriteria.Lng == LanguageTypes.En
                     ? AutoMapping.InstanseEnglish.Map<RestaurantForReturn>(item)
                     : AutoMapping.InstanseArabic.Map<RestaurantForReturn>(item);

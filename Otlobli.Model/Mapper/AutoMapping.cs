@@ -23,6 +23,10 @@ namespace Otlobli.Model
                 cfg.CreateMap<User, UserForReturn>()
                 .ForMember(d => d.FullName, y => y.MapFrom(s => String.Format("{0} {1}", s.FirstName, s.LastName)));
 
+                cfg.CreateMap<User, UserForReturnSummary>()
+                .ForMember(d => d.FullName, y => y.MapFrom(s => String.Format("{0} {1}", s.FirstName, s.LastName)));
+
+
                 cfg.CreateMap<Role, RoleForReturn>()
                 .ForMember(d => d.NameEnglish, y => y.MapFrom(s => s.Name));
 
@@ -79,6 +83,10 @@ namespace Otlobli.Model
             {
                 cfg.CreateMap<User, UserForReturn>()
                 .ForMember(d => d.FullName, y => y.MapFrom(s => String.Format("{0} {1}", s.FirstName, s.LastName)));
+
+                cfg.CreateMap<User, UserForReturnSummary>()
+                .ForMember(d => d.FullName, y => y.MapFrom(s => String.Format("{0} {1}", s.FirstName, s.LastName)));
+
 
                 cfg.CreateMap<Role, RoleForReturn>()
                 .ForMember(d => d.NameEnglish, y => y.MapFrom(s => s.Name));
