@@ -35,6 +35,7 @@ namespace Otlobli.Tests
                 RestaurantId = items[0].Id,
             };
             var response = await HttpClient.PostAsJsonAsync(serverUrl + "ImageForRestaurant/Add", Image);
+            var response1 = await HttpClient.PostAsJsonAsync(serverUrl + "ImageForRestaurant/Add", Image);
             Debug.Print(response.Content.ReadAsStringAsync().Result);
             Assert.AreEqual(HttpStatusCode.Created, response.StatusCode);
         }

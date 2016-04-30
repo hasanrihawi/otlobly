@@ -22,16 +22,6 @@ namespace Otlobli.Tests
             var response = await HttpClient.PostAsJsonAsync(serverUrl + "MenuCategory/Add", new MenuCategoryForAdd());
             Debug.Print(response.Content.ReadAsStringAsync().Result);
             Assert.AreEqual(HttpStatusCode.BadRequest, response.StatusCode);
-
-            //Assert.NotNull(response);
-            //    var result = response.Result.StatusCode;
-            //    var result2 = await response.Result.Content.ReadAsAsync<dynamic>();
-            //    Console.WriteLine((object)result2);
-
-            //var body = response.Content.ReadAsStringAsync().Result;
-            //Assert.That(body, Is.StringContaining("5"));
-            //Assert.That(response.IsSuccessStatusCode, Is.False);
-            //Assert.That(body, Is.StringContaining("The request is invalid."));
         }
 
         [Test]
@@ -43,6 +33,7 @@ namespace Otlobli.Tests
                 NameArabic = "بيتزا",
             };
             var response = await HttpClient.PostAsJsonAsync(serverUrl + "MenuCategory/Add", MenuCategory);
+            var response1 = await HttpClient.PostAsJsonAsync(serverUrl + "MenuCategory/Add", MenuCategory);
             Debug.Print(response.Content.ReadAsStringAsync().Result);
             Assert.AreEqual(HttpStatusCode.Created, response.StatusCode);
         }

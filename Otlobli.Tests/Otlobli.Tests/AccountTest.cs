@@ -27,11 +27,12 @@ namespace Otlobli.Tests
         [Test]
         public async void Add_Valid_User_Return_Created()
         {
+            Random r = new Random();
             var Account = new UserForAdd()
             {
-                Email = "h.rihawi@idscan.eu",
-                Username = "hasanUser1",
-                FirstName = "hasan",
+                Email = "h.rihawi" + r.Next(34, 65)  + "@idscan.eu",
+                Username = "hasanUser1" + r.Next(34,65),
+                FirstName = "hasan" + r.Next(34, 65),
                 LastName = "rihawi",
                 PhoneNumber = "05374841382",
                 Password = "REDACTED",
