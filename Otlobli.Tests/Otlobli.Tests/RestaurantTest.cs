@@ -56,9 +56,8 @@ namespace Otlobli.Tests
                 EndWorkTime = "20:01",
                 MinAmountForFreeDelivery = 25,
                 DeliveryFees = 5,
-                RestaurantTypeEnglish = "Fast Food",
-                RestaurantTypeArabic = "وجبات سريعة",
-                FoodTypeEnglish = "Syrian",
+                RestaurantType = "Syrian",
+                FoodType = "Fast Food",
                 GpsLng = "5346",
                 GpsLat = "488",
                 IsAvailable = true,
@@ -67,6 +66,7 @@ namespace Otlobli.Tests
                 Currency = "TL",
                 FeesPaymentType = FeesPaymentTypes.Monthly,
                 Fees = 400,
+                
             };
             var response = await HttpClient.PostAsJsonAsync(serverUrl + "Restaurant/Add", restaurant);
             var response1 = await HttpClient.PostAsJsonAsync(serverUrl + "Restaurant/Add", restaurant);

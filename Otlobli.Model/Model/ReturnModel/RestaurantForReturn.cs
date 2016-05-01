@@ -50,19 +50,6 @@ namespace Otlobli.Model
 
         public double DeliveryFees { get; set; }
 
-        public string RestaurantType { get; set; }
-
-        public string RestaurantTypeArabic { get; set; }
-
-        public string RestaurantTypeEnglish { get; set; }
-
-        public string FoodType { get; set; }
-
-        public string FoodTypeArabic { get; set; }
-
-        public string FoodTypeEnglish { get; set; }
-
-
         public string GpsLng { get; set; }
 
         public string GpsLat { get; set; }
@@ -78,6 +65,10 @@ namespace Otlobli.Model
         public FeesPaymentTypes FeesPaymentType { get; set; }
 
         public double Fees { get; set; }
+
+        public string RestaurantType { get; set; }
+
+        public string FoodType { get; set; }
 
         public List<UserForReturnSummary> Managers { get; set; }
 

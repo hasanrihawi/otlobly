@@ -29,8 +29,8 @@ namespace Otlobli.Tests
         {
             var FoodType = new FoodTypeForAdd()
             {
-                NameArabic = "سوري",
-                NameEnglish = "Syrian",
+                NameArabic = "وجبات سريعة",
+                NameEnglish = "Fast Food",
             };
             var response = await HttpClient.PostAsJsonAsync(serverUrl + "FoodType/Add", FoodType);
             var response2 = await HttpClient.PostAsJsonAsync(serverUrl + "FoodType/Add", FoodType);
