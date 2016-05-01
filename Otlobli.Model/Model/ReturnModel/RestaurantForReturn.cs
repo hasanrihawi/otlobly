@@ -72,7 +72,7 @@ namespace Otlobli.Model
 
         public List<UserForReturnSummary> Managers { get; set; }
 
-        public List<ImageForRestaurantForReturn> Images { get; set; }
+        public List<ImageForRestaurantForReturnSummary> Images { get; set; }
 
         public List<CouponForReturn> Coupons { get; set; }
 

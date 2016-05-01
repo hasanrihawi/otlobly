@@ -81,6 +81,8 @@
     <Compile Include="Model\DomainModel\ImageForRestaurant.cs" />
     <Compile Include="Model\DomainModel\RestaurantType.cs" />
     <Compile Include="Model\DomainModel\Visitor.cs" />
+    <Compile Include="Model\ReturnModelSummary\ImageForMealForReturnSummary.cs" />
+    <Compile Include="Model\ReturnModelSummary\ImageForRestaurantForReturnSummary.cs" />
     <Compile Include="Model\ReturnModelSummary\UserForReturnSummary.cs" />
     <Compile Include="Model\ReturnModel\CouponForReturn.cs" />
     <Compile Include="Model\ReturnModel\DeviceForReturn.cs" />

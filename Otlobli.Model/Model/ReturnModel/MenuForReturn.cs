@@ -18,7 +18,7 @@ namespace Otlobli.Model
 
         public Guid RestaurantId { get; set; }
 
-        public Guid CategoryId { get; set; }
+        public string CategoryName { get; set; }
 
         public List<MealForReturn> Meals { get; set; }
 

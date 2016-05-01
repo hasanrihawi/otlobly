@@ -21,7 +21,7 @@ namespace Otlobli.DataAccess
             {
                 Take = searchCriteria.DisplayCount,
                 Skip = searchCriteria.DisplayStart,
-                IncludeProperties = "Restaurant,Category",
+                IncludeProperties = "Restaurant,Category,Meals.Images",
             };
             return query;
         }
@@ -65,7 +65,8 @@ namespace Otlobli.DataAccess
 
                 var rest = context.Restaurants.Single(r => r.Id == menuForReturn.RestaurantId);
                 menu.Restaurant = rest;
-                var catg = context.MenuCategories.Single(r => r.Id == menuForReturn.CategoryId);
+                var catg = context.MenuCategories.First(r => r.NameArabic == menuForReturn.CategoryName
+                || r.NameEnglish == menuForReturn.CategoryName);
                 menu.Category = catg;
 
                 context.Menus.Attach(menu);

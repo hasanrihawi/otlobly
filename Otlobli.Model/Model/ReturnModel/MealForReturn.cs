@@ -34,7 +34,7 @@ namespace Otlobli.Model
 
         public Guid MenuId { get; set; }
 
-        public List<ImageForMealForReturn> Images { get; set; }
+        public List<ImageForMealForReturnSummary> Images { get; set; }
         
     }
 }
