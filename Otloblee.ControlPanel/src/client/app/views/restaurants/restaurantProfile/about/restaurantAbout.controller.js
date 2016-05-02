@@ -49,43 +49,20 @@
             vm.edit = {};
               if (item === 'profileInfo') {
                 vm.editInfo = 0;
-                restaurantsService.resturantInfo.setRestaurantInfo({
-                    id: vm.restaurantInfo.id,
-                    nameEnglish:  vm.restaurantInfo.nameEnglish,
-                    nameArabic:  vm.restaurantInfo.nameArabic,
-                    country:  vm.restaurantInfo.country,
-                    restaurantType:  vm.restaurantInfo.restaurantType,
-                    foodType:  vm.restaurantInfo.foodType,
-                    descriptionArabic:  vm.restaurantInfo.descriptionArabic,
-                    descriptionEnglish:  vm.restaurantInfo.descriptionEnglish,
-                    fullAddressEnglish:  vm.restaurantInfo.fullAddressEnglish,
-                    fullAddressArabic:  vm.restaurantInfo.fullAddressArabic
-                });
-
             }
 
             if (item === 'profileContact') {
                 vm.editContact = 0;
-                restaurantsService.resturantInfo.setRestaurantInfo({
-                    id: vm.restaurantInfo.id,
-                    phoneNumber1: vm.restaurantInfo.phoneNumber1,
-                    phoneNumber2: vm.restaurantInfo.phoneNumber2,
-                    website: vm.restaurantInfo.website,
-                });
-            }
-            if (item === 'rules') {
-                vm.editRules = 0;
-                restaurantsService.resturantInfo.setRestaurantInfo({
-                    id: vm.restaurantInfo.id,
-                    startWorkTime:  vm.restaurantInfo.startWorkTime,
-                    endWorkTime:  vm.restaurantInfo.endWorkTime,
-                    minAmountForFreeDelivery:  vm.restaurantInfo.minAmountForFreeDelivery,
-                    deliveryFees:  vm.restaurantInfo.deliveryFees,
-                    currency:  vm.restaurantInfo.currency,
-                });
             }
 
-            growlService.growl('تم التعديل بنجاح', 'inverse');
+            if (item === 'rules') {
+                vm.editRules = 0;
+
+            }
+            restaurantsService.resturantInfo.setRestaurantInfo(vm.restaurantInfo).then(
+                function (result) {
+                    growlService.growl('تم التعديل بنجاح', 'inverse');
+                });
         }
 
         activate();

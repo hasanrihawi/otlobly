@@ -1,4 +1,4 @@
-(function() {
+﻿(function() {
     'use strict';
 
     angular
@@ -9,13 +9,9 @@
     /* @ngInject */
     function ShellController($timeout, $state, $scope, growlService, layoutService) {
         var vm = this;
-
-      
-
-
        
             //Welcome Message
-            growlService.growl('Welcome back Mallinda!', 'inverse')
+            growlService.growl('اهلاً وسهلاً بك, لوحة تحكم اطلبلي!', 'inverse')
             // Detact Mobile Browser
             if (/Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent)) {
                 angular.element('html').addClass('ismobile');

@@ -74,8 +74,8 @@
                     return userInfo.data;
                 })
                 .catch(function (error) {
-                    console.log('error : ', error);
-                    return exception.catcher(error.data.error_description)(error);
+                    //console.log('error : ', error);
+                    //return exception.catcher(error.data.error_description)(error);
                 });
         }
 

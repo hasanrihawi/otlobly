@@ -1,5 +1,8 @@
 ﻿<div class="login-content">
-    <div class="">
+    <div class="row" style="position: fixed; top: 60%; left: 52%;  transform: translate(-50%, -50%);">
+        <img src="../../img/logo.png" />
+    </div>
+    <div>
         <!-- Login -->
         <form ng-submit="vm.submit(login)" class="lc-block" id="l-login" data-ng-class="{ 'toggled': vm.login === 1 }" data-ng-if="vm.login === 1">
             <div class="input-group m-b-20">
@@ -82,7 +85,7 @@
         </div>
         <!-- Forgot Password -->
         <div class="lc-block" id="l-forget-password" data-ng-class="{ 'toggled': vm.forgot === 1 }" data-ng-if="vm.forgot === 1">
-            <p class="text-left">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla eu risus. Curabitur commodo lorem fringilla enim feugiat commodo sed ac lacus.</p>
+            <p class="text-right">يمكنك اعادة تعيين كلمة المرور الخاصة بك بادخال بريدك الالكتروني الذي قمت بالتسجيل به, والضغط على اللينك المرسل اليك ثم تعيين كلمة مرور جديدة</p>
             <div class="input-group m-b-20">
                 <span class="input-group-addon"><i class="zmdi zmdi-email"></i></span>
                 <div class="fg-line">

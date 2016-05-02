@@ -14,6 +14,7 @@
         var service = {
             getAllUsers: getAllUsers,
             getRoles: getRoles,
+            getResturantRoles: getResturantRoles,
             changeRole: changeRole
         };
 
@@ -114,6 +115,20 @@
                 }
                  ]
          
+        }
+
+        function getResturantRoles() {
+            return [
+                {
+                    name: 'Restaurant Admin',
+                    value: 'RestaurantAdmin'
+                },
+                {
+                    name: 'Restaurant Manager',
+                    value: 'RestaurantManager'
+                }
+            ]
+
         }
 
     }

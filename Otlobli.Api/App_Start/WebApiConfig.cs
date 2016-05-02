@@ -34,6 +34,7 @@ namespace Otlobli
             config.Formatters.JsonFormatter.SerializerSettings.Formatting = Newtonsoft.Json.Formatting.Indented;
 
             config.Formatters.JsonFormatter.SerializerSettings.Converters.Add(new Newtonsoft.Json.Converters.StringEnumConverter());
+            config.Formatters.Add(new BinaryMediaTypeFormatter());
             config.Filters.Add(new AuthorizeAttribute());
         }
     }

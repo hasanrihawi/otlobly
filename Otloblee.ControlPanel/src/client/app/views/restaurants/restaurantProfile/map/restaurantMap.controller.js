@@ -12,43 +12,56 @@
         var vm = this;
         var logger = common.logger;
         vm.restaurantInfo = {};
-        vm.map = { center: { latitude: 45, longitude: -73 }, zoom: 8 };
-        vm.marker = {
-            id: 0,
-            coords: {
-                latitude: 40.1451,
-                longitude: -99.6680
-            },
-            options: { draggable: true },
-            events: {
-                dragend: function (marker, eventName, args) {
-                    console.log('marker dragend');
-                    var lat = marker.getPosition().lat();
-                    var lon = marker.getPosition().lng();
-                    console.log(lat);
-                    console.log(lon);
-
-                    vm.marker.options = {
-                        draggable: true,
-                        labelContent: "lat: " + vm.marker.coords.latitude + ' ' + 'lon: ' + vm.marker.coords.longitude,
-                        labelAnchor: "100 0",
-                        labelClass: "marker-labels"
-                    };
-                }
-            }
-        };
+        vm.saveLocation = saveLovation;
         vm.getLocation = getLocation;
-      
+        vm.changedHappen = false;
         activate();
 
         function activate() {
-            vm.restaurantInfo = restaurantsService.resturantInfo.getById($stateParams.id);
+            restaurantsService.resturantInfo.getById($stateParams.resturantId).then(function (result) {
+                vm.restaurantInfo = result;
+                vm.map = { center: { latitude: vm.restaurantInfo.gpsLat, longitude: vm.restaurantInfo.gpsLng }, zoom: 8 };
+
+                vm.marker = {
+                    id: 0,
+                    coords: {
+                        latitude: vm.restaurantInfo.gpsLat,
+                        longitude: vm.restaurantInfo.gpsLng
+                    },
+                    options: { draggable: true },
+                    events: {
+                        dragend: function (marker, eventName, args) {
+                            vm.changedHappen = true;
+                            vm.marker.options = {
+                                draggable: true,
+                                labelContent: "موقع المطعم",
+                                labelAnchor: "0 0",
+                                labelClass: "marker-labels"
+                            };
+                        }
+                    }
+                };
+            });
+        }
+
+        function saveLovation() {
+            vm.restaurantInfo.gpsLat = vm.marker.coords.latitude;
+            vm.restaurantInfo.gpsLng = vm.marker.coords.longitude;
+            console.log(vm.restaurantInfo.gpsLng);
+            restaurantsService.resturantInfo.setRestaurantInfo(vm.restaurantInfo).then(
+            function (result) {
+                growlService.growl('تم التعديل بنجاح', 'inverse');
+                vm.changedHappen = false;
+
+            });
         }
 
         function getLocation() {
          $geolocation.getCurrentPosition({
                 timeout: 60000
-            }).then(function (position) {
+         }).then(function (position) {
+             vm.changedHappen = true;
+
                 vm.myPosition = position.coords.latitude;
                 vm.map = {
                     center:

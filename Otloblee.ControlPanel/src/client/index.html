@@ -28,6 +28,8 @@
     <link rel="stylesheet" href="/bower_components/font-awesome/css/font-awesome.css" />
     <link rel="stylesheet" href="/bower_components/summernote/dist/summernote.css" />
     <link rel="stylesheet" href="/bower_components/toastr/toastr.css" />
+    <link rel="stylesheet" href="/bower_components/ng-dialog/css/ngDialog.css" />
+    <link rel="stylesheet" href="/bower_components/ng-dialog/css/ngDialog-theme-default.css" />
     <!-- endbower-->
     <link href="../../bower_components/ng-table/dist/ng-table.min.css" rel="stylesheet" />
 
@@ -92,6 +94,9 @@
     <script src="/bower_components/angular-simple-logger/dist/angular-simple-logger.js"></script>
     <script src="/bower_components/lodash/lodash.js"></script>
     <script src="/bower_components/angular-google-maps/dist/angular-google-maps.js"></script>
+    <script src="/bower_components/ng-dialog/js/ngDialog.js"></script>
+    <script src="/bower_components/flow.js/dist/flow.js"></script>
+    <script src="/bower_components/ng-flow/dist/ng-flow.js"></script>
     <!-- endbower -->
     <script src="/bower_components/ng-table/dist/ng-table.min.js"></script>
     <script src="vendors/sparklines/jquery.sparkline.min.js"></script>
@@ -224,11 +229,19 @@
 
 
 
+    <script src="/src/client/app/widgets/ImageProcess.js"></script>
+
+
+
     <script src="/src/client/app/widgets/obs-entry-content-item.directive.js"></script>
 
 
 
     <script src="/src/client/app/widgets/scrollService.service.js"></script>
+
+
+
+    <script src="/src/client/app/widgets/upload-on-change.js"></script>
 
 
 
@@ -360,11 +373,15 @@
 
 
 
-    <script src="/src/client/app/views/restaurants/restaurantProfile/map/restaurantMap.controller.js"></script>
-
-
-
     <script src="/src/client/app/views/restaurants/restaurantProfile/menus/restaurantMenus.controller.js"></script>
+
+
+
+    <script src="/src/client/app/views/restaurants/restaurantProfile/coupons/restaurantCoupons.controller.js"></script>
+
+
+
+    <script src="/src/client/app/views/restaurants/restaurantProfile/map/restaurantMap.controller.js"></script>
 
 
 
@@ -380,7 +397,11 @@
 
 
 
-    <script src="/src/client/app/views/restaurants/restaurantProfile/coupons/restaurantCoupons.controller.js"></script>
+    <script src="/src/client/app/views/restaurants/restaurantProfile/menus/dialogs/addMeal.controller.js"></script>
+
+
+
+    <script src="/src/client/app/views/restaurants/restaurantProfile/users/dialogs/addUserToResturant.controller.js"></script>
 
 
 

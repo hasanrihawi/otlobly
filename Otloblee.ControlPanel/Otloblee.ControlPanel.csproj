@@ -122,7 +122,8 @@
     <Content Include="src\client\app\views\restaurants\restaurantProfile\map\map.html" />
     <Content Include="src\client\app\views\restaurants\restaurantProfile\about\about.html" />
     <Content Include="src\client\app\views\restaurants\restaurantProfile\map\restaurantMap.controller.js" />
-    <Content Include="src\client\app\views\restaurants\restaurantProfile\menus\addMeal.html" />
+    <Content Include="src\client\app\views\restaurants\restaurantProfile\menus\dialogs\addMeal.controller.js" />
+    <Content Include="src\client\app\views\restaurants\restaurantProfile\menus\dialogs\addMeal.html" />
     <Content Include="src\client\app\views\restaurants\restaurantProfile\menus\menus - Copy.html" />
     <Content Include="src\client\app\views\restaurants\restaurantProfile\menus\restaurantMenus.controller.js" />
     <Content Include="src\client\app\views\restaurants\restaurantProfile\photos\restaurantPhotos.controller.js" />
@@ -132,6 +133,8 @@
     <Content Include="src\client\app\views\restaurants\restaurantProfile\photos\photos.html" />
     <Content Include="src\client\app\views\restaurants\restaurantProfile\subscribingType\subscribingType.html" />
     <Content Include="src\client\app\views\restaurants\restaurantProfile\subscribingType\subscribingType.controller.js" />
+    <Content Include="src\client\app\views\restaurants\restaurantProfile\users\dialogs\addUserToResturant.html" />
+    <Content Include="src\client\app\views\restaurants\restaurantProfile\users\dialogs\addUserToResturant.controller.js" />
     <Content Include="src\client\app\views\restaurants\restaurantProfile\users\users.html" />
     <Content Include="src\client\app\views\restaurants\restaurantProfile\restaurantProfile.controller.js" />
     <Content Include="src\client\app\views\restaurants\restaurantProfile\restaurantProfile.html" />
@@ -145,8 +148,10 @@
     <Content Include="src\client\app\views\userManagment\userManagment.route.js" />
     <Content Include="src\client\app\views\views.module.js" />
     <Content Include="src\client\app\widgets\askDialog\askDialog.service.js" />
+    <Content Include="src\client\app\widgets\ImageProcess.js" />
     <Content Include="src\client\app\widgets\obs-entry-content-item.directive.js" />
     <Content Include="src\client\app\widgets\scrollService.service.js" />
+    <Content Include="src\client\app\widgets\upload-on-change.js" />
     <Content Include="src\client\app\widgets\widgets.module.js" />
     <Content Include="src\client\app\widgets\growl\growl.service.js" />
     <Content Include="src\client\css\material-rtl.css" />
@@ -180,6 +185,7 @@
     <Content Include="src\client\fonts\weather-icons\weather-icons.eot" />
     <Content Include="src\client\fonts\weather-icons\weather-icons.ttf" />
     <Content Include="src\client\fonts\weather-icons\weather-icons.woff" />
+    <Content Include="src\client\img\logo.png" />
     <Content Include="src\client\index - Copy.html" />
     <Content Include="src\client\js\app.js" />
     <Content Include="src\client\js\config.js" />

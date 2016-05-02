@@ -11,6 +11,7 @@
 
         var logger = common.logger;
         var localRestaurantInfo = null;
+        var localMenusCategorise = null;
         var selectedResturantId;
         var service = {
             getAll: getAllRestaurants,
@@ -20,14 +21,12 @@
                 getById: getRestaurantInfo,
                 setRestaurantInfo: setRestaurantInfo,
                 getSelectedResturant: getSelectedResturant,
-                uploadLogo: uploadLogo,
-                setMapLocation: setMapLocation,
-                getMapLocation: getMapLocation
+                uploadLogo: uploadLogo
             },
             Menus: {
                 get: getMenus,
                 getById: getMenuInfo,
-                getCategorise: getMenusCategorise,  
+                getCategories: getMenusCategorise,
                 Add: AddMenus,
                 edit: editMenus,
                 deleteMenu: deleteMenu,
@@ -36,13 +35,13 @@
                     getById: getMealInfo,
                     add: addMeals,
                     edit: editMeals,
-                    deleteMeal:deleteMeal
+                    deleteMeal: deleteMeal
                 }
             },
             Photos: {
                 get: getPhotos,
                 add: addPhotos,
-                edit:editPhotos
+                edit: editPhotos
             },
             users: {
                 get: getUsers,
@@ -68,20 +67,20 @@
                 console.log(data);
                 return data.data.result;
             }
-           // return [
-           //   {
-           //       "id": 'fb34546e-de7a-4d78-8912-6b2963c80833',
-           //       "name": "مطعم الدانا",
-           //       "email": "safwat.exe@hotmail.com",
-           //       "createdByUser": "Safwat Ghannoum",
-           //       "createdByUserId": "fb34546e-de7a-4d78-8912-6b2963c80333",
-           //       "country": "Syria",
-           //       "isAvailable": false,
-           //       "isSuspended": true,
-           //       "feesPaymentType": "Monthly",
-           //   },
-          
-           // ];
+            // return [
+            //   {
+            //       "id": 'fb34546e-de7a-4d78-8912-6b2963c80833',
+            //       "name": "مطعم الدانا",
+            //       "email": "safwat.exe@hotmail.com",
+            //       "createdByUser": "Safwat Ghannoum",
+            //       "createdByUserId": "fb34546e-de7a-4d78-8912-6b2963c80333",
+            //       "country": "Syria",
+            //       "isAvailable": false,
+            //       "isSuspended": true,
+            //       "feesPaymentType": "Monthly",
+            //   },
+
+            // ];
 
         }
 
@@ -142,16 +141,16 @@
             //    isSuspended: false,
             //}
         }
-        
+
         function changeRestaurantActivation(restaurantId, state) {
-           
+
         }
 
         function deleteRestaurant(restaurantId) {
-         
+
         }
 
-    
+
         function setRestaurantInfo(restaurant) {
             return $http.post('api/Restaurant/update', restaurant)
             .then(getAllRestaurantsComplete)
@@ -160,47 +159,105 @@
             });
 
             function getAllRestaurantsComplete(data, status, headers, config) {
-                console.log('****');
-                console.log(data);
-                localRestaurantInfo = data.data.result;
-                return localRestaurantInfo;
+                return data.data.result;
             }
         }
-        function uploadLogo(restaurantId,logo) {
+
+        function uploadLogo(restaurantId, logo) {
 
         }
-        function setMapLocation(restaurantId,location) {
+
+        function setMapLocation(restaurantId, location) {
 
         }
-        function getMapLocation(restaurantId,location) {
 
-        }
         function getMenus(restaurantId) {
 
+            return $http.get('api/menu/Search?RestaurantId=' + restaurantId + '&Lng=' + getLang())
+               .then(getMenusComplete)
+               .catch(function (message) {
+                   exception.catcher('XHR Failed for get menus')(message);
+               });
+
+            function getMenusComplete(data, status, headers, config) {
+                return data.data.result;
+            }
         }
+
         function getMenuInfo(menuId) {
 
         }
+
         function getMenusCategorise() {
-            
+            if (localMenusCategorise) {
+                return common.$q.when(localMenusCategorise);
+            }
+            return $http.get('api/MenuCategory/Search?Lng=' + getLang())
+           .then(getMenusCategoriseComplete)
+           .catch(function (message) {
+               exception.catcher('XHR Failed for get menus')(message);
+           });
+
+            function getMenusCategoriseComplete(data, status, headers, config) {
+                localMenusCategorise = data.data.result;
+                return data.data.result;
+            }
         }
-        function AddMenus(restaurantId,menu) {
+
+        function AddMenus(restaurantId, menu) {
+            return $http.post('api/menu/Add', {
+                nameArabic: menu.nameArabic,
+                nameEnglish: menu.nameEnglish,
+                restaurantId: restaurantId,
+                categoryId: menu.categoryId
+            })
+                     .then(AddMenusComplete)
+                     .catch(function (message) {
+                         exception.catcher('XHR Failed for Add Menus')(message);
+                     });
+
+            function AddMenusComplete(data, status, headers, config) {
+                return data.data.result;
+
+            }
+        }
+        function editMenus(restaurantId, menu) {
 
         }
-        function editMenus(restaurantId,menu) {
+        function deleteMenu(restaurantId, menuId) {
 
         }
-        function deleteMenu(restaurantId,menuId) {
-
-        }
-        function getMeals(restaurantId,menuId) {
+        function getMeals(restaurantId, menuId) {
 
         }
         function getMealInfo(mealId) {
 
         }
-        function addMeals(menuId) {
+        function addMeals(meal) {
+            console.log(meal);
+            return $http.post('api/Meal/Add', {
+                nameArabic: meal.nameArabic,
+                nameEnglish: meal.nameEnglish,
+                descriptionArabic: meal.descriptionArabic,
+                descriptionEnglish: meal.descriptionEnglish,
+                price: meal.price,
+                isActive: true,
+                menuId:meal.menuId,
+                images: [
+                {
+                    data: meal.image.split("base64,")[1]
+                }
+]
+            })
+                    .then(addMealsComplete)
+                    .catch(function (message) {
+                        exception.catcher('XHR Failed for add Meals')(message);
+                    });
 
+            function addMealsComplete(data, status, headers, config) {
+                return data.data.result;
+
+            }
         }
 
         function editMeals(mealId) {
@@ -227,10 +284,18 @@
 
         }
 
-        function addUser(restaurantId,email) {
+        function addUser(restaurantId, email, roleName) {
+            return $http.post('api/Restaurant/addUser', restaurant)
+         .then(addUserComplete)
+         .catch(function (message) {
+             exception.catcher('XHR Failed for add User ')(message);
+         });
 
+            function addUserComplete(data, status, headers, config) {
+                return localRestaurantInfo;
+            }
         }
-       
+
     }
 })();
 

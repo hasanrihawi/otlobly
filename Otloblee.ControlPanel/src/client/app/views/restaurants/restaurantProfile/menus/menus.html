@@ -1,15 +1,13 @@
 ﻿<div class="timeline">
     <div class="pmbb-header">
         <button ng-click="vm.showAddMenu=true;vm.hideTimeLine=true " class="btn btn-success  btn-primary btn-block waves-effect"><i class="zmdi zmdi-plus zmdi-hc-fw"></i><span translate="AddMenu"></span> </button>
-
-
         <div ng-show="vm.showAddMenu">
-            <form data-ng-submit="vm.submit('profileContact', 'Profile Contact Information')" class="pmbb-edit">
+            <form data-ng-submit="vm.addMenu(menu)" class="pmbb-edit">
                 <dl class="dl-horizontal">
                     <dt translate="EnglishName" class="p-t-10"></dt>
                     <dd>
                         <div class="fg-line">
-                            <input type="text" class="form-control">
+                            <input ng-model="menu.nameEnglish" type="text" class="form-control" required>
                         </div>
                     </dd>
                 </dl>
@@ -17,7 +15,7 @@
                     <dt translate="ArabicName" class="p-t-10"></dt>
                     <dd>
                         <div class="fg-line">
-                            <input type="text" class="form-control">
+                            <input ng-model="menu.nameArabic" type="text" class="form-control" required>
                         </div>
                     </dd>
                 </dl>
@@ -25,22 +23,15 @@
                     <dt translate="FoodType" class="p-t-10"></dt>
                     <dd>
                         <div class="fg-line">
-                            <select class="form-control">
-                                <option value="Pizza">بيتزا</option>
-                                <option value="FastFood">مأكولات سريعة</option>
-                                <option value="Burger">برغر</option>
-                                <option value="BBQ">مشاوي</option>
-                                <option value="Drinks">مشروبات</option>
-                                <option value="Pastry">معجنات</option>
-                                <option value="Fish">سمك</option>
-                                <option value="Dessert">حلويات</option>
+                            <select ng-model="menu.categoryId" class="form-control" required>
+                                <option ng-repeat="category in vm.categories" value="{{category.id}}">{{category.nameArabic}}</option>
                             </select>
                         </div>
                     </dd>
                 </dl>
                 <div class="m-t-30">
                     <button translate="Save" class="btn btn-primary btn-sm" type="submit"></button>
-                    <button ng-click="vm.showAddMenu=false;vm.hideTimeLine=false " translate="Cancel" class="btn btn-link btn-sm"></button>
+                    <a ng-click="vm.showAddMenu=false;vm.hideTimeLine=false " translate="Cancel" class="btn btn-link btn-sm"></a>
                 </div>
             </form>
         </div>
@@ -48,14 +39,13 @@
 
     </div>
     <div ng-hide="vm.hideTimeLine">
-
-        <div class="t-view" data-tv-type="image">
+        <div class="t-view" data-tv-type="image" ng-repeat="menuItem in vm.menus">
             <div class="tv-header media">
                 <div class="media-body p-t-5">
-                    <strong class="d-block">العروض المميزة </strong>
-                    <strong class="d-block">Special Offers </strong>
-                    <small class="c-gray">بيتزا</small>
-                    <small class="c-gray">April 23, 2014</small>
+                    <strong class="d-block">{{menuItem.nameArabic}} </strong>
+                    <strong class="d-block">{{menuItem.nameEnglish}}</strong>
+                    <small class="c-gray">{{menuItem.catigory}}</small>
+                    <small class="c-gray">{{menuItem.createdDateTime}}</small>
                 </div>
 
 
@@ -80,7 +70,8 @@
             </div>
             <div class="tv-body">
                 <ul class="tvb-stats">
-                    <li class="tvbs-comments"><div class=""><button ng-click="showAddMeal=!showAddMeal" class="btn btn-default btn-icon-text waves-effect"><i class="zmdi zmdi-plus"></i> اضافة وجبة</button></div>
+                    <li class="tvbs-comments">
+                        <div class=""><button ng-click="vm.addMeal(menuItem.id,menuItem.nameArabic,menuItem.nameEnglish)" class="btn btn-default btn-icon-text waves-effect"><i class="zmdi zmdi-plus"></i> <span translate="Pages.Admin.Restaurants.AddNewMeal"></span></button></div>
                         <div class="clearfix"></div>
                         <div ng-init="showAddMeal=true" ng-hide="showAddMeal">
                             <br />
@@ -143,10 +134,10 @@
                             </form>
                         </div>
                         <div class="clearfix"></div>
-                    
+
                     </li>
                 </ul>
-                
+
                 <div class="clearfix"></div>
 
                 <div class="table-responsive">
@@ -164,58 +155,21 @@
                             </tr>
                         </thead>
                         <tbody>
-                            <tr>
-                                <td>Alexandra</td>
-                                <td>Christopher</td>
-                                <td>@makinton</td>
-                                <td>@makinton</td>
-                                <td>@makinton</td>
-                                <td>@makinton</td>
-                                <td>@makinton</td>
+                            <tr ng-repeat="mealItem in menuItem.meals">
+                                <td>{{mealItem.arabicName}}</td>
+                                <td>{{mealItem.englishName}}</td>
+                                <td>{{mealItem.description}}</td>
+                                <td>{{mealItem.price}}</td>
+                                <td>{{mealItem.discountPrice}}</td>
+                                <td>{{mealItem.discountStartDate}}</td>
+                                <td>{{mealItem.discountEndDate}}</td>
                                 <td><button tooltip-placement="top" uib-tooltip="{{vm.edit}}" class="btn bgm-amber waves-effect"><i class="zmdi zmdi-edit zmdi-hc-fw"></i></button></td>
-                            </tr>
-                            <tr>
-                                <td>Alexandra</td>
-                                <td>Christopher</td>
-                                <td>@makinton</td>
-                                <td>@makinton</td>
-                                <td>@makinton</td>
-                                <td>@makinton</td>
-                                <td>@makinton</td>
-                                <td><button tooltip-placement="top" uib-tooltip="{{vm.edit}}" class="btn bgm-amber waves-effect"><i class="zmdi zmdi-edit zmdi-hc-fw"></i></button></td>
-
-                            </tr>
-                            <tr>
-                                <td>Alexandra</td>
-                                <td>Christopher</td>
-                                <td>@makinton</td>
-                                <td>@makinton</td>
-                                <td>@makinton</td>
-                                <td>@makinton</td>
-                                <td>@makinton</td>
-                                <td><button tooltip-placement="top" uib-tooltip="{{vm.edit}}" class="btn bgm-amber waves-effect"><i class="zmdi zmdi-edit zmdi-hc-fw"></i></button></td>
-
-                            </tr>
-                            <tr>
-                                <td>Alexandra</td>
-                                <td>Christopher</td>
-                                <td>@makinton</td>
-                                <td>@makinton</td>
-                                <td>@makinton</td>
-                                <td>@makinton</td>
-                                <td>@makinton</td>
-                                <td><button tooltip-placement="top" uib-tooltip="{{vm.edit}}" class="btn bgm-amber waves-effect"><i class=" zmdi zmdi-edit zmdi-hc-fw"></i></button></td>
-
                             </tr>
                         </tbody>
                     </table>
                 </div>
 
                 <div class="clearfix"></div>
-
-
-
-
             </div>
         </div>
 

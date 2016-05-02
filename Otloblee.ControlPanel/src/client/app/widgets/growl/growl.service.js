@@ -5,13 +5,13 @@
         .module('app.widgets')
         .service('growlService', growlService);
 
-    growlService.$inject = ['exception'];
+    growlService.$inject = ['exception', '$filter'];
     /* @ngInject */
-    function growlService(exception) {
+    function growlService(exception, $filter) {
         var gs = {};
         gs.growl = function (message, type) {
             $.growl({
-                message: message
+                message: $filter('translate')(message)
             }, {
                 type: type,
                 allow_dismiss: false,
