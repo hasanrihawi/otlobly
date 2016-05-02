@@ -16,7 +16,7 @@ namespace Otlobli.DataAccess
             return productRepository.Search(query);
         }
 
-        private static SearchQuery<Restaurant,T> getQueryFromSearchCriteria<T>(SearchCriteria searchCriteria)
+        private static SearchQuery<Restaurant, T> getQueryFromSearchCriteria<T>(SearchCriteria searchCriteria)
         {
             if (searchCriteria == null)
                 return null;
@@ -77,7 +77,7 @@ namespace Otlobli.DataAccess
                     ? AutoMapping.InstanseEnglish.Map<RestaurantForReturn>(item)
                     : AutoMapping.InstanseArabic.Map<RestaurantForReturn>(item);
             }
-        }      
+        }
 
         public RestaurantForReturnSummary GetSummaryById(GetCriteria getCriteria)
         {
@@ -87,11 +87,12 @@ namespace Otlobli.DataAccess
                 : AutoMapping.InstanseArabic.Map<RestaurantForReturnSummary>(item);
         }
 
-        public RestaurantForReturn AddNew(RestaurantForAdd resForAdd)
+        public RestaurantForReturn AddNew(RestaurantForAdd resForAdd, string userName)
         {
             using (var context = new ApplicationDbContext())
             {
                 var rest = AutoMapping.DefaultInstanse.Map<Restaurant>(resForAdd);
+                rest.CreatedByUser = userName;
 
                 var restaurantType = context.RestaurantTypes
                     .First(f => f.NameEnglish == resForAdd.RestaurantType || f.NameArabic == resForAdd.RestaurantType);

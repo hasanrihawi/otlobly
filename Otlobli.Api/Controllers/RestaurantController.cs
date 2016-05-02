@@ -85,7 +85,7 @@ namespace Otlobli.Controllers
                 if (!ModelState.IsValid)
                     return ReturnValidatedResult(ModelState);
 
-                var rest = new RestaurantService().AddNew(restaurant);
+                var rest = new RestaurantService().AddNew(restaurant, CurrentUser.Name);
                 return ReturnValidatedResult(rest);
             }
             catch (Exception ex)
