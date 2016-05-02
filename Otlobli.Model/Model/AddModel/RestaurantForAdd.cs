@@ -49,14 +49,6 @@ namespace Otlobli.Model
 
         public double DeliveryFees { get; set; }
 
-        public string RestaurantTypeArabic { get; set; }
-
-        public string RestaurantTypeEnglish { get; set; }
-
-        public string FoodTypeArabic { get; set; }
-
-        public string FoodTypeEnglish { get; set; }
-
         public string GpsLng { get; set; }
 
         public string GpsLat { get; set; }
@@ -75,8 +67,8 @@ namespace Otlobli.Model
         [Required]
         public double Fees { get; set; }
 
-        public List<ImageForRestaurantForReturn> Images { get; set; }
+        public string RestaurantType { get; set; }
 
-        // for adding Managers, Coupons, Menus in separate call
+        public string FoodType { get; set; }
     }
 }

@@ -12,7 +12,7 @@ namespace Otlobli.Controllers
     public class MealController : BaseApiController
     {
         // GET api/Meal/Search
-        [Authorize(Roles = RolesNames.WebsiteAdmin)]
+        [AllowAnonymous]
         [HttpGet]
         public IHttpActionResult Search([FromUri]SearchCriteria searchCriteria)
         {

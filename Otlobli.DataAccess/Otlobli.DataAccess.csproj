@@ -85,6 +85,8 @@
     <Compile Include="Services\OrderDetailService.cs" />
     <Compile Include="Services\OrderService.cs" />
     <Compile Include="Services\RatingService.cs" />
+    <Compile Include="Services\FoodTypeService.cs" />
+    <Compile Include="Services\RestaurantTypeService.cs" />
     <Compile Include="Services\RestaurantService.cs" />
     <Compile Include="Services\SettingService.cs" />
     <Compile Include="Services\WebsiteInfoService.cs" />

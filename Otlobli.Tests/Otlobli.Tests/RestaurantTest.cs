@@ -56,9 +56,8 @@ namespace Otlobli.Tests
                 EndWorkTime = "20:01",
                 MinAmountForFreeDelivery = 25,
                 DeliveryFees = 5,
-                RestaurantTypeEnglish = "Fast Food",
-                RestaurantTypeArabic = "وجبات سريعة",
-                FoodTypeEnglish = "Syrian",
+                RestaurantType = "Syrian",
+                FoodType = "Fast Food",
                 GpsLng = "5346",
                 GpsLat = "488",
                 IsAvailable = true,
@@ -67,10 +66,43 @@ namespace Otlobli.Tests
                 Currency = "TL",
                 FeesPaymentType = FeesPaymentTypes.Monthly,
                 Fees = 400,
+                
             };
             var response = await HttpClient.PostAsJsonAsync(serverUrl + "Restaurant/Add", restaurant);
+            var response1 = await HttpClient.PostAsJsonAsync(serverUrl + "Restaurant/Add", restaurant);
+            var response2 = await HttpClient.PostAsJsonAsync(serverUrl + "Restaurant/Add", restaurant);
             Debug.Print(response.Content.ReadAsStringAsync().Result);
             Assert.AreEqual(HttpStatusCode.Created, response.StatusCode);
+        }
+
+
+        [Test]
+        public async void AssignAdmin_For_Restaurant_Should_Return_Created()
+        {
+            var ress = await getRestaurants();
+            var item = new RestaurantUserForAdd()
+            {
+                ResturantId = ress[0].Id,
+                UserEmail = "h.rihawi60@idscan.eu",
+                Role = "RestaurantAdmin",
+            };
+            var response = await HttpClient.PostAsJsonAsync(serverUrl + "Restaurant/AssignAdmin", item);
+            Debug.Print(response.Content.ReadAsStringAsync().Result);
+            Assert.AreEqual(HttpStatusCode.Created, response.StatusCode);
+        }
+
+        [Test]
+        public async void RemoveAdmin_From_Restaurant_Should_Return_OK()
+        {
+            var ress = await getRestaurants();
+            var item = new RestaurantUserForRemove()
+            {
+                ResturantId = ress[0].Id,
+                UserEmail = "h.rihawi60@idscan.eu",
+            };
+            var response = await HttpClient.PostAsJsonAsync(serverUrl + "Restaurant/RemoveAdmin", item);
+            Debug.Print(response.Content.ReadAsStringAsync().Result);
+            Assert.AreEqual(HttpStatusCode.OK, response.StatusCode);
         }
 
         [Test]

@@ -48,6 +48,8 @@ namespace Otlobli.Tests
                 RestaurantId = restaurants.First().Id
             };
             var response = await HttpClient.PostAsJsonAsync(serverUrl + "Menu/Add", menu);
+            var response1 = await HttpClient.PostAsJsonAsync(serverUrl + "Menu/Add", menu);
+            var response2 = await HttpClient.PostAsJsonAsync(serverUrl + "Menu/Add", menu);
             Debug.Print(response.Content.ReadAsStringAsync().Result);
             Assert.AreEqual(HttpStatusCode.Created, response.StatusCode);
         }

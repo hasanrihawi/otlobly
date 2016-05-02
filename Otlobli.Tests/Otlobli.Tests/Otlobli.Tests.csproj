@@ -83,6 +83,8 @@
   <ItemGroup>
     <Compile Include="ImageForRestaurantTest.cs" />
     <Compile Include="AccountTest.cs" />
+    <Compile Include="FoodTypeTest.cs" />
+    <Compile Include="RestaurantTypeTest.cs" />
     <Compile Include="WebsiteInfoTest.cs" />
     <Compile Include="SettingTest.cs" />
     <Compile Include="RatingTest.cs" />

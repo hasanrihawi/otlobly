@@ -284,7 +284,7 @@ namespace Otlobli.Controllers
 
         [Authorize(Roles = RolesNames.WebsiteAdmin)]
         [HttpPost]
-        public async Task<IHttpActionResult> AssignRolesToUser(RoleForAdd roleForAdd)
+        public async Task<IHttpActionResult> AssignRolesToUser(RoleForAssign roleForAdd)
         {
             try
             {
@@ -304,7 +304,7 @@ namespace Otlobli.Controllers
                 
                 if (!AppRoleManager.Roles.Any(x => x.Name == roleForAdd.Role))
                 {
-                    ModelState.AddModelError("", String.Format("Roles '{0}' does not exixts in the system", roleForAdd.Role));
+                    ModelState.AddModelError("", String.Format("Role '{0}' does not exixts in the system", roleForAdd.Role));
                     return ReturnValidatedResult(HttpStatusCode.BadRequest);
                 }
 

@@ -25,11 +25,11 @@ namespace Otlobli.DataAccess.Migrations
                 {
                     var store = new RoleStore<Role, Guid, UserRole>(context);
                     var manager = new RoleManager<Role, Guid>(store);
-                    manager.Create(new Role { Name = RolesNames.WebsiteAdmin });
-                    manager.Create(new Role { Name = RolesNames.WebsiteManager });
-                    manager.Create(new Role { Name = RolesNames.RestaurantAdmin });
-                    manager.Create(new Role { Name = RolesNames.RestaurantManager });
-                    manager.Create(new Role { Name = RolesNames.User });
+                    manager.Create(new Role { Name = RolesNames.WebsiteAdmin, NameArabic = "ÇáãÏíÑ ÇáÚÇã ááãæÞÚ" });
+                    manager.Create(new Role { Name = RolesNames.WebsiteManager, NameArabic = "ãÔÑÝ ááãæÞÚ" });
+                    manager.Create(new Role { Name = RolesNames.RestaurantAdmin, NameArabic = "ÇáãÏíÑ ÇáÚÇã ááãØÚã" });
+                    manager.Create(new Role { Name = RolesNames.RestaurantManager, NameArabic = "ãÔÑÝ ááãØÚã" });
+                    manager.Create(new Role { Name = RolesNames.User, NameArabic = "ãÓÊÎÏã ÚÇÏí" });
                 }
 
                 if (!context.Users.Any(u => u.UserName == "OtlobliAdmin"))

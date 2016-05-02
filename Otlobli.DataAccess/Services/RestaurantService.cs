@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Data.Entity;
 using System.Linq;
+using System.Management.Instrumentation;
 using AutoMapper;
 using Otlobli.Model;
 
@@ -24,6 +25,7 @@ namespace Otlobli.DataAccess
                 Take = searchCriteria.DisplayCount,
                 Skip = searchCriteria.DisplayStart,
                 LanguageFilter = searchCriteria.Lng,
+                IncludeProperties = "RestaurantType, FoodType",
             };
 
             if (searchCriteria.DateTimeRangeMin.HasValue)
@@ -47,15 +49,11 @@ namespace Otlobli.DataAccess
                     || restaurant.DescriptionArabic.ToLower().Contains(searchCriteria.AnyWhere.ToLower())
                     || restaurant.DescriptionEnglish.ToLower().Contains(searchCriteria.AnyWhere.ToLower())
                     || restaurant.Email.ToLower().Contains(searchCriteria.AnyWhere.ToLower())
-                    || restaurant.FoodTypeArabic.ToLower().Contains(searchCriteria.AnyWhere.ToLower())
-                    || restaurant.FoodTypeEnglish.ToLower().Contains(searchCriteria.AnyWhere.ToLower())
                     || restaurant.FullAddressArabic.ToLower().Contains(searchCriteria.AnyWhere.ToLower())
                     || restaurant.FullAddressEnglish.ToLower().Contains(searchCriteria.AnyWhere.ToLower())
                     || restaurant.NameArabic.ToLower().Contains(searchCriteria.AnyWhere.ToLower())
                     || restaurant.PhoneNumber1.ToLower().Contains(searchCriteria.AnyWhere.ToLower())
                     || restaurant.PhoneNumber2.ToLower().Contains(searchCriteria.AnyWhere.ToLower())
-                    || restaurant.RestaurantTypeArabic.ToLower().Contains(searchCriteria.AnyWhere.ToLower())
-                    || restaurant.RestaurantTypeEnglish.ToLower().Contains(searchCriteria.AnyWhere.ToLower())
                     || restaurant.Website.ToLower().Contains(searchCriteria.AnyWhere.ToLower()));
             }
             return query;
@@ -66,23 +64,15 @@ namespace Otlobli.DataAccess
             var query = getQueryFromSearchCriteria<RestaurantForReturnSummary>(searchCriteria);
             var productRepository = new Repository<Restaurant, RestaurantForReturnSummary>();
             return productRepository.Search(query);
-            //var pagedListResult = Search(searchCriteria);
-            //var sumuries = pagedListResult.Entities
-            //    .Select(e => AutoMapping.Instanse.Map<RestaurantForReturnSummary>(e));
-            //return new PagedListResult<RestaurantForReturnSummary>()
-            //{
-            //    Count = pagedListResult.Count,
-            //    HasNext = pagedListResult.HasNext,
-            //    HasPrevious = pagedListResult.HasPrevious,
-            //    Entities = sumuries.ToList()
-            //};
         }
 
         public RestaurantForReturn GetById(GetCriteria getCriteria)
         {
             using (var context = new ApplicationDbContext())
             {
-                var item = context.Restaurants.Include("Images").SingleOrDefault(it => it.Id == getCriteria.Id);
+                var item = context.Restaurants.Include("Images").Include("Managers")
+                    .Include("RestaurantType").Include("FoodType")
+                    .SingleOrDefault(it => it.Id == getCriteria.Id);
                 return getCriteria.Lng == LanguageTypes.En
                     ? AutoMapping.InstanseEnglish.Map<RestaurantForReturn>(item)
                     : AutoMapping.InstanseArabic.Map<RestaurantForReturn>(item);
@@ -97,22 +87,38 @@ namespace Otlobli.DataAccess
                 : AutoMapping.InstanseArabic.Map<RestaurantForReturnSummary>(item);
         }
 
-        public RestaurantForReturn AddNew(RestaurantForAdd restaurant)
+        public RestaurantForReturn AddNew(RestaurantForAdd resForAdd)
         {
             using (var context = new ApplicationDbContext())
             {
-                var rest = AutoMapping.DefaultInstanse.Map<Restaurant>(restaurant);
+                var rest = AutoMapping.DefaultInstanse.Map<Restaurant>(resForAdd);
+
+                var restaurantType = context.RestaurantTypes
+                    .First(f => f.NameEnglish == resForAdd.RestaurantType || f.NameArabic == resForAdd.RestaurantType);
+                var foodType = context.FoodTypes
+                    .First(f => f.NameEnglish == resForAdd.FoodType || f.NameArabic == resForAdd.FoodType);
+                rest.RestaurantType = restaurantType;
+                rest.FoodType = foodType;
+
                 context.Restaurants.Add(rest);
                 context.SaveChanges();
                 return AutoMapping.DefaultInstanse.Map<RestaurantForReturn>(rest);
             }
         }
 
-        public void Update(RestaurantForReturn restaurant)
+        public void Update(RestaurantForReturn resForUpdate)
         {
             using (var context = new ApplicationDbContext())
             {
-                var newRest = AutoMapping.DefaultInstanse.Map<Restaurant>(restaurant);
+                var newRest = AutoMapping.DefaultInstanse.Map<Restaurant>(resForUpdate);
+
+                var restaurantType = context.RestaurantTypes
+                    .First(f => f.NameEnglish == resForUpdate.RestaurantType || f.NameArabic == resForUpdate.RestaurantType);
+                var foodType = context.FoodTypes
+                    .First(f => f.NameEnglish == resForUpdate.FoodType || f.NameArabic == resForUpdate.FoodType);
+                newRest.RestaurantType = restaurantType;
+                newRest.FoodType = foodType;
+
                 context.Restaurants.Attach(newRest);
                 context.Entry(newRest).State = EntityState.Modified;
                 context.SaveChanges();
@@ -129,6 +135,59 @@ namespace Otlobli.DataAccess
                 context.Restaurants.Remove(itemToDelete);
                 context.SaveChanges();
                 return true;
+            }
+        }
+
+        public void AssignAdmin(RestaurantUserForAdd resUserForAdd)
+        {
+            using (var context = new ApplicationDbContext())
+            {
+                var itemToUpdate = context.Restaurants.Single(it => it.Id == resUserForAdd.ResturantId);
+                var user = context.Users.Include("Roles").Single(it => it.Email == resUserForAdd.UserEmail);
+
+                var currentRoles = context.Roles.ToList();
+                var newRole = currentRoles.Single(x => x.Name == resUserForAdd.Role);
+
+                user.Roles.Clear();
+                user.Roles.Add(new UserRole()
+                {
+                    UserId = user.Id,
+                    RoleId = newRole.Id,
+                });
+                itemToUpdate.Managers.Add(user);
+                context.SaveChanges();
+            }
+        }
+
+        public void RemoveAdmin(RestaurantUserForRemove resUserForRemove)
+        {
+            using (var context = new ApplicationDbContext())
+            {
+                var itemToUpdate = context.Restaurants.Single(it => it.Id == resUserForRemove.ResturantId);
+                var user = context.Users.Single(it => it.Email == resUserForRemove.UserEmail);
+
+                //var currentRoles = context.Roles.ToList();
+                //var userRole = currentRoles.Single(x => x.Name == RolesNames.User);
+                //var websiteAdminRole = currentRoles.Single(x => x.Name == RolesNames.WebsiteAdmin);
+                //var websiteManagerRole = currentRoles.Single(x => x.Name == RolesNames.WebsiteManager);
+                //var restaurantAdminRole = currentRoles.Single(x => x.Name == RolesNames.RestaurantAdmin);
+
+                //var userAdminC = context.Restaurants.Include("Managers").Where(r => r.Managers.)
+
+                //if (user.Roles.All(r => r.RoleId != websiteAdminRole.Id 
+                //                || r.RoleId != websiteManagerRole.Id
+                //                || r.RoleId != restaurantAdminRole.Id))
+                //{
+                //    user.Roles.Clear();
+                //    user.Roles.Add(new UserRole()
+                //    {
+                //        UserId = user.Id,
+                //        RoleId = userRole.Id,
+                //    });
+                //}
+
+                itemToUpdate.Managers.Remove(user);
+                context.SaveChanges();
             }
         }
     }
