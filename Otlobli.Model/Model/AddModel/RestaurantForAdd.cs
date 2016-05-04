@@ -56,8 +56,10 @@ namespace Otlobli.Model
 
         public string Currency { get; set; }
 
+        [Required]
         public FeesPaymentTypes FeesPaymentType { get; set; }
 
+        [Required]
         public double Fees { get; set; }
 
         public string RestaurantType { get; set; }

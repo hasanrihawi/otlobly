@@ -63,9 +63,9 @@ namespace Otlobli.Tests
                 //IsActive = true,
                 //IsAcceptingDelivery = true,
                 //Currency = "TL",
-                //FeesPaymentType = FeesPaymentTypes.Monthly,
-                //Fees = 400,
-                
+                FeesPaymentType = FeesPaymentTypes.Monthly,
+                Fees = 400,
+
             };
             var response = await HttpClient.PostAsJsonAsync(serverUrl + "Restaurant/Add", restaurant);
             var response1 = await HttpClient.PostAsJsonAsync(serverUrl + "Restaurant/Add", restaurant);
