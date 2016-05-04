@@ -12,7 +12,6 @@ namespace Otlobli.Model
         [Required]
         public string NameEnglish { get; set; }
 
-        [Required]
         public string Country { get; set; }
 
         public string DescriptionArabic { get; set; }
@@ -23,7 +22,6 @@ namespace Otlobli.Model
 
         public string FullAddressEnglish { get; set; }
 
-        [Required]
         public string PhoneNumber1 { get; set; }
 
         public string PhoneNumber2 { get; set; }
@@ -58,10 +56,8 @@ namespace Otlobli.Model
 
         public string Currency { get; set; }
 
-        [Required]
         public FeesPaymentTypes FeesPaymentType { get; set; }
 
-        [Required]
         public double Fees { get; set; }
 
         public string RestaurantType { get; set; }

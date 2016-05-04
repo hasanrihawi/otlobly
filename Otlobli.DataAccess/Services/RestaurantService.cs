@@ -94,12 +94,19 @@ namespace Otlobli.DataAccess
                 var rest = AutoMapping.DefaultInstanse.Map<Restaurant>(resForAdd);
                 rest.CreatedByUser = userName;
 
-                var restaurantType = context.RestaurantTypes
+                if (!string.IsNullOrWhiteSpace(resForAdd.RestaurantType))
+                {
+                    var restaurantType = context.RestaurantTypes
                     .First(f => f.NameEnglish == resForAdd.RestaurantType || f.NameArabic == resForAdd.RestaurantType);
-                var foodType = context.FoodTypes
+                    rest.RestaurantType = restaurantType;
+                }
+
+                if (!string.IsNullOrWhiteSpace(resForAdd.FoodType))
+                {
+                    var foodType = context.FoodTypes
                     .First(f => f.NameEnglish == resForAdd.FoodType || f.NameArabic == resForAdd.FoodType);
-                rest.RestaurantType = restaurantType;
-                rest.FoodType = foodType;
+                    rest.FoodType = foodType;
+                }
 
                 context.Restaurants.Add(rest);
                 context.SaveChanges();

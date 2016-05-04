@@ -72,6 +72,7 @@ namespace Otlobli.Model
 
                 cfg.CreateMap<ImageForRestaurantForAdd, ImageForRestaurant>();
                 cfg.CreateMap<ImageForRestaurant, ImageForRestaurantForReturn>();
+                cfg.CreateMap<ImageForRestaurant, ImageForRestaurantForReturnSummary>();
 
                 cfg.CreateMap<ImageForMealForAdd, ImageForMeal>();
                 cfg.CreateMap<ImageForMeal, ImageForMealForReturn>();
