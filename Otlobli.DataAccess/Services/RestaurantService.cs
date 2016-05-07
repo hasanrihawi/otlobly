@@ -9,8 +9,10 @@ namespace Otlobli.DataAccess
 {
     public class RestaurantService
     {
-        public PagedListResult<RestaurantForReturn> Search(SearchCriteria searchCriteria)
+        public PagedListResult<RestaurantForReturn> Search(SearchCriteria searchCriteria, string userName, string role)
         {
+            if (role == "WebsiteManager")
+                searchCriteria.CreatedByUser = userName;
             var query = getQueryFromSearchCriteria<RestaurantForReturn>(searchCriteria);
             var productRepository = new Repository<Restaurant, RestaurantForReturn>();
             return productRepository.Search(query);
@@ -39,6 +41,9 @@ namespace Otlobli.DataAccess
 
             if (searchCriteria.PriceRangeMax.HasValue)
                 query.AddFilter(restaurant => restaurant.DeliveryFees < searchCriteria.PriceRangeMax.Value);
+
+            if (!string.IsNullOrWhiteSpace(searchCriteria.CreatedByUser))
+                query.AddFilter(restaurant => restaurant.CreatedByUser == searchCriteria.CreatedByUser);
 
             if (!string.IsNullOrWhiteSpace(searchCriteria.AnyWhere))
             {

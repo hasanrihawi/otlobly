@@ -36,6 +36,9 @@ namespace Otlobli.Model
 
         public LanguageTypes Lng { get; set; }
 
+        public string CreatedByUser { get; set; }
+
+
         //public string SortFieldName { get; set; }
 
         //public string SortType { get; set; }
