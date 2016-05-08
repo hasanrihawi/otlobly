@@ -291,3 +291,10 @@ float:left;
     float: right;
     text-align: right;
 }
+
+html:not(.ie9) .select::before {
+     background-image: none;
+      background-color: none;
+      width: 0px;
+
+}

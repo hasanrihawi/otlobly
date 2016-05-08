@@ -5,15 +5,26 @@
         .module('app.views')
         .controller('restaurantsController', restaurantsController);
 
-    restaurantsController.$inject = ['$filter', 'common', '$stateParams', 'ngTableParams', 'restaurantsService', 'askDialog'];
+    restaurantsController.$inject = ['$filter', 'common', '$stateParams', 'ngTableParams', 'restaurantsService', 'askDialog', 'ngDialog'];
 
-    function restaurantsController($filter, common, $stateParams, ngTableParams, restaurantsService, askDialog) {
+    function restaurantsController($filter, common, $stateParams, ngTableParams, restaurantsService, askDialog, ngDialog) {
         /* jshint validthis:true */
         var vm = this;
         var logger = common.logger;
         vm.item = {};
         var data;
         vm.changeStatus = changeStatus;
+        vm.addNewRestaurant = addNewRestaurant;
+
+
+        function addNewRestaurant() {
+            ngDialog.open({
+                template: 'app/views/restaurants/addNewRestaurant/addNewRestaurant.html',
+                controller: 'addNewRestaurantController',
+                controllerAs: 'vm',
+                className: 'ngdialog-theme-default'
+            });
+        }
         activate();
 
         function activate() {

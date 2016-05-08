@@ -16,7 +16,7 @@
         vm.menuId = $scope.ngDialogData.menuId;
         activate();
         function activate() {
-       
+            
 
         }
         vm.onFile = onFile;
@@ -51,6 +51,7 @@
             };
             restaurantsService.Menus.meals.add(meal).then(function (result) {
                 growlService.growl('تمت الاضافة بنجاح', 'success');
+                $scope.ngDialogData.success();
                 $scope.closeThisDialog()
             });
         }

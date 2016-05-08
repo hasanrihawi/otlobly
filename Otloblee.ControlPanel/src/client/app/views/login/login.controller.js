@@ -23,33 +23,30 @@
         this.login = 1;
         this.register = 0;
         this.forgot = 0;
-
+        vm.successfulAddPage = true;
         activate();
         //////////////////////////
         function activate() {
-            if ($stateParams.emailToken && $stateParams.userId) {
-                sendConfirmEmail($stateParams.emailToken, $stateParams.userId)
+            if ($stateParams.code && $stateParams.userId) {
+                vm.successfulAddPage = false;
+                sendConfirmEmail($stateParams.code, $stateParams.userId);
              
             }
         }
 
 
         function registerUser(user) {
-     
-
-            $state.go('loginApp.confirm');
-
-            //loginService.register(user)
-            //                .then(loginSuccess, loginField);
-            //                function loginSuccess(userInfo) {
-            //                    $state.go('loginApp.confirm');
-            //                 }
-            //                 function loginField() {
-            //                     logger.error("please try register again")
-            //                 }
-            //var loginData = { userName: user.userName, password: login.password };
-            //return auth.login(loginData)
-
+            loginService.register(user)
+                            .then(loginSuccess, loginField);
+                                  function loginSuccess(userInfo) {
+                                      var loginData = { userName: user.userName, password: user.password };
+                                      return auth.login(loginData).then(function (result) {
+                                          $state.go('loginApp.confirm');
+                                      });
+                             }
+                             function loginField() {
+                                 logger.error("please try register again")
+                             }
         }
         function getlogin(login) {
             var loginData = { userName: login.userName, password: login.password };
@@ -57,7 +54,7 @@
                 .then(loginSuccess, loginField);
 
             function loginSuccess(userInfo) {
-                console.log(auth.user);
+                console.log(auth.User);
                 $location.path('/');
             }
             function loginField() {
@@ -76,7 +73,9 @@
             loginService.confirmEmail(code, userid)
                              .then(confirmEmailSuccess);
             function confirmEmailSuccess(userInfo) {
-                
+                if (userInfo && userInfo.status=='OK') {
+                    $state.go('loginApp.emailConfirmed');
+                }
                 }
         }
     }

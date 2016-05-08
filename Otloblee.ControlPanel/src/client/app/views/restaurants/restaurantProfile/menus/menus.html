@@ -146,29 +146,25 @@
                             <tr>
                                 <th translate="ArabicName">Arabic Name</th>
                                 <th translate="EnglishName">English Name</th>
-                                <th translate="Description">Description</th>
+                                <th translate="DescriptionArabic">Description</th>
+                                <th translate="DescriptionEnglish">Description</th>
                                 <th translate="Price">Price</th>
-                                <th translate="DiscountPrice">Discount Price</th>
-                                <th translate="DiscountStartDate">Discount Start Date</th>
-                                <th translate="DiscountEndDate">Discount End Date</th>
+                              
                                 <th></th>
                             </tr>
                         </thead>
                         <tbody>
                             <tr ng-repeat="mealItem in menuItem.meals">
-                                <td>{{mealItem.arabicName}}</td>
-                                <td>{{mealItem.englishName}}</td>
-                                <td>{{mealItem.description}}</td>
+                                <td>{{mealItem.nameArabic}}</td>
+                                <td>{{mealItem.nameEnglish}}</td>
+                                <td>{{mealItem.descriptionArabic}}</td>
+                                <td>{{mealItem.descriptionEnglish}}</td>
                                 <td>{{mealItem.price}}</td>
-                                <td>{{mealItem.discountPrice}}</td>
-                                <td>{{mealItem.discountStartDate}}</td>
-                                <td>{{mealItem.discountEndDate}}</td>
                                 <td><button tooltip-placement="top" uib-tooltip="{{vm.edit}}" class="btn bgm-amber waves-effect"><i class="zmdi zmdi-edit zmdi-hc-fw"></i></button></td>
                             </tr>
                         </tbody>
                     </table>
                 </div>
-
                 <div class="clearfix"></div>
             </div>
         </div>

@@ -24,19 +24,20 @@
                 template: 'app/views/restaurants/restaurantProfile/menus/dialogs/addMeal.html',
                 controller: 'addMealController',
                 controllerAs: 'vm',
-                data :{
+                data: {
                     menuName: arabicName,
-                    menuId: id
+                    menuId: id,
+                    success: getMenus
                 },
                 className: 'ngdialog-theme-default'
             });
         }
-
         function getCategories() {
           return  restaurantsService.Menus.getCategories().then(function (result) {
                 vm.categories = result;
             });
         }
+        
         function getMenus() {
             return restaurantsService.Menus.get($stateParams.resturantId).then(function (result) {
                 vm.menus = result;
@@ -49,6 +50,7 @@
                 nameEnglish: menu.nameEnglish,
                 categoryId: menu.categoryId
             }).then(function (result) {
+                getMenus();
                 growlService.growl('Messages.SucesssAddMenu', 'success');
                 vm.showAddMenu = false;
                 vm.hideTimeLine = false;

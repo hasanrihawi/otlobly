@@ -15,6 +15,8 @@
         var selectedResturantId;
         var service = {
             getAll: getAllRestaurants,
+            getAllIAdded: getAllRestaurantsIAdded,
+            add: addNewRestaurant,
             changeActivation: changeRestaurantActivation,
             deleteRestaurant: deleteRestaurant,
             resturantInfo: {
@@ -54,6 +56,40 @@
 
         function getLang() {
             return 'Ar';
+        }
+        function addNewRestaurant(restaurantInfo) {
+            return $http.post('api/Restaurant/Add', {
+                nameArabic: restaurantInfo.nameArabic,
+                nameEnglish: restaurantInfo.nameEnglish,
+                country: restaurantInfo.country,
+                phoneNumber1: restaurantInfo.phoneNumber1,
+                email: restaurantInfo.email,
+                feesPaymentType: restaurantInfo.feesPaymentType,
+                fees: restaurantInfo.fees,
+                startWorkTime: '08:00',
+                endWorkTime: '23:59'
+            })
+                  .then(addNewRestaurantComplete)
+                  .catch(function (message) {
+                      exception.catcher('XHR Failed for add new restaurant')(message);
+                  });
+
+            function addNewRestaurantComplete(data, status, headers, config) {
+                console.log(data);
+                return data.data;
+
+            }
+        }
+        function getAllRestaurantsIAdded() {
+            return $http.get('api/Restaurant/Search')
+                      .then(getAllRestaurantsIAddedComplete)
+                      .catch(function (message) {
+                          exception.catcher('XHR Failed for Getting Restaurants')(message);
+                      });
+
+            function getAllRestaurantsIAddedComplete(data, status, headers, config) {
+                return data.data.result;
+            }
         }
 
         function getAllRestaurants() {
@@ -242,12 +278,12 @@
                 descriptionEnglish: meal.descriptionEnglish,
                 price: meal.price,
                 isActive: true,
-                menuId:meal.menuId,
+                menuId: meal.menuId,
                 images: [
                 {
                     data: meal.image.split("base64,")[1]
                 }
-]
+                ]
             })
                     .then(addMealsComplete)
                     .catch(function (message) {
@@ -285,7 +321,11 @@
         }
 
         function addUser(restaurantId, email, roleName) {
-            return $http.post('api/Restaurant/addUser', restaurant)
+            return $http.post('api/Restaurant/AssignAdmin', {
+                UserEmail: email,
+                ResturantId: restaurantId,
+                Role: roleName
+            })
          .then(addUserComplete)
          .catch(function (message) {
              exception.catcher('XHR Failed for add User ')(message);

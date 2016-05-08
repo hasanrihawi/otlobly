@@ -32,7 +32,47 @@
                         }
                     },
                     data: {
-                        access: access.user
+                        access: access.User
+                    }
+                }
+            },
+             {
+                 state: 'restaurants.viewRestaurantsIAdded',
+                 config: {
+                     url: '/viewRestaurantsIAdded',
+                     views: {
+                         'header': {
+                             templateUrl: 'app/layout/header/header.html'
+                         },
+                         'footer': {
+                             templateUrl: 'app/layout/footer/footer.html'
+                         },
+                         'content@': {
+                             templateUrl: 'app/views/restaurants/viewRestaurantsIAdded/viewRestaurantsIAdded.html',
+                             controller: 'viewRestaurantsIAdded',
+                             controllerAs: 'vm'
+                         }
+                     },
+                     data: {
+                         access: access.User
+                     }
+                 }
+             },
+            
+            
+            {
+                state: 'restaurants.addNewRestaurant',
+                config: {
+                    url: '/addNewRestaurant',
+                    views: {
+                        'content@': {
+                            templateUrl: 'app/views/restaurants/addNewRestaurant/addNewRestaurant.html',
+                            controller: 'addNewRestaurantController',
+                            controllerAs: 'vm'
+                        }
+                    },
+                    data: {
+                        access: access.User
                     }
                 }
             },
@@ -48,7 +88,7 @@
                         }
                     },
                     data: {
-                        access: access.user
+                        access: access.User
                     }
                 }
             },
@@ -65,7 +105,7 @@
                     },
 
                     data: {
-                        access: access.user
+                        access: access.User
                     }
                 }
             } ,
@@ -162,7 +202,7 @@
                     },
 
                     data: {
-                        access: access.user
+                        access: access.User
                     }
                 }
             }

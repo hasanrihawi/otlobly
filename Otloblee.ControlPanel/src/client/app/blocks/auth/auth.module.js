@@ -2,34 +2,27 @@
 
     var config = {
 
-        /* List all the roles you wish to use in the app
-        * You have a max of 31 before the bit shift pushes the accompanying integer out of
-        * the memory footprint for an integer
-        */
+      
         roles: [
             'public',
-            'user',
+            'User',
             'WebsiteAdmin',
             'WebsiteManager',
             'RestaurantAdmin',
-            'RestaurantManager'
+            'RestaurantManager',
+            'AnyAdmin'
         ],
 
-        /*
-        Build out all the access levels you want referencing the roles listed above
-        You can use the "*" symbol to represent access to all roles.
-        The left-hand side specifies the name of the access level, and the right-hand side
-        specifies what user roles have access to that access level. E.g. users with user role
-        'user' and 'admin' have access to the access level 'user'.
-         */
+     
         accessLevels: {
             'public': '*',
             'anon': ['public'],
-            'user': ['user', 'WebsiteAdmin', 'RestaurantAdmin', 'WebsiteManager', 'RestaurantManager'],
+            'User': ['User', 'WebsiteAdmin', 'RestaurantAdmin', 'WebsiteManager', 'RestaurantManager'],
             'WebsiteAdmin': ['WebsiteAdmin'],
             'WebsiteManager': ['WebsiteAdmin', 'WebsiteManager'],
             'RestaurantAdmin': ['RestaurantAdmin', 'WebsiteManager', 'WebsiteAdmin'],
             'RestaurantManager': ['RestaurantAdmin', 'RestaurantManager', 'WebsiteAdmin', 'WebsiteManager'],
+            'AnyAdmin': ['RestaurantAdmin', 'RestaurantManager', 'WebsiteAdmin', 'WebsiteManager']
         }
 
     }
@@ -37,12 +30,7 @@
     exports.userRoles = buildRoles(config.roles);
     exports.accessLevels = buildAccessLevels(config.accessLevels, exports.userRoles);
 
-    /*
-        Method to build a distinct bit mask for each role
-        It starts off with "1" and shifts the bit to the left for each element in the
-        roles array parameter
-     */
-
+    
     function buildRoles(roles) {
 
         var bitMask = '01';

@@ -62,6 +62,7 @@
     <Content Include=".bowerrc" />
     <Content Include="src\client\404.html" />
     <Content Include="src\client\app\app.module.js" />
+    <Content Include="src\client\app\blocks\auth\auth.directive.js" />
     <Content Include="src\client\app\blocks\auth\auth.js" />
     <Content Include="src\client\app\blocks\auth\auth.module.js" />
     <Content Include="src\client\app\blocks\auth\authInterceptor.js" />
@@ -73,6 +74,7 @@
     <Content Include="src\client\app\blocks\logger\logger.module.js" />
     <Content Include="src\client\app\blocks\router\router-helper.provider.js" />
     <Content Include="src\client\app\blocks\router\router.module.js" />
+    <Content Include="src\client\app\core\404.html" />
     <Content Include="src\client\app\core\common.js" />
     <Content Include="src\client\app\core\config.js" />
     <Content Include="src\client\app\core\constants.js" />
@@ -113,10 +115,13 @@
     <Content Include="src\client\app\views\dashboard\dashboard.route.js" />
     <Content Include="src\client\app\views\dashboard\dashboard.service.js" />
     <Content Include="src\client\app\views\login\confirm.html" />
+    <Content Include="src\client\app\views\login\emailConfirmed.html" />
     <Content Include="src\client\app\views\login\login.controller.js" />
     <Content Include="src\client\app\views\login\login.html" />
     <Content Include="src\client\app\views\login\login.route.js" />
     <Content Include="src\client\app\views\login\login.service.js" />
+    <Content Include="src\client\app\views\restaurants\addNewRestaurant\addNewRestaurant.controller.js" />
+    <Content Include="src\client\app\views\restaurants\addNewRestaurant\addNewRestaurant.html" />
     <Content Include="src\client\app\views\restaurants\restaurantProfile\about\restaurantAbout.controller.js" />
     <Content Include="src\client\app\views\restaurants\restaurantProfile\coupons\restaurantCoupons.controller.js" />
     <Content Include="src\client\app\views\restaurants\restaurantProfile\map\map.html" />
@@ -143,6 +148,8 @@
     <Content Include="src\client\app\views\restaurants\restaurants.html" />
     <Content Include="src\client\app\views\restaurants\restaurants.route.js" />
     <Content Include="src\client\app\views\restaurants\restaurants.servive.js" />
+    <Content Include="src\client\app\views\restaurants\viewRestaurantsIAdded\viewRestaurantsIAdded.controller.js" />
+    <Content Include="src\client\app\views\restaurants\viewRestaurantsIAdded\viewRestaurantsIAdded.html" />
     <Content Include="src\client\app\views\underConstraction\underConstraction.html" />
     <Content Include="src\client\app\views\underConstraction\underConstraction.route.js" />
     <Content Include="src\client\app\views\userManagment\userManagment.route.js" />

@@ -80,6 +80,8 @@
             }
             function checkAuthOnStateChangeStart() {
                 $rootScope.$on('$stateChangeStart', function (event, toState, toParams, fromState, fromParams) {
+                    console.log('------');
+                    console.log(toState);
                     if (!('data' in toState) || !('access' in toState.data)) {
                         logger.warning('Access undefined for this state', [toState]);
                         event.preventDefault();

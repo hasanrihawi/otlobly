@@ -77,8 +77,9 @@
         }
 
         function changeRole(userId,roleName) {
-            return $http.put('api/account/AssignRolesToUser?id=' + userId + '&rolesToAssign=' + [roleName], {
-                rolesToAssign: [roleName]
+            return $http.post('api/account/AssignRolesToUser', {
+                userId: userId,
+                role: roleName
             })
          .then(changeRoleComplete)
          .catch(function (message) {

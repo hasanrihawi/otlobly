@@ -19,13 +19,17 @@
 
         function changeStatus(userid, status) {
             askDialog.confirm(
-                "Messages.ChangeRoleQ", "warning", "Messages.ChangeRole", function () { console.log("done"); }
+                "Messages.ChangeRoleQ", "warning", "Messages.ChangeRole", function (success) {
+                    success();
+                }
                 );
         }
         function changeRole(id, role) {
             askDialog.confirm(
-                         'Messages.ChangeRoleQ', "warning", "Messages.ChangeRole", function () {
-                             userManagmentService.changeRole(id, role);
+                         'Messages.ChangeRoleQ', "warning", "Messages.ChangeRole", function (success) {
+                             userManagmentService.changeRole(id, role).then(function () {
+                                 success();
+                             });
                          }
                           );
         }

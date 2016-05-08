@@ -32,7 +32,7 @@
                         }
                     },
                     data: {
-                        access: access.user
+                        access: access.AnyAdmin
                     }
                 }
             }
