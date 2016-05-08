@@ -65,6 +65,31 @@
                 });
         }
 
+        vm.foodTypes = [];
+        vm.resturantTypes = [];
+        vm.countries = [];
+
+        function foodType() {
+            restaurantsService.general.foodTypes().then(function (result) {
+                vm.foodTypes = result;
+            });
+        }
+
+        function resturantTypes() {
+
+            restaurantsService.general.resturantTypes().then(function (result) {
+                vm.resturantTypes = result;
+            });
+
+        }
+        function countries() {
+
+            restaurantsService.general.countries().then(function (result) {
+                vm.countries = result;
+            });
+
+        }
+
         activate();
 
         function activate() {
@@ -73,6 +98,9 @@
                 vm.restaurantInfo = result;
 
             });
+            countries();
+            resturantTypes();
+            foodType();
         }
 
     }

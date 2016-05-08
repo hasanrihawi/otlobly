@@ -54,7 +54,7 @@
                          }
                      },
                      data: {
-                         access: access.User
+                         access: access.WebsiteManager
                      }
                  }
              },

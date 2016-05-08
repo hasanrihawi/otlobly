@@ -90,11 +90,10 @@
                 <div class="col-sm-6">
                     <p translate="Country" class="f-500 c-black m-b-10"></p>
                     <select ng-model="modal.country" class="w-100">
-                        <option value="السعودية">السعودية</option>
-                        <option value="الإمارات العربية المتحدة">الإمارات العربية المتحدة</option>
-                        <option value="الكويت"></option>
-                        <option value="مصر">مصر</option>
-                        <option value="تركيا">تركيا</option>
+                        <option ng-repeat="country in vm.countries"
+                                value="{{country.Value}}">
+                            {{country.DisplayName}}
+                        </option>
                     </select>
                 </div>
 
@@ -139,13 +138,6 @@
                 </div>
             </div>
         </form>
-
-
-
-
-
-
-
     </div>
 </div>
 

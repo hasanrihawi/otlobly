@@ -82,10 +82,13 @@
                 <dt translate="Country" class="p-t-10">Country</dt>
                 <dd>
                     <div class="fg-line">
-                        <select data-ng-model="vm.edit.country" class="form-control">
-                            <option>Syria</option>
-                            <option>Saudi Arabia</option>
-                            <option>Turkey</option>
+                      
+                        <select ng-model="vm.edit.country" class="form-control">
+                            <option ng-selected="{{country.Value == vm.restaurantInfo.country}}"
+                                    ng-repeat="country in vm.countries"
+                                    value="{{country.Value}}">
+                                {{country.DisplayName}}
+                            </option>
                         </select>
                     </div>
                 </dd>
@@ -94,11 +97,12 @@
                 <dt translate="RestaurantType" class="p-t-10">Restaurant Type</dt>
                 <dd>
                     <div class="fg-line">
-                        <select data-ng-model="vm.edit.restaurantType" class="form-control">
-                            <option>Syrian</option>
-                            <option>Lebanise</option>
-                            <option>Turkish</option>
-                            <option>American</option>
+                        <select ng-model="vm.edit.restaurantType" class="form-control">
+                            <option ng-selected="{{restaurantType.Value == vm.restaurantInfo.restaurantType}}"
+                                    ng-repeat="restaurantType in vm.resturantTypes"
+                                    value="{{restaurantType.nameEnglish}}">
+                                {{restaurantType.name}}
+                            </option>
                         </select>
                     </div>
                 </dd>
@@ -107,11 +111,13 @@
                 <dt translate="FoodType" class="p-t-10">Food Type</dt>
                 <dd>
                     <div class="fg-line">
-                        <select data-ng-model="vm.edit.foodType" class="form-control">
-                            <option>Pizza</option>
-                            <option>Fast Food</option>
-                            <option>Chicken</option>
-                            <option>Shawerma</option>
+                  
+                        <select ng-model="vm.edit.foodType" class="form-control">
+                            <option ng-selected="{{foodType.Value == vm.restaurantInfo.foodType}}"
+                                    ng-repeat="foodType in vm.foodTypes"
+                                    value="{{foodType.nameEnglish}}">
+                                {{foodType.name}}
+                            </option>
                         </select>
                     </div>
                 </dd>

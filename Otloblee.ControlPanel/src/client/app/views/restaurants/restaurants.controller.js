@@ -15,8 +15,7 @@
         var data;
         vm.changeStatus = changeStatus;
         vm.addNewRestaurant = addNewRestaurant;
-
-
+    
         function addNewRestaurant() {
             ngDialog.open({
                 template: 'app/views/restaurants/addNewRestaurant/addNewRestaurant.html',

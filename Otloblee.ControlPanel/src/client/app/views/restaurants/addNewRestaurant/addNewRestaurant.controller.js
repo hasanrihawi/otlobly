@@ -14,8 +14,16 @@
         var logger = common.logger;
         vm.submit = submit;
         activate();
+        vm.countries = [];
         function activate() {
 
+            countries();
+        }
+        function countries() {
+
+            restaurantsService.general.countries().then(function (result) {
+                vm.countries = result;
+            });
 
         }
         function submit(data) {

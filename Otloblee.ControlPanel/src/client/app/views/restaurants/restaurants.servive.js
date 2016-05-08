@@ -49,6 +49,13 @@
                 get: getUsers,
                 add: addUser,
                 remove: removeUser
+            },
+            general: {
+                countries: getCountries,
+                foodTypes: getFoodTypes,
+                resturantTypes: getRestaurantTypes,
+                paymentTypes: getPaymentTypes
+
             }
         };
 
@@ -336,6 +343,59 @@
             }
         }
 
+        function getCountries() {
+            return common.$q.when([
+                {
+                    DisplayName: 'المملكة العربية السعودية',
+                    Value: 'المملكة العربية السعودية'
+                },
+                {
+                    DisplayName: 'الامارات العربية',
+                    Value: 'الامارات العربية'
+                },
+             {
+                 DisplayName: 'الكويت',
+                 Value: 'الكويت'
+             },
+               {
+                   DisplayName: 'تركيا',
+                   Value: 'تركيا'
+               },
+                 {
+                     DisplayName: 'مصر',
+                     Value: 'مصر'
+                 }
+            ]);
+        }
+
+        function getFoodTypes() {
+            return $http.get('api/FoodType/Search?Lng=' + getLang())
+    .then(getFoodTypesComplete)
+    .catch(function (message) {
+        exception.catcher('XHR Failed for get FoodTypes')(message);
+    });
+
+            function getFoodTypesComplete(data, status, headers, config) {
+                return data.data.result;
+            }
+        }
+        function getRestaurantTypes() {
+                       
+            return $http.get('api/RestaurantType/Search?Lng=' + getLang())
+          .then(RestaurantTypeComplete)
+          .catch(function (message) {
+              exception.catcher('XHR Failed for get RestaurantType')(message);
+          });
+
+            function RestaurantTypeComplete(data, status, headers, config) {
+               
+                return data.data.result;
+            }
+
+
+        }
+
+        function getPaymentTypes() { }
     }
 })();
 
