@@ -172,6 +172,29 @@ namespace Otlobli.Controllers
             }
         }
 
+        // POST api/Restaurant/UploadLogo
+        [HttpPost]
+        [Authorize(Roles = RolesNames.AdminsAndOwner)]
+        public IHttpActionResult UploadLogo(LogoForAdd logoForAdd)
+        {
+            try
+            {
+                if (!ModelState.IsValid)
+                    return ReturnValidatedResult(ModelState);
+
+                new RestaurantService().UploadLogo(logoForAdd);
+                return ReturnValidatedResult(HttpStatusCode.Created);
+            }
+            catch (Exception ex)
+            {
+                return ReturnValidatedResult(new Error()
+                {
+                    Message = ex.Message,
+                    StackTrace = ex.StackTrace,
+                });
+            }
+        }
+
         // DELETE api/Restaurant/Delete/5
         [HttpPost]
         [Authorize(Roles = RolesNames.WebsiteAdmin)]

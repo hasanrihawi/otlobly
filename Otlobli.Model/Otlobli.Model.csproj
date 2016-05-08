@@ -74,6 +74,7 @@
     <Compile Include="Identity\Users\User.cs" />
     <Compile Include="Mapper\AutoMapping.cs" />
     <Compile Include="Model\AddModel\FoodTypeForAdd.cs" />
+    <Compile Include="Model\AddModel\LogoForAdd.cs" />
     <Compile Include="Model\AddModel\RestaurantTypeForAdd.cs" />
     <Compile Include="Model\DomainModel\FoodType.cs" />
     <Compile Include="Model\RemoveModel\RestaurantUserForRemove.cs" />

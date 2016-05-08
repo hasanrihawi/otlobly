@@ -57,7 +57,7 @@ namespace Otlobli.Tests
         [Test]
         public async void Seach_Menus_Should_Return_All()
         {
-            var response = await HttpClient.GetAsync(serverUrl + "Menu/Search");
+            var response = await HttpClient.GetAsync(serverUrl + "Menu/Search?RestaurantId=fde440f8-860f-4691-96be-516f4fc16c34");
             Debug.Print(response.Content.ReadAsStringAsync().Result);
             Assert.AreEqual(HttpStatusCode.OK, response.StatusCode);
         }
