@@ -23,6 +23,11 @@ namespace Otlobli.DataAccess
                 Skip = searchCriteria.DisplayStart,
                 IncludeProperties = "Restaurant,Category,Meals.Images",
             };
+
+            if (searchCriteria.RestaurantId != Guid.Empty)
+                query.AddFilter(menu => menu.Restaurant.Id == searchCriteria.RestaurantId);
+
+
             return query;
         }
 
