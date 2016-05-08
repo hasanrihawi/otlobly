@@ -12,6 +12,8 @@ namespace Otlobli.Model
         //}
         public static int ParseTime(this string source)
         {
+            if (string.IsNullOrWhiteSpace(source))
+                return 0;
             var time = source.Split(':');
             var hour = int.Parse(time[0]);
             var min = int.Parse(time[1]);

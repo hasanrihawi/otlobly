@@ -7,15 +7,11 @@ namespace Otlobli.Model
     public class RestaurantForAdd
     {
         [Required]
-        public string CreatedByUser { get; set; }
-
-        [Required]
         public string NameArabic { get; set; }
 
         [Required]
         public string NameEnglish { get; set; }
 
-        [Required]
         public string Country { get; set; }
 
         public string DescriptionArabic { get; set; }
@@ -26,7 +22,6 @@ namespace Otlobli.Model
 
         public string FullAddressEnglish { get; set; }
 
-        [Required]
         public string PhoneNumber1 { get; set; }
 
         public string PhoneNumber2 { get; set; }

@@ -9,14 +9,16 @@ namespace Otlobli.DataAccess
 {
     public class RestaurantService
     {
-        public PagedListResult<RestaurantForReturn> Search(SearchCriteria searchCriteria)
+        public PagedListResult<RestaurantForReturn> Search(SearchCriteria searchCriteria, string userName, string role)
         {
+            if (role == "WebsiteManager")
+                searchCriteria.CreatedByUser = userName;
             var query = getQueryFromSearchCriteria<RestaurantForReturn>(searchCriteria);
             var productRepository = new Repository<Restaurant, RestaurantForReturn>();
             return productRepository.Search(query);
         }
 
-        private static SearchQuery<Restaurant,T> getQueryFromSearchCriteria<T>(SearchCriteria searchCriteria)
+        private static SearchQuery<Restaurant, T> getQueryFromSearchCriteria<T>(SearchCriteria searchCriteria)
         {
             if (searchCriteria == null)
                 return null;
@@ -39,6 +41,9 @@ namespace Otlobli.DataAccess
 
             if (searchCriteria.PriceRangeMax.HasValue)
                 query.AddFilter(restaurant => restaurant.DeliveryFees < searchCriteria.PriceRangeMax.Value);
+
+            if (!string.IsNullOrWhiteSpace(searchCriteria.CreatedByUser))
+                query.AddFilter(restaurant => restaurant.CreatedByUser == searchCriteria.CreatedByUser);
 
             if (!string.IsNullOrWhiteSpace(searchCriteria.AnyWhere))
             {
@@ -77,7 +82,7 @@ namespace Otlobli.DataAccess
                     ? AutoMapping.InstanseEnglish.Map<RestaurantForReturn>(item)
                     : AutoMapping.InstanseArabic.Map<RestaurantForReturn>(item);
             }
-        }      
+        }
 
         public RestaurantForReturnSummary GetSummaryById(GetCriteria getCriteria)
         {
@@ -87,18 +92,26 @@ namespace Otlobli.DataAccess
                 : AutoMapping.InstanseArabic.Map<RestaurantForReturnSummary>(item);
         }
 
-        public RestaurantForReturn AddNew(RestaurantForAdd resForAdd)
+        public RestaurantForReturn AddNew(RestaurantForAdd resForAdd, string userName)
         {
             using (var context = new ApplicationDbContext())
             {
                 var rest = AutoMapping.DefaultInstanse.Map<Restaurant>(resForAdd);
+                rest.CreatedByUser = userName;
 
-                var restaurantType = context.RestaurantTypes
+                if (!string.IsNullOrWhiteSpace(resForAdd.RestaurantType))
+                {
+                    var restaurantType = context.RestaurantTypes
                     .First(f => f.NameEnglish == resForAdd.RestaurantType || f.NameArabic == resForAdd.RestaurantType);
-                var foodType = context.FoodTypes
+                    rest.RestaurantType = restaurantType;
+                }
+
+                if (!string.IsNullOrWhiteSpace(resForAdd.FoodType))
+                {
+                    var foodType = context.FoodTypes
                     .First(f => f.NameEnglish == resForAdd.FoodType || f.NameArabic == resForAdd.FoodType);
-                rest.RestaurantType = restaurantType;
-                rest.FoodType = foodType;
+                    rest.FoodType = foodType;
+                }
 
                 context.Restaurants.Add(rest);
                 context.SaveChanges();

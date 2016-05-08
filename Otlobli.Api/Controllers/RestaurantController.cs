@@ -1,6 +1,8 @@
 ﻿using System;
 using System.Net;
+using System.Threading.Tasks;
 using System.Web.Http;
+using Microsoft.AspNet.Identity;
 using Otlobli.DataAccess;
 using Otlobli.Infrastructure;
 using Otlobli.Model;
@@ -10,13 +12,16 @@ namespace Otlobli.Controllers
     public class RestaurantController : BaseApiController
     {
         // GET api/Restaurant/Search
-        [Authorize(Roles = RolesNames.WebsiteAdmin)]
+        [Authorize(Roles = RolesNames.Admins)]
         [HttpGet]
         public IHttpActionResult Search([FromUri]SearchCriteria searchCriteria)
         {
             try
             {
-                var pagedListResult = new RestaurantService().Search(searchCriteria);
+                var roles = AppUserManager.GetRolesAsync(new Guid(CurrentUser.GetUserId())).Result;
+                var role = ((roles == null || roles.Count == 0) ? RolesNames.User : roles[0]);
+                var pagedListResult = new RestaurantService().Search(searchCriteria,CurrentUser.Name, role);
+
                 return ReturnValidatedResult(pagedListResult);
             }
             catch (Exception ex)
@@ -85,7 +90,7 @@ namespace Otlobli.Controllers
                 if (!ModelState.IsValid)
                     return ReturnValidatedResult(ModelState);
 
-                var rest = new RestaurantService().AddNew(restaurant);
+                var rest = new RestaurantService().AddNew(restaurant, CurrentUser.Name);
                 return ReturnValidatedResult(rest);
             }
             catch (Exception ex)
