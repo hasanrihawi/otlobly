@@ -123,17 +123,37 @@ namespace Otlobli.DataAccess
         {
             using (var context = new ApplicationDbContext())
             {
-                var newRest = AutoMapping.DefaultInstanse.Map<Restaurant>(resForUpdate);
+                var updatedItem = AutoMapping.DefaultInstanse.Map<Restaurant>(resForUpdate);
+
+                // in update, we will not send the logo, so we shouldn't delete it when update
+                var oldItem = context.Restaurants.AsNoTracking().First(r => r.Id == resForUpdate.Id);
+                if (updatedItem.Logo == null && oldItem.Logo != null)
+                    updatedItem.Logo = oldItem.Logo;
 
                 var restaurantType = context.RestaurantTypes
-                    .First(f => f.NameEnglish == resForUpdate.RestaurantType || f.NameArabic == resForUpdate.RestaurantType);
-                var foodType = context.FoodTypes
-                    .First(f => f.NameEnglish == resForUpdate.FoodType || f.NameArabic == resForUpdate.FoodType);
-                newRest.RestaurantType = restaurantType;
-                newRest.FoodType = foodType;
+                    .FirstOrDefault(f => f.NameEnglish == resForUpdate.RestaurantType || f.NameArabic == resForUpdate.RestaurantType);
+                if (restaurantType != null)
+                    updatedItem.RestaurantType = restaurantType;
 
-                context.Restaurants.Attach(newRest);
-                context.Entry(newRest).State = EntityState.Modified;
+                var foodType = context.FoodTypes
+                    .FirstOrDefault(f => f.NameEnglish == resForUpdate.FoodType || f.NameArabic == resForUpdate.FoodType);
+                if (foodType != null)
+                    updatedItem.FoodType = foodType;
+
+                context.Restaurants.Attach(updatedItem);
+                context.Entry(updatedItem).State = EntityState.Modified;
+                context.SaveChanges();
+            }
+        }
+
+        public void UploadLogo(LogoForAdd logoForAdd)
+        {
+            using (var context = new ApplicationDbContext())
+            {
+                var itemToUpdate = context.Restaurants.Single(r => r.Id == logoForAdd.ResturantId);
+                itemToUpdate.Logo = logoForAdd.Logo;
+                context.Restaurants.Attach(itemToUpdate);
+                context.Entry(itemToUpdate).State = EntityState.Modified;
                 context.SaveChanges();
             }
         }
@@ -203,5 +223,7 @@ namespace Otlobli.DataAccess
                 context.SaveChanges();
             }
         }
+
+
     }
 }
