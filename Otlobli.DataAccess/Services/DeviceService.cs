@@ -15,9 +15,9 @@ namespace Otlobli.DataAccess
             return productRepository.Search(query);
         }
 
-        private static SearchQuery<Device, DeviceForReturn> getQueryFromSearchCriteria(SearchCriteria searchCriteria)
+        private static SearchQuery<Device> getQueryFromSearchCriteria(SearchCriteria searchCriteria)
         {
-            var query = new SearchQuery<Device, DeviceForReturn>
+            var query = new SearchQuery<Device>
             {
                 Take = searchCriteria.DisplayCount,
                 Skip = searchCriteria.DisplayStart

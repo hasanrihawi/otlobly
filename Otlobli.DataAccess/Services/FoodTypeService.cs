@@ -9,16 +9,16 @@ namespace Otlobli.DataAccess
     {
         public PagedListResult<FoodTypeForReturn> Search(SearchCriteria searchCriteria)
         {
-            var query = getQueryFromSearchCriteria<FoodTypeForReturn>(searchCriteria);
+            var query = getQueryFromSearchCriteria(searchCriteria);
             var productRepository = new Repository<FoodType, FoodTypeForReturn>();
             return productRepository.Search(query);
         }
 
-        private static SearchQuery<FoodType,T> getQueryFromSearchCriteria<T>(SearchCriteria searchCriteria)
+        private static SearchQuery<FoodType> getQueryFromSearchCriteria(SearchCriteria searchCriteria)
         {
             if (searchCriteria == null)
                 return null;
-            var query = new SearchQuery<FoodType, T>
+            var query = new SearchQuery<FoodType>
             {
                 Take = searchCriteria.DisplayCount,
                 Skip = searchCriteria.DisplayStart,
