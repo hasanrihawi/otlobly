@@ -125,23 +125,26 @@ namespace Otlobli.DataAccess
             {
                 var updatedItem = AutoMapping.DefaultInstanse.Map<Restaurant>(resForUpdate);
 
+                //.AsNoTracking()
                 // in update, we will not send the logo, so we shouldn't delete it when update
-                var oldItem = context.Restaurants.AsNoTracking().First(r => r.Id == resForUpdate.Id);
+                var oldItem = context.Restaurants.First(r => r.Id == resForUpdate.Id);
                 if (updatedItem.Logo == null && oldItem.Logo != null)
                     updatedItem.Logo = oldItem.Logo;
+
+                context.Entry(oldItem).CurrentValues.SetValues(updatedItem);
 
                 var restaurantType = context.RestaurantTypes
                     .FirstOrDefault(f => f.NameEnglish == resForUpdate.RestaurantType || f.NameArabic == resForUpdate.RestaurantType);
                 if (restaurantType != null)
-                    updatedItem.RestaurantType = restaurantType;
+                    oldItem.RestaurantType = restaurantType;
 
                 var foodType = context.FoodTypes
                     .FirstOrDefault(f => f.NameEnglish == resForUpdate.FoodType || f.NameArabic == resForUpdate.FoodType);
                 if (foodType != null)
-                    updatedItem.FoodType = foodType;
+                    oldItem.FoodType = foodType;
 
-                context.Restaurants.Attach(updatedItem);
-                context.Entry(updatedItem).State = EntityState.Modified;
+                context.Restaurants.Attach(oldItem);
+                context.Entry(oldItem).State = EntityState.Modified;
                 context.SaveChanges();
             }
         }

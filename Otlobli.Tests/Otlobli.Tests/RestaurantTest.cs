@@ -143,6 +143,8 @@ namespace Otlobli.Tests
             var ress = await getRestaurants();
             var resToupdate = ress[0];
             resToupdate.NameEnglish = "NameUpdated";
+            resToupdate.RestaurantType = "NameUpdated";
+            resToupdate.FoodType = "NameUpdated";
             var resFinal = AutoMapping.DefaultInstanse.Map<RestaurantForReturn>(resToupdate);
             var response = await HttpClient.PostAsJsonAsync(serverUrl + "Restaurant/Update", resFinal);
             Debug.Print(response.Content.ReadAsStringAsync().Result);
