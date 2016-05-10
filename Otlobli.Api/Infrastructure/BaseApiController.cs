@@ -91,6 +91,17 @@ namespace Otlobli.Infrastructure
             return ReturnValidatedResult(result, null, null, null);
         }
 
+        protected IHttpActionResult ReturnValidatedResult(HttpStatusCode httpStatusCode, string metaData)
+        {
+            return ReturnValidatedResult(default(IHttpActionResult), new List<MetaData>()
+            {
+                new MetaData()
+                {
+                    Key = metaData,
+                }
+            }, null, httpStatusCode);
+        }
+
         protected IHttpActionResult ReturnValidatedResult(HttpStatusCode httpStatusCode)
         {
             return ReturnValidatedResult(default(IHttpActionResult), null, null, httpStatusCode);
