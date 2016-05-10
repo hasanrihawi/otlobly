@@ -62,14 +62,8 @@ namespace Otlobli.Controllers
         //{
         //    try
         //    {
-        //        new AccountService().SearchSummury(searchCriteria);
-        //        return ReturnValidatedResult(new PagedListResult<UserForReturn>()
-        //        {
-        //            Entities = mappedResults,
-        //            HasNext = hasNext,
-        //            HasPrevious = (searchCriteria.DisplayStart > 0),
-        //            Count = resultCount
-        //        });
+        //        var pagedResult = new AccountService().SearchSummury(searchCriteria);
+        //        return ReturnValidatedResult(pagedResult);
         //    }
         //    catch (Exception ex)
         //    {

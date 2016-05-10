@@ -9,32 +9,42 @@ namespace Otlobli.DataAccess
 {
     public class AccountService
     {
-        public void SearchSummury(SearchCriteria searchCriteria)
-        {
-            using (var context = new ApplicationDbContext())
-            {
-                var users = (from u in context.Users.OrderBy(x => (true))
-                             join r in context.Restaurants on u.UserName equals r.CreatedByUser
-                             where u.UserName == r.CreatedByUser
-                             select u).ToList();
+        //public PagedListResult<UserForReturnSummary> SearchSummury(SearchCriteria searchCriteria)
+        //{
+        //    using (var context = new ApplicationDbContext())
+        //    {
+        //        var query = new SearchQuery<User>
+        //        {
+        //            Take = searchCriteria.DisplayCount,
+        //            Skip = searchCriteria.DisplayStart
+        //        };
 
-                //var usersQuery = AppUserManager.Users.OrderBy(x => (true));
-                //var resultCount = usersQuery.Count();
-                //var result = (searchCriteria.DisplayCount > 0)
-                //                    ? (usersQuery.Skip(searchCriteria.DisplayStart).Take(searchCriteria.DisplayCount).ToList())
-                //                    : (usersQuery.ToList());
+        //        var users1 = (from u in context.Users
+        //                      join r in context.Restaurants
+        //                      on u.UserName equals r.CreatedByUser into g
+        //                      select g).ToList();
 
-                //bool hasNext = (searchCriteria.DisplayStart > 0 || searchCriteria.DisplayCount > 0) && (searchCriteria.DisplayStart + searchCriteria.DisplayCount < resultCount);
+        //        IQueryable<User> users;
 
-                //var mappedResults = new List<UserForReturn>();
-                //foreach (var user in result)
-                //{
-                //    var mappedUser = AutoMapping.DefaultInstanse.Map<UserForReturn>(user);
-                //    var roles = AppUserManager.GetRolesAsync(user.Id).Result;
-                //    mappedUser.Role = ((roles == null || roles.Count == 0) ? RolesNames.User : roles[0]);
-                //    mappedResults.Add(mappedUser);
-                //}
-            }
-        }
+        //        if (!string.IsNullOrWhiteSpace(searchCriteria.CreatedByUser))
+        //        {
+        //            var usersRes = (from u in context.Users
+        //                     join r in context.Restaurants
+        //                     on u.UserName equals r.CreatedByUser into g
+        //                     select g).ToList();
+        //            users = usersRes.Select(x => mapResult(x));
+        //        }
+        //        else
+        //            users = context.Users.OrderBy(x => (true));
+
+        //        var productRepository = new Repository<User, UserForReturnSummary>();
+        //        return productRepository.Search(query, users);
+        //    }
+        //}
+
+        //private User mapResult(Restaurant x)
+        //{
+        //    return AutoMapping.DefaultInstanse.Map<User>(x);
+        //}
     }
 }

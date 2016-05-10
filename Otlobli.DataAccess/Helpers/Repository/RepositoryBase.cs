@@ -6,7 +6,7 @@ using Otlobli.Model;
 
 namespace Otlobli.DataAccess
 {
-    public class Repository<T,TReturn> : IRepository<T, TReturn> where T : class where TReturn : class 
+    public class Repository<T, TReturn> : IRepository<T, TReturn> where T : class where TReturn : class
     {
         protected ApplicationDbContext Context;
         protected IDbSet<T> DbSet;
@@ -23,6 +23,22 @@ namespace Otlobli.DataAccess
         {
             IQueryable<T> sequence = DbSet;
 
+            //Applying filters
+            sequence = ManageFilters(searchQuery, sequence);
+
+            //Include Properties
+            sequence = ManageIncludeProperties(searchQuery, sequence);
+
+            //Resolving Sort Criteria
+            //This code applies the sorting criterias sent as the parameter
+            sequence = ManageSortCriterias(searchQuery, sequence);
+
+            return GetTheResult(searchQuery, sequence);
+        }
+
+
+        public virtual PagedListResult<TReturn> Search(SearchQuery<T> searchQuery, IQueryable<T> sequence)
+        {
             //Applying filters
             sequence = ManageFilters(searchQuery, sequence);
 
@@ -53,7 +69,7 @@ namespace Otlobli.DataAccess
 
             //Debug info of what the query looks like
             //Console.WriteLine(sequence.ToString());
-            
+
             // Setting up the return object.
             bool hasNext = (searchQuery.Skip > 0 || searchQuery.Take > 0) && (searchQuery.Skip + searchQuery.Take < resultCount);
             return new PagedListResult<TReturn>()

@@ -53,6 +53,14 @@ namespace Otlobli.Tests
             Assert.AreEqual(HttpStatusCode.OK, response.StatusCode);
         }
 
+        //[Test]
+        //public async void Seach_Users_Summuries_Should_Return_All()
+        //{
+        //    var response = await HttpClient.GetAsync(serverUrl + "Account/SearchSummury?CreatedByUser=OtlobliAdmin");
+        //    Debug.Print(response.Content.ReadAsStringAsync().Result);
+        //    Assert.AreEqual(HttpStatusCode.OK, response.StatusCode);
+        //}
+
         [Test]
         public async void GetByID_Not_Valid_User_Should_Return_NotFound()
         {

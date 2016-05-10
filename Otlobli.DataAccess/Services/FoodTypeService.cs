@@ -26,10 +26,10 @@ namespace Otlobli.DataAccess
             };
 
             if (searchCriteria.DateTimeRangeMin.HasValue)
-                query.AddFilter(FoodType => FoodType.CreatedDateTime > searchCriteria.DateTimeRangeMin.Value);
+                query.AddFilter(foodType => foodType.CreatedDateTime > searchCriteria.DateTimeRangeMin.Value);
 
             if (searchCriteria.DateTimeRangeMax.HasValue)
-                query.AddFilter(FoodType => FoodType.CreatedDateTime < searchCriteria.DateTimeRangeMax.Value);
+                query.AddFilter(foodType => foodType.CreatedDateTime < searchCriteria.DateTimeRangeMax.Value);
 
 
             return query;
