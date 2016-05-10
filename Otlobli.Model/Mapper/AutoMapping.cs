@@ -30,7 +30,8 @@ namespace Otlobli.Model
                 cfg.CreateMap<Role, RoleForReturn>()
                 .ForMember(d => d.NameEnglish, y => y.MapFrom(s => s.Name));
 
-
+                cfg.CreateMap<UserRole, string>()
+                .ConvertUsing(source => source.RoleId.ToString());
 
                 cfg.CreateMap<Restaurant, RestaurantForReturn>()
                 .ForMember(d => d.StartWorkTime, y => y.MapFrom(s => s.StartWorkTime.GetTime()))
@@ -111,7 +112,8 @@ namespace Otlobli.Model
                 cfg.CreateMap<Role, RoleForReturn>()
                 .ForMember(d => d.NameEnglish, y => y.MapFrom(s => s.Name));
 
-
+                cfg.CreateMap<UserRole, string>()
+                .ConvertUsing(source => source.RoleId.ToString());
 
                 cfg.CreateMap<Restaurant, RestaurantForReturn>()
                 .ForMember(d => d.StartWorkTime, y => y.MapFrom(s => s.StartWorkTime.GetTime()))

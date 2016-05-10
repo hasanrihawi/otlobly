@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.Data.Entity;
 using System.Linq;
 using System.Management.Instrumentation;
@@ -75,12 +76,26 @@ namespace Otlobli.DataAccess
         {
             using (var context = new ApplicationDbContext())
             {
-                var item = context.Restaurants.Include("Images").Include("Managers")
+                var item = context.Restaurants.Include("Images").Include("Managers.Roles")
                     .Include("RestaurantType").Include("FoodType")
                     .SingleOrDefault(it => it.Id == getCriteria.Id);
-                return getCriteria.Lng == LanguageTypes.En
+
+                var itemToReturn = getCriteria.Lng == LanguageTypes.En
                     ? AutoMapping.InstanseEnglish.Map<RestaurantForReturn>(item)
                     : AutoMapping.InstanseArabic.Map<RestaurantForReturn>(item);
+
+                foreach (var mngr in itemToReturn.Managers)
+                {
+                    if (mngr.Roles != null && mngr.Roles.Any())
+                    {
+                        var id = new Guid(mngr.Roles[0]);
+                        var role = context.Roles.First(r => r.Id == id);
+                        mngr.Roles = getCriteria.Lng == LanguageTypes.En
+                            ? new List<string>() { role.Name }
+                            : new List<string>() { role.NameArabic };
+                    }
+                }
+                return itemToReturn;
             }
         }
 
