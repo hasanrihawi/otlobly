@@ -19,7 +19,7 @@
                 config: {
                     url: '/userManagment',
                     data: {
-                        access: access.user
+                        access: access.User
                     },
                     views: {
                         'header': {

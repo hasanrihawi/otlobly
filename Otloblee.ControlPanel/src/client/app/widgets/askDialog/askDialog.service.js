@@ -23,16 +23,17 @@
                 cancelButtonText: $filter('translate')('Cancel'),
                 closeOnConfirm: false
             }, function () {
-                functionAfterConfirm();
-                
-                swal({
-                    title: $filter('translate')('Messages.Done'),
-                    text: $filter('translate')('Messages.sucessfulMessage'),
-                    type: "success",
-                    confirmButtonText: $filter('translate')('Ok')
-                });
+                functionAfterConfirm(function () {
+                    swal({
+                        title: $filter('translate')('Messages.Done'),
+                        text: $filter('translate')('Messages.sucessfulMessage'),
+                        type: "success",
+                        confirmButtonText: $filter('translate')('Ok')
+                    });
+                })
             });
         }
+      
 
         return gs;
 

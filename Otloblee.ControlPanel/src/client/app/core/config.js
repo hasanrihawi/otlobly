@@ -12,7 +12,6 @@
         toastr.options.positionClass = 'toast-bottom-right';
     }
 
-
     var config = {
         appErrorPrefix: '[app Error] ',
         appTitle: 'Otloblee',
@@ -27,9 +26,11 @@
     configure.$inject = ['$logProvider', 'routerHelperProvider', 'exceptionHandlerProvider'];
     /* @ngInject */
     function configure($logProvider, routerHelperProvider, exceptionHandlerProvider) {
+
         if ($logProvider.debugEnabled) {
             $logProvider.debugEnabled(true);
         }
+
         exceptionHandlerProvider.configure(config.appErrorPrefix);
         routerHelperProvider.configure({ docTitle: + ': ' });
     }
@@ -47,7 +48,8 @@
             RestaurantsManagement: 'ادارة المطاعم',
             Reports: 'التقارير',
             ViewAllUsers: 'عرض المستخدمين',
-            ViewAllRestaurants: 'عرض المطاعم'
+            ViewAllRestaurants: 'عرض المطاعم',
+            ViewResturantIAdded: 'عرض المطاعم التي اضفتها'
 
         },
         Messages:{
@@ -57,7 +59,9 @@
             sucessfulMessage: 'تم تنفيذ الامر بنجاح',
             Done: 'تم!',
             UnderConstruction: 'هذه الصفحة قيد التطوير',
-            Sorry : 'عذراً!'
+            Sorry : 'عذراً!',
+            SucesssAddMenu : 'تم اضافة القائمة بنجاح'
+            
         
         },
         Login:{
@@ -68,8 +72,9 @@
             Password                           : 'كلمة المرور',
             ConfirmPassword                    : 'تأكيد كلمة المرور',
             Login                              :'تسجيل دخول',
-            Register                           : 'تسجيل',
-            ForgetPassword                     : 'نسيت كلمة المرور'
+            Register                           : 'مستخدم جديد',
+            ForgetPassword                     : 'نسيت كلمة المرور',
+            PhoneNumber                        : 'رقم الجوال'
 
         },
         Pages: {
@@ -84,6 +89,8 @@
                     FeesPaymentType:'نوعية الاشتراك',
                     IsAvailable:'الحالة',
                     IsSuspended:'هل هو متوقف',
+                    AddNewMeal: 'اضافة وجبة جديدة',
+                    AddNewRestaurant: 'اضافة مطعم جديد'
                 },
                 UserManagement:{
                     UserManagement            : 'إدارة المستخدمين',
@@ -104,6 +111,7 @@
         },
         Ok                                 :'موافق',
         Cancel                             :'الغاء',
+        UploadLogo                         : 'تحميل الشغار',
         RestaurantName                     : 'اسم المطعم بالانجليزية',
         RestaurantNameArabic               : 'اسم المعطم بالعربية',
         Country                            : 'الدولة',
@@ -112,8 +120,8 @@
         Address                            : 'العنوان',
         AddressEnglish                     : 'العنوان بالانجليزية',
         AddressArabic                      : 'العنوان بالعربية',
-        DescriptionEnglish                 :'وصف المطعم بالانجليزية',
-        DescriptionArabic                  : 'وصف المطعم بالعربية',
+        DescriptionEnglish                 :'الوصف بالانجليزية',
+        DescriptionArabic                  : 'الوصف بالعربية',
         StartWorkTime                      : 'وقت بدأ العمل',
         EndWorkTime                        : 'وقت نهاية العمل',
         MinimumAmountforFreeDelivery       : 'اقل قيمة فاتورة للتوصيل المجاني',
@@ -125,11 +133,11 @@
         ContactInformation                 : 'معلومات الاتصال',
         RestaurantRules                    : 'قوانين المطعم',
         Save                               : 'حفظ',
-        Cancel                             : 'الغاء',
         Edit                               : 'تعديل',
         Delete                             : 'حذف',
         RestaurantMap                      : 'خريطة المطعم',
         ChangeRestaurantMapDescription     : 'يمكنك سحب المؤشر ووضعه فوق مكان مطعمك مباشرة',
+        ChangeRestaurantMapEvent           :'لاحظنا انك قمت بتغيير مكان المؤشر لمطعمك, يرجى ضغط حفظ لحفظ الموقع الجديد',
         ArabicName                         : 'الاسم بالعربية',
         EnglishName                        : 'الاسم بالانجليزية',
         Description                        : 'الوصف',
@@ -148,8 +156,10 @@
         Fees                               : 'مقدار الدفع',
         SubscribingType                    : 'اعدادات الاشتراك',
         Website                            : 'الموقع الالكتروني',
-        PhoneNumber1                       : 'رقم الهاتف 1',
-        PhoneNumber2                        :'رقم الهاتف 2'
+        PhoneNumber1                       : 'رقم الهاتف ',
+        PhoneNumber2                       :'رقم الهاتف 2',
+        AddNewUser                         :'اضافة مستخدم جديد',
+        Email                              : 'البريد الالكتروني'
     };
 
     core.config(['$translateProvider', function ($translateProvider) {

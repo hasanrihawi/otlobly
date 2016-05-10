@@ -1,7 +1,7 @@
 ﻿<div class="login-content">
     <div class="">
         <!-- Login -->
-        <form ng-submit="vm.submit(login)" class="lc-block toggled" id="l-login">
+        <form ng-show="vm.successfulAddPage" class="lc-block toggled" id="l-login">
             <p class="text-left" ng-hide="true">
                 <h2> Your information has been sent successfully.</h2><br /> <h4>
                     Please click the confirmation link in the email
@@ -10,7 +10,7 @@
                 Please check, whether the email is in the junk folder of your email account,
                 since confirmation mails with backlinks are sometimes classified as spam.
             </p>
-         
+
             <div class="clearfix"></div>
         </form>
  

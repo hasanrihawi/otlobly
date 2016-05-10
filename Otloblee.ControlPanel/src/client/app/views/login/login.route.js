@@ -33,12 +33,26 @@
              {
                  state: 'loginApp.confirm',
                  config: {
-                     url: '/confirm/:userId/:emailToken',
+                     url: '/confirm?userId&code',
                      views: {
                          'all@': {
                              templateUrl: 'app/views/login/confirm.html',
                              controller: 'loginController',
                              controllerAs: 'vm'
+                         }
+                     },
+                     data: {
+                         access: access.public
+                     }
+                 }
+             },
+             {
+                 state: 'loginApp.emailConfirmed',
+                 config: {
+                     url: '/emailConfirmed',
+                     views: {
+                         'all@': {
+                             templateUrl: 'app/views/login/emailConfirmed.html'
                          }
                      },
                      data: {

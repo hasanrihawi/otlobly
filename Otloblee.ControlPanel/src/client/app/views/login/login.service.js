@@ -19,10 +19,7 @@
         return service;
 
         function confirmEmail(code,userId) {
-            return $http.get('api/account/ConfirmEmail', {
-                code: code,
-                userId: userId
-            })
+            return $http.get('ConfirmEmail?code=' + code + '&userId=' + userId)
                .then(confirmEmailComplete)
                .catch(function (message) {
                    exception.catcher('XHR Failed for Confirm Email')(message);
@@ -40,6 +37,7 @@
                 username: user.userName,
                 firstName: user.firstName,
                 lastName: user.lastName,
+                phoneNumber: user.phoneNumber,
                 password: user.password,
                 confirmPassword: user.confirmPassword
             })

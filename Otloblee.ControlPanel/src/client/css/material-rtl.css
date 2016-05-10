@@ -283,3 +283,18 @@ float:left;
   position: fixed;
   background-color: rgba(0, 0, 0, 0.4);
 }
+
+.top-menu > li .dropdown-menu-lg .lv-body {
+    min-height: 100%;
+}
+.dropdown-menu {
+    float: right;
+    text-align: right;
+}
+
+html:not(.ie9) .select::before {
+     background-image: none;
+      background-color: none;
+      width: 0px;
+
+}

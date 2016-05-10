@@ -11,13 +11,6 @@
         /* jshint validthis:true */
         var vm = this;
         var logger = common.logger;
-        vm.emailAddress = "malinda.h@gmail.com";
-        vm.twitter = "@malinda";
-        vm.twitterUrl = "twitter.com/malinda";
-        vm.skype = "malinda.hollaway";
-        vm.addressSuite = "44-46 Morningside Road";
-        vm.addressCity = "Edinburgh";
-        vm.addressCountry = "Scotland";
         activate();
 
         function activate() {

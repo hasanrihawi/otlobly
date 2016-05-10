@@ -1,4 +1,4 @@
-﻿<!doctype html>
+<!doctype html>
 <html ng-app="app">
 <head>
     <meta charset='utf-8'>
@@ -16,11 +16,13 @@
     <!-- bower:css -->
     <link rel="stylesheet" href="/bower_components/sweetalert/dist/sweetalert.css" />
     <link rel="stylesheet" href="/bower_components/chosen/chosen.css" />
+    <link rel="stylesheet" href="/bower_components/angular-loading-bar/build/loading-bar.css" />
     <link rel="stylesheet" href="/bower_components/nouislider/jquery.nouislider.css" />
     <link rel="stylesheet" href="/bower_components/animate.css/animate.css" />
     <link rel="stylesheet" href="/bower_components/bootstrap-sweetalert/lib/sweet-alert.css" />
     <link rel="stylesheet" href="/bower_components/eonasdan-bootstrap-datetimepicker/build/css/bootstrap-datetimepicker.min.css" />
     <link rel="stylesheet" href="/bower_components/fullcalendar/dist/fullcalendar.css" />
+    <link rel="stylesheet" href="/bower_components/Waves/dist/waves.min.css" />
     <link rel="stylesheet" href="/bower_components/lightgallery/light-gallery/css/lightGallery.css" />
     <link rel="stylesheet" href="/bower_components/malihu-custom-scrollbar-plugin/jquery.mCustomScrollbar.css" />
     <link rel="stylesheet" href="/bower_components/material-design-iconic-font/dist/css/material-design-iconic-font.min.css" />
@@ -28,6 +30,8 @@
     <link rel="stylesheet" href="/bower_components/font-awesome/css/font-awesome.css" />
     <link rel="stylesheet" href="/bower_components/summernote/dist/summernote.css" />
     <link rel="stylesheet" href="/bower_components/toastr/toastr.css" />
+    <link rel="stylesheet" href="/bower_components/ng-dialog/css/ngDialog.css" />
+    <link rel="stylesheet" href="/bower_components/ng-dialog/css/ngDialog-theme-default.css" />
     <!-- endbower-->
     <link href="../../bower_components/ng-table/dist/ng-table.min.css" rel="stylesheet" />
 
@@ -92,6 +96,9 @@
     <script src="/bower_components/angular-simple-logger/dist/angular-simple-logger.js"></script>
     <script src="/bower_components/lodash/lodash.js"></script>
     <script src="/bower_components/angular-google-maps/dist/angular-google-maps.js"></script>
+    <script src="/bower_components/ng-dialog/js/ngDialog.js"></script>
+    <script src="/bower_components/flow.js/dist/flow.js"></script>
+    <script src="/bower_components/ng-flow/dist/ng-flow.js"></script>
     <!-- endbower -->
     <script src="/bower_components/ng-table/dist/ng-table.min.js"></script>
     <script src="vendors/sparklines/jquery.sparkline.min.js"></script>
@@ -116,11 +123,11 @@
 
 
 
-    <script src="/src/client/app/layout/layout.module.js"></script>
-
-
-
     <script src="/src/client/app/messages/message.module.js"></script>
+
+
+
+    <script src="/src/client/app/layout/layout.module.js"></script>
 
 
 
@@ -164,6 +171,10 @@
 
 
 
+    <script src="/src/client/app/messages/message.service.js"></script>
+
+
+
     <script src="/src/client/app/layout/ht-sidebar.directive.js"></script>
 
 
@@ -189,10 +200,6 @@
 
 
     <script src="/src/client/app/layout/temp.services.js"></script>
-
-
-
-    <script src="/src/client/app/messages/message.service.js"></script>
 
 
 
@@ -224,11 +231,23 @@
 
 
 
+    <script src="/src/client/app/widgets/ImageProcess.js"></script>
+
+
+
     <script src="/src/client/app/widgets/obs-entry-content-item.directive.js"></script>
 
 
 
     <script src="/src/client/app/widgets/scrollService.service.js"></script>
+
+
+
+    <script src="/src/client/app/widgets/upload-on-change.js"></script>
+
+
+
+    <script src="/src/client/app/blocks/auth/auth.directive.js"></script>
 
 
 
@@ -352,11 +371,23 @@
 
 
 
+    <script src="/src/client/app/views/restaurants/addNewRestaurant/addNewRestaurant.controller.js"></script>
+
+
+
     <script src="/src/client/app/views/restaurants/restaurantProfile/restaurantProfile.controller.js"></script>
 
 
 
+    <script src="/src/client/app/views/restaurants/viewRestaurantsIAdded/viewRestaurantsIAdded.controller.js"></script>
+
+
+
     <script src="/src/client/app/views/restaurants/restaurantProfile/about/restaurantAbout.controller.js"></script>
+
+
+
+    <script src="/src/client/app/views/restaurants/restaurantProfile/coupons/restaurantCoupons.controller.js"></script>
 
 
 
@@ -380,7 +411,11 @@
 
 
 
-    <script src="/src/client/app/views/restaurants/restaurantProfile/coupons/restaurantCoupons.controller.js"></script>
+    <script src="/src/client/app/views/restaurants/restaurantProfile/menus/dialogs/addMeal.controller.js"></script>
+
+
+
+    <script src="/src/client/app/views/restaurants/restaurantProfile/users/dialogs/addUserToResturant.controller.js"></script>
 
 
 

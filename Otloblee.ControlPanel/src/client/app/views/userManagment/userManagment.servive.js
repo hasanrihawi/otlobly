@@ -14,6 +14,7 @@
         var service = {
             getAllUsers: getAllUsers,
             getRoles: getRoles,
+            getResturantRoles: getResturantRoles,
             changeRole: changeRole
         };
 
@@ -76,8 +77,9 @@
         }
 
         function changeRole(userId,roleName) {
-            return $http.put('api/account/AssignRolesToUser?id=' + userId + '&rolesToAssign=' + [roleName], {
-                rolesToAssign: [roleName]
+            return $http.post('api/account/AssignRolesToUser', {
+                userId: userId,
+                role: roleName
             })
          .then(changeRoleComplete)
          .catch(function (message) {
@@ -114,6 +116,20 @@
                 }
                  ]
          
+        }
+
+        function getResturantRoles() {
+            return [
+                {
+                    name: 'Restaurant Admin',
+                    value: 'RestaurantAdmin'
+                },
+                {
+                    name: 'Restaurant Manager',
+                    value: 'RestaurantManager'
+                }
+            ]
+
         }
 
     }

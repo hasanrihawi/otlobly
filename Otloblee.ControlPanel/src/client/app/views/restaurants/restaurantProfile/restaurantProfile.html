@@ -1,7 +1,7 @@
 ﻿
     <div class="block-header">
      <!--   <h2>Restaurant Profile <small>Profile and Manage the restaurant  </small></h2>-->
-        <h2>تفاصيل المطعم <small>اعدادات وادراة المطعم  </small></h2>
+        <h2>تفاصيل المطعم <small>اعدادات وادارة المطعم  </small></h2>
 
     </div>
 
@@ -21,7 +21,7 @@
                     </div>
 
                     <a href="" class="pmop-edit">
-                        <i class="zmdi zmdi-camera"></i> <span class="hidden-xs">تحميل شعار</span>
+                        <i translate="UploadLogo" class="zmdi zmdi-camera"></i> <span class="hidden-xs">تحميل شعار</span>
                     </a>
                 </div>
 
@@ -30,19 +30,17 @@
             </div>
 
             <div class="pmo-block pmo-contact hidden-xs">
-                <h2>Contact</h2>
+                <h2>معلومات الاتصال</h2>
 
                 <ul>
-                    <li><i class="zmdi zmdi-phone"></i> {{ vm.mobileNumber }}</li>
-                    <li><i class="zmdi zmdi-email"></i> {{ vm.emailAddress }}</li>
-                    <li><i class="zmdi zmdi-facebook-box"></i> {{ vm.skype }}</li>
-                    <li><i class="zmdi zmdi-twitter"></i> {{ vm.twitter }} (twitter.com/malinda)</li>
-                    <li>
+                    <li ng-show="!!vm.restaurantInfo.phoneNumber1"><i class="zmdi zmdi-phone"></i> {{ vm.restaurantInfo.phoneNumber1 }}</li>
+                    <li ng-show="!!vm.restaurantInfo.phoneNumber2" i class="zmdi zmdi-phone"></i> {{ vm.restaurantInfo.phoneNumber2  }}</li>
+                    <li ng-show="!!vm.restaurantInfo.email"> <i class="zmdi zmdi-email"></i> {{ vm.restaurantInfo.email  }}</li>
+                    <li ng-show="!!vm.restaurantInfo.country"><i class="zmdi zmdi-pin"></i> {{ vm.restaurantInfo.country}}</li>
+                    <li ng-show="!!vm.restaurantInfo.addressArabic">
                         <i class="zmdi zmdi-pin"></i>
                         <address class="m-b-0">
-                            {{ vm.addressSuite }}, <br />
-                            {{ vm.addressCity }}, <br />
-                            {{ vm.addressCountry }}
+                            {{ vm.restaurantInfo.addressArabic  }}
                         </address>
                     </li>
                 </ul>

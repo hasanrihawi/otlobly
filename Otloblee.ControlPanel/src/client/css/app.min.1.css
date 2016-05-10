@@ -15363,3 +15363,16 @@ a.thumbnail.active {
   border-bottom: 1px solid #E5E5E5;
   border-radius: 0;
 }
+.centerBtn{
+    padding: 7px 20px;
+    background: #00bcd4;
+    color: #FFF;
+    border-radius: 3px;
+    text-transform: uppercase;
+    display: block;
+    -webkit-transition: all;
+    -o-transition: all;
+    transition: all;
+    -webkit-transition-duration: 300ms;
+    transition-duration: 300ms;
+}

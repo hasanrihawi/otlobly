@@ -17,7 +17,7 @@
   ],
   "dependencies": {
     "sweetalert": "~1.0.1",
-     "angular-animate": "~1.4.8",
+    "angular-animate": "~1.4.8",
     "angular-chosen-localytics": "~1.0.7",
     "angular-bootstrap": "~0.14.3",
     "angular-farbtastic": "*",
@@ -35,8 +35,7 @@
     "flot.tooltip": "~0.8.5",
     "fullcalendar": "~2.4.0",
     "install": "~1.0.4",
-  "Waves": "waves#~0.7.5",
- 
+    "Waves": "waves#~0.7.5",
     "jquery.nicescroll": "inuyaksa/jquery.nicescroll#~3.6.0",
     "lightgallery": "~1.1.5",
     "malihu-custom-scrollbar-plugin": "~3.1.0",
@@ -57,10 +56,10 @@
     "font-awesome": "~4.3.0",
     "toastr": "~2.1.1",
     "moment": "~2.10.3",
-	"angular-cookies":"~1.5.3",
-	"angular-translate": "~2.11.0",
-	"angular-google-maps":"~2.3.2"
+    "angular-cookies": "~1.5.3",
+    "angular-translate": "~2.11.0",
+    "angular-google-maps": "~2.3.2",
+    "ng-dialog": "^0.6.0",
+    "ng-flow": "~2"
   }
-  
 }
-
