@@ -19,12 +19,12 @@
                 </tr>
             </thead>
             <tbody>
-                <tr>
-                    <td>Alexandra</td>
-                    <td>Christopher</td>
-                    <td>@makinton</td>
-                    <td>@makinton</td>
-                    <td><button tooltip-placement="top" uib-tooltip="{{ 'Remove' | translate }}" class="btn bgm-amber waves-effect"><i class="zmdi zmdi-close "></i></button></td>
+                <tr ng-repeat="user in vm.users">
+                    <td>{{user.fullName}}</td>
+                    <td>{{user.userName}}</td>
+                    <td>{{user.email}}</td>
+                    <td>{{user.role}}</td>
+                    <td><button ng-click="vm.deleteUser(user.id)" tooltip-placement="top" uib-tooltip="{{ 'Remove' | translate }}" class="btn bgm-amber waves-effect"><i class="zmdi zmdi-close "></i></button></td>
                 </tr>
              
             </tbody>

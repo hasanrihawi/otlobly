@@ -12,19 +12,29 @@
         var vm = this;
         var logger = common.logger;
         vm.addNewUser = addNewUser;
+        vm.users = [];
         activate();
 
         function activate() {
+            getUsers();
         }
         function addNewUser() {
             modalInstances();
+
+        }
+        function getUsers() {
+            restaurantsService.resturantInfo.getById($stateParams.resturantId).then(function (result) {
+                vm.users = result.managers;
+            });
+
 
         }
         function modalInstances() {
             ngDialog.open({
                 template: 'app/views/restaurants/restaurantProfile/users/dialogs/addUserToResturant.html',
                 controller: 'addUserToResturant',
-                controllerAs:'vm',
+                controllerAs: 'vm',
+                data: { resturantId: $stateParams.resturantId },
                 className: 'ngdialog-theme-default'
             });
         }

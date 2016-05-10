@@ -34,8 +34,12 @@
                 <dt translate="FeesPaymentType" class="p-t-10">fees Payment Type</dt>
                 <dd>
                     <div class="fg-line">
-                        <input data-ng-model="vm.edit.feesPaymentType" type="text" class="form-control" placeholder="">
+                        <select ng-model="vm.edit.feesPaymentType" class="w-100">
+                            <option value="PerMeal">حساب على عدد الوجبات</option>
+                            <option value="Monthly">اشتراك شهري</option>
+                        </select>
                     </div>
+
                 </dd>
             </dl>
             <dl class="dl-horizontal">

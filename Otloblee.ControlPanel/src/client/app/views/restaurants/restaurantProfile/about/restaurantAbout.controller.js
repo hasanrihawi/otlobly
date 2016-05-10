@@ -76,11 +76,9 @@
         }
 
         function resturantTypes() {
-
             restaurantsService.general.resturantTypes().then(function (result) {
                 vm.resturantTypes = result;
             });
-
         }
         function countries() {
 

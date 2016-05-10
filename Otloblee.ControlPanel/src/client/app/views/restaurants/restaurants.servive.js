@@ -128,8 +128,6 @@
         }
 
         function getSelectedResturant() {
-            console.log('---------');
-
             console.log(localRestaurantInfo);
 
             if (localRestaurantInfo) {
@@ -320,7 +318,15 @@
         }
 
         function getUsers(restaurantId) {
+            return $http.get('api/users/Search?Lng=' + getLang())
+  .then(getFoodTypesComplete)
+  .catch(function (message) {
+      exception.catcher('XHR Failed for get FoodTypes')(message);
+  });
 
+            function getFoodTypesComplete(data, status, headers, config) {
+                return data.data.result;
+            }
         }
 
         function removeUser(userId) {
