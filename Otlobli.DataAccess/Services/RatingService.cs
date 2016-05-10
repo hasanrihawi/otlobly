@@ -15,9 +15,9 @@ namespace Otlobli.DataAccess
             return productRepository.Search(query);
         }
 
-        private static SearchQuery<Rating, RatingForReturn> getQueryFromSearchCriteria(SearchCriteria searchCriteria)
+        private static SearchQuery<Rating> getQueryFromSearchCriteria(SearchCriteria searchCriteria)
         {
-            var query = new SearchQuery<Rating, RatingForReturn>
+            var query = new SearchQuery<Rating>
             {
                 Take = searchCriteria.DisplayCount,
                 Skip = searchCriteria.DisplayStart

@@ -6,7 +6,7 @@ using Otlobli.Model;
 
 namespace Otlobli.DataAccess
 {
-    public class Repository<T,TReturn> : IRepository<T, TReturn> where T : class where TReturn : class 
+    public class Repository<T, TReturn> : IRepository<T, TReturn> where T : class where TReturn : class
     {
         protected ApplicationDbContext Context;
         protected IDbSet<T> DbSet;
@@ -19,10 +19,26 @@ namespace Otlobli.DataAccess
         }
 
         //----------------------------------------------------------------        
-        public virtual PagedListResult<TReturn> Search(SearchQuery<T,TReturn> searchQuery)
+        public virtual PagedListResult<TReturn> Search(SearchQuery<T> searchQuery)
         {
             IQueryable<T> sequence = DbSet;
 
+            //Applying filters
+            sequence = ManageFilters(searchQuery, sequence);
+
+            //Include Properties
+            sequence = ManageIncludeProperties(searchQuery, sequence);
+
+            //Resolving Sort Criteria
+            //This code applies the sorting criterias sent as the parameter
+            sequence = ManageSortCriterias(searchQuery, sequence);
+
+            return GetTheResult(searchQuery, sequence);
+        }
+
+
+        public virtual PagedListResult<TReturn> Search(SearchQuery<T> searchQuery, IQueryable<T> sequence)
+        {
             //Applying filters
             sequence = ManageFilters(searchQuery, sequence);
 
@@ -42,7 +58,7 @@ namespace Otlobli.DataAccess
         /// <param name="searchQuery"></param>
         /// <param name="sequence"></param>
         /// <returns></returns>
-        protected virtual PagedListResult<TReturn> GetTheResult(SearchQuery<T, TReturn> searchQuery, IQueryable<T> sequence)
+        protected virtual PagedListResult<TReturn> GetTheResult(SearchQuery<T> searchQuery, IQueryable<T> sequence)
         {
             //Counting the total number of object.
             var resultCount = sequence.Count();
@@ -53,7 +69,7 @@ namespace Otlobli.DataAccess
 
             //Debug info of what the query looks like
             //Console.WriteLine(sequence.ToString());
-            
+
             // Setting up the return object.
             bool hasNext = (searchQuery.Skip > 0 || searchQuery.Take > 0) && (searchQuery.Skip + searchQuery.Take < resultCount);
             return new PagedListResult<TReturn>()
@@ -73,7 +89,7 @@ namespace Otlobli.DataAccess
         /// <param name="searchQuery"></param>
         /// <param name="sequence"></param>
         /// <returns></returns>
-        protected virtual IQueryable<T> ManageSortCriterias(SearchQuery<T, TReturn> searchQuery, IQueryable<T> sequence)
+        protected virtual IQueryable<T> ManageSortCriterias(SearchQuery<T> searchQuery, IQueryable<T> sequence)
         {
             if (searchQuery.SortCriterias != null && searchQuery.SortCriterias.Count > 0)
             {
@@ -103,7 +119,7 @@ namespace Otlobli.DataAccess
         /// <param name="searchQuery"></param>
         /// <param name="sequence"></param>
         /// <returns></returns>
-        protected virtual IQueryable<T> ManageFilters(SearchQuery<T, TReturn> searchQuery, IQueryable<T> sequence)
+        protected virtual IQueryable<T> ManageFilters(SearchQuery<T> searchQuery, IQueryable<T> sequence)
         {
             if (searchQuery.Filters != null && searchQuery.Filters.Count > 0)
             {
@@ -121,7 +137,7 @@ namespace Otlobli.DataAccess
         /// <param name="searchQuery"></param>
         /// <param name="sequence"></param>
         /// <returns></returns>
-        protected virtual IQueryable<T> ManageIncludeProperties(SearchQuery<T, TReturn> searchQuery, IQueryable<T> sequence)
+        protected virtual IQueryable<T> ManageIncludeProperties(SearchQuery<T> searchQuery, IQueryable<T> sequence)
         {
             if (!string.IsNullOrWhiteSpace(searchQuery.IncludeProperties))
             {

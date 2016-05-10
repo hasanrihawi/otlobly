@@ -16,11 +16,11 @@ namespace Otlobli.DataAccess
             return productRepository.Search(query);
         }
 
-        private static SearchQuery<RestaurantType,T> getQueryFromSearchCriteria<T>(SearchCriteria searchCriteria)
+        private static SearchQuery<RestaurantType> getQueryFromSearchCriteria<T>(SearchCriteria searchCriteria)
         {
             if (searchCriteria == null)
                 return null;
-            var query = new SearchQuery<RestaurantType, T>
+            var query = new SearchQuery<RestaurantType>
             {
                 Take = searchCriteria.DisplayCount,
                 Skip = searchCriteria.DisplayStart,

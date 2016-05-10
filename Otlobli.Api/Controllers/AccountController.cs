@@ -56,6 +56,25 @@ namespace Otlobli.Controllers
             }
         }
 
+        //[Authorize(Roles = RolesNames.AnyAdmin)]
+        //[HttpGet]
+        //public IHttpActionResult SearchSummury([FromUri]SearchCriteria searchCriteria)
+        //{
+        //    try
+        //    {
+        //        var pagedResult = new AccountService().SearchSummury(searchCriteria);
+        //        return ReturnValidatedResult(pagedResult);
+        //    }
+        //    catch (Exception ex)
+        //    {
+        //        return ReturnValidatedResult(new Error()
+        //        {
+        //            Message = ex.Message,
+        //            StackTrace = ex.StackTrace,
+        //        });
+        //    }
+        //}
+
         [Authorize(Roles = RolesNames.WebsiteAdmin)]
         public async Task<IHttpActionResult> Get(string id)
         {

@@ -79,10 +79,11 @@ namespace Otlobli.Tests
         public async void AssignAdmin_For_Restaurant_Should_Return_Created()
         {
             var ress = await getRestaurants();
+            var users = await getUsers();
             var item = new RestaurantUserForAdd()
             {
                 ResturantId = ress[0].Id,
-                UserEmail = "h.rihawi60@idscan.eu",
+                UserEmail = users[0].Email,
                 Role = "RestaurantAdmin",
             };
             var response = await HttpClient.PostAsJsonAsync(serverUrl + "Restaurant/AssignAdmin", item);
@@ -94,10 +95,11 @@ namespace Otlobli.Tests
         public async void RemoveAdmin_From_Restaurant_Should_Return_OK()
         {
             var ress = await getRestaurants();
+            var users = await getUsers();
             var item = new RestaurantUserForRemove()
             {
                 ResturantId = ress[0].Id,
-                UserEmail = "h.rihawi60@idscan.eu",
+                UserEmail = users[0].Email,
             };
             var response = await HttpClient.PostAsJsonAsync(serverUrl + "Restaurant/RemoveAdmin", item);
             Debug.Print(response.Content.ReadAsStringAsync().Result);
@@ -143,6 +145,8 @@ namespace Otlobli.Tests
             var ress = await getRestaurants();
             var resToupdate = ress[0];
             resToupdate.NameEnglish = "NameUpdated";
+            resToupdate.RestaurantType = "NameUpdated";
+            resToupdate.FoodType = "NameUpdated";
             var resFinal = AutoMapping.DefaultInstanse.Map<RestaurantForReturn>(resToupdate);
             var response = await HttpClient.PostAsJsonAsync(serverUrl + "Restaurant/Update", resFinal);
             Debug.Print(response.Content.ReadAsStringAsync().Result);
@@ -172,6 +176,15 @@ namespace Otlobli.Tests
             var data = resResponse.Content.ReadAsStringAsync().Result;
             dynamic jsonResponse = JsonConvert.DeserializeObject<dynamic>(data);
             List<RestaurantForReturn> summaries = JsonConvert.DeserializeObject<List<RestaurantForReturn>>(jsonResponse.result.ToString());
+            return summaries;
+        }
+
+        private async Task<List<UserForReturn>> getUsers()
+        {
+            var resResponse = await HttpClient.GetAsync(serverUrl + "Account/Search");
+            var data = resResponse.Content.ReadAsStringAsync().Result;
+            dynamic jsonResponse = JsonConvert.DeserializeObject<dynamic>(data);
+            List<UserForReturn> summaries = JsonConvert.DeserializeObject<List<UserForReturn>>(jsonResponse.result.ToString());
             return summaries;
         }
     }

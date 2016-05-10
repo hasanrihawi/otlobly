@@ -15,9 +15,9 @@ namespace Otlobli.DataAccess
             return productRepository.Search(query);
         }
 
-        private static SearchQuery<Menu, MenuForReturn> getQueryFromSearchCriteria(SearchCriteria searchCriteria)
+        private static SearchQuery<Menu> getQueryFromSearchCriteria(SearchCriteria searchCriteria)
         {
-            var query = new SearchQuery<Menu, MenuForReturn>
+            var query = new SearchQuery<Menu>
             {
                 Take = searchCriteria.DisplayCount,
                 Skip = searchCriteria.DisplayStart,
@@ -66,16 +66,20 @@ namespace Otlobli.DataAccess
         {
             using (var context = new ApplicationDbContext())
             {
-                var menu = AutoMapping.DefaultInstanse.Map<Menu>(menuForReturn);
+                var updatedItem = AutoMapping.DefaultInstanse.Map<Menu>(menuForReturn);
+                updatedItem.Meals = null;
+
+                var oldItem = context.Menus.First(r => r.Id == menuForReturn.Id);
+                context.Entry(oldItem).CurrentValues.SetValues(updatedItem);
 
                 var rest = context.Restaurants.Single(r => r.Id == menuForReturn.RestaurantId);
-                menu.Restaurant = rest;
+                oldItem.Restaurant = rest;
                 var catg = context.MenuCategories.First(r => r.NameArabic == menuForReturn.CategoryName
                 || r.NameEnglish == menuForReturn.CategoryName);
-                menu.Category = catg;
+                oldItem.Category = catg;
 
-                context.Menus.Attach(menu);
-                context.Entry(menu).State = EntityState.Modified;
+                context.Menus.Attach(oldItem);
+                context.Entry(oldItem).State = EntityState.Modified;
                 context.SaveChanges();
             }
         }

@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.Data.Entity;
 using System.Linq;
 using System.Management.Instrumentation;
@@ -18,11 +19,11 @@ namespace Otlobli.DataAccess
             return productRepository.Search(query);
         }
 
-        private static SearchQuery<Restaurant, T> getQueryFromSearchCriteria<T>(SearchCriteria searchCriteria)
+        private static SearchQuery<Restaurant> getQueryFromSearchCriteria<T>(SearchCriteria searchCriteria)
         {
             if (searchCriteria == null)
                 return null;
-            var query = new SearchQuery<Restaurant, T>
+            var query = new SearchQuery<Restaurant>
             {
                 Take = searchCriteria.DisplayCount,
                 Skip = searchCriteria.DisplayStart,
@@ -75,12 +76,26 @@ namespace Otlobli.DataAccess
         {
             using (var context = new ApplicationDbContext())
             {
-                var item = context.Restaurants.Include("Images").Include("Managers")
+                var item = context.Restaurants.Include("Images").Include("Managers.Roles")
                     .Include("RestaurantType").Include("FoodType")
                     .SingleOrDefault(it => it.Id == getCriteria.Id);
-                return getCriteria.Lng == LanguageTypes.En
+
+                var itemToReturn = getCriteria.Lng == LanguageTypes.En
                     ? AutoMapping.InstanseEnglish.Map<RestaurantForReturn>(item)
                     : AutoMapping.InstanseArabic.Map<RestaurantForReturn>(item);
+
+                foreach (var mngr in itemToReturn.Managers)
+                {
+                    if (mngr.Roles != null && mngr.Roles.Any())
+                    {
+                        var id = new Guid(mngr.Roles[0]);
+                        var role = context.Roles.First(r => r.Id == id);
+                        mngr.Roles = getCriteria.Lng == LanguageTypes.En
+                            ? new List<string>() { role.Name }
+                            : new List<string>() { role.NameArabic };
+                    }
+                }
+                return itemToReturn;
             }
         }
 
@@ -125,23 +140,26 @@ namespace Otlobli.DataAccess
             {
                 var updatedItem = AutoMapping.DefaultInstanse.Map<Restaurant>(resForUpdate);
 
+                //.AsNoTracking()
                 // in update, we will not send the logo, so we shouldn't delete it when update
-                var oldItem = context.Restaurants.AsNoTracking().First(r => r.Id == resForUpdate.Id);
+                var oldItem = context.Restaurants.First(r => r.Id == resForUpdate.Id);
                 if (updatedItem.Logo == null && oldItem.Logo != null)
                     updatedItem.Logo = oldItem.Logo;
+
+                context.Entry(oldItem).CurrentValues.SetValues(updatedItem);
 
                 var restaurantType = context.RestaurantTypes
                     .FirstOrDefault(f => f.NameEnglish == resForUpdate.RestaurantType || f.NameArabic == resForUpdate.RestaurantType);
                 if (restaurantType != null)
-                    updatedItem.RestaurantType = restaurantType;
+                    oldItem.RestaurantType = restaurantType;
 
                 var foodType = context.FoodTypes
                     .FirstOrDefault(f => f.NameEnglish == resForUpdate.FoodType || f.NameArabic == resForUpdate.FoodType);
                 if (foodType != null)
-                    updatedItem.FoodType = foodType;
+                    oldItem.FoodType = foodType;
 
-                context.Restaurants.Attach(updatedItem);
-                context.Entry(updatedItem).State = EntityState.Modified;
+                context.Restaurants.Attach(oldItem);
+                context.Entry(oldItem).State = EntityState.Modified;
                 context.SaveChanges();
             }
         }
