@@ -98,6 +98,20 @@ namespace Otlobli.Tests
             Assert.AreEqual(HttpStatusCode.NotFound, response.StatusCode);
         }
 
+        [Test]
+        public async void Assign_Roles_To_User_Should_Return_OK()
+        {
+            var users = await getUsers();
+            var roleForAssign = new RoleForAssign()
+            {
+                UserId = users[0].Id.ToString(),
+                Role = "WebsiteManager",
+            };
+            var response = await HttpClient.PostAsJsonAsync(serverUrl + "Account/AssignRolesToUser", roleForAssign);
+            Debug.Print(response.Content.ReadAsStringAsync().Result);
+            Assert.AreEqual(HttpStatusCode.OK, response.StatusCode);
+        }
+
         //[Test]
         //public async void Delete_Valid_User_Should_Return_OK()
         //{
