@@ -20,7 +20,7 @@ namespace Otlobli.Controllers
             {
                 var roles = AppUserManager.GetRolesAsync(new Guid(CurrentUser.GetUserId())).Result;
                 var role = ((roles == null || roles.Count == 0) ? RolesNames.User : roles[0]);
-                var pagedListResult = new RestaurantService().Search(searchCriteria,CurrentUser.Name, role);
+                var pagedListResult = new RestaurantService().Search(searchCriteria, CurrentUser.Name, role);
 
                 return ReturnValidatedResult(pagedListResult);
             }
@@ -113,7 +113,9 @@ namespace Otlobli.Controllers
                 if (!ModelState.IsValid)
                     return ReturnValidatedResult(ModelState);
 
-                new RestaurantService().AssignAdmin(resUserForAdd);
+                var resultCode = new RestaurantService().AssignAdmin(resUserForAdd);
+                if (resultCode != "OK")
+                    return ReturnValidatedResult(HttpStatusCode.BadRequest, resultCode);
                 return ReturnValidatedResult(HttpStatusCode.Created);
             }
             catch (Exception ex)

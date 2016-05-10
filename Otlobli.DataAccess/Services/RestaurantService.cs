@@ -189,15 +189,21 @@ namespace Otlobli.DataAccess
             }
         }
 
-        public void AssignAdmin(RestaurantUserForAdd resUserForAdd)
+        public string AssignAdmin(RestaurantUserForAdd resUserForAdd)
         {
             using (var context = new ApplicationDbContext())
             {
-                var itemToUpdate = context.Restaurants.Single(it => it.Id == resUserForAdd.ResturantId);
-                var user = context.Users.Include("Roles").Single(it => it.Email == resUserForAdd.UserEmail);
+                var itemToUpdate = context.Restaurants.FirstOrDefault(it => it.Id == resUserForAdd.ResturantId);
+                if (itemToUpdate == null)
+                    return "Missing Properties: Restaurant";
+                var user = context.Users.Include("Roles").FirstOrDefault(it => it.Email == resUserForAdd.UserEmail);
+                if (user == null)
+                    return "Missing Properties: User";
 
                 var currentRoles = context.Roles.ToList();
-                var newRole = currentRoles.Single(x => x.Name == resUserForAdd.Role);
+                var newRole = currentRoles.FirstOrDefault(x => x.Name == resUserForAdd.Role);
+                if (newRole == null)
+                    return "Missing Properties: Role";
 
                 user.Roles.Clear();
                 user.Roles.Add(new UserRole()
@@ -207,6 +213,7 @@ namespace Otlobli.DataAccess
                 });
                 itemToUpdate.Managers.Add(user);
                 context.SaveChanges();
+                return "OK";
             }
         }
 
