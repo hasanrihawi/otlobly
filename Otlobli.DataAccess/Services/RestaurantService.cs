@@ -138,6 +138,7 @@ namespace Otlobli.DataAccess
         {
             using (var context = new ApplicationDbContext())
             {
+                resForUpdate.Managers = null;
                 var updatedItem = AutoMapping.DefaultInstanse.Map<Restaurant>(resForUpdate);
 
                 //.AsNoTracking()
