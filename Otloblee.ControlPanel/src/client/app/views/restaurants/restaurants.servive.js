@@ -193,6 +193,7 @@
 
 
         function setRestaurantInfo(restaurant) {
+            restaurant.managers = [];
             return $http.post('api/Restaurant/update', restaurant)
             .then(getAllRestaurantsComplete)
             .catch(function (message) {
