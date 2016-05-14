@@ -80,6 +80,9 @@ namespace Otlobli.DataAccess
                     .Include("RestaurantType").Include("FoodType")
                     .SingleOrDefault(it => it.Id == getCriteria.Id);
 
+                if (item == null)
+                    return null;                    
+
                 var itemToReturn = getCriteria.Lng == LanguageTypes.En
                     ? AutoMapping.InstanseEnglish.Map<RestaurantForReturn>(item)
                     : AutoMapping.InstanseArabic.Map<RestaurantForReturn>(item);

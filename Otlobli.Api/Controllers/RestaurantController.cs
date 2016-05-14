@@ -68,6 +68,8 @@ namespace Otlobli.Controllers
                 }
 
                 var resturant = new RestaurantService().GetById(getCriteria);
+                if (resturant ==null)
+                    return ReturnValidatedResult(HttpStatusCode.NotFound);
                 return ReturnValidatedResult(resturant);
             }
             catch (Exception ex)
