@@ -39,7 +39,8 @@ namespace Otlobli.Tests
         {
             var Setting = new Setting()
             {
-
+                Key ="ErrorsLogEmail",
+                Value = "h.h@h.com",
             };
             var response = await HttpClient.PostAsJsonAsync(serverUrl + "Setting/Add", Setting);
             Debug.Print(response.Content.ReadAsStringAsync().Result);
@@ -50,14 +51,6 @@ namespace Otlobli.Tests
         public async void Seach_Settings_Should_Return_All()
         {
             var response = await HttpClient.GetAsync(serverUrl + "Setting/Search");
-            Debug.Print(response.Content.ReadAsStringAsync().Result);
-            Assert.AreEqual(HttpStatusCode.OK, response.StatusCode);
-        }
-
-        [Test]
-        public async void Seach_Summary_Settings_Should_Return_All_Summaries()
-        {
-            var response = await HttpClient.GetAsync(serverUrl + "Setting/SearchSummary");
             Debug.Print(response.Content.ReadAsStringAsync().Result);
             Assert.AreEqual(HttpStatusCode.OK, response.StatusCode);
         }
