@@ -147,6 +147,7 @@ namespace Otlobli.Tests
             resToupdate.NameEnglish = "NameUpdated";
             resToupdate.RestaurantType = "NameUpdated";
             resToupdate.FoodType = "NameUpdated";
+            resToupdate.Country = "Syria";
             var resFinal = AutoMapping.DefaultInstanse.Map<RestaurantForReturn>(resToupdate);
             var response = await HttpClient.PostAsJsonAsync(serverUrl + "Restaurant/Update", resFinal);
             Debug.Print(response.Content.ReadAsStringAsync().Result);

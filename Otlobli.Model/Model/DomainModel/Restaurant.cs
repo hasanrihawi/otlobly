@@ -31,9 +31,6 @@ namespace Otlobli.Model
         [Required]
         public string NameEnglish { get; set; }
 
-        [Required]
-        public string Country { get; set; }
-
         public string DescriptionArabic { get; set; }
 
         public string DescriptionEnglish { get; set; }
@@ -81,6 +78,9 @@ namespace Otlobli.Model
 
         [Required]
         public double Fees { get; set; }
+
+        [Required]
+        public Country Country { get; set; }
 
         public virtual RestaurantType RestaurantType { get; set; }
 
