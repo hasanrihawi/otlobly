@@ -14,7 +14,7 @@ namespace Otlobli.Model
         public User()
         {
             Id= Guid.NewGuid();
-            CreatedDateTime = DateTime.Now;
+            CreatedDateTime = DateTime.UtcNow;
         }
 
         [Required]

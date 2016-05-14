@@ -12,7 +12,7 @@ namespace Otlobli.Model
         public FoodType()
         {
             Id = Guid.NewGuid();
-            CreatedDateTime = DateTime.Now;
+            CreatedDateTime = DateTime.UtcNow;
         }
 
 

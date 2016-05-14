@@ -12,7 +12,7 @@ namespace Otlobli.Model
         public Visitor()
         {
             Id = Guid.NewGuid();
-            CreatedDateTime = DateTime.Now;
+            CreatedDateTime = DateTime.UtcNow;
         }
 
         [Key]

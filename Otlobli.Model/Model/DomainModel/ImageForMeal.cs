@@ -8,7 +8,7 @@ namespace Otlobli.Model
         public ImageForMeal()
         {
             Id = Guid.NewGuid();
-            CreatedDateTime = DateTime.Now;
+            CreatedDateTime = DateTime.UtcNow;
         }
 
         [Key]

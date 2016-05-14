@@ -9,7 +9,7 @@ namespace Otlobli.Model
         public Restaurant()
         {
             Id = Guid.NewGuid();
-            CreatedDateTime = DateTime.Now;
+            CreatedDateTime = DateTime.UtcNow;
             Images = new List<ImageForRestaurant>();
             Managers = new List<User>();
             Coupons = new List<Coupon>();
@@ -93,6 +93,8 @@ namespace Otlobli.Model
         public virtual ICollection<Coupon> Coupons { get; set; }
 
         public virtual ICollection<Menu> Menus { get; set; }
+
+        public virtual ICollection<Order> Orders { get; set; }
 
     }
 }

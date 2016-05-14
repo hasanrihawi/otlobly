@@ -12,6 +12,8 @@ namespace Otlobli.Model
 
         public string ReferenceNumber { get; set; }
 
+        public bool IsCustomDelivery { get; set; }
+
         public DateTime CustomDeliveryDateTime { get; set; }
 
         public PaymentTypes PaymentType { get; set; }

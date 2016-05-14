@@ -8,7 +8,7 @@ namespace Otlobli.Model
         public Setting()
         {
             Id = Guid.NewGuid();
-            CreatedDateTime = DateTime.Now;
+            CreatedDateTime = DateTime.UtcNow;
         }
         [Key]
         public Guid Id { get; set; }

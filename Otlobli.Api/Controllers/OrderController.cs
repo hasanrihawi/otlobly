@@ -10,8 +10,8 @@ namespace Otlobli.Controllers
 {
     public class OrderController : BaseApiController
     {
-        // GET api/Order/Search
-        [Authorize(Roles = RolesNames.WebsiteAdmin)]
+        // GET api/order/Search
+        [AllowAnonymous]
         [HttpGet]
         public IHttpActionResult Search([FromUri]SearchCriteria searchCriteria)
         {
@@ -30,7 +30,7 @@ namespace Otlobli.Controllers
             }
         }
 
-        // GET api/Order/Get
+        // GET api/order/Get
         [HttpGet]
         [Authorize(Roles = RolesNames.AnyAdmin)]
         public IHttpActionResult Get([FromUri]GetCriteria getCriteria)
@@ -39,12 +39,12 @@ namespace Otlobli.Controllers
             {
                 if (getCriteria.Id == Guid.Empty)
                 {
-                    ModelState.AddModelError("id", "Order id is required as a valid guid");
+                    ModelState.AddModelError("id", "order id is required as a valid guid");
                     return ReturnValidatedResult(ModelState, HttpStatusCode.BadRequest);
                 }
 
-                var Order = new OrderService().GetById(getCriteria);
-                return ReturnValidatedResult(Order);
+                var resturant = new OrderService().GetById(getCriteria);
+                return ReturnValidatedResult(resturant);
             }
             catch (Exception ex)
             {
@@ -56,18 +56,18 @@ namespace Otlobli.Controllers
             }
         }
 
-        // POST api/Order/Add
+        // POST api/order/Add
         [HttpPost]
         [Authorize(Roles = RolesNames.Admins)]
-        public IHttpActionResult Add(Order Order)
+        public IHttpActionResult Add(OrderForAdd order)
         {
             try
             {
                 if (!ModelState.IsValid)
                     return ReturnValidatedResult(ModelState);
 
-                new OrderService().AddNew(Order);
-                return ReturnValidatedResult(Order);
+                var OrderforReturn = new OrderService().AddNew(order);
+                return ReturnValidatedResult(OrderforReturn);
             }
             catch (Exception ex)
             {
@@ -79,18 +79,18 @@ namespace Otlobli.Controllers
             }
         }
 
-        // POST api/Order/Update
+        // POST api/order/Update
         [HttpPost]
         [Authorize(Roles = RolesNames.AdminsAndOwner)]
-        public IHttpActionResult Update(Order Order)
+        public IHttpActionResult Update(OrderForReturn order)
         {
             try
             {
                 if (!ModelState.IsValid)
                     return ReturnValidatedResult(ModelState);
 
-                new OrderService().Update(Order);
-                return ReturnValidatedResult(Order);
+                new OrderService().Update(order);
+                return ReturnValidatedResult(HttpStatusCode.Created);
             }
             catch (Exception ex)
             {
@@ -102,7 +102,7 @@ namespace Otlobli.Controllers
             }
         }
 
-        // DELETE api/Order/Delete/5
+        // DELETE api/order/Delete/5
         [HttpPost]
         [Authorize(Roles = RolesNames.WebsiteAdmin)]
         public IHttpActionResult Delete([FromBody]string id)
@@ -112,11 +112,12 @@ namespace Otlobli.Controllers
                 Guid parsedId;
                 if (!Guid.TryParse(id, out parsedId))
                 {
-                    ModelState.AddModelError("id", "Order id is required as a valid guid");
+                    ModelState.AddModelError("id", "order id is required as a valid guid");
                     return ReturnValidatedResult(ModelState, HttpStatusCode.BadRequest);
                 }
 
-                new OrderService().DeleteById(parsedId);
+                if (!new OrderService().DeleteById(parsedId))
+                    return ReturnValidatedResult(HttpStatusCode.NotFound);
                 return ReturnValidatedResult(HttpStatusCode.OK);
             }
             catch (Exception ex)

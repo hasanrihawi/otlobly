@@ -9,9 +9,9 @@ namespace Otlobli.Model
         public Meal()
         {
             Id = Guid.NewGuid();
-            CreatedDateTime = DateTime.Now;
-            DiscountStartDateTime = DateTime.Now.AddDays(-1);
-            DiscountEndDateTime = DateTime.Now.AddDays(-1);
+            CreatedDateTime = DateTime.UtcNow;
+            DiscountStartDateTime = DateTime.UtcNow.AddDays(-1);
+            DiscountEndDateTime = DateTime.UtcNow.AddDays(-1);
             Images = new List<ImageForMeal>();
         }
 

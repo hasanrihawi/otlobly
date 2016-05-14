@@ -9,7 +9,7 @@ namespace Otlobli.Model
         public MenuCategory()
         {
             Id = Guid.NewGuid();
-            CreatedDateTime = DateTime.Now;
+            CreatedDateTime = DateTime.UtcNow;
             Menus = new List<Menu>();
         }
 

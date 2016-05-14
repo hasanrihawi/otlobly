@@ -9,7 +9,7 @@ namespace Otlobli.Model
         public Coupon()
         {
             Id = Guid.NewGuid();
-            CreateDateTime = DateTime.Now;
+            CreateDateTime = DateTime.UtcNow;
         }
 
         [Key]

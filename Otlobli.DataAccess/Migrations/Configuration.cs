@@ -43,7 +43,7 @@ namespace Otlobli.DataAccess.Migrations
                         FirstName = RolesNames.WebsiteAdmin,
                         LastName = RolesNames.WebsiteAdmin,
                         UserName = "OtlobliAdmin",
-                        CreatedDateTime = DateTime.Now.Date,
+                        CreatedDateTime = DateTime.UtcNow.Date,
                         Country = "a",
                         City = "a",
                         Region = "a",

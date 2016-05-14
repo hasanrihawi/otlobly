@@ -8,7 +8,7 @@ namespace Otlobli.Model
         public Country()
         {
             Id = Guid.NewGuid();
-            CreatedDateTime = DateTime.Now;
+            CreatedDateTime = DateTime.UtcNow;
         }
 
         [Key]
