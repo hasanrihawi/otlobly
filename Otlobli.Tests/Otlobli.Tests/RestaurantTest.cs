@@ -155,6 +155,34 @@ namespace Otlobli.Tests
         }
 
         [Test]
+        public async void Update_Valid_Restaurant_Status_Should_Return_Created()
+        {
+            var ress = await getRestaurants();
+            var resFinal = new RestaurantStatusForAdd()
+            {
+                ResturantId = ress[0].Id,
+                IsActive = true,
+            };
+            var response = await HttpClient.PostAsJsonAsync(serverUrl + "Restaurant/UpdateStatus", resFinal);
+            Debug.Print(response.Content.ReadAsStringAsync().Result);
+            Assert.AreEqual(HttpStatusCode.Created, response.StatusCode);
+        }
+
+        [Test]
+        public async void Update_Valid_Restaurant_Availability_Should_Return_Created()
+        {
+            var ress = await getRestaurants();
+            var resFinal = new RestaurantAvailabilityForAdd()
+            {
+                ResturantId = ress[0].Id,
+                IsAvailable = true,
+            };
+            var response = await HttpClient.PostAsJsonAsync(serverUrl + "Restaurant/UpdateAvailability", resFinal);
+            Debug.Print(response.Content.ReadAsStringAsync().Result);
+            Assert.AreEqual(HttpStatusCode.Created, response.StatusCode);
+        }
+
+        [Test]
         public async void Delete_Not_Valid_MenuCategory_Should_Return_NotFound()
         {
             var response = await HttpClient.PostAsJsonAsync(serverUrl + "Restaurant/Delete", "F8F56CE2-AB65-4732-B98E-CAED51CD5D00");

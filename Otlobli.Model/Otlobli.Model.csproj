@@ -76,6 +76,9 @@
     <Compile Include="Model\AddModel\CountryForAdd.cs" />
     <Compile Include="Model\AddModel\FoodTypeForAdd.cs" />
     <Compile Include="Model\AddModel\LogoForAdd.cs" />
+    <Compile Include="Model\AddModel\RestaurantAvailabilityForAdd.cs" />
+    <Compile Include="Model\AddModel\UserStatusForAdd.cs" />
+    <Compile Include="Model\AddModel\RestaurantStatusForAdd.cs" />
     <Compile Include="Model\AddModel\RestaurantTypeForAdd.cs" />
     <Compile Include="Model\DomainModel\FoodType.cs" />
     <Compile Include="Model\DomainModel\Country.cs" />

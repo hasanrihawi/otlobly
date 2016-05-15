@@ -1,7 +1,6 @@
 ﻿using System;
 using System.Data.Entity;
 using System.Linq;
-using AutoMapper;
 using Otlobli.Model;
 
 namespace Otlobli.DataAccess
@@ -35,21 +34,21 @@ namespace Otlobli.DataAccess
             }
         }
 
-        public void AddNew(WebsiteInfo WebsiteInfo)
+        public void AddNew(WebsiteInfo websiteInfo)
         {
             using (var context = new ApplicationDbContext())
             {
-                context.WebsiteInfos.Add(WebsiteInfo);
+                context.WebsiteInfos.Add(websiteInfo);
                 context.SaveChanges();
             }
         }
 
-        public void Update(WebsiteInfo WebsiteInfo)
+        public void Update(WebsiteInfo websiteInfo)
         {
             using (var context = new ApplicationDbContext())
             {
-                context.WebsiteInfos.Attach(WebsiteInfo);
-                context.Entry(WebsiteInfo).State = EntityState.Modified;
+                context.WebsiteInfos.Attach(websiteInfo);
+                context.Entry(websiteInfo).State = EntityState.Modified;
                 context.SaveChanges();
             }
         }

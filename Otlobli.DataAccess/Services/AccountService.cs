@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Data.Entity;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -9,42 +10,31 @@ namespace Otlobli.DataAccess
 {
     public class AccountService
     {
-        //public PagedListResult<UserForReturnSummary> SearchSummury(SearchCriteria searchCriteria)
-        //{
-        //    using (var context = new ApplicationDbContext())
-        //    {
-        //        var query = new SearchQuery<User>
-        //        {
-        //            Take = searchCriteria.DisplayCount,
-        //            Skip = searchCriteria.DisplayStart
-        //        };
+        public void Update(UserForReturn userForReturn)
+        {
+            using (var context = new ApplicationDbContext())
+            {
+                var user = AutoMapping.DefaultInstanse.Map<User>(userForReturn);
 
-        //        var users1 = (from u in context.Users
-        //                      join r in context.Restaurants
-        //                      on u.UserName equals r.CreatedByUser into g
-        //                      select g).ToList();
+                var oldItem = context.Users.First(r => r.Id == userForReturn.Id);
+                context.Entry(oldItem).CurrentValues.SetValues(user);
 
-        //        IQueryable<User> users;
+                context.Users.Attach(oldItem);
+                context.Entry(oldItem).State = EntityState.Modified;
+                context.SaveChanges();
+            }
+        }
 
-        //        if (!string.IsNullOrWhiteSpace(searchCriteria.CreatedByUser))
-        //        {
-        //            var usersRes = (from u in context.Users
-        //                     join r in context.Restaurants
-        //                     on u.UserName equals r.CreatedByUser into g
-        //                     select g).ToList();
-        //            users = usersRes.Select(x => mapResult(x));
-        //        }
-        //        else
-        //            users = context.Users.OrderBy(x => (true));
-
-        //        var productRepository = new Repository<User, UserForReturnSummary>();
-        //        return productRepository.Search(query, users);
-        //    }
-        //}
-
-        //private User mapResult(Restaurant x)
-        //{
-        //    return AutoMapping.DefaultInstanse.Map<User>(x);
-        //}
+        public void UpdateStatus(UserStatusForAdd status)
+        {
+            using (var context = new ApplicationDbContext())
+            {
+                var itemToUpdate = context.Users.Single(r => r.Id == status.UserId);
+                itemToUpdate.IsActive = status.IsActive;
+                context.Users.Attach(itemToUpdate);
+                context.Entry(itemToUpdate).State = EntityState.Modified;
+                context.SaveChanges();
+            }
+        }
     }
 }

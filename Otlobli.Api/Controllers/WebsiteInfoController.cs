@@ -10,7 +10,7 @@ namespace Otlobli.Controllers
 {
     public class WebsiteInfoController : BaseApiController
     {
-        // GET api/WebsiteInfo/Search
+        // GET api/websiteInfo/Search
         [Authorize(Roles = RolesNames.WebsiteAdmin)]
         [HttpGet]
         public IHttpActionResult Search([FromUri]SearchCriteria searchCriteria)
@@ -30,7 +30,7 @@ namespace Otlobli.Controllers
             }
         }
 
-        // GET api/WebsiteInfo/Get
+        // GET api/websiteInfo/Get
         [HttpGet]
         [Authorize(Roles = RolesNames.AnyAdmin)]
         public IHttpActionResult Get([FromUri]GetCriteria getCriteria)
@@ -39,7 +39,7 @@ namespace Otlobli.Controllers
             {
                 if (getCriteria.Id == Guid.Empty)
                 {
-                    ModelState.AddModelError("id", "WebsiteInfo id is required as a valid guid");
+                    ModelState.AddModelError("id", "websiteInfo id is required as a valid guid");
                     return ReturnValidatedResult(ModelState, HttpStatusCode.BadRequest);
                 }
 
@@ -56,18 +56,18 @@ namespace Otlobli.Controllers
             }
         }
 
-        // POST api/WebsiteInfo/Add
+        // POST api/websiteInfo/Add
         [HttpPost]
         [Authorize(Roles = RolesNames.Admins)]
-        public IHttpActionResult Add(WebsiteInfo WebsiteInfo)
+        public IHttpActionResult Add(WebsiteInfo websiteInfo)
         {
             try
             {
                 if (!ModelState.IsValid)
                     return ReturnValidatedResult(ModelState);
 
-                new WebsiteInfoService().AddNew(WebsiteInfo);
-                return ReturnValidatedResult(WebsiteInfo);
+                new WebsiteInfoService().AddNew(websiteInfo);
+                return ReturnValidatedResult(websiteInfo);
             }
             catch (Exception ex)
             {
@@ -79,7 +79,7 @@ namespace Otlobli.Controllers
             }
         }
 
-        // POST api/WebsiteInfo/Update
+        // POST api/websiteInfo/Update
         [HttpPost]
         [Authorize(Roles = RolesNames.AdminsAndOwner)]
         public IHttpActionResult Update(WebsiteInfo WebsiteInfo)
@@ -102,7 +102,7 @@ namespace Otlobli.Controllers
             }
         }
 
-        // DELETE api/WebsiteInfo/Delete/5
+        // DELETE api/websiteInfo/Delete/5
         [HttpPost]
         [Authorize(Roles = RolesNames.WebsiteAdmin)]
         public IHttpActionResult Delete([FromBody]string id)
@@ -112,7 +112,7 @@ namespace Otlobli.Controllers
                 Guid parsedId;
                 if (!Guid.TryParse(id, out parsedId))
                 {
-                    ModelState.AddModelError("id", "WebsiteInfo id is required as a valid guid");
+                    ModelState.AddModelError("id", "websiteInfo id is required as a valid guid");
                     return ReturnValidatedResult(ModelState, HttpStatusCode.BadRequest);
                 }
 

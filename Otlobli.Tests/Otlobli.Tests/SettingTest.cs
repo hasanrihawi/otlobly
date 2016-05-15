@@ -37,12 +37,24 @@ namespace Otlobli.Tests
         [Test]
         public async void Add_Valid_Setting_Return_Created()
         {
-            var Setting = new Setting()
+            var setting = new Setting()
             {
                 Key ="ErrorsLogEmail",
                 Value = "h.h@h.com",
             };
-            var response = await HttpClient.PostAsJsonAsync(serverUrl + "Setting/Add", Setting);
+            var setting1 = new Setting()
+            {
+                Key = "ErrorsLogEmail",
+                Value = "h.h@h.com",
+            };
+            var setting2 = new Setting()
+            {
+                Key = "ErrorsLogEmail",
+                Value = "h.h@h.com",
+            };
+            var response = await HttpClient.PostAsJsonAsync(serverUrl + "Setting/Add", setting);
+            var response1 = await HttpClient.PostAsJsonAsync(serverUrl + "Setting/Add", setting1);
+            var response2 = await HttpClient.PostAsJsonAsync(serverUrl + "Setting/Add", setting2);
             Debug.Print(response.Content.ReadAsStringAsync().Result);
             Assert.AreEqual(HttpStatusCode.Created, response.StatusCode);
         }

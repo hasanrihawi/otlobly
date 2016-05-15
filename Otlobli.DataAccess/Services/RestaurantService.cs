@@ -145,6 +145,18 @@ namespace Otlobli.DataAccess
             }
         }
 
+        public void UpdateStatus(RestaurantStatusForAdd status)
+        {
+            using (var context = new ApplicationDbContext())
+            {
+                var itemToUpdate = context.Restaurants.Single(r => r.Id == status.ResturantId);
+                itemToUpdate.IsActive = status.IsActive;
+                context.Restaurants.Attach(itemToUpdate);
+                context.Entry(itemToUpdate).State = EntityState.Modified;
+                context.SaveChanges();
+            }
+        }
+
         public void Update(RestaurantForReturn resForUpdate)
         {
             using (var context = new ApplicationDbContext())
@@ -177,6 +189,18 @@ namespace Otlobli.DataAccess
 
                 context.Restaurants.Attach(oldItem);
                 context.Entry(oldItem).State = EntityState.Modified;
+                context.SaveChanges();
+            }
+        }
+
+        public void UpdateAvailability(RestaurantAvailabilityForAdd status)
+        {
+            using (var context = new ApplicationDbContext())
+            {
+                var itemToUpdate = context.Restaurants.Single(r => r.Id == status.ResturantId);
+                itemToUpdate.IsAvailable = status.IsAvailable;
+                context.Restaurants.Attach(itemToUpdate);
+                context.Entry(itemToUpdate).State = EntityState.Modified;
                 context.SaveChanges();
             }
         }

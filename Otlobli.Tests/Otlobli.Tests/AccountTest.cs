@@ -91,6 +91,20 @@ namespace Otlobli.Tests
         }
 
         [Test]
+        public async void Update_Valid_User_Status_Should_Return_Created()
+        {
+            var ress = await getUsers();
+            var resFinal = new UserStatusForAdd()
+            {
+                UserId = ress[0].Id,
+                IsActive = true,
+            };
+            var response = await HttpClient.PostAsJsonAsync(serverUrl + "Account/UpdateStatus", resFinal);
+            Debug.Print(response.Content.ReadAsStringAsync().Result);
+            Assert.AreEqual(HttpStatusCode.Created, response.StatusCode);
+        }
+
+        [Test]
         public async void Delete_Not_Valid_Account_Should_Return_NotFound()
         {
             var response = await HttpClient.PostAsJsonAsync(serverUrl + "Account/Delete", "F8F56CE2-AB65-4732-B98E-CAED51CD5D00");

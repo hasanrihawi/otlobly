@@ -12,7 +12,6 @@ namespace Otlobli.Model
         [Required]
         public string NameEnglish { get; set; }
 
-        [Required]
         public string Country { get; set; }
 
         public string DescriptionArabic { get; set; }
