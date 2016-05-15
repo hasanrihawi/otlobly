@@ -49,7 +49,8 @@
             Reports: 'التقارير',
             ViewAllUsers: 'عرض المستخدمين',
             ViewAllRestaurants: 'عرض المطاعم',
-            ViewResturantIAdded: 'عرض المطاعم التي اضفتها'
+            ViewResturantIAdded: 'عرض المطاعم التي اضفتها',
+            AddUser: 'اضافة مستخدم جديد'
 
         },
         Messages:{

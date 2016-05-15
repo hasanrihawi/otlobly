@@ -206,7 +206,19 @@
         }
 
         function uploadLogo(restaurantId, logo) {
+            return $http.post('api/Restaurant/UploadLogo', {
+                ResturantId: restaurantId,
+                logo: logo.split("base64,")[1]
 
+            })
+           .then(getAllRestaurantsComplete)
+           .catch(function (message) {
+               exception.catcher('XHR Failed for Getting Restaurants')(message);
+           });
+
+            function getAllRestaurantsComplete(data, status, headers, config) {
+                return data.data.result;
+            }
         }
 
         function setMapLocation(restaurantId, location) {
@@ -305,8 +317,18 @@
         function editMeals(mealId) {
 
         }
-        function deleteMeal(mealId) {
 
+        function deleteMeal(mealId) {
+            return $http.post('api/Restaurant/Delete', { "id":  mealId.toString() })
+            
+.then(deleteMealComplete)
+.catch(function (message) {
+    exception.catcher('XHR Failed for delete Meal ')(message);
+});
+
+            function deleteMealComplete(data, status, headers, config) {
+                return data.data;
+            }
         }
         function getPhotos(restaurantId) {
 
@@ -387,7 +409,7 @@
             }
         }
         function getRestaurantTypes() {
-                       
+
             return $http.get('api/RestaurantType/Search?Lng=' + getLang())
           .then(RestaurantTypeComplete)
           .catch(function (message) {
@@ -395,7 +417,7 @@
           });
 
             function RestaurantTypeComplete(data, status, headers, config) {
-               
+
                 return data.data.result;
             }
 

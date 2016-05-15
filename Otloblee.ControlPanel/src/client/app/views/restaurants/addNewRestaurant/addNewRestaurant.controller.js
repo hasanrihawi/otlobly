@@ -5,9 +5,9 @@
         .module('app.views')
         .controller('addNewRestaurantController', addNewRestaurantController);
 
-    addNewRestaurantController.$inject = ['$scope', 'common', '$stateParams', 'growlService', 'restaurantsService', 'askDialog', 'ngDialog', 'userManagmentService'];
+    addNewRestaurantController.$inject = ['$scope', 'common', '$stateParams', 'growlService', 'restaurantsService', 'askDialog', 'ngDialog', 'userManagmentService','$state'];
 
-    function addNewRestaurantController($scope, common, $stateParams, growlService, restaurantsService, askDialog, ngDialog, userManagmentService) {
+    function addNewRestaurantController($scope, common, $stateParams, growlService, restaurantsService, askDialog, ngDialog, userManagmentService, $state) {
         /* jshint validthis:true */
         var vm = this;
         var file, data;
@@ -28,8 +28,9 @@
         }
         function submit(data) {
             restaurantsService.add(data).then(function (result) {
-                if (result && result.status == 'ok') {
-                    alert('done');
+                if (result) {
+                    growlService.growl('تمت الاضافة بنجاح', 'success');
+                    $state.go('restaurants');
                 }
 
             });

@@ -10,7 +10,7 @@
             <div class="pmo-pic">
                 <div class="p-relative">
                     <a href="">
-                        <img class="img-responsive" src="http://www.officialpsds.com/images/thumbs/Pizza-Hut-Logo-psd37244.png" alt="">
+                        <img class="img-responsive" src="{{vm.dataUrl}}" alt="">
                     </a>
 
                     <div class="dropdown pmop-message" uib-dropdown>
@@ -20,9 +20,10 @@
                         </div>
                     </div>
 
-                    <a href="" class="pmop-edit">
-                        <i translate="UploadLogo" class="zmdi zmdi-camera"></i> <span class="hidden-xs">تحميل شعار</span>
-                    </a>
+                    <div href="" class="pmop-edit">
+                        <i translate="UploadLogo"  class="zmdi zmdi-camera"></i> <span class="hidden-xs"></span>
+                        <input type="file" dr-on-change="vm.onFile" id="step1upload"  />
+                    </div>
                 </div>
 
 

@@ -152,6 +152,8 @@
     <Content Include="src\client\app\views\restaurants\viewRestaurantsIAdded\viewRestaurantsIAdded.html" />
     <Content Include="src\client\app\views\underConstraction\underConstraction.html" />
     <Content Include="src\client\app\views\underConstraction\underConstraction.route.js" />
+    <Content Include="src\client\app\views\userManagment\addUser\addUser.controller.js" />
+    <Content Include="src\client\app\views\userManagment\addUser\addUser.html" />
     <Content Include="src\client\app\views\userManagment\userManagment.route.js" />
     <Content Include="src\client\app\views\views.module.js" />
     <Content Include="src\client\app\widgets\askDialog\askDialog.service.js" />

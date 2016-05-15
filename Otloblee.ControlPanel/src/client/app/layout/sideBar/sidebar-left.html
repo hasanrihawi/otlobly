@@ -37,7 +37,10 @@
             <a href="" toggle-submenu><i class="zmdi zmdi-widgets"></i><span translate="Slider.UserManagement"></span></a>
             <ul>
                 <li allowed="WebsiteAdmin"><a data-ui-sref-active="active" data-ui-sref="userManagment" data-ng-click="mactrl.sidebarStat($event)" translate="Slider.ViewAllUsers">View All Users</a></li>
-            </ul>
+                <li allowed="WebsiteAdmin"><a data-ui-sref-active="active" data-ui-sref="userManagment.addNewUser" data-ng-click="mactrl.sidebarStat($event)" translate="Slider.AddUser">View All Users</a></li>
+          
+               
+              </ul>
         </li>
         
         <li class="sub-menu" data-ng-class="{ 'active toggled': mactrl.$state.includes('tables') }">

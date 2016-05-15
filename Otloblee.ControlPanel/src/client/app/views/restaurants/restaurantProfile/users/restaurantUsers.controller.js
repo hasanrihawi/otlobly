@@ -34,7 +34,10 @@
                 template: 'app/views/restaurants/restaurantProfile/users/dialogs/addUserToResturant.html',
                 controller: 'addUserToResturant',
                 controllerAs: 'vm',
-                data: { resturantId: $stateParams.resturantId },
+                data: {
+                    resturantId: $stateParams.resturantId,
+                    success: activate
+                },
                 className: 'ngdialog-theme-default'
             });
         }

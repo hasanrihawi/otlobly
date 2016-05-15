@@ -18,7 +18,7 @@
         vm.addMenu = addMenu;
         vm.categories = [];
         vm.addMeal = addMeal;
-
+        vm.deleteMeal = deleteMeal;
         function addMeal(id,arabicName,englishName) {
             ngDialog.open({
                 template: 'app/views/restaurants/restaurantProfile/menus/dialogs/addMeal.html',
@@ -54,6 +54,15 @@
                 growlService.growl('Messages.SucesssAddMenu', 'success');
                 vm.showAddMenu = false;
                 vm.hideTimeLine = false;
+            });
+        }
+        function deleteMeal(meal) {
+            restaurantsService.Menus.meals.deleteMeal(meal).then(function (result) {
+                if (result) {
+                    growlService.growl('تم الحذف بنجاح', 'success');
+                }
+                
+
             });
         }
         function activate() {

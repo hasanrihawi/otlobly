@@ -98,7 +98,7 @@
                 <dd>
                     <div class="fg-line">
                         <select ng-model="vm.edit.restaurantType" class="form-control">
-                            <option ng-selected="{{restaurantType.nameEnglish == vm.restaurantInfo.restaurantType}}"
+                            <option ng-selected="{{restaurantType.nameArabic == vm.restaurantInfo.restaurantType}}"
                                     ng-repeat="restaurantType in vm.resturantTypes"
                                     value="{{restaurantType.nameEnglish}}">
                                 {{restaurantType.name}}
@@ -113,7 +113,7 @@
                     <div class="fg-line">
                   
                         <select ng-model="vm.edit.foodType" class="form-control">
-                            <option ng-selected="{{foodType.nameEnglish == vm.restaurantInfo.foodType}}"
+                            <option ng-selected="{{foodType.nameArabic == vm.restaurantInfo.foodType}}"
                                     ng-repeat="foodType in vm.foodTypes"
                                     value="{{foodType.nameEnglish}}">
                                 {{foodType.name}}
