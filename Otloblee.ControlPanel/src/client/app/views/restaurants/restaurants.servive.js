@@ -319,7 +319,7 @@
         }
 
         function deleteMeal(mealId) {
-            return $http.post('api/Restaurant/Delete', { "id":  mealId.toString() })
+            return $http.post('api/meal/Delete', { "id":  mealId.toString() })
             
 .then(deleteMealComplete)
 .catch(function (message) {
