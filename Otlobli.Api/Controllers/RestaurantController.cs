@@ -255,7 +255,7 @@ namespace Otlobli.Controllers
             }
         }
 
-        // DELETE api/Restaurant/Delete/5
+        // DELETE api/Restaurant/Delete
         [HttpPost]
         [Authorize(Roles = RolesNames.WebsiteAdmin)]
         public IHttpActionResult Delete([FromBody]string id)
