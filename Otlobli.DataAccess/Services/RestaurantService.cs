@@ -28,7 +28,7 @@ namespace Otlobli.DataAccess
                 Take = searchCriteria.DisplayCount,
                 Skip = searchCriteria.DisplayStart,
                 LanguageFilter = searchCriteria.Lng,
-                IncludeProperties = "RestaurantType, FoodType",
+                IncludeProperties = "RestaurantType, FoodType, Country",
             };
 
             if (searchCriteria.DateTimeRangeMin.HasValue)
@@ -50,7 +50,8 @@ namespace Otlobli.DataAccess
             {
                 query.AddFilter(restaurant =>
                     restaurant.NameEnglish.ToLower().Contains(searchCriteria.AnyWhere.ToLower())
-                    || restaurant.Country.ToLower().Contains(searchCriteria.AnyWhere.ToLower())
+                    || restaurant.Country.NameArabic.ToLower().Contains(searchCriteria.AnyWhere.ToLower())
+                    || restaurant.Country.NameEnglish.ToLower().Contains(searchCriteria.AnyWhere.ToLower())
                     || restaurant.CreatedByUser.ToLower().Contains(searchCriteria.AnyWhere.ToLower())
                     || restaurant.DescriptionArabic.ToLower().Contains(searchCriteria.AnyWhere.ToLower())
                     || restaurant.DescriptionEnglish.ToLower().Contains(searchCriteria.AnyWhere.ToLower())
@@ -77,8 +78,11 @@ namespace Otlobli.DataAccess
             using (var context = new ApplicationDbContext())
             {
                 var item = context.Restaurants.Include("Images").Include("Managers.Roles")
-                    .Include("RestaurantType").Include("FoodType")
+                    .Include("RestaurantType").Include("FoodType").Include("Country")
                     .SingleOrDefault(it => it.Id == getCriteria.Id);
+
+                if (item == null)
+                    return null;
 
                 var itemToReturn = getCriteria.Lng == LanguageTypes.En
                     ? AutoMapping.InstanseEnglish.Map<RestaurantForReturn>(item)
@@ -114,6 +118,13 @@ namespace Otlobli.DataAccess
                 var rest = AutoMapping.DefaultInstanse.Map<Restaurant>(resForAdd);
                 rest.CreatedByUser = userName;
 
+                if (!string.IsNullOrWhiteSpace(resForAdd.Country))
+                {
+                    var country = context.Countries
+                    .First(f => f.NameEnglish == resForAdd.Country || f.NameArabic == resForAdd.Country);
+                    rest.Country = country;
+                }
+
                 if (!string.IsNullOrWhiteSpace(resForAdd.RestaurantType))
                 {
                     var restaurantType = context.RestaurantTypes
@@ -134,6 +145,18 @@ namespace Otlobli.DataAccess
             }
         }
 
+        public void UpdateStatus(RestaurantStatusForAdd status)
+        {
+            using (var context = new ApplicationDbContext())
+            {
+                var itemToUpdate = context.Restaurants.Single(r => r.Id == status.ResturantId);
+                itemToUpdate.IsActive = status.IsActive;
+                context.Restaurants.Attach(itemToUpdate);
+                context.Entry(itemToUpdate).State = EntityState.Modified;
+                context.SaveChanges();
+            }
+        }
+
         public void Update(RestaurantForReturn resForUpdate)
         {
             using (var context = new ApplicationDbContext())
@@ -149,6 +172,11 @@ namespace Otlobli.DataAccess
 
                 context.Entry(oldItem).CurrentValues.SetValues(updatedItem);
 
+                var country = context.Countries
+                .FirstOrDefault(f => f.NameEnglish == resForUpdate.Country || f.NameArabic == resForUpdate.Country);
+                if (country != null)
+                    oldItem.Country = country;
+
                 var restaurantType = context.RestaurantTypes
                     .FirstOrDefault(f => f.NameEnglish == resForUpdate.RestaurantType || f.NameArabic == resForUpdate.RestaurantType);
                 if (restaurantType != null)
@@ -161,6 +189,18 @@ namespace Otlobli.DataAccess
 
                 context.Restaurants.Attach(oldItem);
                 context.Entry(oldItem).State = EntityState.Modified;
+                context.SaveChanges();
+            }
+        }
+
+        public void UpdateAvailability(RestaurantAvailabilityForAdd status)
+        {
+            using (var context = new ApplicationDbContext())
+            {
+                var itemToUpdate = context.Restaurants.Single(r => r.Id == status.ResturantId);
+                itemToUpdate.IsAvailable = status.IsAvailable;
+                context.Restaurants.Attach(itemToUpdate);
+                context.Entry(itemToUpdate).State = EntityState.Modified;
                 context.SaveChanges();
             }
         }

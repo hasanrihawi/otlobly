@@ -9,7 +9,7 @@ namespace Otlobli.Model
         public Restaurant()
         {
             Id = Guid.NewGuid();
-            CreatedDateTime = DateTime.Now;
+            CreatedDateTime = DateTime.UtcNow;
             Images = new List<ImageForRestaurant>();
             Managers = new List<User>();
             Coupons = new List<Coupon>();
@@ -30,9 +30,6 @@ namespace Otlobli.Model
 
         [Required]
         public string NameEnglish { get; set; }
-
-        [Required]
-        public string Country { get; set; }
 
         public string DescriptionArabic { get; set; }
 
@@ -82,6 +79,8 @@ namespace Otlobli.Model
         [Required]
         public double Fees { get; set; }
 
+        public virtual Country Country { get; set; }
+
         public virtual RestaurantType RestaurantType { get; set; }
 
         public virtual FoodType FoodType { get; set; }
@@ -93,6 +92,8 @@ namespace Otlobli.Model
         public virtual ICollection<Coupon> Coupons { get; set; }
 
         public virtual ICollection<Menu> Menus { get; set; }
+
+        public virtual ICollection<Order> Orders { get; set; }
 
     }
 }

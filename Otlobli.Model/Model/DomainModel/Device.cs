@@ -8,7 +8,7 @@ namespace Otlobli.Model
         public Device()
         {
             Id = Guid.NewGuid();
-            CreateDateTime = DateTime.Now;
+            CreateDateTime = DateTime.UtcNow;
         }
 
         [Key]

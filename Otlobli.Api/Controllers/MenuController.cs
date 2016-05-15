@@ -39,12 +39,12 @@ namespace Otlobli.Controllers
             {
                 if (getCriteria.Id == Guid.Empty)
                 {
-                    ModelState.AddModelError("id", "Resturant id is required as a valid guid");
+                    ModelState.AddModelError("id", "menu id is required as a valid guid");
                     return ReturnValidatedResult(ModelState, HttpStatusCode.BadRequest);
                 }
 
-                var resturant = new MenuService().GetById(getCriteria);
-                return ReturnValidatedResult(resturant);
+                var menu = new MenuService().GetById(getCriteria);
+                return ReturnValidatedResult(menu);
             }
             catch (Exception ex)
             {
@@ -112,7 +112,7 @@ namespace Otlobli.Controllers
                 Guid parsedId;
                 if (!Guid.TryParse(id, out parsedId))
                 {
-                    ModelState.AddModelError("id", "Resturant id is required as a valid guid");
+                    ModelState.AddModelError("id", "menu id is required as a valid guid");
                     return ReturnValidatedResult(ModelState, HttpStatusCode.BadRequest);
                 }
 

@@ -6,8 +6,12 @@ namespace Otlobli.Model
 {
     public class OrderForAdd
     {
-        [Required]
-        public string ReferenceNumber { get; set; }
+        public OrderForAdd()
+        {
+            IsCustomDelivery = false;
+            CustomDeliveryDateTime = DateTime.UtcNow.AddYears(-10);
+        }
+        public bool IsCustomDelivery { get; set; }
 
         public DateTime CustomDeliveryDateTime { get; set; }
 
@@ -19,13 +23,9 @@ namespace Otlobli.Model
 
         public string UserNotes { get; set; }
 
-        public string RestaurantNotes { get; set; }
-
         public OrderStates State { get; set; }
 
         public double DeliveryFees { get; set; }
-
-        public DateTime ConfirmDateTime { get; set; }
 
         [Required]
         public Guid UserId { get; set; }

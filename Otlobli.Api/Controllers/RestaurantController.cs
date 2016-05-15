@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Data.Entity.Validation;
 using System.Net;
 using System.Threading.Tasks;
 using System.Web.Http;
@@ -68,6 +69,8 @@ namespace Otlobli.Controllers
                 }
 
                 var resturant = new RestaurantService().GetById(getCriteria);
+                if (resturant ==null)
+                    return ReturnValidatedResult(HttpStatusCode.NotFound);
                 return ReturnValidatedResult(resturant);
             }
             catch (Exception ex)
@@ -185,6 +188,61 @@ namespace Otlobli.Controllers
                     return ReturnValidatedResult(ModelState);
 
                 new RestaurantService().UploadLogo(logoForAdd);
+                return ReturnValidatedResult(HttpStatusCode.Created);
+            }
+            catch (Exception ex)
+            {
+                return ReturnValidatedResult(new Error()
+                {
+                    Message = ex.Message,
+                    StackTrace = ex.StackTrace,
+                });
+            }
+        }
+
+        // POST api/Restaurant/UpdateStatus
+        [HttpPost]
+        [Authorize(Roles = RolesNames.AdminsAndOwner)]
+        public IHttpActionResult UpdateStatus(RestaurantStatusForAdd status)
+        {
+            try
+            {
+                if (!ModelState.IsValid)
+                    return ReturnValidatedResult(ModelState);
+
+                new RestaurantService().UpdateStatus(status);
+                return ReturnValidatedResult(HttpStatusCode.Created);
+            }
+            catch (DbEntityValidationException dbE)
+            {
+                var results = dbE.HandleValidatedResult();
+                return ReturnValidatedResult(new Error()
+                {
+                    Message = results[0],
+                    StackTrace = results[1],
+                });
+            }
+            catch (Exception ex)
+            {
+                return ReturnValidatedResult(new Error()
+                {
+                    Message = ex.Message,
+                    StackTrace = ex.StackTrace,
+                });
+            }
+        }
+
+        // POST api/Restaurant/UpdateAvailability
+        [HttpPost]
+        [Authorize(Roles = RolesNames.AdminsAndOwner)]
+        public IHttpActionResult UpdateAvailability(RestaurantAvailabilityForAdd status)
+        {
+            try
+            {
+                if (!ModelState.IsValid)
+                    return ReturnValidatedResult(ModelState);
+
+                new RestaurantService().UpdateAvailability(status);
                 return ReturnValidatedResult(HttpStatusCode.Created);
             }
             catch (Exception ex)

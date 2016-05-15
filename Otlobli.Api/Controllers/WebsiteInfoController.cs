@@ -8,16 +8,16 @@ using Otlobli.Model;
 
 namespace Otlobli.Controllers
 {
-    public class SettingController : BaseApiController
+    public class WebsiteInfoController : BaseApiController
     {
-        // GET api/Setting/Search
+        // GET api/websiteInfo/Search
         [Authorize(Roles = RolesNames.WebsiteAdmin)]
         [HttpGet]
         public IHttpActionResult Search([FromUri]SearchCriteria searchCriteria)
         {
             try
             {
-                var pagedListResult = new SettingService().Search(searchCriteria);
+                var pagedListResult = new WebsiteInfoService().Search(searchCriteria);
                 return ReturnValidatedResult(pagedListResult);
             }
             catch (Exception ex)
@@ -30,7 +30,7 @@ namespace Otlobli.Controllers
             }
         }
 
-        // GET api/Setting/Get
+        // GET api/websiteInfo/Get
         [HttpGet]
         [Authorize(Roles = RolesNames.AnyAdmin)]
         public IHttpActionResult Get([FromUri]GetCriteria getCriteria)
@@ -39,12 +39,12 @@ namespace Otlobli.Controllers
             {
                 if (getCriteria.Id == Guid.Empty)
                 {
-                    ModelState.AddModelError("id", "Setting id is required as a valid guid");
+                    ModelState.AddModelError("id", "websiteInfo id is required as a valid guid");
                     return ReturnValidatedResult(ModelState, HttpStatusCode.BadRequest);
                 }
 
-                var Setting = new SettingService().GetById(getCriteria);
-                return ReturnValidatedResult(Setting);
+                var WebsiteInfo = new WebsiteInfoService().GetById(getCriteria);
+                return ReturnValidatedResult(WebsiteInfo);
             }
             catch (Exception ex)
             {
@@ -56,18 +56,18 @@ namespace Otlobli.Controllers
             }
         }
 
-        // POST api/Setting/Add
+        // POST api/websiteInfo/Add
         [HttpPost]
         [Authorize(Roles = RolesNames.Admins)]
-        public IHttpActionResult Add(Setting Setting)
+        public IHttpActionResult Add(WebsiteInfo websiteInfo)
         {
             try
             {
                 if (!ModelState.IsValid)
                     return ReturnValidatedResult(ModelState);
 
-                new SettingService().AddNew(Setting);
-                return ReturnValidatedResult(Setting);
+                new WebsiteInfoService().AddNew(websiteInfo);
+                return ReturnValidatedResult(websiteInfo);
             }
             catch (Exception ex)
             {
@@ -79,18 +79,18 @@ namespace Otlobli.Controllers
             }
         }
 
-        // POST api/Setting/Update
+        // POST api/websiteInfo/Update
         [HttpPost]
         [Authorize(Roles = RolesNames.AdminsAndOwner)]
-        public IHttpActionResult Update(Setting Setting)
+        public IHttpActionResult Update(WebsiteInfo WebsiteInfo)
         {
             try
             {
                 if (!ModelState.IsValid)
                     return ReturnValidatedResult(ModelState);
 
-                new SettingService().Update(Setting);
-                return ReturnValidatedResult(Setting);
+                new WebsiteInfoService().Update(WebsiteInfo);
+                return ReturnValidatedResult(WebsiteInfo);
             }
             catch (Exception ex)
             {
@@ -102,7 +102,7 @@ namespace Otlobli.Controllers
             }
         }
 
-        // DELETE api/Setting/Delete/5
+        // DELETE api/websiteInfo/Delete/5
         [HttpPost]
         [Authorize(Roles = RolesNames.WebsiteAdmin)]
         public IHttpActionResult Delete([FromBody]string id)
@@ -112,11 +112,11 @@ namespace Otlobli.Controllers
                 Guid parsedId;
                 if (!Guid.TryParse(id, out parsedId))
                 {
-                    ModelState.AddModelError("id", "Setting id is required as a valid guid");
+                    ModelState.AddModelError("id", "websiteInfo id is required as a valid guid");
                     return ReturnValidatedResult(ModelState, HttpStatusCode.BadRequest);
                 }
 
-                new SettingService().DeleteById(parsedId);
+                new WebsiteInfoService().DeleteById(parsedId);
                 return ReturnValidatedResult(HttpStatusCode.OK);
             }
             catch (Exception ex)

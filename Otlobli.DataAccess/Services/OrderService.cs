@@ -11,7 +11,7 @@ namespace Otlobli.DataAccess
         public PagedListResult<OrderForReturn> Search(SearchCriteria searchCriteria)
         {
             var query = getQueryFromSearchCriteria(searchCriteria);
-            var productRepository = new Repository<Order,OrderForReturn>();
+            var productRepository = new Repository<Order, OrderForReturn>();
             return productRepository.Search(query);
         }
 
@@ -20,47 +20,71 @@ namespace Otlobli.DataAccess
             var query = new SearchQuery<Order>
             {
                 Take = searchCriteria.DisplayCount,
-                Skip = searchCriteria.DisplayStart
+                Skip = searchCriteria.DisplayStart,
+                IncludeProperties = "Restaurant, User, Coupon",
             };
 
 
             return query;
         }
 
-        public Order GetById(GetCriteria getCriteria)
+        public OrderForReturn GetById(GetCriteria getCriteria)
         {
             using (var context = new ApplicationDbContext())
             {
-                return context.Orders.SingleOrDefault(it => it.Id == getCriteria.Id);
+                var item = context.Orders.SingleOrDefault(it => it.Id == getCriteria.Id);
+                return getCriteria.Lng == LanguageTypes.En
+                    ? AutoMapping.InstanseEnglish.Map<OrderForReturn>(item)
+                    : AutoMapping.InstanseArabic.Map<OrderForReturn>(item);
             }
         }
 
-        public void AddNew(Order Order)
+        public OrderForReturn AddNew(OrderForAdd orderForAdd)
         {
             using (var context = new ApplicationDbContext())
             {
-                context.Orders.Add(Order);
+                var order = AutoMapping.DefaultInstanse.Map<Order>(orderForAdd);
+
+                var rest = context.Restaurants.Single(r => r.Id == orderForAdd.RestaurantId);
+                order.Restaurant = rest;
+
+                var user = context.Users.Single(r => r.Id == orderForAdd.UserId);
+                order.User = user;
+
+                context.Orders.Add(order);
+                context.SaveChanges();
+                return AutoMapping.DefaultInstanse.Map<OrderForReturn>(order);
+            }
+        }
+
+        public void Update(OrderForReturn orderForReturn)
+        {
+            using (var context = new ApplicationDbContext())
+            {
+                var order = AutoMapping.DefaultInstanse.Map<Order>(orderForReturn);
+
+                var rest = context.Restaurants.Single(r => r.Id == orderForReturn.RestaurantId);
+                order.Restaurant = rest;
+
+                var user = context.Users.Single(r => r.Id == orderForReturn.UserId);
+                order.User = user;
+
+                context.Orders.Attach(order);
+                context.Entry(order).State = EntityState.Modified;
                 context.SaveChanges();
             }
         }
 
-        public void Update(Order Order)
+        public bool DeleteById(Guid id)
         {
             using (var context = new ApplicationDbContext())
             {
-                context.Orders.Attach(Order);
-                context.Entry(Order).State = EntityState.Modified;
+                var itemToDelete = context.Orders.SingleOrDefault(it => it.Id == id);
+                if (itemToDelete == null)
+                    return false;
+                context.Orders.Remove(itemToDelete);
                 context.SaveChanges();
-            }
-        }
-
-        public void DeleteById(Guid id)
-        {
-            using (var context = new ApplicationDbContext())
-            {
-                var itemToDelete = context.Restaurants.SingleOrDefault(it => it.Id == id);
-                context.Restaurants.Remove(itemToDelete);
-                context.SaveChanges();
+                return true;
             }
         }
     }

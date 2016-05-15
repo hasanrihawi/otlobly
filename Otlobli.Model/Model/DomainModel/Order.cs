@@ -9,8 +9,12 @@ namespace Otlobli.Model
         public Order()
         {
             Id = Guid.NewGuid();
-            CreatedDateTime = DateTime.Now;
+            CreatedDateTime = DateTime.UtcNow;
+            ReferenceNumber = Convert.ToBase64String(Guid.NewGuid().ToByteArray())
+                .Replace("=", "").Replace("+", "").Substring(0, 6).ToLower();
             OrderDetails = new List<OrderDetail>();
+            ConfirmDateTime = DateTime.UtcNow.AddYears(-10);
+            CustomDeliveryDateTime =DateTime.UtcNow.AddYears(-10);
         }
 
         [Key]
@@ -21,6 +25,8 @@ namespace Otlobli.Model
 
         [Required]
         public string ReferenceNumber { get; set; }
+
+        public bool IsCustomDelivery { get; set; }
 
         public DateTime CustomDeliveryDateTime { get; set; }
 

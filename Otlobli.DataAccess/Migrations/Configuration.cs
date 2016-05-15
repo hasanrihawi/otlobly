@@ -43,7 +43,7 @@ namespace Otlobli.DataAccess.Migrations
                         FirstName = RolesNames.WebsiteAdmin,
                         LastName = RolesNames.WebsiteAdmin,
                         UserName = "OtlobliAdmin",
-                        CreatedDateTime = DateTime.Now.Date,
+                        CreatedDateTime = DateTime.UtcNow.Date,
                         Country = "a",
                         City = "a",
                         Region = "a",
@@ -55,6 +55,121 @@ namespace Otlobli.DataAccess.Migrations
                     manager.Create(user, "REDACTED");
                     manager.AddToRole(user.Id, RolesNames.WebsiteAdmin);
                 }
+
+                #region Filling Countries
+
+                if (!context.Countries.Any(u => u.NameEnglish == "Saudi Arabia"))
+                {
+                    context.Countries.Add(new Country()
+                    {
+                        NameArabic = "«·Ã“«∆—",
+                        NameEnglish = "Algeria",
+                    });
+                    context.Countries.Add(new Country()
+                    {
+                        NameArabic = "«·»Õ—Ì‰",
+                        NameEnglish = "Bahrain",
+                    });
+                    context.Countries.Add(new Country()
+                    {
+                        NameArabic = "„’—",
+                        NameEnglish = "Egypt",
+                    });
+                    context.Countries.Add(new Country()
+                    {
+                        NameArabic = "«·⁄—«ﬁ",
+                        NameEnglish = "Iraq",
+                    });
+                    context.Countries.Add(new Country()
+                    {
+                        NameArabic = "«·«—œ‰",
+                        NameEnglish = "Jordan",
+                    });
+                    context.Countries.Add(new Country()
+                    {
+                        NameArabic = "«·ﬂÊÌ ",
+                        NameEnglish = "Kuwait",
+                    });
+                    context.Countries.Add(new Country()
+                    {
+                        NameArabic = "·»‰«‰",
+                        NameEnglish = "Lebanon",
+                    });
+                    context.Countries.Add(new Country()
+                    {
+                        NameArabic = "·Ì»Ì«",
+                        NameEnglish = "Libya",
+                    });
+                    context.Countries.Add(new Country()
+                    {
+                        NameArabic = "„Ê—Ì «‰Ì«",
+                        NameEnglish = "Mauritania",
+                    });
+                    context.Countries.Add(new Country()
+                    {
+                        NameArabic = "„Ê—ÊﬂÊ",
+                        NameEnglish = "Morocco",
+                    });
+                    context.Countries.Add(new Country()
+                    {
+                        NameArabic = "⁄„«‰",
+                        NameEnglish = "Oman",
+                    });
+                    context.Countries.Add(new Country()
+                    {
+                        NameArabic = "›·”ÿÌ‰",
+                        NameEnglish = "Palestine",
+                    });
+                    context.Countries.Add(new Country()
+                    {
+                        NameArabic = "ﬁÿ—",
+                        NameEnglish = "Qatar",
+                    });
+                    context.Countries.Add(new Country()
+                    {
+                        NameArabic = "«·„„·ﬂ… «·⁄—»Ì… «·”⁄ÊœÌ…",
+                        NameEnglish = "Saudi Arabia",
+                    });
+                    context.Countries.Add(new Country()
+                    {
+                        NameArabic = "«·’Ê„«·",
+                        NameEnglish = "Somalia",
+                    });
+                    context.Countries.Add(new Country()
+                    {
+                        NameArabic = "«·”Êœ«‰",
+                        NameEnglish = "Sudan",
+                    });
+                    context.Countries.Add(new Country()
+                    {
+                        NameArabic = "”Ê—Ì«",
+                        NameEnglish = "Syria",
+                    });
+                    context.Countries.Add(new Country()
+                    {
+                        NameArabic = " —ﬂÌ«",
+                        NameEnglish = "Turkey",
+                    });
+                    context.Countries.Add(new Country()
+                    {
+                        NameArabic = " Ê‰”",
+                        NameEnglish = "Tunisia",
+                    });
+                    context.Countries.Add(new Country()
+                    {
+                        NameArabic = "«·«„«—«  «·⁄—»Ì… «·„ Õœ…",
+                        NameEnglish = "United Arab Emirates",
+                    });
+                    context.Countries.Add(new Country()
+                    {
+                        NameArabic = "«·Ì„‰",
+                        NameEnglish = "Yemen",
+                    });
+
+                }
+
+                #endregion
+
             }
             catch (DbEntityValidationException e)
             {

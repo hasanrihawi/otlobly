@@ -39,9 +39,25 @@ namespace Otlobli.Tests
         {
             var websiteInfo = new WebsiteInfo()
             {
-
+                Key = "Owner",
+                ValueEnglish = "Mohammad Jarbouh",
+                ValueArabic = "محمد جربوع",
+            };
+            var websiteInfo1 = new WebsiteInfo()
+            {
+                Key = "Owner",
+                ValueEnglish = "Mohammad Jarbouh",
+                ValueArabic = "محمد جربوع",
+            };
+            var websiteInfo2 = new WebsiteInfo()
+            {
+                Key = "Owner",
+                ValueEnglish = "Mohammad Jarbouh",
+                ValueArabic = "محمد جربوع",
             };
             var response = await HttpClient.PostAsJsonAsync(serverUrl + "WebsiteInfo/Add", websiteInfo);
+            var response1 = await HttpClient.PostAsJsonAsync(serverUrl + "WebsiteInfo/Add", websiteInfo1);
+            var response2 = await HttpClient.PostAsJsonAsync(serverUrl + "WebsiteInfo/Add", websiteInfo2);
             Debug.Print(response.Content.ReadAsStringAsync().Result);
             Assert.AreEqual(HttpStatusCode.Created, response.StatusCode);
         }
@@ -50,14 +66,6 @@ namespace Otlobli.Tests
         public async void Seach_WebsiteInfos_Should_Return_All()
         {
             var response = await HttpClient.GetAsync(serverUrl + "WebsiteInfo/Search");
-            Debug.Print(response.Content.ReadAsStringAsync().Result);
-            Assert.AreEqual(HttpStatusCode.OK, response.StatusCode);
-        }
-
-        [Test]
-        public async void Seach_Summary_WebsiteInfos_Should_Return_All_Summaries()
-        {
-            var response = await HttpClient.GetAsync(serverUrl + "WebsiteInfo/SearchSummary");
             Debug.Print(response.Content.ReadAsStringAsync().Result);
             Assert.AreEqual(HttpStatusCode.OK, response.StatusCode);
         }

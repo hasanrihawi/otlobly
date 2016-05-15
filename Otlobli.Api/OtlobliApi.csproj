@@ -144,8 +144,8 @@
     <Compile Include="Controllers\RestaurantTypeController.cs" />
     <Compile Include="Controllers\RestaurantController.cs" />
     <Compile Include="Controllers\RolesController.cs" />
-    <Compile Include="Controllers\SettingController.cs" />
     <Compile Include="Controllers\WebsiteInfoController.cs" />
+    <Compile Include="Controllers\SettingController.cs" />
     <Compile Include="Infrastructure\AppConfiguration.cs" />
     <Compile Include="Infrastructure\PagingHelper.cs" />
     <Compile Include="Infrastructure\ResultWithMetaData.cs" />

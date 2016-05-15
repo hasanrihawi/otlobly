@@ -147,8 +147,37 @@ namespace Otlobli.Tests
             resToupdate.NameEnglish = "NameUpdated";
             resToupdate.RestaurantType = "NameUpdated";
             resToupdate.FoodType = "NameUpdated";
+            resToupdate.Country = "Syria";
             var resFinal = AutoMapping.DefaultInstanse.Map<RestaurantForReturn>(resToupdate);
             var response = await HttpClient.PostAsJsonAsync(serverUrl + "Restaurant/Update", resFinal);
+            Debug.Print(response.Content.ReadAsStringAsync().Result);
+            Assert.AreEqual(HttpStatusCode.Created, response.StatusCode);
+        }
+
+        [Test]
+        public async void Update_Valid_Restaurant_Status_Should_Return_Created()
+        {
+            var ress = await getRestaurants();
+            var resFinal = new RestaurantStatusForAdd()
+            {
+                ResturantId = ress[0].Id,
+                IsActive = true,
+            };
+            var response = await HttpClient.PostAsJsonAsync(serverUrl + "Restaurant/UpdateStatus", resFinal);
+            Debug.Print(response.Content.ReadAsStringAsync().Result);
+            Assert.AreEqual(HttpStatusCode.Created, response.StatusCode);
+        }
+
+        [Test]
+        public async void Update_Valid_Restaurant_Availability_Should_Return_Created()
+        {
+            var ress = await getRestaurants();
+            var resFinal = new RestaurantAvailabilityForAdd()
+            {
+                ResturantId = ress[0].Id,
+                IsAvailable = true,
+            };
+            var response = await HttpClient.PostAsJsonAsync(serverUrl + "Restaurant/UpdateAvailability", resFinal);
             Debug.Print(response.Content.ReadAsStringAsync().Result);
             Assert.AreEqual(HttpStatusCode.Created, response.StatusCode);
         }

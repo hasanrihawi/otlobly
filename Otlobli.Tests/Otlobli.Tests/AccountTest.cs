@@ -91,11 +91,39 @@ namespace Otlobli.Tests
         }
 
         [Test]
+        public async void Update_Valid_User_Status_Should_Return_Created()
+        {
+            var ress = await getUsers();
+            var resFinal = new UserStatusForAdd()
+            {
+                UserId = ress[0].Id,
+                IsActive = true,
+            };
+            var response = await HttpClient.PostAsJsonAsync(serverUrl + "Account/UpdateStatus", resFinal);
+            Debug.Print(response.Content.ReadAsStringAsync().Result);
+            Assert.AreEqual(HttpStatusCode.Created, response.StatusCode);
+        }
+
+        [Test]
         public async void Delete_Not_Valid_Account_Should_Return_NotFound()
         {
             var response = await HttpClient.PostAsJsonAsync(serverUrl + "Account/Delete", "F8F56CE2-AB65-4732-B98E-CAED51CD5D00");
             Debug.Print(response.Content.ReadAsStringAsync().Result);
             Assert.AreEqual(HttpStatusCode.NotFound, response.StatusCode);
+        }
+
+        [Test]
+        public async void Assign_Roles_To_User_Should_Return_OK()
+        {
+            var users = await getUsers();
+            var roleForAssign = new RoleForAssign()
+            {
+                UserId = users[0].Id.ToString(),
+                Role = "WebsiteManager",
+            };
+            var response = await HttpClient.PostAsJsonAsync(serverUrl + "Account/AssignRolesToUser", roleForAssign);
+            Debug.Print(response.Content.ReadAsStringAsync().Result);
+            Assert.AreEqual(HttpStatusCode.OK, response.StatusCode);
         }
 
         //[Test]

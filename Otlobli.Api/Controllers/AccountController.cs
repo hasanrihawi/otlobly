@@ -149,7 +149,7 @@ namespace Otlobli.Controllers
                     return ReturnValidatedResult(ModelState);
 
                 var user = AutoMapping.DefaultInstanse.Map<User>(userForAdd);
-                IdentityResult result = await AppUserManager.CreateAsync(user, userForAdd.Password);
+                var result = await AppUserManager.CreateAsync(user, userForAdd.Password);
                 if (!result.Succeeded)
                 {
                     return ReturnValidatedResult(new Error()
@@ -288,8 +288,32 @@ namespace Otlobli.Controllers
                 if (!ModelState.IsValid)
                     return ReturnValidatedResult(ModelState);
 
+                new AccountService().Update(userForReturn);
 
                 return ReturnValidatedResult(new User());
+            }
+            catch (Exception ex)
+            {
+                return ReturnValidatedResult(new Error()
+                {
+                    Message = ex.Message,
+                    StackTrace = ex.StackTrace,
+                });
+            }
+        }
+
+        // POST api/Restaurant/UpdateStatus
+        [HttpPost]
+        [Authorize(Roles = RolesNames.AdminsAndUser)]
+        public IHttpActionResult UpdateStatus(UserStatusForAdd status)
+        {
+            try
+            {
+                if (!ModelState.IsValid)
+                    return ReturnValidatedResult(ModelState);
+
+                new AccountService().UpdateStatus(status);
+                return ReturnValidatedResult(HttpStatusCode.Created);
             }
             catch (Exception ex)
             {
