@@ -224,7 +224,9 @@ namespace Otlobli.DataAccess
                 var itemToDelete = context.Restaurants.SingleOrDefault(it => it.Id == id);
                 if (itemToDelete == null)
                     return false;
-                context.Restaurants.Remove(itemToDelete);
+                itemToDelete.IsActive = false;
+                context.Restaurants.Attach(itemToDelete);
+                context.Entry(itemToDelete).State = EntityState.Modified;
                 context.SaveChanges();
                 return true;
             }

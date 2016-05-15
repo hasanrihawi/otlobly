@@ -20,7 +20,7 @@ namespace Otlobli.DataAccess
             {
                 Take = searchCriteria.DisplayCount,
                 Skip = searchCriteria.DisplayStart,
-                IncludeProperties = "Restaurant, User, Coupon",
+                IncludeProperties = "Restaurant, User, Coupon, OrderDetails.Meal",
             };
 
 
@@ -31,7 +31,8 @@ namespace Otlobli.DataAccess
         {
             using (var context = new ApplicationDbContext())
             {
-                var item = context.Orders.SingleOrDefault(it => it.Id == getCriteria.Id);
+                var item = context.Orders.Include("User").Include("Restaurant").Include("Coupon")
+                    .Include("OrderDetails.Meal").SingleOrDefault(it => it.Id == getCriteria.Id);
                 return getCriteria.Lng == LanguageTypes.En
                     ? AutoMapping.InstanseEnglish.Map<OrderForReturn>(item)
                     : AutoMapping.InstanseArabic.Map<OrderForReturn>(item);

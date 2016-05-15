@@ -74,11 +74,13 @@ namespace Otlobli.DataAccess
         {
             using (var context = new ApplicationDbContext())
             {
-                var itemToDelete = context.Meals.SingleOrDefault(it => it.Id == id);
+                var itemToDelete = context.Meals.Include("Menu").SingleOrDefault(it => it.Id == id);
                 if (itemToDelete == null)
                     return false;
-                context.Meals.Remove(itemToDelete);
 
+                itemToDelete.IsActive = false;
+                context.Meals.Attach(itemToDelete);
+                context.Entry(itemToDelete).State = EntityState.Modified;
                 context.SaveChanges();
                 return true;
             }
