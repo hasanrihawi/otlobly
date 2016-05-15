@@ -79,7 +79,7 @@ namespace Otlobli.Tests
         [Test]
         public async void Delete_Not_Valid_MenuCategory_Should_Return_NotFound()
         {
-            var response = await HttpClient.PostAsJsonAsync(serverUrl + "RestaurantType/Delete", "F8F56CE2-AB65-4732-B98E-CAED51CD5D00");
+            var response = await HttpClient.PostAsJsonAsync(serverUrl + "RestaurantType/Delete", new DeleteCriteria() { Id = new Guid("F8F56CE2-AB65-4732-B98E-CAED51CD5D00") });
             Debug.Print(response.Content.ReadAsStringAsync().Result);
             Assert.AreEqual(HttpStatusCode.NotFound, response.StatusCode);
         }
@@ -88,7 +88,7 @@ namespace Otlobli.Tests
         public async void Delete_Valid_RestaurantType_Should_Return_OK()
         {
             var ress = await getRestaurantTypes();
-            var response = await HttpClient.PostAsJsonAsync(serverUrl + "RestaurantType/Delete", ress[0].Id.ToString());
+            var response = await HttpClient.PostAsJsonAsync(serverUrl + "RestaurantType/Delete", new DeleteCriteria() { Id = ress[0].Id });
             Debug.Print(response.Content.ReadAsStringAsync().Result);
             Assert.AreEqual(HttpStatusCode.OK, response.StatusCode);
         }

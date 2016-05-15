@@ -94,7 +94,7 @@ namespace Otlobli.Tests
         public async void Delete_Valid_Coupon_Should_Return_OK()
         {
             var ress = await getCoupons();
-            var response = await HttpClient.PostAsJsonAsync(serverUrl + "Coupon/Delete", ress[0].Id.ToString());
+            var response = await HttpClient.PostAsJsonAsync(serverUrl + "Coupon/Delete", new DeleteCriteria() { Id = ress[0].Id } );
             Debug.Print(response.Content.ReadAsStringAsync().Result);
             Assert.AreEqual(HttpStatusCode.OK, response.StatusCode);
         }

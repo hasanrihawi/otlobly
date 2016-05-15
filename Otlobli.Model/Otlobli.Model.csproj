@@ -70,6 +70,7 @@
     <Compile Include="Extensions\DbEntityValidationExceptionExtentions.cs" />
     <Compile Include="Enums\LanguageFilters.cs" />
     <Compile Include="Extensions\IntExtentions.cs" />
+    <Compile Include="DeleteCriteria.cs" />
     <Compile Include="Identity\Roles\RoleForAssign.cs" />
     <Compile Include="Identity\Users\User.cs" />
     <Compile Include="Mapper\AutoMapping.cs" />

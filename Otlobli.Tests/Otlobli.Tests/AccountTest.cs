@@ -30,7 +30,7 @@ namespace Otlobli.Tests
             Random r = new Random();
             var Account = new UserForAdd()
             {
-                Email = "h.rihawi" + r.Next(1, 1000)  + "@idscan.eu",
+                Email = "h.rihawi" + r.Next(1, 1000) + "@idscan.eu",
                 Username = "hasanUser1" + r.Next(1000, 2000),
                 FirstName = "hasan" + r.Next(2000, 3000),
                 LastName = "rihawi",
@@ -107,7 +107,7 @@ namespace Otlobli.Tests
         [Test]
         public async void Delete_Not_Valid_Account_Should_Return_NotFound()
         {
-            var response = await HttpClient.PostAsJsonAsync(serverUrl + "Account/Delete", "F8F56CE2-AB65-4732-B98E-CAED51CD5D00");
+            var response = await HttpClient.PostAsJsonAsync(serverUrl + "Account/Delete", new DeleteCriteria() { Id = new Guid("F8F56CE2-AB65-4732-B98E-CAED51CD5D00") });
             Debug.Print(response.Content.ReadAsStringAsync().Result);
             Assert.AreEqual(HttpStatusCode.NotFound, response.StatusCode);
         }

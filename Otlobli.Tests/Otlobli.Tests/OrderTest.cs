@@ -99,7 +99,7 @@ namespace Otlobli.Tests
         public async void Delete_Valid_Order_Should_Return_OK()
         {
             var ress = await getOrders();
-            var response = await HttpClient.PostAsJsonAsync(serverUrl + "Order/Delete", ress[0].Id.ToString());
+            var response = await HttpClient.PostAsJsonAsync(serverUrl + "Order/Delete", new DeleteCriteria() { Id = ress[0].Id });
             Debug.Print(response.Content.ReadAsStringAsync().Result);
             Assert.AreEqual(HttpStatusCode.OK, response.StatusCode);
         }

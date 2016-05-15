@@ -102,21 +102,17 @@ namespace Otlobli.Controllers
             }
         }
 
-        // DELETE api/Rating/Delete/5
+        // DELETE api/Rating/Delete
         [HttpPost]
         [Authorize(Roles = RolesNames.WebsiteAdmin)]
-        public IHttpActionResult Delete([FromBody]string id)
+        public IHttpActionResult Delete(DeleteCriteria deleteCriteria)
         {
             try
             {
-                Guid parsedId;
-                if (!Guid.TryParse(id, out parsedId))
-                {
-                    ModelState.AddModelError("id", "Rating id is required as a valid guid");
-                    return ReturnValidatedResult(ModelState, HttpStatusCode.BadRequest);
-                }
+                if (!ModelState.IsValid)
+                    return ReturnValidatedResult(ModelState);
 
-                new RatingService().DeleteById(parsedId);
+                new RatingService().DeleteById(deleteCriteria.Id);
                 return ReturnValidatedResult(HttpStatusCode.OK);
             }
             catch (Exception ex)

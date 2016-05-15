@@ -258,18 +258,14 @@ namespace Otlobli.Controllers
         // DELETE api/Restaurant/Delete
         [HttpPost]
         [Authorize(Roles = RolesNames.WebsiteAdmin)]
-        public IHttpActionResult Delete([FromBody]string id)
+        public IHttpActionResult Delete(DeleteCriteria deleteCriteria)
         {
             try
             {
-                Guid parsedId;
-                if (!Guid.TryParse(id, out parsedId))
-                {
-                    ModelState.AddModelError("id", "Resturant id is required as a valid guid");
-                    return ReturnValidatedResult(ModelState, HttpStatusCode.BadRequest);
-                }
+                if (!ModelState.IsValid)
+                    return ReturnValidatedResult(ModelState);
 
-                if (!new RestaurantService().DeleteById(parsedId))
+                if (!new RestaurantService().DeleteById(deleteCriteria.Id))
                     return ReturnValidatedResult(HttpStatusCode.NotFound);
                 return ReturnValidatedResult(HttpStatusCode.OK);
             }
