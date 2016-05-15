@@ -247,18 +247,14 @@ namespace Otlobli.Controllers
 
         [HttpPost]
         [Authorize(Roles = RolesNames.WebsiteAdmin)]
-        public async Task<IHttpActionResult> Delete([FromBody]string id)
+        public async Task<IHttpActionResult> Delete(DeleteCriteria deleteCriteria)
         {
             try
             {
-                Guid userId;
-                if (!Guid.TryParse(id, out userId))
-                {
-                    ModelState.AddModelError("id", "User id is required as a valid guid");
-                    return ReturnValidatedResult(ModelState, HttpStatusCode.BadRequest);
-                }
+                if (!ModelState.IsValid)
+                    return ReturnValidatedResult(ModelState);
 
-                var appUser = await AppUserManager.FindByIdAsync(userId);
+                var appUser = await AppUserManager.FindByIdAsync(deleteCriteria.Id);
 
                 if (appUser != null)
                 {

@@ -33,5 +33,8 @@ namespace Otlobli.Model
 
         public virtual ICollection<Meal> Meals { get; set; }
 
+        public bool IsActive { get; set; }
+
+
     }
 }

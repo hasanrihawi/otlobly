@@ -29,12 +29,28 @@ namespace Otlobli.Tests
         {
             var ress = await getRestaurants();
             var users = await getUsers();
+            var meals = await getMeals();
             var Order = new OrderForAdd()
             {
                 PaymentType = PaymentTypes.Cash,
                 DeliveryAddress = "مرسين - بوزجو جانت الوطن للكمبيوتر",
                 UserId = users[0].Id,
                 RestaurantId = ress[0].Id,
+                OrderDetails = new List<OrderDetailForAdd>()
+                {
+                    new OrderDetailForAdd()
+                    {
+                        MealId = meals[0].Id,
+                        Price = 10,
+                        Count = 1,
+                    },
+                    new OrderDetailForAdd()
+                    {
+                        MealId = meals[1].Id,
+                        Price = 15,
+                        Count = 2,
+                    }
+                }
             };
             var response = await HttpClient.PostAsJsonAsync(serverUrl + "Order/Add", Order);
             var response1 = await HttpClient.PostAsJsonAsync(serverUrl + "Order/Add", Order);
@@ -83,7 +99,7 @@ namespace Otlobli.Tests
         public async void Delete_Valid_Order_Should_Return_OK()
         {
             var ress = await getOrders();
-            var response = await HttpClient.PostAsJsonAsync(serverUrl + "Order/Delete", ress[0].Id.ToString());
+            var response = await HttpClient.PostAsJsonAsync(serverUrl + "Order/Delete", new DeleteCriteria() { Id = ress[0].Id });
             Debug.Print(response.Content.ReadAsStringAsync().Result);
             Assert.AreEqual(HttpStatusCode.OK, response.StatusCode);
         }
@@ -112,6 +128,15 @@ namespace Otlobli.Tests
             var data = resResponse.Content.ReadAsStringAsync().Result;
             dynamic jsonResponse = JsonConvert.DeserializeObject<dynamic>(data);
             List<RestaurantForReturn> summaries = JsonConvert.DeserializeObject<List<RestaurantForReturn>>(jsonResponse.result.ToString());
+            return summaries;
+        }
+
+        private async Task<List<MealForReturn>> getMeals()
+        {
+            var resResponse = await HttpClient.GetAsync(serverUrl + "Meal/Search");
+            var data = resResponse.Content.ReadAsStringAsync().Result;
+            dynamic jsonResponse = JsonConvert.DeserializeObject<dynamic>(data);
+            List<MealForReturn> summaries = JsonConvert.DeserializeObject<List<MealForReturn>>(jsonResponse.result.ToString());
             return summaries;
         }
     }

@@ -71,7 +71,7 @@ namespace Otlobli.Tests
         public async void Delete_Valid_ImageForMeal_Should_Return_OK()
         {
             var items = await getImages();
-            var response = await HttpClient.PostAsJsonAsync(serverUrl + "ImageForMeal/Delete", items[0].Id.ToString());
+            var response = await HttpClient.PostAsJsonAsync(serverUrl + "ImageForMeal/Delete", new DeleteCriteria() { Id = items[0].Id });
             Debug.Print(response.Content.ReadAsStringAsync().Result);
             Assert.AreEqual(HttpStatusCode.OK, response.StatusCode);
         }

@@ -28,7 +28,7 @@ namespace Otlobli.Tests
         public async void Add_Valid_Meal_Return_Created()
         {
             var menues = await getMenues();
-            var Meal = new MealForAdd()
+            var meal = new MealForAdd()
             {
                 NameEnglish = "two person pizza menu",
                 NameArabic = "قائمة بيتزا شخصين",
@@ -45,9 +45,9 @@ namespace Otlobli.Tests
                     }
                 },
             };
-            var response = await HttpClient.PostAsJsonAsync(serverUrl + "Meal/Add", Meal);
-            var response1 = await HttpClient.PostAsJsonAsync(serverUrl + "Meal/Add", Meal);
-            var response2 = await HttpClient.PostAsJsonAsync(serverUrl + "Meal/Add", Meal);
+            var response = await HttpClient.PostAsJsonAsync(serverUrl + "Meal/Add", meal);
+            var response1 = await HttpClient.PostAsJsonAsync(serverUrl + "Meal/Add", meal);
+            var response2 = await HttpClient.PostAsJsonAsync(serverUrl + "Meal/Add", meal);
             Debug.Print(response.Content.ReadAsStringAsync().Result);
             Assert.AreEqual(HttpStatusCode.Created, response.StatusCode);
         }
@@ -92,7 +92,7 @@ namespace Otlobli.Tests
         [Test]
         public async void Delete_Not_Valid_Meal_Should_Return_NotFound()
         {
-            var response = await HttpClient.PostAsJsonAsync(serverUrl + "Meal/Delete", "F8F56CE2-AB65-4732-B98E-CAED51CD5D00");
+            var response = await HttpClient.PostAsJsonAsync(serverUrl + "Meal/Delete", new DeleteCriteria() { Id = new Guid("F8F56CE2-AB65-4732-B98E-CAED51CD5D00") });
             Debug.Print(response.Content.ReadAsStringAsync().Result);
             Assert.AreEqual(HttpStatusCode.NotFound, response.StatusCode);
         }
@@ -101,7 +101,7 @@ namespace Otlobli.Tests
         public async void Delete_Valid_Meal_Should_Return_OK()
         {
             var items = await getMeals();
-            var response = await HttpClient.PostAsJsonAsync(serverUrl + "Meal/Delete", items[0].Id.ToString());
+            var response = await HttpClient.PostAsJsonAsync(serverUrl + "Meal/Delete", new DeleteCriteria() { Id = items[0].Id });
             Debug.Print(response.Content.ReadAsStringAsync().Result);
             Assert.AreEqual(HttpStatusCode.OK, response.StatusCode);
         }
@@ -112,15 +112,6 @@ namespace Otlobli.Tests
             var data = resResponse.Content.ReadAsStringAsync().Result;
             dynamic jsonResponse = JsonConvert.DeserializeObject<dynamic>(data);
             List<MealForReturn> summaries = JsonConvert.DeserializeObject<List<MealForReturn>>(jsonResponse.result.ToString());
-            return summaries;
-        }
-
-        private async Task<List<Restaurant>> getRestaurants()
-        {
-            var resResponse = await HttpClient.GetAsync(serverUrl + "Restaurant/Search");
-            var data = resResponse.Content.ReadAsStringAsync().Result;
-            dynamic jsonResponse = JsonConvert.DeserializeObject<dynamic>(data);
-            List<Restaurant> summaries = JsonConvert.DeserializeObject<List<Restaurant>>(jsonResponse.result.ToString());
             return summaries;
         }
 

@@ -1,7 +1,6 @@
 ﻿using System;
 using System.Data.Entity;
 using System.Linq;
-using AutoMapper;
 using Otlobli.Model;
 
 namespace Otlobli.DataAccess
@@ -21,7 +20,7 @@ namespace Otlobli.DataAccess
             {
                 Take = searchCriteria.DisplayCount,
                 Skip = searchCriteria.DisplayStart,
-                IncludeProperties = "Restaurant, User, Coupon",
+                IncludeProperties = "Restaurant, User, Coupon, OrderDetails.Meal",
             };
 
 
@@ -32,7 +31,8 @@ namespace Otlobli.DataAccess
         {
             using (var context = new ApplicationDbContext())
             {
-                var item = context.Orders.SingleOrDefault(it => it.Id == getCriteria.Id);
+                var item = context.Orders.Include("User").Include("Restaurant").Include("Coupon")
+                    .Include("OrderDetails.Meal").SingleOrDefault(it => it.Id == getCriteria.Id);
                 return getCriteria.Lng == LanguageTypes.En
                     ? AutoMapping.InstanseEnglish.Map<OrderForReturn>(item)
                     : AutoMapping.InstanseArabic.Map<OrderForReturn>(item);
@@ -50,6 +50,15 @@ namespace Otlobli.DataAccess
 
                 var user = context.Users.Single(r => r.Id == orderForAdd.UserId);
                 order.User = user;
+
+                foreach (var orderDetailForAdd in orderForAdd.OrderDetails)
+                {
+                    var orderDetail = AutoMapping.DefaultInstanse.Map<OrderDetail>(orderDetailForAdd);
+                    var meal = context.Meals.Single(x => x.Id == orderDetailForAdd.MealId);
+                    orderDetail.Order = order;
+                    orderDetail.Meal = meal;
+                    order.OrderDetails.Add(orderDetail);
+                }
 
                 context.Orders.Add(order);
                 context.SaveChanges();

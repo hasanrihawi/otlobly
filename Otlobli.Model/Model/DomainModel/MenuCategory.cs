@@ -27,5 +27,8 @@ namespace Otlobli.Model
 
         public virtual ICollection<Menu> Menus { get; set; }
 
+        public bool IsActive { get; set; }
+
+
     }
 }
