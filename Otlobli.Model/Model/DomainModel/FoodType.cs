@@ -27,5 +27,8 @@ namespace Otlobli.Model
 
         [Required]
         public string NameEnglish { get; set; }
+
+        public bool IsActive { get; set; }
+
     }
 }
