@@ -20,6 +20,8 @@ namespace Otlobli.Model
         [Required]
         public double Price { get; set; }
 
+        public string UserNotes { get; set; }
+
         [Required]
         public int Count { get; set; }
 

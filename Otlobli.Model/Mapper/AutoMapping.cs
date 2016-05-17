@@ -107,7 +107,8 @@ namespace Otlobli.Model
                 cfg.CreateMap<OrderForAdd, Order>()
                 .ForMember(d => d.OrderDetails, y => y.Ignore());
 
-                cfg.CreateMap<OrderForReturn, Order>();
+                cfg.CreateMap<OrderForReturn, Order>()
+                    .ForMember(d => d.OrderDetails, y => y.Ignore());
                 cfg.CreateMap<Order, OrderForReturn>()
                     .ForMember(d => d.RestaurantId, y => y.MapFrom(s => s.Restaurant.Id))
                     .ForMember(d => d.UserId, y => y.MapFrom(s => s.User.Id))
@@ -201,7 +202,8 @@ namespace Otlobli.Model
                 cfg.CreateMap<UserForAdd, User>();
 
                 cfg.CreateMap<OrderForAdd, Order>();
-                cfg.CreateMap<OrderForReturn, Order>();
+                cfg.CreateMap<OrderForReturn, Order>()
+                .ForMember(d => d.OrderDetails, y => y.Ignore());
                 cfg.CreateMap<Order, OrderForReturn>()
                     .ForMember(d => d.RestaurantId, y => y.MapFrom(s => s.Restaurant.Id))
                     .ForMember(d => d.UserId, y => y.MapFrom(s => s.User.Id))

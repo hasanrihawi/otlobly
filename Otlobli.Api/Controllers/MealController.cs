@@ -11,7 +11,7 @@ namespace Otlobli.Controllers
 {
     public class MealController : BaseApiController
     {
-        // GET api/Meal/Search
+        // GET api/meal/Search
         [AllowAnonymous]
         [HttpGet]
         public IHttpActionResult Search([FromUri]SearchCriteria searchCriteria)
@@ -23,7 +23,7 @@ namespace Otlobli.Controllers
             }
             catch (DbEntityValidationException e)
             {
-                string result = string.Empty;
+                var result = string.Empty;
                 foreach (var eve in e.EntityValidationErrors)
                 {
                     result+=string.Format("Entity of type \"{0}\" in state \"{1}\" has the following validation errors:",
@@ -50,7 +50,7 @@ namespace Otlobli.Controllers
             }
         }
 
-        // GET api/Meal/Get
+        // GET api/meal/Get
         [HttpGet]
         [Authorize(Roles = RolesNames.AnyAdmin)]
         public IHttpActionResult Get([FromUri]GetCriteria getCriteria)
@@ -85,17 +85,17 @@ namespace Otlobli.Controllers
             }
         }
 
-        // POST api/Meal/Add
+        // POST api/meal/Add
         [HttpPost]
         [Authorize(Roles = RolesNames.Admins)]
-        public IHttpActionResult Add(MealForAdd Meal)
+        public IHttpActionResult Add(MealForAdd meal)
         {
             try
             {
                 if (!ModelState.IsValid)
                     return ReturnValidatedResult(ModelState);
 
-                var mealForReturn = new MealService().AddNew(Meal);
+                var mealForReturn = new MealService().AddNew(meal);
                 return ReturnValidatedResult(mealForReturn);
             }
             catch (DbEntityValidationException dbE)
@@ -117,17 +117,17 @@ namespace Otlobli.Controllers
             }
         }
 
-        // POST api/Meal/Update
+        // POST api/meal/Update
         [HttpPost]
         [Authorize(Roles = RolesNames.AdminsAndOwner)]
-        public IHttpActionResult Update(MealForReturn Meal)
+        public IHttpActionResult Update(MealForReturn meal)
         {
             try
             {
                 if (!ModelState.IsValid)
                     return ReturnValidatedResult(ModelState);
 
-                new MealService().Update(Meal);
+                new MealService().Update(meal);
                 return ReturnValidatedResult(HttpStatusCode.Created);
             }
             catch (DbEntityValidationException dbE)
@@ -149,7 +149,7 @@ namespace Otlobli.Controllers
             }
         }
 
-        // DELETE api/Meal/Delete
+        // DELETE api/meal/Delete
         [HttpPost]
         [Authorize(Roles = RolesNames.WebsiteAdmin)]
         public IHttpActionResult Delete(DeleteCriteria deleteCriteria)

@@ -13,5 +13,8 @@ namespace Otlobli.Model
 
         [Required]
         public Guid MealId { get; set; }
+
+        public string UserNotes { get; set; }
+
     }
 }
