@@ -59,13 +59,13 @@ namespace Otlobli.DataAccess
         {
             using (var context = new ApplicationDbContext())
             {
-                var Meal = AutoMapping.DefaultInstanse.Map<Meal>(MealForReturn);
+                var meal = AutoMapping.DefaultInstanse.Map<Meal>(MealForReturn);
 
                 var parent = context.Menus.Single(r => r.Id == MealForReturn.MenuId);
-                Meal.Menu = parent;
+                meal.Menu = parent;
 
-                context.Meals.Attach(Meal);
-                context.Entry(Meal).State = EntityState.Modified;
+                context.Meals.Attach(meal);
+                context.Entry(meal).State = EntityState.Modified;
                 context.SaveChanges();
             }
         }

@@ -10,7 +10,7 @@ namespace Otlobli.Controllers
 {
     public class OrderDetailController : BaseApiController
     {
-        // GET api/OrderDetail/Search
+        // GET api/orderDetail/Search
         [Authorize(Roles = RolesNames.WebsiteAdmin)]
         [HttpGet]
         public IHttpActionResult Search([FromUri]SearchCriteria searchCriteria)
@@ -30,7 +30,7 @@ namespace Otlobli.Controllers
             }
         }
 
-        // GET api/OrderDetail/Get
+        // GET api/orderDetail/Get
         [HttpGet]
         [Authorize(Roles = RolesNames.AnyAdmin)]
         public IHttpActionResult Get([FromUri]GetCriteria getCriteria)
@@ -39,7 +39,7 @@ namespace Otlobli.Controllers
             {
                 if (getCriteria.Id == Guid.Empty)
                 {
-                    ModelState.AddModelError("id", "OrderDetail id is required as a valid guid");
+                    ModelState.AddModelError("id", "orderDetail id is required as a valid guid");
                     return ReturnValidatedResult(ModelState, HttpStatusCode.BadRequest);
                 }
 
@@ -56,18 +56,18 @@ namespace Otlobli.Controllers
             }
         }
 
-        // POST api/OrderDetail/Add
+        // POST api/orderDetail/Add
         [HttpPost]
         [Authorize(Roles = RolesNames.Admins)]
-        public IHttpActionResult Add(OrderDetail OrderDetail)
+        public IHttpActionResult Add(OrderDetailForAdd orderForAdd)
         {
             try
             {
-                if (!ModelState.IsValid)
+                if (!ModelState.IsValid || orderForAdd.MealId == Guid.Empty)
                     return ReturnValidatedResult(ModelState);
 
-                new OrderDetailService().AddNew(OrderDetail);
-                return ReturnValidatedResult(OrderDetail);
+                new OrderDetailService().AddNew(orderForAdd);
+                return ReturnValidatedResult(orderForAdd);
             }
             catch (Exception ex)
             {
@@ -79,18 +79,18 @@ namespace Otlobli.Controllers
             }
         }
 
-        // POST api/OrderDetail/Update
+        // POST api/orderDetail/Update
         [HttpPost]
         [Authorize(Roles = RolesNames.AdminsAndOwner)]
-        public IHttpActionResult Update(OrderDetail OrderDetail)
+        public IHttpActionResult Update(OrderDetailForReturn orderDetail)
         {
             try
             {
                 if (!ModelState.IsValid)
                     return ReturnValidatedResult(ModelState);
 
-                new OrderDetailService().Update(OrderDetail);
-                return ReturnValidatedResult(OrderDetail);
+                new OrderDetailService().Update(orderDetail);
+                return ReturnValidatedResult(orderDetail);
             }
             catch (Exception ex)
             {
@@ -102,7 +102,7 @@ namespace Otlobli.Controllers
             }
         }
 
-        // DELETE api/OrderDetail/Delete
+        // DELETE api/orderDetail/Delete
         [HttpPost]
         [Authorize(Roles = RolesNames.WebsiteAdmin)]
         public IHttpActionResult Delete(DeleteCriteria deleteCriteria)

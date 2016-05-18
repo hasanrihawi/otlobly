@@ -75,7 +75,9 @@ namespace Otlobli.DataAccess
                 var itemToDelete = context.FoodTypes.SingleOrDefault(it => it.Id == id);
                 if (itemToDelete == null)
                     return false;
-                context.FoodTypes.Remove(itemToDelete);
+                itemToDelete.IsActive = false;
+                context.FoodTypes.Attach(itemToDelete);
+                context.Entry(itemToDelete).State = EntityState.Modified;
                 context.SaveChanges();
                 return true;
             }

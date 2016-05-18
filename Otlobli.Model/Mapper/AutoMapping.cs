@@ -107,14 +107,19 @@ namespace Otlobli.Model
                 cfg.CreateMap<OrderForAdd, Order>()
                 .ForMember(d => d.OrderDetails, y => y.Ignore());
 
-                cfg.CreateMap<OrderForReturn, Order>();
+                cfg.CreateMap<OrderForReturn, Order>()
+                    .ForMember(d => d.OrderDetails, y => y.Ignore());
                 cfg.CreateMap<Order, OrderForReturn>()
                     .ForMember(d => d.RestaurantId, y => y.MapFrom(s => s.Restaurant.Id))
                     .ForMember(d => d.UserId, y => y.MapFrom(s => s.User.Id))
                     .ForMember(d => d.CouponId, y => y.MapFrom(s => s.Coupon.Id));
 
                 cfg.CreateMap<OrderDetailForAdd, OrderDetail>();
-                cfg.CreateMap<OrderDetail, OrderDetailForReturn>();
+                cfg.CreateMap<OrderDetail, OrderDetailForReturn>()
+                    .ForMember(d => d.MealId, y => y.MapFrom(s => s.Meal.Id))
+                    .ForMember(d => d.OrderId, y => y.MapFrom(s => s.Order.Id));
+
+                cfg.CreateMap<OrderDetailForReturn, OrderDetail>();
 
             });
             mapperConfigurationEnglish = new MapperConfiguration(cfg =>
@@ -201,14 +206,18 @@ namespace Otlobli.Model
                 cfg.CreateMap<UserForAdd, User>();
 
                 cfg.CreateMap<OrderForAdd, Order>();
-                cfg.CreateMap<OrderForReturn, Order>();
+                cfg.CreateMap<OrderForReturn, Order>()
+                .ForMember(d => d.OrderDetails, y => y.Ignore());
                 cfg.CreateMap<Order, OrderForReturn>()
                     .ForMember(d => d.RestaurantId, y => y.MapFrom(s => s.Restaurant.Id))
                     .ForMember(d => d.UserId, y => y.MapFrom(s => s.User.Id))
                     .ForMember(d => d.CouponId, y => y.MapFrom(s => s.Coupon.Id));
 
                 cfg.CreateMap<OrderDetailForAdd, OrderDetail>();
-                cfg.CreateMap<OrderDetail, OrderDetailForReturn>();
+                cfg.CreateMap<OrderDetail, OrderDetailForReturn>()
+                    .ForMember(d => d.MealId, y => y.MapFrom(s => s.Meal.Id))
+                    .ForMember(d => d.OrderId, y => y.MapFrom(s => s.Order.Id));
+                cfg.CreateMap<OrderDetailForReturn, OrderDetail>();
 
             });
             InstanseArabic = mapperConfigurationArabic.CreateMapper();
