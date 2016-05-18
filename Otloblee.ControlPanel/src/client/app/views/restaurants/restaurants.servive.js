@@ -36,7 +36,7 @@
                     get: getMeals,
                     getById: getMealInfo,
                     add: addMeals,
-                    edit: editMeals,
+                    update: editMeals,
                     deleteMeal: deleteMeal
                 }
             },
@@ -136,8 +136,8 @@
             return common.$q.when(null);
         }
 
-        function getRestaurantInfo(restaurantId) {
-            if (localRestaurantInfo && localRestaurantInfo.id == restaurantId) {
+        function getRestaurantInfo(restaurantId,force) {
+            if (localRestaurantInfo && localRestaurantInfo.id == restaurantId && force!= true) {
                 return common.$q.when(localRestaurantInfo);
             }
             selectedResturantId = restaurantId;
@@ -314,8 +314,26 @@
             }
         }
 
-        function editMeals(mealId) {
+        function editMeals(meal) {
+            return $http.post('api/Meal/update', {
+                id: meal.id,
+                nameArabic: meal.nameArabic,
+                nameEnglish: meal.nameEnglish,
+                descriptionArabic: meal.descriptionArabic,
+                descriptionEnglish: meal.descriptionEnglish,
+                price: meal.price,
+                isActive: true,
+                menuId: meal.menuId
+            })
+                              .then(addMealsComplete)
+                              .catch(function (message) {
+                                  exception.catcher('XHR Failed for add Meals')(message);
+                              });
 
+            function addMealsComplete(data, status, headers, config) {
+                return data.data.result;
+
+            }
         }
 
         function deleteMeal(mealId) {

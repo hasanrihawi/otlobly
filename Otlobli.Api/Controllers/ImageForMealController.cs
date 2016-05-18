@@ -32,7 +32,7 @@ namespace Otlobli.Controllers
 
         // GET api/ImageForMeal/Get
         [HttpGet]
-        [Authorize(Roles = RolesNames.AnyAdmin)]
+        [AllowAnonymous]
         public IHttpActionResult Get([FromUri]GetCriteria getCriteria)
         {
             try

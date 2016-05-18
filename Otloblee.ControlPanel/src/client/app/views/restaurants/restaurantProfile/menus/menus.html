@@ -160,8 +160,8 @@
                                 <td>{{mealItem.descriptionArabic}}</td>
                                 <td>{{mealItem.descriptionEnglish}}</td>
                                 <td>{{mealItem.price}}</td>
-                                <td><button tooltip-placement="top" uib-tooltip="{{vm.edit}}" class="btn bgm-amber waves-effect"><i class="zmdi zmdi-edit zmdi-hc-fw"></i></button></td>
-                                <td><button tooltip-placement="top" uib-tooltip="{{vm.delete}}" ng-click="vm.deleteMeal(mealItem.id)" class="btn bgm-amber waves-effect"><i class="zmdi zmdi-delete zmdi-hc-fw"></i></button></td>
+                                <td><button tooltip-placement="top" uib-tooltip="{{vm.edit}}" ng-click="vm.editMeal(menuItem.id,menuItem.nameArabic,menuItem.nameEnglish,mealItem)" class="btn bgm-amber waves-effect"><i class="zmdi zmdi-edit zmdi-hc-fw"></i></button>
+                                </td>
                             </tr>
                         </tbody>
                     </table>

@@ -17,8 +17,26 @@
         vm.menus = [];
         vm.addMenu = addMenu;
         vm.categories = [];
+        vm.editMeal = editMeal;
         vm.addMeal = addMeal;
         vm.deleteMeal = deleteMeal;
+
+        function editMeal(id, arabicName, englishName,mealItem) {
+            ngDialog.open({
+                template: 'app/views/restaurants/restaurantProfile/menus/dialogs/addMeal.html',
+                controller: 'addMealController',
+                controllerAs: 'vm',
+                data: {
+                    menuName: arabicName,
+                    menuId: id,
+                    success: getMenus,
+                    action: 'update',
+                    item: mealItem
+                },
+                className: 'ngdialog-theme-default'
+            });
+        }
+
         function addMeal(id,arabicName,englishName) {
             ngDialog.open({
                 template: 'app/views/restaurants/restaurantProfile/menus/dialogs/addMeal.html',

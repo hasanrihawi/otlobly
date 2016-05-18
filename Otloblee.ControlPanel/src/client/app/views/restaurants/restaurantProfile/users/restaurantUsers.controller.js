@@ -23,7 +23,7 @@
 
         }
         function getUsers() {
-            restaurantsService.resturantInfo.getById($stateParams.resturantId).then(function (result) {
+            restaurantsService.resturantInfo.getById($stateParams.resturantId,true).then(function (result) {
                 vm.users = result.managers;
             });
 
