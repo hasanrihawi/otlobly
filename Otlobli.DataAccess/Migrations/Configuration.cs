@@ -176,7 +176,7 @@ namespace Otlobli.DataAccess.Migrations
                 }
                 else
                 {
-                    var saudi = context.Countries.FirstOrDefault(u => u.NameEnglish == "Saudi Arabia");
+                    var saudi = context.Countries.Include("Cities").FirstOrDefault(u => u.NameEnglish == "Saudi Arabia");
                     if (saudi != null && saudi.Cities.Count == 0)
                     {
                         saudi.Cities.Add(new City() { NameArabic = "«·—Ì«÷", NameEnglish = "Riyadh" });
