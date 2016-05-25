@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 
 namespace Otlobli.Model
@@ -14,5 +15,7 @@ namespace Otlobli.Model
         public string NameArabic { get; set; }
 
         public string NameEnglish { get; set; }
+
+        public List<CityForReturn> Cities { get; set; }
     }
 }

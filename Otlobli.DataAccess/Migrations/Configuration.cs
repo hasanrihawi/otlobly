@@ -1,4 +1,5 @@
 using System;
+using System.Data.Entity;
 using System.Data.Entity.Migrations;
 using System.Data.Entity.Validation;
 using System.Linq;
@@ -60,112 +61,137 @@ namespace Otlobli.DataAccess.Migrations
 
                 if (!context.Countries.Any(u => u.NameEnglish == "Saudi Arabia"))
                 {
-                    context.Countries.Add(new Country()
-                    {
-                        NameArabic = "«·Ã“«∆—",
-                        NameEnglish = "Algeria",
-                    });
-                    context.Countries.Add(new Country()
-                    {
-                        NameArabic = "«·»Õ—Ì‰",
-                        NameEnglish = "Bahrain",
-                    });
-                    context.Countries.Add(new Country()
-                    {
-                        NameArabic = "„’—",
-                        NameEnglish = "Egypt",
-                    });
-                    context.Countries.Add(new Country()
-                    {
-                        NameArabic = "«·⁄—«ﬁ",
-                        NameEnglish = "Iraq",
-                    });
-                    context.Countries.Add(new Country()
-                    {
-                        NameArabic = "«·«—œ‰",
-                        NameEnglish = "Jordan",
-                    });
-                    context.Countries.Add(new Country()
-                    {
-                        NameArabic = "«·ﬂÊÌ ",
-                        NameEnglish = "Kuwait",
-                    });
-                    context.Countries.Add(new Country()
-                    {
-                        NameArabic = "·»‰«‰",
-                        NameEnglish = "Lebanon",
-                    });
-                    context.Countries.Add(new Country()
-                    {
-                        NameArabic = "·Ì»Ì«",
-                        NameEnglish = "Libya",
-                    });
-                    context.Countries.Add(new Country()
-                    {
-                        NameArabic = "„Ê—Ì «‰Ì«",
-                        NameEnglish = "Mauritania",
-                    });
-                    context.Countries.Add(new Country()
-                    {
-                        NameArabic = "„Ê—ÊﬂÊ",
-                        NameEnglish = "Morocco",
-                    });
-                    context.Countries.Add(new Country()
-                    {
-                        NameArabic = "⁄„«‰",
-                        NameEnglish = "Oman",
-                    });
-                    context.Countries.Add(new Country()
-                    {
-                        NameArabic = "›·”ÿÌ‰",
-                        NameEnglish = "Palestine",
-                    });
-                    context.Countries.Add(new Country()
-                    {
-                        NameArabic = "ﬁÿ—",
-                        NameEnglish = "Qatar",
-                    });
-                    context.Countries.Add(new Country()
-                    {
-                        NameArabic = "«·„„·ﬂ… «·⁄—»Ì… «·”⁄ÊœÌ…",
-                        NameEnglish = "Saudi Arabia",
-                    });
-                    context.Countries.Add(new Country()
-                    {
-                        NameArabic = "«·’Ê„«·",
-                        NameEnglish = "Somalia",
-                    });
-                    context.Countries.Add(new Country()
-                    {
-                        NameArabic = "«·”Êœ«‰",
-                        NameEnglish = "Sudan",
-                    });
-                    context.Countries.Add(new Country()
-                    {
-                        NameArabic = "”Ê—Ì«",
-                        NameEnglish = "Syria",
-                    });
-                    context.Countries.Add(new Country()
-                    {
-                        NameArabic = " —ﬂÌ«",
-                        NameEnglish = "Turkey",
-                    });
-                    context.Countries.Add(new Country()
-                    {
-                        NameArabic = " Ê‰”",
-                        NameEnglish = "Tunisia",
-                    });
-                    context.Countries.Add(new Country()
-                    {
-                        NameArabic = "«·«„«—«  «·⁄—»Ì… «·„ Õœ…",
-                        NameEnglish = "United Arab Emirates",
-                    });
-                    context.Countries.Add(new Country()
-                    {
-                        NameArabic = "«·Ì„‰",
-                        NameEnglish = "Yemen",
-                    });
+                    //context.Countries.Add(new Country()
+                    //{
+                    //    NameArabic = "«·Ã“«∆—",
+                    //    NameEnglish = "Algeria",
+                    //});
+                    //context.Countries.Add(new Country()
+                    //{
+                    //    NameArabic = "«·»Õ—Ì‰",
+                    //    NameEnglish = "Bahrain",
+                    //});
+                    //context.Countries.Add(new Country()
+                    //{
+                    //    NameArabic = "„’—",
+                    //    NameEnglish = "Egypt",
+                    //});
+                    //context.Countries.Add(new Country()
+                    //{
+                    //    NameArabic = "«·⁄—«ﬁ",
+                    //    NameEnglish = "Iraq",
+                    //});
+                    //context.Countries.Add(new Country()
+                    //{
+                    //    NameArabic = "«·«—œ‰",
+                    //    NameEnglish = "Jordan",
+                    //});
+                    //context.Countries.Add(new Country()
+                    //{
+                    //    NameArabic = "«·ﬂÊÌ ",
+                    //    NameEnglish = "Kuwait",
+                    //});
+                    //context.Countries.Add(new Country()
+                    //{
+                    //    NameArabic = "·»‰«‰",
+                    //    NameEnglish = "Lebanon",
+                    //});
+                    //context.Countries.Add(new Country()
+                    //{
+                    //    NameArabic = "·Ì»Ì«",
+                    //    NameEnglish = "Libya",
+                    //});
+                    //context.Countries.Add(new Country()
+                    //{
+                    //    NameArabic = "„Ê—Ì «‰Ì«",
+                    //    NameEnglish = "Mauritania",
+                    //});
+                    //context.Countries.Add(new Country()
+                    //{
+                    //    NameArabic = "„Ê—ÊﬂÊ",
+                    //    NameEnglish = "Morocco",
+                    //});
+                    //context.Countries.Add(new Country()
+                    //{
+                    //    NameArabic = "⁄„«‰",
+                    //    NameEnglish = "Oman",
+                    //});
+                    //context.Countries.Add(new Country()
+                    //{
+                    //    NameArabic = "›·”ÿÌ‰",
+                    //    NameEnglish = "Palestine",
+                    //});
+                    //context.Countries.Add(new Country()
+                    //{
+                    //    NameArabic = "ﬁÿ—",
+                    //    NameEnglish = "Qatar",
+                    //});
+                    var saudi = new Country() { NameArabic = "«·„„·ﬂ… «·⁄—»Ì… «·”⁄ÊœÌ…", NameEnglish = "Saudi Arabia", };
+                    saudi.Cities.Add(new City() { NameArabic = "«·—Ì«÷", NameEnglish = "Riyadh" });
+                    saudi.Cities.Add(new City() { NameArabic = "Ãœ…", NameEnglish = "Jeddah" });
+                    saudi.Cities.Add(new City() { NameArabic = "„ﬂ…", NameEnglish = "Mecca" });
+                    saudi.Cities.Add(new City() { NameArabic = "«·„œÌ‰… «·„‰Ê—…", NameEnglish = "Medina" });
+                    saudi.Cities.Add(new City() { NameArabic = "«·Â›Ê›", NameEnglish = "Hofuf" });
+                    saudi.Cities.Add(new City() { NameArabic = "«·ÿ«∆›", NameEnglish = "Ta'if" });
+                    saudi.Cities.Add(new City() { NameArabic = "«·œ„«„", NameEnglish = "Dammam" });
+                    saudi.Cities.Add(new City() { NameArabic = "Œ„Ì” „‘Ìÿ", NameEnglish = "Khamis Mushait" });
+                    saudi.Cities.Add(new City() { NameArabic = "«·Œ»—", NameEnglish = "Khobar" });
+                    context.Countries.Add(saudi);
+                    //context.Countries.Add(new Country()
+                    //{
+                    //    NameArabic = "«·’Ê„«·",
+                    //    NameEnglish = "Somalia",
+                    //});
+                    //context.Countries.Add(new Country()
+                    //{
+                    //    NameArabic = "«·”Êœ«‰",
+                    //    NameEnglish = "Sudan",
+                    //});
+                    //context.Countries.Add(new Country()
+                    //{
+                    //    NameArabic = "”Ê—Ì«",
+                    //    NameEnglish = "Syria",
+                    //});
+                    //context.Countries.Add(new Country()
+                    //{
+                    //    NameArabic = " —ﬂÌ«",
+                    //    NameEnglish = "Turkey",
+                    //});
+                    //context.Countries.Add(new Country()
+                    //{
+                    //    NameArabic = " Ê‰”",
+                    //    NameEnglish = "Tunisia",
+                    //});
+                    //context.Countries.Add(new Country()
+                    //{
+                    //    NameArabic = "«·«„«—«  «·⁄—»Ì… «·„ Õœ…",
+                    //    NameEnglish = "United Arab Emirates",
+                    //});
+                    //context.Countries.Add(new Country()
+                    //{
+                    //    NameArabic = "«·Ì„‰",
+                    //    NameEnglish = "Yemen",
+                    //});
 
+                }
+                else
+                {
+                    var saudi = context.Countries.FirstOrDefault(u => u.NameEnglish == "Saudi Arabia");
+                    if (saudi != null && saudi.Cities.Count == 0)
+                    {
+                        saudi.Cities.Add(new City() { NameArabic = "«·—Ì«÷", NameEnglish = "Riyadh" });
+                        saudi.Cities.Add(new City() { NameArabic = "Ãœ…", NameEnglish = "Jeddah" });
+                        saudi.Cities.Add(new City() { NameArabic = "„ﬂ…", NameEnglish = "Mecca" });
+                        saudi.Cities.Add(new City() { NameArabic = "«·„œÌ‰… «·„‰Ê—…", NameEnglish = "Medina" });
+                        saudi.Cities.Add(new City() { NameArabic = "«·Â›Ê›", NameEnglish = "Hofuf" });
+                        saudi.Cities.Add(new City() { NameArabic = "«·ÿ«∆›", NameEnglish = "Ta'if" });
+                        saudi.Cities.Add(new City() { NameArabic = "«·œ„«„", NameEnglish = "Dammam" });
+                        saudi.Cities.Add(new City() { NameArabic = "Œ„Ì” „‘Ìÿ", NameEnglish = "Khamis Mushait" });
+                        saudi.Cities.Add(new City() { NameArabic = "«·Œ»—", NameEnglish = "Khobar" });
+                        context.Countries.Attach(saudi);
+                        context.Entry(saudi).State = EntityState.Modified;
+                        context.SaveChanges();
+                    }
                 }
 
                 #endregion
