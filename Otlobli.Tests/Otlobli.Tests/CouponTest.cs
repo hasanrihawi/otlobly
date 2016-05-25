@@ -19,29 +19,26 @@ namespace Otlobli.Tests
         [Test]
         public async void Add_UnValid_Coupon_Return_BadRequest()
         {
-            var response = await HttpClient.PostAsJsonAsync(serverUrl + "Coupon/Add", new Coupon());
+            var response = await HttpClient.PostAsJsonAsync(serverUrl + "Coupon/Add", new CouponForAdd());
             Debug.Print(response.Content.ReadAsStringAsync().Result);
             Assert.AreEqual(HttpStatusCode.BadRequest, response.StatusCode);
-
-            //Assert.NotNull(response);
-            //    var result = response.Result.StatusCode;
-            //    var result2 = await response.Result.Content.ReadAsAsync<dynamic>();
-            //    Console.WriteLine((object)result2);
-
-            //var body = response.Content.ReadAsStringAsync().Result;
-            //Assert.That(body, Is.StringContaining("5"));
-            //Assert.That(response.IsSuccessStatusCode, Is.False);
-            //Assert.That(body, Is.StringContaining("The request is invalid."));
         }
 
         [Test]
         public async void Add_Valid_Coupon_Return_Created()
         {
-            var Coupon = new Coupon()
+            var ress = await getRestaurants();
+            var coupon = new CouponForAdd()
             {
-                
+                ExpiryDateTime = DateTime.UtcNow.AddDays(10),
+                DiscountValue = 10,
+                Limit = 50,
+                RestaurantId = ress[0].Id,
+                MinimumBillValue = 100
             };
-            var response = await HttpClient.PostAsJsonAsync(serverUrl + "Coupon/Add", Coupon);
+            var response = await HttpClient.PostAsJsonAsync(serverUrl + "Coupon/Add", coupon);
+            var response1 = await HttpClient.PostAsJsonAsync(serverUrl + "Coupon/Add", coupon);
+            var response2 = await HttpClient.PostAsJsonAsync(serverUrl + "Coupon/Add", coupon);
             Debug.Print(response.Content.ReadAsStringAsync().Result);
             Assert.AreEqual(HttpStatusCode.Created, response.StatusCode);
         }
@@ -50,14 +47,6 @@ namespace Otlobli.Tests
         public async void Seach_Coupons_Should_Return_All()
         {
             var response = await HttpClient.GetAsync(serverUrl + "Coupon/Search");
-            Debug.Print(response.Content.ReadAsStringAsync().Result);
-            Assert.AreEqual(HttpStatusCode.OK, response.StatusCode);
-        }
-
-        [Test]
-        public async void Seach_Summary_Coupons_Should_Return_All_Summaries()
-        {
-            var response = await HttpClient.GetAsync(serverUrl + "Coupon/SearchSummary");
             Debug.Print(response.Content.ReadAsStringAsync().Result);
             Assert.AreEqual(HttpStatusCode.OK, response.StatusCode);
         }
@@ -82,10 +71,10 @@ namespace Otlobli.Tests
         [Test]
         public async void Update_Valid_Coupon_Should_Return_Created()
         {
-            var item = await getCoupons();
-            var itemToupdate = item[0];
-            itemToupdate.Code = "KeyUpdated";
-            var response = await HttpClient.PostAsJsonAsync(serverUrl + "Coupon/Update",itemToupdate);
+            var coupons = await getCoupons();
+            var ordToupdate = coupons[0];
+            ordToupdate.HitsCount = 3;
+            var response = await HttpClient.PostAsJsonAsync(serverUrl + "Coupon/Update", ordToupdate);
             Debug.Print(response.Content.ReadAsStringAsync().Result);
             Assert.AreEqual(HttpStatusCode.Created, response.StatusCode);
         }
@@ -94,17 +83,44 @@ namespace Otlobli.Tests
         public async void Delete_Valid_Coupon_Should_Return_OK()
         {
             var ress = await getCoupons();
-            var response = await HttpClient.PostAsJsonAsync(serverUrl + "Coupon/Delete", new DeleteCriteria() { Id = ress[0].Id } );
+            var response = await HttpClient.PostAsJsonAsync(serverUrl + "Coupon/Delete", new DeleteCriteria() { Id = ress[0].Id });
             Debug.Print(response.Content.ReadAsStringAsync().Result);
             Assert.AreEqual(HttpStatusCode.OK, response.StatusCode);
         }
 
-        private async Task<List<Coupon>> getCoupons()
+        private async Task<List<CouponForReturn>> getCoupons()
         {
             var resResponse = await HttpClient.GetAsync(serverUrl + "Coupon/Search");
             var data = resResponse.Content.ReadAsStringAsync().Result;
             dynamic jsonResponse = JsonConvert.DeserializeObject<dynamic>(data);
-            List<Coupon> summaries = JsonConvert.DeserializeObject<List<Coupon>>(jsonResponse.result.ToString());
+            List<CouponForReturn> summaries = JsonConvert.DeserializeObject<List<CouponForReturn>>(jsonResponse.result.ToString());
+            return summaries;
+        }
+
+        private async Task<List<UserForReturn>> getUsers()
+        {
+            var resResponse = await HttpClient.GetAsync(serverUrl + "Account/Search");
+            var data = resResponse.Content.ReadAsStringAsync().Result;
+            dynamic jsonResponse = JsonConvert.DeserializeObject<dynamic>(data);
+            List<UserForReturn> summaries = JsonConvert.DeserializeObject<List<UserForReturn>>(jsonResponse.result.ToString());
+            return summaries;
+        }
+
+        private async Task<List<RestaurantForReturn>> getRestaurants()
+        {
+            var resResponse = await HttpClient.GetAsync(serverUrl + "Restaurant/Search");
+            var data = resResponse.Content.ReadAsStringAsync().Result;
+            dynamic jsonResponse = JsonConvert.DeserializeObject<dynamic>(data);
+            List<RestaurantForReturn> summaries = JsonConvert.DeserializeObject<List<RestaurantForReturn>>(jsonResponse.result.ToString());
+            return summaries;
+        }
+
+        private async Task<List<MealForReturn>> getMeals()
+        {
+            var resResponse = await HttpClient.GetAsync(serverUrl + "Meal/Search");
+            var data = resResponse.Content.ReadAsStringAsync().Result;
+            dynamic jsonResponse = JsonConvert.DeserializeObject<dynamic>(data);
+            List<MealForReturn> summaries = JsonConvert.DeserializeObject<List<MealForReturn>>(jsonResponse.result.ToString());
             return summaries;
         }
     }

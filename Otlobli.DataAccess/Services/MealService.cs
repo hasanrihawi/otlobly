@@ -55,13 +55,13 @@ namespace Otlobli.DataAccess
             }
         }
 
-        public void Update(MealForReturn MealForReturn)
+        public void Update(MealForReturn mealForReturn)
         {
             using (var context = new ApplicationDbContext())
             {
-                var meal = AutoMapping.DefaultInstanse.Map<Meal>(MealForReturn);
+                var meal = AutoMapping.DefaultInstanse.Map<Meal>(mealForReturn);
 
-                var parent = context.Menus.Single(r => r.Id == MealForReturn.MenuId);
+                var parent = context.Menus.Single(r => r.Id == mealForReturn.MenuId);
                 meal.Menu = parent;
 
                 context.Meals.Attach(meal);
