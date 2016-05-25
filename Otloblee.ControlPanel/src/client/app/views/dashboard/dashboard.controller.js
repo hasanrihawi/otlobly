@@ -14,6 +14,8 @@
 
 
         function activate() {
+            growlService.growl('اهلاً وسهلاً بك, لوحة تحكم اطلبلي!', 'inverse')
+
         }
 
 

@@ -64,6 +64,7 @@
         function getLang() {
             return 'Ar';
         }
+
         function addNewRestaurant(restaurantInfo) {
             return $http.post('api/Restaurant/Add', {
                 nameArabic: restaurantInfo.nameArabic,
@@ -100,7 +101,7 @@
         }
 
         function getAllRestaurants() {
-            return $http.get('api/Restaurant/Search')
+            return $http.get('api/Restaurant/Search?DisplayCount=100000')
          .then(getAllRestaurantsComplete)
          .catch(function (message) {
              exception.catcher('XHR Failed for Getting Restaurants')(message);
@@ -194,6 +195,8 @@
 
         function setRestaurantInfo(restaurant) {
             restaurant.managers = [];
+            restaurant.logo = undefined;
+
             return $http.post('api/Restaurant/update', restaurant)
             .then(getAllRestaurantsComplete)
             .catch(function (message) {

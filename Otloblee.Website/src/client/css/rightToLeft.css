@@ -1,0 +1,39 @@
+﻿body {
+    direction: rtl;
+}
+.arabic-floatr {
+float:right;
+
+}
+.arabic-floatl {
+text-align:left!important;
+float:left
+
+}
+#count ul li{
+    background: rgba(0, 0, 0, 0) none repeat scroll 0 0;
+    margin-right: 10px;
+    padding-right: 10px;
+	
+	  margin-left: auto;
+    padding-left: auto;
+}
+
+#count ul li {
+    background: rgba(0, 0, 0, 0) url("../img/dots_vert.png") no-repeat scroll right center;
+    display: inline-block;
+    margin: 0 10px;
+    padding-left: 20px;
+    text-align: center;
+}
+#count .number {
+   
+     margin-right: auto;
+    margin-left: 5px;
+
+}
+.high_light a {
+	
+	left:15px;
+	right:auto;
+}

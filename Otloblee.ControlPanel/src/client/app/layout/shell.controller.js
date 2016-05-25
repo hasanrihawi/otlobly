@@ -11,7 +11,6 @@
         var vm = this;
        
             //Welcome Message
-            growlService.growl('اهلاً وسهلاً بك, لوحة تحكم اطلبلي!', 'inverse')
             // Detact Mobile Browser
             if (/Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent)) {
                 angular.element('html').addClass('ismobile');

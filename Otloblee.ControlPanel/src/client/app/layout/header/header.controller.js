@@ -5,11 +5,11 @@
         .module('app.layout')
         .controller('headerController', headerController);
 
-    headerController.$inject = ['$timeout', 'messageService', 'layoutService'];
+    headerController.$inject = ['auth','$timeout', 'messageService', 'layoutService','$state'];
     /* @ngInject */
-    function headerController($timeout, messageService, layoutService) {
+    function headerController(auth,$timeout, messageService, layoutService,$state) {
         var vm = this;
-
+        vm.logout = logout;
         activate();
         vm.sidebarToggle = layoutService.sidebarToggle;
         vm.layoutType = localStorage.getItem('ma-layout-status');
@@ -19,6 +19,12 @@
             }
         }
         function activate() {
+        }
+
+
+        function logout() {
+            auth.logout();
+            $state.go('loginApp');
         }
 
             // Top Search
