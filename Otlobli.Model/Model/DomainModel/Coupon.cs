@@ -34,6 +34,9 @@ namespace Otlobli.Model
         [Required]
         public double DiscountValue { get; set; }
 
+        [Required]
+        public double MinimumBillValue { get; set; }
+
         public bool IsActive { get; set; }
 
         [Required]

@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 
 namespace Otlobli.Model
@@ -9,6 +10,7 @@ namespace Otlobli.Model
         {
             Id = Guid.NewGuid();
             CreatedDateTime = DateTime.UtcNow;
+            Cities = new List<City>();
         }
 
         [Key]
@@ -22,5 +24,9 @@ namespace Otlobli.Model
 
         [Required]
         public string NameEnglish { get; set; }
+
+        public bool IsActive { get; set; }
+
+        public virtual ICollection<City> Cities { get; set; }
     }
 }

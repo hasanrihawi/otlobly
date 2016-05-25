@@ -74,6 +74,7 @@
     <Compile Include="Identity\Roles\RoleForAssign.cs" />
     <Compile Include="Identity\Users\User.cs" />
     <Compile Include="Mapper\AutoMapping.cs" />
+    <Compile Include="Model\AddModel\CityForAdd.cs" />
     <Compile Include="Model\AddModel\CountryForAdd.cs" />
     <Compile Include="Model\AddModel\FoodTypeForAdd.cs" />
     <Compile Include="Model\AddModel\LogoForAdd.cs" />
@@ -81,6 +82,7 @@
     <Compile Include="Model\AddModel\UserStatusForAdd.cs" />
     <Compile Include="Model\AddModel\RestaurantStatusForAdd.cs" />
     <Compile Include="Model\AddModel\RestaurantTypeForAdd.cs" />
+    <Compile Include="Model\DomainModel\City.cs" />
     <Compile Include="Model\DomainModel\FoodType.cs" />
     <Compile Include="Model\DomainModel\Country.cs" />
     <Compile Include="Model\RemoveModel\RestaurantUserForRemove.cs" />
@@ -91,6 +93,7 @@
     <Compile Include="Model\ReturnModelSummary\ImageForMealForReturnSummary.cs" />
     <Compile Include="Model\ReturnModelSummary\ImageForRestaurantForReturnSummary.cs" />
     <Compile Include="Model\ReturnModelSummary\UserForReturnSummary.cs" />
+    <Compile Include="Model\ReturnModel\CityForReturn.cs" />
     <Compile Include="Model\ReturnModel\CountryForReturn.cs" />
     <Compile Include="Model\ReturnModel\CouponForReturn.cs" />
     <Compile Include="Model\ReturnModel\DeviceForReturn.cs" />

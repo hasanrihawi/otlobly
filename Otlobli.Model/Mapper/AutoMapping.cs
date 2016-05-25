@@ -121,6 +121,12 @@ namespace Otlobli.Model
 
                 cfg.CreateMap<OrderDetailForReturn, OrderDetail>();
 
+                cfg.CreateMap<Country, CountryForReturn>()
+                    .ForMember(d => d.Name, y => y.MapFrom(s => s.NameArabic));
+                cfg.CreateMap<City, CityForReturn>()
+                    .ForMember(d => d.Name, y => y.MapFrom(s => s.NameArabic));
+
+
             });
             mapperConfigurationEnglish = new MapperConfiguration(cfg =>
             {
@@ -218,6 +224,11 @@ namespace Otlobli.Model
                     .ForMember(d => d.MealId, y => y.MapFrom(s => s.Meal.Id))
                     .ForMember(d => d.OrderId, y => y.MapFrom(s => s.Order.Id));
                 cfg.CreateMap<OrderDetailForReturn, OrderDetail>();
+
+                cfg.CreateMap<Country, CountryForReturn>()
+                    .ForMember(d => d.Name, y => y.MapFrom(s => s.NameEnglish));
+                cfg.CreateMap<City, CityForReturn>()
+                    .ForMember(d => d.Name, y => y.MapFrom(s => s.NameEnglish));
 
             });
             InstanseArabic = mapperConfigurationArabic.CreateMapper();

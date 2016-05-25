@@ -45,6 +45,15 @@ namespace Otlobli.Controllers
                 var pagedListResult = new RestaurantService().SearchSummary(searchCriteria);
                 return ReturnValidatedResult(pagedListResult);
             }
+            catch (DbEntityValidationException dbE)
+            {
+                var results = dbE.HandleValidatedResult();
+                return ReturnValidatedResult(new Error()
+                {
+                    Message = results[0],
+                    StackTrace = results[1],
+                });
+            }
             catch (Exception ex)
             {
                 return ReturnValidatedResult(new Error()
