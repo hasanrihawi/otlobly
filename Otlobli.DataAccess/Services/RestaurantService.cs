@@ -173,7 +173,7 @@ namespace Otlobli.DataAccess
                 //.AsNoTracking()
                 // in update, we will not send the logo, so we shouldn't delete it when update
                 var oldItem = context.Restaurants.First(r => r.Id == resForUpdate.Id);
-                if (updatedItem.Logo == null && oldItem.Logo != null)
+                if (updatedItem.Logo == null && oldItem.Logo != null && oldItem.Logo.Length > 0)
                     updatedItem.Logo = oldItem.Logo;
 
                 context.Entry(oldItem).CurrentValues.SetValues(updatedItem);
