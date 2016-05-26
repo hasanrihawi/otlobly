@@ -57,5 +57,8 @@ namespace Otlobli.Model
         public string RestaurantType { get; set; }
 
         public string FoodType { get; set; }
+
+        public List<MenuForReturn> Menus { get; set; }
+
     }
 }
