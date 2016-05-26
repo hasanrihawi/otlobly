@@ -2,8 +2,6 @@
 using System.Collections.Generic;
 using System.Data.Entity;
 using System.Linq;
-using System.Management.Instrumentation;
-using AutoMapper;
 using Otlobli.Model;
 
 namespace Otlobli.DataAccess
@@ -118,6 +116,14 @@ namespace Otlobli.DataAccess
                 var rest = AutoMapping.DefaultInstanse.Map<Restaurant>(resForAdd);
                 rest.CreatedByUser = userName;
 
+                if (!string.IsNullOrWhiteSpace(resForAdd.City))
+                {
+                    var city = context.Cities
+                        .FirstOrDefault(f => f.NameEnglish == resForAdd.City || f.NameArabic == resForAdd.City);
+                    if (city != null)
+                        rest.City = city;
+                }
+
                 if (!string.IsNullOrWhiteSpace(resForAdd.Country))
                 {
                     var country = context.Countries
@@ -176,6 +182,11 @@ namespace Otlobli.DataAccess
                 .FirstOrDefault(f => f.NameEnglish == resForUpdate.Country || f.NameArabic == resForUpdate.Country);
                 if (country != null)
                     oldItem.Country = country;
+
+                var city = context.Cities
+                .FirstOrDefault(f => f.NameEnglish == resForUpdate.City || f.NameArabic == resForUpdate.City);
+                if (city != null)
+                    oldItem.City = city;
 
                 var restaurantType = context.RestaurantTypes
                     .FirstOrDefault(f => f.NameEnglish == resForUpdate.RestaurantType || f.NameArabic == resForUpdate.RestaurantType);

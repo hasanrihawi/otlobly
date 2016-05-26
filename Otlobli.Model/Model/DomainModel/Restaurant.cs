@@ -81,6 +81,8 @@ namespace Otlobli.Model
 
         public virtual Country Country { get; set; }
 
+        public virtual City City { get; set; }
+
         public virtual RestaurantType RestaurantType { get; set; }
 
         public virtual FoodType FoodType { get; set; }

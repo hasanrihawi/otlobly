@@ -14,6 +14,8 @@ namespace Otlobli.Model
 
         public string Country { get; set; }
 
+        public string City { get; set; }
+
         public string DescriptionArabic { get; set; }
 
         public string DescriptionEnglish { get; set; }

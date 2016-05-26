@@ -10,11 +10,15 @@ namespace Otlobli.Model
 
         public DateTime CreatedDateTime { get; set; }
 
+        public string Name { get; set; }
+
         public string NameArabic { get; set; }
 
         public string NameEnglish { get; set; }
 
         public string Country { get; set; }
+
+        public string City { get; set; }
 
         public string Description { get; set; }
 

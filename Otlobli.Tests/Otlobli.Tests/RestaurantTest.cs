@@ -41,7 +41,8 @@ namespace Otlobli.Tests
             {
                 NameArabic = "المطبخ الشرقي",
                 NameEnglish = "TurkishRest",
-                Country = "Turkey",
+                Country = "Saudi Arabia",
+                City = "Riyadh",
                 //DescriptionEnglish = "a turkish restaurant",
                 //DescriptionArabic = "مطعم تركي",
                 //FullAddressEnglish = "mersin yenisehir",
