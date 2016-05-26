@@ -34,6 +34,8 @@ namespace Otlobli.Model
 
         public byte[] Logo { get; set; }
 
+        public bool IsOpen { get; set; }
+
         public string StartWorkTime { get; set; }
 
         public string EndWorkTime { get; set; }

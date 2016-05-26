@@ -45,6 +45,8 @@ namespace Otlobli.Model
 
 
                 cfg.CreateMap<Restaurant, RestaurantForReturnSummary>()
+                .ForMember(d => d.IsOpen, y => y.MapFrom(s =>
+                DateTime.UtcNow.ParseTime() > s.StartWorkTime && DateTime.UtcNow.ParseTime() < s.EndWorkTime))
                 .ForMember(d => d.StartWorkTime, y => y.MapFrom(s => s.StartWorkTime.GetTime()))
                 .ForMember(d => d.EndWorkTime, y => y.MapFrom(s => s.EndWorkTime.GetTime()))
                 .ForMember(d => d.RestaurantType, y => y.MapFrom(s => s.RestaurantType.NameArabic))

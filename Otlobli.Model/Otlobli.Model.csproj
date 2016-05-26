@@ -71,6 +71,7 @@
     <Compile Include="Enums\LanguageFilters.cs" />
     <Compile Include="Extensions\IntExtentions.cs" />
     <Compile Include="DeleteCriteria.cs" />
+    <Compile Include="Extensions\DateTimeExtentions.cs" />
     <Compile Include="Identity\Roles\RoleForAssign.cs" />
     <Compile Include="Identity\Users\User.cs" />
     <Compile Include="Mapper\AutoMapping.cs" />
