@@ -39,6 +39,8 @@ namespace Otlobli.Model
                     .ForMember(d => d.EndWorkTime, y => y.MapFrom(s => s.EndWorkTime.GetTime()))
                     .ForMember(d => d.RestaurantType, y => y.MapFrom(s => s.RestaurantType.NameArabic))
                     .ForMember(d => d.FoodType, y => y.MapFrom(s => s.FoodType.NameArabic))
+                    .ForMember(d => d.Description, y => y.MapFrom(s => s.DescriptionArabic))
+                    .ForMember(d => d.FullAddress, y => y.MapFrom(s => s.FullAddressArabic))
                     .ForMember(d => d.Name, y => y.MapFrom(s => s.NameArabic))
                     .ForMember(d => d.Country, y => y.MapFrom(s => s.Country.NameArabic))
                     .ForMember(d => d.City, y => y.MapFrom(s => s.City.NameArabic));
@@ -52,6 +54,8 @@ namespace Otlobli.Model
                 .ForMember(d => d.RestaurantType, y => y.MapFrom(s => s.RestaurantType.NameArabic))
                 .ForMember(d => d.FoodType, y => y.MapFrom(s => s.FoodType.NameArabic))
                 .ForMember(d => d.Name, y => y.MapFrom(s => s.NameArabic))
+                .ForMember(d => d.Description, y => y.MapFrom(s => s.DescriptionArabic))
+                .ForMember(d => d.FullAddress, y => y.MapFrom(s => s.FullAddressArabic))
                 .ForMember(d => d.Country, y => y.MapFrom(s => s.Country.NameArabic))
                 .ForMember(d => d.City, y => y.MapFrom(s => s.City.NameArabic));
 
@@ -167,6 +171,8 @@ namespace Otlobli.Model
                 .ForMember(d => d.EndWorkTime, y => y.MapFrom(s => s.EndWorkTime.GetTime()))
                 .ForMember(d => d.RestaurantType, y => y.MapFrom(s => s.RestaurantType.NameEnglish))
                 .ForMember(d => d.FoodType, y => y.MapFrom(s => s.FoodType.NameEnglish))
+                .ForMember(d => d.FullAddress, y => y.MapFrom(s => s.FullAddressEnglish))
+                .ForMember(d => d.Description, y => y.MapFrom(s => s.DescriptionEnglish))
                 .ForMember(d => d.Name, y => y.MapFrom(s => s.NameEnglish))
                 .ForMember(d => d.Country, y => y.MapFrom(s => s.Country.NameEnglish))
                 .ForMember(d => d.City, y => y.MapFrom(s => s.City.NameEnglish));

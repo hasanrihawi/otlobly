@@ -26,7 +26,7 @@ namespace Otlobli.DataAccess
                 Take = searchCriteria.DisplayCount,
                 Skip = searchCriteria.DisplayStart,
                 LanguageFilter = searchCriteria.Lng,
-                IncludeProperties = "RestaurantType, FoodType, Country",
+                IncludeProperties = "RestaurantType, FoodType, Country, City",
             };
 
             if (searchCriteria.DateTimeRangeMin.HasValue)
@@ -76,7 +76,7 @@ namespace Otlobli.DataAccess
             using (var context = new ApplicationDbContext())
             {
                 var item = context.Restaurants.Include("Images").Include("Managers.Roles")
-                    .Include("RestaurantType").Include("FoodType").Include("Country")
+                    .Include("RestaurantType").Include("FoodType").Include("Country").Include("City")
                     .SingleOrDefault(it => it.Id == getCriteria.Id);
 
                 if (item == null)
