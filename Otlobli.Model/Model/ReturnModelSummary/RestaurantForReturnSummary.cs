@@ -10,11 +10,15 @@ namespace Otlobli.Model
 
         public DateTime CreatedDateTime { get; set; }
 
+        public string Name { get; set; }
+
         public string NameArabic { get; set; }
 
         public string NameEnglish { get; set; }
 
         public string Country { get; set; }
+
+        public string City { get; set; }
 
         public string Description { get; set; }
 
@@ -29,6 +33,8 @@ namespace Otlobli.Model
         public string Email { get; set; }
 
         public byte[] Logo { get; set; }
+
+        public bool IsOpen { get; set; }
 
         public string StartWorkTime { get; set; }
 
@@ -51,5 +57,8 @@ namespace Otlobli.Model
         public string RestaurantType { get; set; }
 
         public string FoodType { get; set; }
+
+        public List<MenuForReturn> Menus { get; set; }
+
     }
 }

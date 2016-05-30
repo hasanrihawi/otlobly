@@ -2,8 +2,6 @@
 using System.Collections.Generic;
 using System.Data.Entity;
 using System.Linq;
-using System.Management.Instrumentation;
-using AutoMapper;
 using Otlobli.Model;
 
 namespace Otlobli.DataAccess
@@ -28,7 +26,7 @@ namespace Otlobli.DataAccess
                 Take = searchCriteria.DisplayCount,
                 Skip = searchCriteria.DisplayStart,
                 LanguageFilter = searchCriteria.Lng,
-                IncludeProperties = "RestaurantType, FoodType, Country",
+                IncludeProperties = "RestaurantType, FoodType, Country, City, Menus.Meals.Images",
             };
 
             if (searchCriteria.DateTimeRangeMin.HasValue)
@@ -78,7 +76,7 @@ namespace Otlobli.DataAccess
             using (var context = new ApplicationDbContext())
             {
                 var item = context.Restaurants.Include("Images").Include("Managers.Roles")
-                    .Include("RestaurantType").Include("FoodType").Include("Country")
+                    .Include("RestaurantType").Include("FoodType").Include("Country").Include("City")
                     .SingleOrDefault(it => it.Id == getCriteria.Id);
 
                 if (item == null)
@@ -117,6 +115,14 @@ namespace Otlobli.DataAccess
             {
                 var rest = AutoMapping.DefaultInstanse.Map<Restaurant>(resForAdd);
                 rest.CreatedByUser = userName;
+
+                if (!string.IsNullOrWhiteSpace(resForAdd.City))
+                {
+                    var city = context.Cities
+                        .FirstOrDefault(f => f.NameEnglish == resForAdd.City || f.NameArabic == resForAdd.City);
+                    if (city != null)
+                        rest.City = city;
+                }
 
                 if (!string.IsNullOrWhiteSpace(resForAdd.Country))
                 {
@@ -167,7 +173,7 @@ namespace Otlobli.DataAccess
                 //.AsNoTracking()
                 // in update, we will not send the logo, so we shouldn't delete it when update
                 var oldItem = context.Restaurants.First(r => r.Id == resForUpdate.Id);
-                if (updatedItem.Logo == null && oldItem.Logo != null)
+                if (updatedItem.Logo == null && oldItem.Logo != null && oldItem.Logo.Length > 0)
                     updatedItem.Logo = oldItem.Logo;
 
                 context.Entry(oldItem).CurrentValues.SetValues(updatedItem);
@@ -176,6 +182,11 @@ namespace Otlobli.DataAccess
                 .FirstOrDefault(f => f.NameEnglish == resForUpdate.Country || f.NameArabic == resForUpdate.Country);
                 if (country != null)
                     oldItem.Country = country;
+
+                var city = context.Cities
+                .FirstOrDefault(f => f.NameEnglish == resForUpdate.City || f.NameArabic == resForUpdate.City);
+                if (city != null)
+                    oldItem.City = city;
 
                 var restaurantType = context.RestaurantTypes
                     .FirstOrDefault(f => f.NameEnglish == resForUpdate.RestaurantType || f.NameArabic == resForUpdate.RestaurantType);
