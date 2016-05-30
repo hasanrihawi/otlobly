@@ -57,6 +57,8 @@
     <Reference Include="System.EnterpriseServices" />
   </ItemGroup>
   <ItemGroup>
+    <Content Include="indexmap.html" />
+    <Content Include="src\client\app\views\restaurants\map.html" />
     <Content Include="src\client\app\views\restaurants\menu\menu.controller.js" />
     <Content Include="src\client\app\views\restaurants\menu\menu.html" />
     <Content Include="src\client\css\rightToLeft.css" />

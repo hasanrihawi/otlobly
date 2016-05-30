@@ -16,10 +16,10 @@
         return [
             {
                 state: 'restaurants',
-                params: { gpslng: null, gpslat: null,},
                 config: {
                     url: '/restaurants',
-                   
+                    params: { gpslng: null, gpslat: null },
+
                     views: {
                         'header': {
                             templateUrl: 'app/layout/header/header.html'

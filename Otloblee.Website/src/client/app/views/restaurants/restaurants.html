@@ -17,27 +17,38 @@
         </ul>
     </div>
 </div><!-- Position -->
+<style>
+    #map {
+        width: 100%;
+        height: 100%;
+    }
+</style>
+<div  class="collapse" id="collapseOne">
+    <div id="map" class="map">
+        <ng-map heigt="600" default-style="true" center="{{vm.currentLocation}}" styles='[{"featureType":"landscape","stylers":[{"hue":"#FFBB00"},{"saturation":43.400000000000006},{"lightness":37.599999999999994},{"gamma":1}]},{"featureType":"road.highway","stylers":[{"hue":"#FFC200"},{"saturation":-61.8},{"lightness":45.599999999999994},{"gamma":1}]},{"featureType":"road.arterial","stylers":[{"hue":"#FF0300"},{"saturation":-100},{"lightness":51.19999999999999},{"gamma":1}]},{"featureType":"road.local","stylers":[{"hue":"#FF0300"},{"saturation":-100},{"lightness":52},{"gamma":1}]},{"featureType":"water","stylers":[{"hue":"#0078FF"},{"saturation":-13.200000000000003},{"lightness":2.4000000000000057},{"gamma":1}]},{"featureType":"poi","stylers":[{"hue":"#00FF6A"},{"saturation":-1.0989010989011234},{"lightness":11.200000000000017},{"gamma":1}]}]'>
+            <info-window id="bar">
+                <div class="marker_info" id="marker_info">
+                    <img src="{{vm.resturantInfo.logo}}" alt="" />
+                    <h3>{{vm.resturantInfo.nameArabic}}</h3>
+                    <em> {{vm.resturantInfo.foodType}}/{{vm.resturantInfo.restaurantType}}</em>
+                    <span>item.address</span>
+                    <a href="{{vm.resturantInfo.url_point}}" class="btn_1">Details</a>
+                </div>
+            </info-window>
+            <marker ng-repeat="pos in  vm.positions" position="{{pos.gpsLat +',' + pos.gpsLng}}"
+                    optimized="false" on-click="vm.showStore(event,pos.restid)"
+                    icon="{url:'img/pins/1.png'}"></marker>
+        </ng-map>
+    </div>
+</div><!-- End Map -->
 
-<!--<div class="" id="collapseMap">
-    <div id="map" class="map"></div>
-</div>--><!-- End Map -->
-<div>
-    <marker class="map">
-        <ui-gmap-google-map center='vm.map.center' zoom='vm.map.zoom'>
-            <ui-gmap-marker coords="vm.marker.coords" options="vm.marker.options" events="vm.marker.events" idkey="vm.marker.id">
-            </ui-gmap-marker>
-
-        </ui-gmap-google-map>
-    </marker>
-
-</div>
 <!-- Content ================================================== -->
 <div class="container margin_60_35">
+    
     <div class="row">
-
         <div class="col-md-3">
             <p>
-                <a class="btn_map" data-toggle="collapse" href="#collapseMap" aria-expanded="false" aria-controls="collapseMap">View on map</a>
+                <a class="btn_map" href="javascript:;" data-toggle="collapse" data-target="#collapseOne"  aria-expanded="false" aria-controls="collapseMap">View on map</a>
             </p>
             <div id="filters_col">
                 <a  id="filters_col_bt">Filters </a>
@@ -171,9 +182,7 @@
 <!-- End Content =============================================== -->
 
 <script src="js/jquery-1.11.2.min.js"></script>
-<script src="http://maps.googleapis.com/maps/api/js"></script>
 
-<script src="../../../js/map.js"></script>
 
 <script src="js/common_scripts_min.js"></script>
 <script src="js/functions.js"></script>

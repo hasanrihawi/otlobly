@@ -13,18 +13,15 @@
         var localRestaurantInfo = null;
         var localMenusCategorise = null;
         var localAllRestaurants = null;
+        var currentLocation = null;
         var selectedResturantId;
         var service = {
             getAll: getAllRestaurants,
-            getAllIAdded: getAllRestaurantsIAdded,
-            add: addNewRestaurant,
-            changeActivation: changeRestaurantActivation,
-            deleteRestaurant: deleteRestaurant,
+            getLocation: getLocation,
+            setLocation: setLocation,
             resturantInfo: {
                 getById: getRestaurantInfo,
-                setRestaurantInfo: setRestaurantInfo,
                 getSelectedResturant: getSelectedResturant,
-                uploadLogo: uploadLogo
             },
             Menus: {
                 get: getMenus,
@@ -64,6 +61,16 @@
 
         function getLang() {
             return 'Ar';
+        }
+        function getLocation() {
+            if (currentLocation==null) {
+                return null;
+            }
+            return currentLocation;
+        }
+
+        function setLocation(lat,lng) {
+            currentLocation = lng + "," + lat;
         }
 
         function addNewRestaurant(restaurantInfo) {

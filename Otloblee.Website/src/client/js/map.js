@@ -212,7 +212,6 @@
       getInfoBox(item).open(mapObject, this);
       mapObject.setCenter(new google.maps.LatLng(item.location_latitude, item.location_longitude));
      }));
-
 	});
 	
 		function hideAllMarkers () {
@@ -245,7 +244,5 @@
 				pane: 'floatPane',
 				enableEventPropagation: true
 			});
-
-
 		};
 

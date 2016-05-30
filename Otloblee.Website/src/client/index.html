@@ -114,6 +114,7 @@
 		</div>
 	</div><!-- End Register modal -->
 
+    <script src="//maps.googleapis.com/maps/api/js?sensor=false"></script>
    
 
         <!-- build:js js/lib.js -->
@@ -156,12 +157,18 @@
     <script src="/bower_components/toastr/toastr.js"></script>
     <script src="/bower_components/angular-cookies/angular-cookies.js"></script>
     <script src="/bower_components/angular-translate/angular-translate.js"></script>
-    <script src="/bower_components/angular-simple-logger/dist/angular-simple-logger.js"></script>
-    <script src="/bower_components/lodash/lodash.js"></script>
-    <script src="/bower_components/angular-google-maps/dist/angular-google-maps.js"></script>
     <script src="/bower_components/ng-dialog/js/ngDialog.js"></script>
     <script src="/bower_components/ngGeolocation/ngGeolocation.js"></script>
     <script src="/bower_components/growl/javascripts/jquery.growl.js"></script>
+    <script src="/bower_components/angular-simple-logger/dist/angular-simple-logger.js"></script>
+    <script src="/bower_components/lodash/lodash.js"></script>
+    <script src="/bower_components/markerclustererplus/src/markerclusterer.js"></script>
+    <script src="/bower_components/google-maps-utility-library-v3-markerwithlabel/dist/markerwithlabel.js"></script>
+    <script src="/bower_components/google-maps-utility-library-v3-infobox/dist/infobox.js"></script>
+    <script src="/bower_components/google-maps-utility-library-v3-keydragzoom/dist/keydragzoom.js"></script>
+    <script src="/bower_components/js-rich-marker/src/richmarker.js"></script>
+    <script src="/bower_components/angular-google-maps/dist/angular-google-maps.js"></script>
+    <script src="/bower_components/ngmap/build/scripts/ng-map.js"></script>
     <!-- endbower -->
 		    <!-- endbuild -->
 <!-- COMMON SCRIPTS -->
@@ -338,9 +345,6 @@
 	 <script src="/src/client/app/views/main/main.service.js"></script>
 	
 	
-	 <script src="/src/client/app/views/underConstraction/underConstraction.route.js"></script>
-	
-	
 	 <script src="/src/client/app/views/restaurants/restaurants.controller.js"></script>
 	
 	
@@ -348,6 +352,9 @@
 	
 	
 	 <script src="/src/client/app/views/restaurants/restaurants.servive.js"></script>
+	
+	
+	 <script src="/src/client/app/views/underConstraction/underConstraction.route.js"></script>
 	
 	
 	 <script src="/src/client/app/views/userManagment/userManagment.controller.js"></script>
