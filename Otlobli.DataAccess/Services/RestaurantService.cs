@@ -26,7 +26,7 @@ namespace Otlobli.DataAccess
                 Take = searchCriteria.DisplayCount,
                 Skip = searchCriteria.DisplayStart,
                 LanguageFilter = searchCriteria.Lng,
-                IncludeProperties = "RestaurantType, FoodType, Country, City, Menus.Meals.Images",
+                IncludeProperties = "RestaurantType, FoodType, Country, City, Menus.Meals.Images, Managers",
             };
 
             if (searchCriteria.DateTimeRangeMin.HasValue)

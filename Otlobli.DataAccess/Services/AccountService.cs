@@ -17,6 +17,9 @@ namespace Otlobli.DataAccess
                 var user = AutoMapping.DefaultInstanse.Map<User>(userForReturn);
 
                 var oldItem = context.Users.First(r => r.Id == userForReturn.Id);
+                user.SecurityStamp = oldItem.SecurityStamp;
+                user.PasswordHash = oldItem.PasswordHash;
+
                 context.Entry(oldItem).CurrentValues.SetValues(user);
 
                 context.Users.Attach(oldItem);

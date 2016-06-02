@@ -1,8 +1,12 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Linq;
 using System.Net;
+using System.Threading.Tasks;
 using System.Web.Http;
+using Microsoft.AspNet.SignalR;
 using Otlobli.DataAccess;
+using Otlobli.Hubs;
 using Otlobli.Infrastructure;
 using Otlobli.Model;
 
@@ -32,7 +36,7 @@ namespace Otlobli.Controllers
 
         // GET api/order/Get
         [HttpGet]
-        [Authorize(Roles = RolesNames.AnyAdmin)]
+        [System.Web.Http.Authorize(Roles = RolesNames.AnyAdmin)]
         public IHttpActionResult Get([FromUri]GetCriteria getCriteria)
         {
             try
@@ -58,7 +62,7 @@ namespace Otlobli.Controllers
 
         // POST api/order/Add
         [HttpPost]
-        [Authorize(Roles = RolesNames.Admins)]
+        [System.Web.Http.Authorize(Roles = RolesNames.Admins)]
         public IHttpActionResult Add(OrderForAdd order)
         {
             try
@@ -66,8 +70,16 @@ namespace Otlobli.Controllers
                 if (!ModelState.IsValid)
                     return ReturnValidatedResult(ModelState);
 
-                var OrderforReturn = new OrderService().AddNew(order);
-                return ReturnValidatedResult(OrderforReturn);
+                var orderForReturn = new OrderService().AddNew(order);
+
+                // notify resturant managers for the new order
+                var context = GlobalHost.ConnectionManager.GetHubContext<NotificationsHub>();
+                var rest = new RestaurantService().GetById(new GetCriteria() { Id = order.RestaurantId });
+                foreach (var connectionId in rest.Managers
+                    .SelectMany(manager => ConnectionManager.Connections.GetByKey(manager.UserName)))
+                    context.Clients.Client(connectionId).NotifyResturantForNewOrder(orderForReturn);
+
+                return ReturnValidatedResult(orderForReturn);
             }
             catch (Exception ex)
             {
@@ -81,7 +93,7 @@ namespace Otlobli.Controllers
 
         // POST api/order/Update
         [HttpPost]
-        [Authorize(Roles = RolesNames.AdminsAndOwner)]
+        [System.Web.Http.Authorize(Roles = RolesNames.AdminsAndOwner)]
         public IHttpActionResult Update(OrderForReturn order)
         {
             try
@@ -102,9 +114,40 @@ namespace Otlobli.Controllers
             }
         }
 
+        // POST api/order/UpdateStatus
+        [HttpPost]
+        [System.Web.Http.Authorize(Roles = RolesNames.AdminsAndOwner)]
+        public async Task<IHttpActionResult> UpdateStatus(OrderForReturnSummary orderSummary)
+        {
+            try
+            {
+                if (!ModelState.IsValid)
+                    return ReturnValidatedResult(ModelState);
+
+                var orderForReturn = new OrderService().UpdateStatus(orderSummary);
+
+                // notify order owner for the order status change (Confirmed, Canceled)
+                var context = GlobalHost.ConnectionManager.GetHubContext<NotificationsHub>();
+                //var orderForReturn = new OrderService().GetById(new GetCriteria() { Id = orderSummary.Id });
+                var user = await AppUserManager.FindByIdAsync(orderForReturn.UserId);
+                foreach (var connectionId in ConnectionManager.Connections.GetByKey(user.UserName))
+                    context.Clients.Client(connectionId).NotifyUserForUpdatedOrder(orderForReturn);
+
+                return ReturnValidatedResult(HttpStatusCode.Created);
+            }
+            catch (Exception ex)
+            {
+                return ReturnValidatedResult(new Error()
+                {
+                    Message = ex.Message,
+                    StackTrace = ex.StackTrace,
+                });
+            }
+        }
+
         // DELETE api/order/Delete
         [HttpPost]
-        [Authorize(Roles = RolesNames.WebsiteAdmin)]
+        [System.Web.Http.Authorize(Roles = RolesNames.WebsiteAdmin)]
         public IHttpActionResult Delete(DeleteCriteria deleteCriteria)
         {
             try

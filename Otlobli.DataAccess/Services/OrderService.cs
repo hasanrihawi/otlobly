@@ -84,6 +84,18 @@ namespace Otlobli.DataAccess
             }
         }
 
+        public OrderForReturn UpdateStatus(OrderForReturnSummary orderForReturn)
+        {
+            using (var context = new ApplicationDbContext())
+            {
+                var order = context.Orders.FirstOrDefault(x => x.Id == orderForReturn.Id);
+                context.Orders.Attach(order);
+                context.Entry(order).State = EntityState.Modified;
+                context.SaveChanges();
+                return AutoMapping.DefaultInstanse.Map<OrderForReturn>(order);
+            }
+        }
+
         public bool DeleteById(Guid id)
         {
             using (var context = new ApplicationDbContext())
