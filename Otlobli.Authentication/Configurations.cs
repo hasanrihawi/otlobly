@@ -1,9 +1,5 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.Configuration;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Microsoft.Owin;
 using Microsoft.Owin.Security;
 using Microsoft.Owin.Security.DataHandler.Encoder;
@@ -49,12 +45,16 @@ namespace Otlobli.Authentication
                 new JwtBearerAuthenticationOptions
                 {
                     AuthenticationMode = AuthenticationMode.Active,
-                    AllowedAudiences = new[] { audienceId },
+                    AllowedAudiences = new[] {audienceId},
                     IssuerSecurityTokenProviders = new IIssuerSecurityTokenProvider[]
                     {
                         new SymmetricKeyIssuerSecurityTokenProvider(issuer, audienceSecret)
                     }
                 });
+
+            app.UseFacebookAuthentication(
+                appId: "306677252997361",
+                appSecret: "REDACTED");
         }
 
         // Uncomment the following lines to enable logging in with third party login providers
@@ -66,9 +66,7 @@ namespace Otlobli.Authentication
         //    consumerKey: "",
         //    consumerSecret: "");
 
-        //app.UseFacebookAuthentication(
-        //    appId: "",
-        //    appSecret: "");
+
 
         //app.UseGoogleAuthentication(new GoogleOAuth2AuthenticationOptions()
         //{
