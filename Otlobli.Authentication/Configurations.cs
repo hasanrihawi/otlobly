@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Configuration;
+using Microsoft.AspNet.Identity;
 using Microsoft.Owin;
 using Microsoft.Owin.Security;
 using Microsoft.Owin.Security.DataHandler.Encoder;
@@ -31,6 +32,21 @@ namespace Otlobli.Authentication
 
             // OAuth 2.0 Bearer Access Token Generation
             app.UseOAuthAuthorizationServer(oAuthServerOptions);
+
+            app.UseExternalSignInCookie(DefaultAuthenticationTypes.ExternalCookie);
+
+            // Enables the application to temporarily store user information when they are verifying the second factor in the two-factor authentication process.
+            app.UseTwoFactorSignInCookie(DefaultAuthenticationTypes.TwoFactorCookie, TimeSpan.FromMinutes(5));
+
+            // Enables the application to remember the second login verification factor such as phone or email.
+            // Once you check this option, your second step of verification during the login process will be remembered on the device where you logged in from.
+            // This is similar to the RememberMe option when you log in.
+            app.UseTwoFactorRememberBrowserCookie(DefaultAuthenticationTypes.TwoFactorRememberBrowserCookie);
+
+
+            app.UseFacebookAuthentication(
+                appId: "306677252997361",
+                appSecret: "REDACTED");
         }
 
         public static void ConfigureOAuthTokenConsumption(IAppBuilder app)
@@ -52,9 +68,7 @@ namespace Otlobli.Authentication
                     }
                 });
 
-            app.UseFacebookAuthentication(
-                appId: "306677252997361",
-                appSecret: "REDACTED");
+
         }
 
         // Uncomment the following lines to enable logging in with third party login providers
