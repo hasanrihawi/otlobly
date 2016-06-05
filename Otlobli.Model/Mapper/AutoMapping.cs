@@ -21,18 +21,18 @@ namespace Otlobli.Model
             mapperConfigurationArabic = new MapperConfiguration(cfg =>
             {
                 cfg.CreateMap<User, UserForReturn>()
-                .ForMember(d => d.FullName, y => y.MapFrom(s => String.Format("{0} {1}", s.FirstName, s.LastName)));
+                    .ForMember(d => d.FullName, y => y.MapFrom(s => string.Format("{0} {1}", s.FirstName, s.LastName)));
                 cfg.CreateMap<UserForReturn, User>();
 
                 cfg.CreateMap<User, UserForReturnSummary>()
-                .ForMember(d => d.FullName, y => y.MapFrom(s => String.Format("{0} {1}", s.FirstName, s.LastName)));
+                    .ForMember(d => d.FullName, y => y.MapFrom(s => string.Format("{0} {1}", s.FirstName, s.LastName)));
 
 
                 cfg.CreateMap<Role, RoleForReturn>()
-                .ForMember(d => d.NameEnglish, y => y.MapFrom(s => s.Name));
+                    .ForMember(d => d.NameEnglish, y => y.MapFrom(s => s.Name));
 
                 cfg.CreateMap<UserRole, string>()
-                .ConvertUsing(source => source.RoleId.ToString());
+                    .ConvertUsing(source => source.RoleId.ToString());
 
                 cfg.CreateMap<Restaurant, RestaurantForReturn>()
                     .ForMember(d => d.StartWorkTime, y => y.MapFrom(s => s.StartWorkTime.GetTime()))
@@ -47,17 +47,17 @@ namespace Otlobli.Model
 
 
                 cfg.CreateMap<Restaurant, RestaurantForReturnSummary>()
-                .ForMember(d => d.IsOpen, y => y.MapFrom(s =>
-                DateTime.UtcNow.ParseTime() > s.StartWorkTime && DateTime.UtcNow.ParseTime() < s.EndWorkTime))
-                .ForMember(d => d.StartWorkTime, y => y.MapFrom(s => s.StartWorkTime.GetTime()))
-                .ForMember(d => d.EndWorkTime, y => y.MapFrom(s => s.EndWorkTime.GetTime()))
-                .ForMember(d => d.RestaurantType, y => y.MapFrom(s => s.RestaurantType.NameArabic))
-                .ForMember(d => d.FoodType, y => y.MapFrom(s => s.FoodType.NameArabic))
-                .ForMember(d => d.Name, y => y.MapFrom(s => s.NameArabic))
-                .ForMember(d => d.Description, y => y.MapFrom(s => s.DescriptionArabic))
-                .ForMember(d => d.FullAddress, y => y.MapFrom(s => s.FullAddressArabic))
-                .ForMember(d => d.Country, y => y.MapFrom(s => s.Country.NameArabic))
-                .ForMember(d => d.City, y => y.MapFrom(s => s.City.NameArabic));
+                    .ForMember(d => d.IsOpen, y => y.MapFrom(s =>
+                        DateTime.UtcNow.ParseTime() > s.StartWorkTime && DateTime.UtcNow.ParseTime() < s.EndWorkTime))
+                    .ForMember(d => d.StartWorkTime, y => y.MapFrom(s => s.StartWorkTime.GetTime()))
+                    .ForMember(d => d.EndWorkTime, y => y.MapFrom(s => s.EndWorkTime.GetTime()))
+                    .ForMember(d => d.RestaurantType, y => y.MapFrom(s => s.RestaurantType.NameArabic))
+                    .ForMember(d => d.FoodType, y => y.MapFrom(s => s.FoodType.NameArabic))
+                    .ForMember(d => d.Name, y => y.MapFrom(s => s.NameArabic))
+                    .ForMember(d => d.Description, y => y.MapFrom(s => s.DescriptionArabic))
+                    .ForMember(d => d.FullAddress, y => y.MapFrom(s => s.FullAddressArabic))
+                    .ForMember(d => d.Country, y => y.MapFrom(s => s.Country.NameArabic))
+                    .ForMember(d => d.City, y => y.MapFrom(s => s.City.NameArabic));
 
 
                 cfg.CreateMap<RestaurantForAdd, Restaurant>()
@@ -70,12 +70,12 @@ namespace Otlobli.Model
 
 
                 cfg.CreateMap<RestaurantForReturn, Restaurant>()
-                .ForMember(d => d.StartWorkTime, y => y.MapFrom(s => s.StartWorkTime.ParseTime()))
-                .ForMember(d => d.EndWorkTime, y => y.MapFrom(s => s.EndWorkTime.ParseTime()))
-                .ForMember(x => x.RestaurantType, p => p.Ignore())
-                .ForMember(x => x.FoodType, p => p.Ignore())
-                .ForMember(x => x.City, p => p.Ignore())
-                .ForMember(x => x.Country, p => p.Ignore());
+                    .ForMember(d => d.StartWorkTime, y => y.MapFrom(s => s.StartWorkTime.ParseTime()))
+                    .ForMember(d => d.EndWorkTime, y => y.MapFrom(s => s.EndWorkTime.ParseTime()))
+                    .ForMember(x => x.RestaurantType, p => p.Ignore())
+                    .ForMember(x => x.FoodType, p => p.Ignore())
+                    .ForMember(x => x.City, p => p.Ignore())
+                    .ForMember(x => x.Country, p => p.Ignore());
 
                 cfg.CreateMap<RestaurantType, RestaurantTypeForReturn>()
                     .ForMember(d => d.Name, y => y.MapFrom(s => s.NameArabic));
@@ -97,8 +97,6 @@ namespace Otlobli.Model
                 cfg.CreateMap<ImageForMeal, ImageForMealForReturn>();
                 cfg.CreateMap<ImageForMeal, ImageForMealForReturnSummary>();
                 cfg.CreateMap<ImageForMealForReturnSummary, ImageForMeal>();
-
-
                 cfg.CreateMap<MenuCategoryForAdd, MenuCategory>();
                 cfg.CreateMap<MenuCategoryForReturn, MenuCategory>();
                 cfg.CreateMap<MenuCategory, MenuCategoryForReturn>();
@@ -106,21 +104,21 @@ namespace Otlobli.Model
                 cfg.CreateMap<MenuForAdd, Menu>();
                 cfg.CreateMap<MenuForReturn, Menu>();
                 cfg.CreateMap<Menu, MenuForReturn>()
-                .ForMember(d => d.Name, y => y.MapFrom(s => s.NameArabic))
-                .ForMember(d => d.CategoryName, y => y.MapFrom(s => s.Category.NameArabic))
-                .ForMember(d => d.RestaurantId, y => y.MapFrom(s => s.Restaurant.Id));
+                    .ForMember(d => d.Name, y => y.MapFrom(s => s.NameArabic))
+                    .ForMember(d => d.CategoryName, y => y.MapFrom(s => s.Category.NameArabic))
+                    .ForMember(d => d.RestaurantId, y => y.MapFrom(s => s.Restaurant.Id));
 
                 cfg.CreateMap<MealForAdd, Meal>();
                 cfg.CreateMap<MealForReturn, Meal>();
                 cfg.CreateMap<Meal, MealForReturn>()
-                .ForMember(d => d.Name, y => y.MapFrom(s => s.NameArabic))
-                .ForMember(d => d.Description, y => y.MapFrom(s => s.DescriptionArabic))
-                .ForMember(d => d.MenuId, y => y.MapFrom(s => s.Menu.Id));
+                    .ForMember(d => d.Name, y => y.MapFrom(s => s.NameArabic))
+                    .ForMember(d => d.Description, y => y.MapFrom(s => s.DescriptionArabic))
+                    .ForMember(d => d.MenuId, y => y.MapFrom(s => s.Menu.Id));
 
                 cfg.CreateMap<UserForAdd, User>();
 
                 cfg.CreateMap<OrderForAdd, Order>()
-                .ForMember(d => d.OrderDetails, y => y.Ignore());
+                    .ForMember(d => d.OrderDetails, y => y.Ignore());
 
                 cfg.CreateMap<OrderForReturn, Order>()
                     .ForMember(d => d.OrderDetails, y => y.Ignore());
@@ -146,56 +144,62 @@ namespace Otlobli.Model
             mapperConfigurationEnglish = new MapperConfiguration(cfg =>
             {
                 cfg.CreateMap<User, UserForReturn>()
-                .ForMember(d => d.FullName, y => y.MapFrom(s => String.Format("{0} {1}", s.FirstName, s.LastName)));
+                    .ForMember(d => d.FullName, y => y.MapFrom(s => string.Format("{0} {1}", s.FirstName, s.LastName)));
                 cfg.CreateMap<UserForReturn, User>();
 
                 cfg.CreateMap<User, UserForReturnSummary>()
-                .ForMember(d => d.FullName, y => y.MapFrom(s => String.Format("{0} {1}", s.FirstName, s.LastName)));
+                    .ForMember(d => d.FullName, y => y.MapFrom(s => string.Format("{0} {1}", s.FirstName, s.LastName)));
 
 
                 cfg.CreateMap<Role, RoleForReturn>()
-                .ForMember(d => d.NameEnglish, y => y.MapFrom(s => s.Name));
+                    .ForMember(d => d.NameEnglish, y => y.MapFrom(s => s.Name));
 
                 cfg.CreateMap<UserRole, string>()
-                .ConvertUsing(source => source.RoleId.ToString());
+                    .ConvertUsing(source => source.RoleId.ToString());
 
                 cfg.CreateMap<Restaurant, RestaurantForReturn>()
-                .ForMember(d => d.StartWorkTime, y => y.MapFrom(s => s.StartWorkTime.GetTime()))
-                .ForMember(d => d.EndWorkTime, y => y.MapFrom(s => s.EndWorkTime.GetTime()))
-                .ForMember(d => d.RestaurantType, y => y.MapFrom(s => s.RestaurantType.NameEnglish))
-                .ForMember(d => d.FoodType, y => y.MapFrom(s => s.FoodType.NameEnglish))
-                .ForMember(d => d.Country, y => y.MapFrom(s => s.Country.NameEnglish))
-                .ForMember(d => d.Name, y => y.MapFrom(s => s.NameEnglish))
-                .ForMember(d => d.City, y => y.MapFrom(s => s.City.NameEnglish));
+                    .ForMember(d => d.StartWorkTime, y => y.MapFrom(s => s.StartWorkTime.GetTime()))
+                    .ForMember(d => d.EndWorkTime, y => y.MapFrom(s => s.EndWorkTime.GetTime()))
+                    .ForMember(d => d.RestaurantType, y => y.MapFrom(s => s.RestaurantType.NameEnglish))
+                    .ForMember(d => d.FoodType, y => y.MapFrom(s => s.FoodType.NameEnglish))
+                    .ForMember(d => d.Description, y => y.MapFrom(s => s.DescriptionEnglish))
+                    .ForMember(d => d.FullAddress, y => y.MapFrom(s => s.FullAddressEnglish))
+                    .ForMember(d => d.Name, y => y.MapFrom(s => s.NameEnglish))
+                    .ForMember(d => d.Country, y => y.MapFrom(s => s.Country.NameEnglish))
+                    .ForMember(d => d.City, y => y.MapFrom(s => s.City.NameEnglish));
 
 
                 cfg.CreateMap<Restaurant, RestaurantForReturnSummary>()
-                .ForMember(d => d.StartWorkTime, y => y.MapFrom(s => s.StartWorkTime.GetTime()))
-                .ForMember(d => d.EndWorkTime, y => y.MapFrom(s => s.EndWorkTime.GetTime()))
-                .ForMember(d => d.RestaurantType, y => y.MapFrom(s => s.RestaurantType.NameEnglish))
-                .ForMember(d => d.FoodType, y => y.MapFrom(s => s.FoodType.NameEnglish))
-                .ForMember(d => d.FullAddress, y => y.MapFrom(s => s.FullAddressEnglish))
-                .ForMember(d => d.Description, y => y.MapFrom(s => s.DescriptionEnglish))
-                .ForMember(d => d.Name, y => y.MapFrom(s => s.NameEnglish))
-                .ForMember(d => d.Country, y => y.MapFrom(s => s.Country.NameEnglish))
-                .ForMember(d => d.City, y => y.MapFrom(s => s.City.NameEnglish));
+                    .ForMember(d => d.IsOpen, y => y.MapFrom(s =>
+                        DateTime.UtcNow.ParseTime() > s.StartWorkTime && DateTime.UtcNow.ParseTime() < s.EndWorkTime))
+                    .ForMember(d => d.StartWorkTime, y => y.MapFrom(s => s.StartWorkTime.GetTime()))
+                    .ForMember(d => d.EndWorkTime, y => y.MapFrom(s => s.EndWorkTime.GetTime()))
+                    .ForMember(d => d.RestaurantType, y => y.MapFrom(s => s.RestaurantType.NameEnglish))
+                    .ForMember(d => d.FoodType, y => y.MapFrom(s => s.FoodType.NameEnglish))
+                    .ForMember(d => d.Name, y => y.MapFrom(s => s.NameEnglish))
+                    .ForMember(d => d.Description, y => y.MapFrom(s => s.DescriptionEnglish))
+                    .ForMember(d => d.FullAddress, y => y.MapFrom(s => s.FullAddressEnglish))
+                    .ForMember(d => d.Country, y => y.MapFrom(s => s.Country.NameEnglish))
+                    .ForMember(d => d.City, y => y.MapFrom(s => s.City.NameEnglish));
 
 
                 cfg.CreateMap<RestaurantForAdd, Restaurant>()
-                .ForMember(d => d.StartWorkTime, y => y.MapFrom(s => s.StartWorkTime.ParseTime()))
-                .ForMember(d => d.EndWorkTime, y => y.MapFrom(s => s.EndWorkTime.ParseTime()))
-                .ForMember(x => x.RestaurantType, p => p.Ignore())
-                .ForMember(x => x.FoodType, p => p.Ignore())
-                .ForMember(x => x.Country, p => p.Ignore());
+                    .ForMember(d => d.StartWorkTime, y => y.MapFrom(s => s.StartWorkTime.ParseTime()))
+                    .ForMember(d => d.EndWorkTime, y => y.MapFrom(s => s.EndWorkTime.ParseTime()))
+                    .ForMember(x => x.RestaurantType, p => p.Ignore())
+                    .ForMember(x => x.FoodType, p => p.Ignore())
+                    .ForMember(x => x.City, p => p.Ignore())
+                    .ForMember(x => x.Country, p => p.Ignore());
 
 
                 cfg.CreateMap<RestaurantForReturn, Restaurant>()
-                .ForMember(d => d.StartWorkTime, y => y.MapFrom(s => s.StartWorkTime.ParseTime()))
-                .ForMember(d => d.EndWorkTime, y => y.MapFrom(s => s.EndWorkTime.ParseTime()))
-                .ForMember(x => x.RestaurantType, p => p.Ignore())
-                .ForMember(x => x.FoodType, p => p.Ignore())
-                .ForMember(x => x.Country, p => p.Ignore())
-                .ForMember(x => x.City, p => p.Ignore());
+                    .ForMember(d => d.StartWorkTime, y => y.MapFrom(s => s.StartWorkTime.ParseTime()))
+                    .ForMember(d => d.EndWorkTime, y => y.MapFrom(s => s.EndWorkTime.ParseTime()))
+                    .ForMember(x => x.RestaurantType, p => p.Ignore())
+                    .ForMember(x => x.FoodType, p => p.Ignore())
+                    .ForMember(x => x.City, p => p.Ignore())
+                    .ForMember(x => x.Country, p => p.Ignore());
+
 
                 cfg.CreateMap<RestaurantType, RestaurantTypeForReturn>()
                     .ForMember(d => d.Name, y => y.MapFrom(s => s.NameEnglish));
@@ -215,7 +219,8 @@ namespace Otlobli.Model
 
                 cfg.CreateMap<ImageForMealForAdd, ImageForMeal>();
                 cfg.CreateMap<ImageForMeal, ImageForMealForReturn>();
-
+                cfg.CreateMap<ImageForMeal, ImageForMealForReturnSummary>();
+                cfg.CreateMap<ImageForMealForReturnSummary, ImageForMeal>();
                 cfg.CreateMap<MenuCategoryForAdd, MenuCategory>();
                 cfg.CreateMap<MenuCategoryForReturn, MenuCategory>();
                 cfg.CreateMap<MenuCategory, MenuCategoryForReturn>();
@@ -223,22 +228,25 @@ namespace Otlobli.Model
                 cfg.CreateMap<MenuForAdd, Menu>();
                 cfg.CreateMap<MenuForReturn, Menu>();
                 cfg.CreateMap<Menu, MenuForReturn>()
-                .ForMember(d => d.Name, y => y.MapFrom(s => s.NameEnglish))
-                .ForMember(d => d.CategoryName, y => y.MapFrom(s => s.Category.NameEnglish))
-                .ForMember(d => d.RestaurantId, y => y.MapFrom(s => s.Restaurant.Id));
+                    .ForMember(d => d.Name, y => y.MapFrom(s => s.NameEnglish))
+                    .ForMember(d => d.CategoryName, y => y.MapFrom(s => s.Category.NameEnglish))
+                    .ForMember(d => d.RestaurantId, y => y.MapFrom(s => s.Restaurant.Id));
 
                 cfg.CreateMap<MealForAdd, Meal>();
                 cfg.CreateMap<MealForReturn, Meal>();
                 cfg.CreateMap<Meal, MealForReturn>()
-                .ForMember(d => d.Name, y => y.MapFrom(s => s.NameEnglish))
-                .ForMember(d => d.Description, y => y.MapFrom(s => s.DescriptionEnglish))
-                .ForMember(d => d.MenuId, y => y.MapFrom(s => s.Menu.Id));
+                    .ForMember(d => d.Name, y => y.MapFrom(s => s.NameEnglish))
+                    .ForMember(d => d.Description, y => y.MapFrom(s => s.DescriptionEnglish))
+                    .ForMember(d => d.MenuId, y => y.MapFrom(s => s.Menu.Id));
 
                 cfg.CreateMap<UserForAdd, User>();
 
-                cfg.CreateMap<OrderForAdd, Order>();
+                cfg.CreateMap<OrderForAdd, Order>()
+                    .ForMember(d => d.OrderDetails, y => y.Ignore());
+
+
                 cfg.CreateMap<OrderForReturn, Order>()
-                .ForMember(d => d.OrderDetails, y => y.Ignore());
+                    .ForMember(d => d.OrderDetails, y => y.Ignore());
                 cfg.CreateMap<Order, OrderForReturn>()
                     .ForMember(d => d.RestaurantId, y => y.MapFrom(s => s.Restaurant.Id))
                     .ForMember(d => d.UserId, y => y.MapFrom(s => s.User.Id))
