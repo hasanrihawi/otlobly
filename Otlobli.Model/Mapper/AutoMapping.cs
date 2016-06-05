@@ -106,12 +106,15 @@ namespace Otlobli.Model
                 cfg.CreateMap<MenuForAdd, Menu>();
                 cfg.CreateMap<MenuForReturn, Menu>();
                 cfg.CreateMap<Menu, MenuForReturn>()
+                .ForMember(d => d.Name, y => y.MapFrom(s => s.NameArabic))
                 .ForMember(d => d.CategoryName, y => y.MapFrom(s => s.Category.NameArabic))
                 .ForMember(d => d.RestaurantId, y => y.MapFrom(s => s.Restaurant.Id));
 
                 cfg.CreateMap<MealForAdd, Meal>();
                 cfg.CreateMap<MealForReturn, Meal>();
                 cfg.CreateMap<Meal, MealForReturn>()
+                .ForMember(d => d.Name, y => y.MapFrom(s => s.NameArabic))
+                .ForMember(d => d.Description, y => y.MapFrom(s => s.DescriptionArabic))
                 .ForMember(d => d.MenuId, y => y.MapFrom(s => s.Menu.Id));
 
                 cfg.CreateMap<UserForAdd, User>();
@@ -220,12 +223,15 @@ namespace Otlobli.Model
                 cfg.CreateMap<MenuForAdd, Menu>();
                 cfg.CreateMap<MenuForReturn, Menu>();
                 cfg.CreateMap<Menu, MenuForReturn>()
+                .ForMember(d => d.Name, y => y.MapFrom(s => s.NameEnglish))
                 .ForMember(d => d.CategoryName, y => y.MapFrom(s => s.Category.NameEnglish))
                 .ForMember(d => d.RestaurantId, y => y.MapFrom(s => s.Restaurant.Id));
 
                 cfg.CreateMap<MealForAdd, Meal>();
                 cfg.CreateMap<MealForReturn, Meal>();
                 cfg.CreateMap<Meal, MealForReturn>()
+                .ForMember(d => d.Name, y => y.MapFrom(s => s.NameEnglish))
+                .ForMember(d => d.Description, y => y.MapFrom(s => s.DescriptionEnglish))
                 .ForMember(d => d.MenuId, y => y.MapFrom(s => s.Menu.Id));
 
                 cfg.CreateMap<UserForAdd, User>();
