@@ -37,8 +37,9 @@ namespace Otlobli.Tests
         [Test]
         public async void Add_Valid_Rating_Return_Created()
         {
-            var Rating = new Rating()
+            var Rating = new RatingForAdd()
             {
+                Rate = 4,
 
             };
             var response = await HttpClient.PostAsJsonAsync(serverUrl + "Rating/Add", Rating);

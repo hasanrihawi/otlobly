@@ -93,6 +93,7 @@
     <Compile Include="Model\DomainModel\Visitor.cs" />
     <Compile Include="Model\ReturnModelSummary\ImageForMealForReturnSummary.cs" />
     <Compile Include="Model\ReturnModelSummary\ImageForRestaurantForReturnSummary.cs" />
+    <Compile Include="Model\ReturnModelSummary\OrderForReturnSummary.cs" />
     <Compile Include="Model\ReturnModelSummary\UserForReturnSummary.cs" />
     <Compile Include="Model\ReturnModel\CityForReturn.cs" />
     <Compile Include="Model\ReturnModel\CountryForReturn.cs" />
