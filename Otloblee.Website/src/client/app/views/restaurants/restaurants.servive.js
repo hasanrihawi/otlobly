@@ -8,24 +8,36 @@
     restaurantsService.$inject = ['$http', '$location', 'common', 'exception'];
     /* @ngInject */
     function restaurantsService($http, $location, common, exception) {
-
         var logger = common.logger;
+        var veiwResturantsNumber
         var localRestaurantInfo = null;
         var localMenusCategorise = null;
         var localAllRestaurants = null;
+        var bill = {
+            total: 0,
+            subTotal: 0,
+            deliveryFees: 0,
+            orders: []
+        };
+        var localMenus = null;
         var currentLocation = null;
         var selectedResturantId;
         var service = {
             getAll: getAllRestaurants,
             getLocation: getLocation,
             setLocation: setLocation,
+            getById: getLocalRestaurantInfo,
+            submitOrder: submitOrder,
             resturantInfo: {
                 getById: getRestaurantInfo,
                 getSelectedResturant: getSelectedResturant,
             },
+            bill:{
+                    get:getBill,
+                    set:setBill
+            },
             Menus: {
-                get: getMenus,
-                getById: getMenuInfo,
+                getById: getLocalRestaurantInfo,
                 getCategories: getMenusCategorise,
                 Add: AddMenus,
                 edit: editMenus,
@@ -53,24 +65,65 @@
                 foodTypes: getFoodTypes,
                 resturantTypes: getRestaurantTypes,
                 paymentTypes: getPaymentTypes
-
             }
         };
 
         return service;
 
+
+
         function getLang() {
             return 'Ar';
         }
+
+        function getBill(){
+                return bill;
+            }
+        function setBill(newBill){
+                   bill = newBill;
+                }
+
+        function submitOrder(order) {
+          return $http.post('api/Restaurant/Add', {
+                 
+            })
+                  .then(addNewRestaurantComplete)
+                  .catch(function (message) {
+                      exception.catcher('XHR Failed for add new restaurant')(message);
+                  });
+
+            function addNewRestaurantComplete(data, status, headers, config) {
+                console.log(data);
+                return data.data;
+
+            }
+
+        }            
         function getLocation() {
-            if (currentLocation==null) {
+            if (currentLocation == null) {
                 return null;
             }
             return currentLocation;
         }
 
-        function setLocation(lat,lng) {
+        function setLocation(lat, lng) {
             currentLocation = lng + "," + lat;
+        }
+
+        function getLocalRestaurantInfo(id) {
+            console.log('----------');
+            console.log(id);
+            console.log(localMenus);
+
+            if (localAllRestaurants) {
+                for (var i = 0; i < localAllRestaurants.length; i++) {
+                    if (id === localAllRestaurants[i].id) {
+                        return common.$q.when(localAllRestaurants[i]);
+                    }
+                }
+            } else
+                return common.$q.when(null);
+
         }
 
         function addNewRestaurant(restaurantInfo) {
@@ -109,7 +162,7 @@
         }
 
         function getAllRestaurants(forceToUpdate) {
-            if (localAllRestaurants && !!forceToUpdate) {
+            if (localAllRestaurants && !forceToUpdate) {
                 return common.$q.when(localAllRestaurants);
             }
             return $http.get('api/Restaurant/SearchSummary?DisplayCount=10')
@@ -117,27 +170,14 @@
          .catch(function (message) {
              exception.catcher('XHR Failed for Getting Restaurants')(message);
          });
-
             function getAllRestaurantsComplete(data, status, headers, config) {
                 localAllRestaurants = data.data.result;
+                console.log('------------------222-----------------------------');
+                console.log(localAllRestaurants);
+                console.log(localMenus);
                 console.log(data);
                 return data.data.result;
             }
-            // return [
-            //   {
-            //       "id": 'fb34546e-de7a-4d78-8912-6b2963c80833',
-            //       "name": "مطعم الدانا",
-            //       "email": "safwat.exe@hotmail.com",
-            //       "createdByUser": "Safwat Ghannoum",
-            //       "createdByUserId": "fb34546e-de7a-4d78-8912-6b2963c80333",
-            //       "country": "Syria",
-            //       "isAvailable": false,
-            //       "isSuspended": true,
-            //       "feesPaymentType": "Monthly",
-            //   },
-
-            // ];
-
         }
 
         function getSelectedResturant() {
@@ -149,8 +189,8 @@
             return common.$q.when(null);
         }
 
-        function getRestaurantInfo(restaurantId,force) {
-            if (localRestaurantInfo && localRestaurantInfo.id == restaurantId && force!= true) {
+        function getRestaurantInfo(restaurantId, force) {
+            if (localRestaurantInfo && localRestaurantInfo.id == restaurantId && force != true) {
                 return common.$q.when(localRestaurantInfo);
             }
             selectedResturantId = restaurantId;
@@ -352,8 +392,8 @@
         }
 
         function deleteMeal(mealId) {
-            return $http.post('api/meal/Delete', { "id":  mealId.toString() })
-            
+            return $http.post('api/meal/Delete', { "id": mealId.toString() })
+
 .then(deleteMealComplete)
 .catch(function (message) {
     exception.catcher('XHR Failed for delete Meal ')(message);

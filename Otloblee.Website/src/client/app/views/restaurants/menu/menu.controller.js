@@ -5,60 +5,92 @@
         .module('app.views')
         .controller('menuController', menuController);
 
-    menuController.$inject = ['$filter', 'common', '$stateParams', 'restaurantsService', 'askDialog', 'ngDialog'];
+    menuController.$inject = ['$filter', 'common', '$stateParams', 'restaurantsService', 'askDialog', '$state'];
 
-    function menuController($filter, common, $stateParams, restaurantsService, askDialog, ngDialog) {
+    function menuController($filter, common, $stateParams, restaurantsService, askDialog, $state) {
         /* jshint validthis:true */
         var vm = this;
         var logger = common.logger;
         vm.item = {};
         var data;
-        vm.changeStatus = changeStatus;
-        vm.addNewRestaurant = addNewRestaurant;
+        vm.restaurantID = null;
+        vm.restaurantInfo = null;
+        vm.addToOrders = addToOrders;
+        vm.bill = restaurantsService.bill.get();
 
-        function addNewRestaurant() {
-            ngDialog.open({
-                template: 'app/views/restaurants/addNewRestaurant/addNewRestaurant.html',
-                controller: 'addNewRestaurantController',
-                controllerAs: 'vm',
-                className: 'ngdialog-theme-default'
-            });
-        }
+        vm.removeOrder = removeOrder;
         activate();
 
+        function removeOrder(order) {
+            var orderIndex = vm.bill.orders.indexOf(order);
+            if (vm.bill.orders[orderIndex].count >1 ) {
+                vm.bill.orders[orderIndex].count = vm.bill.orders[orderIndex].count - 1;
+            }
+            else
+            {
+                vm.bill.orders.splice(orderIndex, 1);
+            }
+            
+            restaurantsService.bill.set(vm.bill);
+            calculateOrders();
+
+        }
+
+        function addToOrders(meal) {
+            if (!meal.count) {
+                meal.count = 1;
+            }
+            var addedBefore= -1;
+            for (var i = 0; i < vm.bill.orders.length; i++) {
+                if (vm.bill.orders[i].id === meal.id) {
+                    addedBefore = i;
+                    console.log(addedBefore);
+
+                }
+            }
+            if (addedBefore == -1) {
+                vm.bill.orders.push(meal);
+            } else {
+                vm.bill.orders[addedBefore].count = vm.bill.orders[addedBefore].count + 1;
+            }
+
+            restaurantsService.bill.set(vm.bill);
+            calculateOrders();
+        }
+        function calculateOrders() {
+            vm.bill.subTotal = 0;
+            vm.bill.total = 0;
+
+            for (var i = 0; i <vm.bill.orders.length; i++) {
+                vm.bill.subTotal = vm.bill.subTotal + (vm.bill.orders[i].price * vm.bill.orders[i].count);
+            }
+            if (vm.bill.subTotal >= vm.restaurantInfo.minAmountForFreeDelivery) {
+                vm.bill.deliveryFees = 0;
+            } else
+                vm.bill.deliveryFees = vm.restaurantInfo.deliveryFees
+
+            vm.bill.total = vm.bill.subTotal + vm.bill.deliveryFees;
+            restaurantsService.bill.set(vm.bill);
+        }
+
         function activate() {
-            //restaurantsService.getAll().then(function (result) {
-            //    data = result;
-            //    vm.tableSorting = new ngTableParams({
-            //        page: 1,            // show first page
-            //        count: 10,           // count per page
-            //        sorting: {
-            //            name: 'asc'     // initial sorting
-            //        }
-            //    }, {
-            //        total: data.length, // length of data
-            //        getData: function ($defer, params) {
-            //            // use build-in angular filter
-            //            var orderedData = params.sorting() ? $filter('orderBy')(data, params.orderBy()) : data;
-            //            $defer.resolve(orderedData.slice((params.page() - 1) * params.count(), params.page() * params.count()));
-            //        }
-            //    })
+            if ($stateParams.restaurantID) {
+                vm.restaurantID = $stateParams.restaurantID;
+            }
+            getResturantByID(vm.restaurantID);
 
-            //});
         }
 
-
-        function changeStatus(userid, status) {
-            askDialog.confirm(
-                "Are you sure you want to change status of this user", "warning", "Are you sure?", "Ok", "ok, it's changed", function () { console.log("done"); }
-                );
+        function getResturantByID(id) {
+            restaurantsService.getById(id).then(function (results) {
+                vm.restaurantInfo = results;
+                if (!results) {
+                    $state.go('main');
+                }
+                console.log('-------vm.menu-------');
+                console.log(vm.menu);
+            });
         }
-
-
-
-
-
-
 
     }
 })();

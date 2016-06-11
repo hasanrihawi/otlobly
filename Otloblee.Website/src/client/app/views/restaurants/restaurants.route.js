@@ -40,9 +40,8 @@
             },
             {
                 state: 'restaurants.menu',
-                params: { restaurantId: null },
                 config: {
-                    url: '/menu',
+                    url: '/menu/:restaurantID',
 
                     views: {
                         'header': {
@@ -54,6 +53,52 @@
                         'content@': {
                             templateUrl: 'app/views/restaurants/menu/menu.html',
                             controller: 'menuController',
+                            controllerAs: 'vm'
+                        }
+                    },
+                    data: {
+                        access: access.public
+                    }
+                }
+            },
+            {
+                state: 'restaurants.userInformation',
+                config: {
+                    url: '/userInformation',
+
+                    views: {
+                        'header': {
+                            templateUrl: 'app/layout/header/header.html'
+                        },
+                        'footer': {
+                            templateUrl: 'app/layout/footer/footer.html'
+                        },
+                        'content@': {
+                            templateUrl: 'app/views/restaurants/userInformation/userInformation.html',
+                            controller: 'userInformationController',
+                            controllerAs: 'vm'
+                        }
+                    },
+                    data: {
+                        access: access.public
+                    }
+                }
+            },
+            {
+                state: 'restaurants.checkOut',
+                config: {
+                    url: '/checkOut',
+
+                    views: {
+                        'header': {
+                            templateUrl: 'app/layout/header/header.html'
+                        },
+                        'footer': {
+                            templateUrl: 'app/layout/footer/footer.html'
+                        },
+                        'content@': {
+                            templateUrl: 'app/views/restaurants/checkOut/checkOut.html',
+                            controller: 'checkOutController',
                             controllerAs: 'vm'
                         }
                     },
