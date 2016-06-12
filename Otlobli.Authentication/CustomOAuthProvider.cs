@@ -37,6 +37,10 @@ namespace Otlobli.Authentication
 
             var currentRoles = await userManager.GetRolesAsync(user.Id);
             var props = new AuthenticationProperties();
+            props.Dictionary.Add("Id", user.Id.ToString());
+            props.Dictionary.Add("UserName", user.UserName);
+            props.Dictionary.Add("Email", user.Email);
+            props.Dictionary.Add("PhoneNumber", user.PhoneNumber);
             props.Dictionary.Add("FirstName", user.FirstName);
             props.Dictionary.Add("LastName", user.LastName);
             props.Dictionary.Add("EmailConfirmed", user.EmailConfirmed.ToString());
