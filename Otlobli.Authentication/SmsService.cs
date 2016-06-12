@@ -1,12 +1,6 @@
 ﻿using System;
-using System.Configuration;
-using System.Globalization;
 using System.IO;
-using System.IO.Compression;
-using System.Net;
 using System.Net.Http;
-using System.Net.Http.Headers;
-using System.Net.Mail;
 using System.Threading.Tasks;
 using Microsoft.AspNet.Identity;
 using Newtonsoft.Json.Linq;
@@ -48,25 +42,5 @@ namespace Otlobli.Authentication
             }
             await Task.FromResult(0);
         }
-
-        //private static async Task<string> GetResponse(string url)
-        //{
-        //    var httpClient = new HttpClient();
-
-        //    httpClient.DefaultRequestHeaders.TryAddWithoutValidation("Accept", "text/html,application/xhtml+xml,application/xml");
-        //    httpClient.DefaultRequestHeaders.TryAddWithoutValidation("Accept-Encoding", "gzip, deflate");
-        //    httpClient.DefaultRequestHeaders.TryAddWithoutValidation("User-Agent", "Mozilla/5.0 (Windows NT 6.2; WOW64; rv:19.0) Gecko/20100101 Firefox/19.0");
-        //    httpClient.DefaultRequestHeaders.TryAddWithoutValidation("Accept-Charset", "ISO-8859-1");
-
-        //    var response = await httpClient.GetAsync(new Uri(url));
-
-        //    response.EnsureSuccessStatusCode();
-        //    using (var responseStream = await response.Content.ReadAsStreamAsync())
-        //    using (var decompressedStream = new GZipStream(responseStream, CompressionMode.Decompress))
-        //    using (var streamReader = new StreamReader(decompressedStream))
-        //    {
-        //        return streamReader.ReadToEnd();
-        //    }
-        //}
     }
 }

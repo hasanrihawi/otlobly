@@ -1,15 +1,11 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Configuration;
 using System.Data.Entity.Validation;
 using System.Linq;
 using System.Net;
-using System.Net.Http;
-using System.Net.Http.Headers;
 using System.Threading.Tasks;
 using System.Web.Http;
 using Microsoft.AspNet.Identity;
-using Newtonsoft.Json.Linq;
 using Otlobli.DataAccess;
 using Otlobli.Infrastructure;
 using Otlobli.Model;
@@ -196,15 +192,17 @@ namespace Otlobli.Controllers
         // Get: /Account/ConfirmPhoneNumber
         [HttpPost]
         [AllowAnonymous]
-        public async Task<IHttpActionResult> ConfirmPhoneNumber(string userId, string phoneNumber, string code)
+        public async Task<IHttpActionResult> ConfirmPhoneNumber(ConfirmPhoneNumber model)
         {
             if (!ModelState.IsValid)
                 return ReturnValidatedResult(ModelState);
 
-            var result = await AppUserManager.ChangePhoneNumberAsync(new Guid(userId), phoneNumber, code);
+            var user = await AppUserManager.FindByIdAsync(model.UserId);
+
+            var result = await AppUserManager.ChangePhoneNumberAsync(model.UserId, user.PhoneNumber, model.Code);
             if (!result.Succeeded)
             {
-                ModelState.AddModelError("phone number", "Failed to verify phone");
+                ModelState.AddModelError("phone number", result.Errors.Aggregate((i, j) => i + j));
                 return ReturnValidatedResult(ModelState);
             }
 

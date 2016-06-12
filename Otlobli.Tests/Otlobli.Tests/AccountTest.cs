@@ -46,6 +46,20 @@ namespace Otlobli.Tests
         }
 
         [Test]
+        public async void Confirm_Valid_User_Phone_Number_Return_Created()
+        {
+            var model = new ConfirmPhoneNumber()
+            {
+                UserId = new Guid("b4dcf615-4bb3-438a-9f7c-b4edfc248a98"),
+                Code = "160707"
+            };
+            var response = await HttpClient.PostAsJsonAsync(serverUrl + "Account/ConfirmPhoneNumber", model);
+            Debug.Print(response.Content.ReadAsStringAsync().Result);
+            Assert.AreEqual(HttpStatusCode.OK, response.StatusCode);
+        }
+
+
+        [Test]
         public async void Seach_Users_Should_Return_All()
         {
             var response = await HttpClient.GetAsync(serverUrl + "Account/Search");
