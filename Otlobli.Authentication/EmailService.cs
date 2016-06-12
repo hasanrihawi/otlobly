@@ -13,29 +13,28 @@ namespace Otlobli.Authentication
     {
         public async Task SendAsync(IdentityMessage message)
         {
-            await configSendGridasync(message);
+            await sendEmailasync(message);
         }
 
-        // Use NuGet to install SendGrid (Basic C# client lib) 
-        private async Task configSendGridasync(IdentityMessage identityMessage)
+        private async Task sendEmailasync(IdentityMessage identityMessage)
         {
             try
             {
-                SmtpClient emailClient = new SmtpClient();
+                var emailClient = new SmtpClient
+                {
+                    Host = "smtpout.asia.secureserver.net",
+                    Port = 3535,
+                    EnableSsl = false,
+                    Timeout = 80000,
+                    UseDefaultCredentials = false
+                };
 
-                string senderAccount = "noreply@otloblee.com";
-
-                emailClient.Host = "smtpout.asia.secureserver.net";
-                emailClient.Port = 3535;
-                emailClient.EnableSsl = false;
-                emailClient.Timeout = 80000;
-
-                emailClient.UseDefaultCredentials = false;
                 string smtpUserName = "noreply@otloblee.net";
                 string smtpPassword = "REDACTED";
                 emailClient.Credentials = new NetworkCredential(smtpUserName, smtpPassword);
 
-                MailMessage message = new MailMessage
+                string senderAccount = "noreply@otloblee.com";
+                var message = new MailMessage
                 {
                     From = new MailAddress(senderAccount),
                     Body = identityMessage.Body,

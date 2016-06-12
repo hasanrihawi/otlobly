@@ -40,6 +40,7 @@ namespace Otlobli.Authentication
             };
 
             appUserManager.EmailService = new EmailService();
+            appUserManager.SmsService = new SmsService();
 
             var dataProtectionProvider = options.DataProtectionProvider;
             if (dataProtectionProvider != null)

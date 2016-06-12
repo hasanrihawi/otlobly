@@ -158,7 +158,6 @@
     <Compile Include="Hubs\ConnectionManager.cs" />
     <Compile Include="Hubs\ConnectionMapping.cs" />
     <Compile Include="Hubs\NotificationsHub.cs" />
-    <Compile Include="Infrastructure\AppConfiguration.cs" />
     <Compile Include="Infrastructure\PagingHelper.cs" />
     <Compile Include="Infrastructure\ResultWithMetaData.cs" />
     <Compile Include="App_Start\WebApiConfig.cs" />

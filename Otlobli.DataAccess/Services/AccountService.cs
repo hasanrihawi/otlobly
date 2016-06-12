@@ -14,13 +14,19 @@ namespace Otlobli.DataAccess
         {
             using (var context = new ApplicationDbContext())
             {
-                var user = AutoMapping.DefaultInstanse.Map<User>(userForReturn);
+                var mappedUser = AutoMapping.DefaultInstanse.Map<User>(userForReturn);
 
-                var oldItem = context.Users.First(r => r.Id == userForReturn.Id);
-                user.SecurityStamp = oldItem.SecurityStamp;
-                user.PasswordHash = oldItem.PasswordHash;
+                var oldItem = context.Users.First(r => r.Id == mappedUser.Id);
+                mappedUser.SecurityStamp = oldItem.SecurityStamp;
+                mappedUser.PasswordHash = oldItem.PasswordHash;
 
-                context.Entry(oldItem).CurrentValues.SetValues(user);
+                if (oldItem.PhoneNumber != mappedUser.PhoneNumber)
+                    mappedUser.PhoneNumberConfirmed = false;
+
+                if (oldItem.Email != mappedUser.Email)
+                    mappedUser.EmailConfirmed = false;
+
+                context.Entry(oldItem).CurrentValues.SetValues(mappedUser);
 
                 context.Users.Attach(oldItem);
                 context.Entry(oldItem).State = EntityState.Modified;

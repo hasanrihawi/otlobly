@@ -4,9 +4,12 @@ using System.Configuration;
 using System.Data.Entity.Validation;
 using System.Linq;
 using System.Net;
+using System.Net.Http;
+using System.Net.Http.Headers;
 using System.Threading.Tasks;
 using System.Web.Http;
 using Microsoft.AspNet.Identity;
+using Newtonsoft.Json.Linq;
 using Otlobli.DataAccess;
 using Otlobli.Infrastructure;
 using Otlobli.Model;
@@ -55,25 +58,6 @@ namespace Otlobli.Controllers
                 });
             }
         }
-
-        //[Authorize(Roles = RolesNames.AnyAdmin)]
-        //[HttpGet]
-        //public IHttpActionResult SearchSummury([FromUri]SearchCriteria searchCriteria)
-        //{
-        //    try
-        //    {
-        //        var pagedResult = new AccountService().SearchSummury(searchCriteria);
-        //        return ReturnValidatedResult(pagedResult);
-        //    }
-        //    catch (Exception ex)
-        //    {
-        //        return ReturnValidatedResult(new Error()
-        //        {
-        //            Message = ex.Message,
-        //            StackTrace = ex.StackTrace,
-        //        });
-        //    }
-        //}
 
         [Authorize(Roles = RolesNames.WebsiteAdmin)]
         public async Task<IHttpActionResult> Get(string id)
@@ -167,10 +151,23 @@ namespace Otlobli.Controllers
                 string confirmEmailUrl = string.Format("{0}?userId={1}&code={2}",
                     AppConfiguration.Get("Account:ConfirmEmailRedirectUrl"),
                     user.Id, code);
-                
+
                 await AppUserManager.SendEmailAsync(user.Id,
                     "Confirm your account",
-                    String.Format("Please confirm your account by clicking <a href=\"{0}\">here</a>", confirmEmailUrl));
+                    string.Format("Please confirm your account by clicking <a href=\"{0}\">here</a>", confirmEmailUrl));
+
+                // Generate the token 
+                var smsCode = await AppUserManager.GenerateChangePhoneNumberTokenAsync(user.Id, user.PhoneNumber);
+                if (AppUserManager.SmsService != null)
+                {
+                    var message = new IdentityMessage
+                    {
+                        Destination = user.PhoneNumber,
+                        Body = "otloblee.net+code:+" + smsCode
+                    };
+                    // Send token
+                    await AppUserManager.SmsService.SendAsync(message);
+                }
 
                 var mappedUser = AutoMapping.DefaultInstanse.Map<UserForReturn>(user);
                 var roles = AppUserManager.GetRolesAsync(user.Id).Result;
@@ -196,6 +193,24 @@ namespace Otlobli.Controllers
             }
         }
 
+        // Get: /Account/ConfirmPhoneNumber
+        [HttpPost]
+        [AllowAnonymous]
+        public async Task<IHttpActionResult> ConfirmPhoneNumber(string userId, string phoneNumber, string code)
+        {
+            if (!ModelState.IsValid)
+                return ReturnValidatedResult(ModelState);
+
+            var result = await AppUserManager.ChangePhoneNumberAsync(new Guid(userId), phoneNumber, code);
+            if (!result.Succeeded)
+            {
+                ModelState.AddModelError("phone number", "Failed to verify phone");
+                return ReturnValidatedResult(ModelState);
+            }
+
+            return ReturnValidatedResult(HttpStatusCode.OK);
+        }
+
         [AllowAnonymous]
         [HttpGet]
         [Route("ConfirmEmail", Name = "ConfirmEmailRoute")]
@@ -209,7 +224,7 @@ namespace Otlobli.Controllers
                     return ReturnValidatedResult(ModelState, HttpStatusCode.BadRequest);
                 }
 
-                IdentityResult result = await AppUserManager.ConfirmEmailAsync(new Guid(userId), code);
+                var result = await AppUserManager.ConfirmEmailAsync(new Guid(userId), code);
 
                 return ReturnValidatedResult(HttpStatusCode.OK);
             }
@@ -259,7 +274,7 @@ namespace Otlobli.Controllers
                 if (appUser != null)
                 {
                     IdentityResult result = await AppUserManager.DeleteAsync(appUser);
-                    return ReturnValidatedResult(result,HttpStatusCode.OK);
+                    return ReturnValidatedResult(result, HttpStatusCode.OK);
                 }
 
                 return ReturnValidatedResult(HttpStatusCode.NotFound);
@@ -286,7 +301,7 @@ namespace Otlobli.Controllers
 
                 new AccountService().Update(userForReturn);
 
-                return ReturnValidatedResult(new User());
+                return ReturnValidatedResult(userForReturn);
             }
             catch (Exception ex)
             {
@@ -340,7 +355,7 @@ namespace Otlobli.Controllers
                     return ReturnValidatedResult(HttpStatusCode.NotFound);
 
                 var currentRoles = await AppUserManager.GetRolesAsync(appUser.Id);
-                
+
                 if (!AppRoleManager.Roles.Any(x => x.Name == roleForAdd.Role))
                 {
                     ModelState.AddModelError("", String.Format("Role '{0}' does not exixts in the system", roleForAdd.Role));
