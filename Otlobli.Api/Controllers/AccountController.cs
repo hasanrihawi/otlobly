@@ -189,7 +189,7 @@ namespace Otlobli.Controllers
             }
         }
 
-        // Get: /Account/ConfirmPhoneNumber
+        // POST: /Account/ConfirmPhoneNumber
         [HttpPost]
         [AllowAnonymous]
         public async Task<IHttpActionResult> ConfirmPhoneNumber(ConfirmPhoneNumber model)
