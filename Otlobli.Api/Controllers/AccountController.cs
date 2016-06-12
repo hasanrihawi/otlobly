@@ -189,6 +189,30 @@ namespace Otlobli.Controllers
             }
         }
 
+        // POST: /Account/UpdatePhoneNumber
+        [HttpPost]
+        [AllowAnonymous]
+        public async Task<IHttpActionResult> UpdatePhoneNumber(UpdatePhoneNumber model)
+        {
+            if (!ModelState.IsValid)
+                return ReturnValidatedResult(ModelState);
+
+            // Generate the token 
+            var smsCode = await AppUserManager.GenerateChangePhoneNumberTokenAsync(model.UserId, model.PhoneNumber);
+            if (AppUserManager.SmsService != null)
+            {
+                var message = new IdentityMessage
+                {
+                    Destination = model.PhoneNumber,
+                    Body = "otloblee.net+code:+" + smsCode
+                };
+                // Send token
+                await AppUserManager.SmsService.SendAsync(message);
+            }
+
+            return ReturnValidatedResult(HttpStatusCode.OK);
+        }
+
         // POST: /Account/ConfirmPhoneNumber
         [HttpPost]
         [AllowAnonymous]
