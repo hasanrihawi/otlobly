@@ -9,7 +9,6 @@ namespace Otlobli.Model
 {
     public class ConfirmPhoneNumber
     {
-        public Guid UserId { get; set; }
         public string Code { get; set; }
     }
 }

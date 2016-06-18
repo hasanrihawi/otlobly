@@ -1,21 +1,21 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.Linq;
 using System.Net;
 using System.Threading.Tasks;
 using System.Web.Http;
-using Microsoft.AspNet.SignalR;
 using Otlobli.DataAccess;
 using Otlobli.Hubs;
 using Otlobli.Infrastructure;
 using Otlobli.Model;
+using SignalR = Microsoft.AspNet.SignalR;
+
 
 namespace Otlobli.Controllers
 {
     public class OrderController : BaseApiController
     {
         // GET api/order/Search
-        [AllowAnonymous]
+        [Authorize(Roles = RolesNames.Admins)]
         [HttpGet]
         public IHttpActionResult Search([FromUri]SearchCriteria searchCriteria)
         {
@@ -36,7 +36,7 @@ namespace Otlobli.Controllers
 
         // GET api/order/Get
         [HttpGet]
-        [System.Web.Http.Authorize(Roles = RolesNames.AnyAdmin)]
+        [Authorize(Roles = RolesNames.AnyAdmin)]
         public IHttpActionResult Get([FromUri]GetCriteria getCriteria)
         {
             try
@@ -62,7 +62,7 @@ namespace Otlobli.Controllers
 
         // POST api/order/Add
         [HttpPost]
-        [System.Web.Http.Authorize(Roles = RolesNames.Admins)]
+        [Authorize]
         public IHttpActionResult Add(OrderForAdd order)
         {
             try
@@ -73,7 +73,7 @@ namespace Otlobli.Controllers
                 var orderForReturn = new OrderService().AddNew(order);
 
                 // notify resturant managers for the new order
-                var context = GlobalHost.ConnectionManager.GetHubContext<NotificationsHub>();
+                var context = SignalR.GlobalHost.ConnectionManager.GetHubContext<NotificationsHub>();
                 var rest = new RestaurantService().GetById(new GetCriteria() { Id = order.RestaurantId });
                 foreach (var connectionId in rest.Managers
                     .SelectMany(manager => ConnectionManager.Connections.GetByKey(manager.UserName)))
@@ -127,7 +127,7 @@ namespace Otlobli.Controllers
                 var orderForReturn = new OrderService().UpdateStatus(orderSummary);
 
                 // notify order owner for the order status change (Confirmed, Canceled)
-                var context = GlobalHost.ConnectionManager.GetHubContext<NotificationsHub>();
+                var context = SignalR.GlobalHost.ConnectionManager.GetHubContext<NotificationsHub>();
                 //var orderForReturn = new OrderService().GetById(new GetCriteria() { Id = orderSummary.Id });
                 var user = await AppUserManager.FindByIdAsync(orderForReturn.UserId);
                 foreach (var connectionId in ConnectionManager.Connections.GetByKey(user.UserName))

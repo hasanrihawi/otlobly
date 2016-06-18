@@ -32,6 +32,9 @@ namespace Otlobli.Infrastructure
             get { return currentUser ?? (currentUser = RequestContext.Principal.Identity); }
         }
 
+
+        #region Return Extensions
+
         protected IHttpActionResult ReturnValidatedResult<T>(T result, IList<MetaData> metaData, IList<Error> errors, HttpStatusCode? httpStatusCode)
         {
             var modelState = result as ModelStateDictionary;
@@ -121,5 +124,8 @@ namespace Otlobli.Infrastructure
         {
             return ReturnValidatedResult(default(IHttpActionResult), null, new List<Error>() { error }, null);
         }
+
+        #endregion
+
     }
 }
