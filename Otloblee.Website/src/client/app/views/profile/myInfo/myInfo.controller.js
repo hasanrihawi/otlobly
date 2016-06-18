@@ -5,8 +5,8 @@
         .module('app.views')
         .controller('myInfoController', myInfoController);
 
-    myInfoController.$inject = ['profileService'];
-    function myInfoController(profileService) {
+    myInfoController.$inject = ['profileService','auth'];
+    function myInfoController(profileService,auth) {
         var vm = this;
         vm.editData = false;
         vm.submit = submit;
@@ -15,7 +15,7 @@
         ////////////////
 
         function activate() {
-            profileService.getMyInfo().then(function (result) {
+            profileService.getMyInfo(auth.user.id).then(function (result) {
                 vm.user = result;
             });
         }

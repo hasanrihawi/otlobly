@@ -14,6 +14,10 @@
 
         ////////////////
 
-        function activate() { }
+        function activate() {
+
+
+            console.log(vm.bill);
+         }
     }
 })();

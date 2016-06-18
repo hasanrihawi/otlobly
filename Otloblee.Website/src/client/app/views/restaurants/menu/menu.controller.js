@@ -23,14 +23,13 @@
 
         function removeOrder(order) {
             var orderIndex = vm.bill.orders.indexOf(order);
-            if (vm.bill.orders[orderIndex].count >1 ) {
+            if (vm.bill.orders[orderIndex].count > 1) {
                 vm.bill.orders[orderIndex].count = vm.bill.orders[orderIndex].count - 1;
             }
-            else
-            {
+            else {
                 vm.bill.orders.splice(orderIndex, 1);
             }
-            
+
             restaurantsService.bill.set(vm.bill);
             calculateOrders();
 
@@ -40,7 +39,7 @@
             if (!meal.count) {
                 meal.count = 1;
             }
-            var addedBefore= -1;
+            var addedBefore = -1;
             for (var i = 0; i < vm.bill.orders.length; i++) {
                 if (vm.bill.orders[i].id === meal.id) {
                     addedBefore = i;
@@ -61,7 +60,7 @@
             vm.bill.subTotal = 0;
             vm.bill.total = 0;
 
-            for (var i = 0; i <vm.bill.orders.length; i++) {
+            for (var i = 0; i < vm.bill.orders.length; i++) {
                 vm.bill.subTotal = vm.bill.subTotal + (vm.bill.orders[i].price * vm.bill.orders[i].count);
             }
             if (vm.bill.subTotal >= vm.restaurantInfo.minAmountForFreeDelivery) {
@@ -79,6 +78,9 @@
             }
             getResturantByID(vm.restaurantID);
 
+            vm.bill.restaurantId = vm.restaurantID;
+            restaurantsService.bill.set(vm.bill);
+            
         }
 
         function getResturantByID(id) {

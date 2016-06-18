@@ -82,23 +82,20 @@
 				<h2 class="inner">تفاصيل الطلب</h2>
 				<div class="form-group">
 					<label>الاسم الاول</label>
-					<input type="text" class="form-control" id="firstname_order" name="firstname_order" placeholder="الاسم الاول">
+					<input ng-model="vm.user.firstName" type="text" class="form-control" id="firstname_order" name="firstname_order" placeholder="الاسم الاول">
 				</div>
 				<div class="form-group">
 					<label>الكنية</label>
-					<input type="text" class="form-control" id="lastname_order" name="lastname_order" placeholder="الكنية">
+					<input ng-model="vm.user.lastName" type="text" class="form-control" id="lastname_order" name="lastname_order" placeholder="الكنية">
 				</div>
 				<div class="form-group">
 					<label>رقم الجوال</label>
-					<input type="text" id="tel_order" name="tel_order" class="form-control" placeholder="رقم الجوال">
-				</div>
-				<div class="form-group">
-					<label>البريد الالكتروني</label>
-					<input type="email" id="email_booking_2" name="email_order" class="form-control" placeholder="البريد الالكتروني">
+					<input ng-model="vm.user.phoneNumber" type="text" id="tel_order" name="tel_order" class="form-control" placeholder="رقم الجوال">
 				</div>
 				<div class="form-group">
 					<label>عنوانك الكامل</label>
-					<input type="text" id="address_order" name="address_order" class="form-control" placeholder="عنوانك الكامل">
+						<textarea ng-model="vm.user.fullAddress" rows="3" class="form-control" placeholder="عنوانك الكامل" name="address_order" id="address_order"></textarea>
+					
 				</div>
 				<hr>
 				<div class="row">
@@ -107,7 +104,7 @@
 				<div class="row">
 					<div class="col-md-12">
 						<label>هل لديك اي ملاحظات للطلب</label>
-						<textarea class="form-control" style="height:150px" placeholder="مثل.. احضر فكة. بدون بصل. بدون صلصة حارة" name="notes" id="notes"></textarea>
+						<textarea ng-model="vm.user.UserNotes" class="form-control" srows="3" placeholder="مثل.. احضر فكة. بدون بصل. بدون صلصة حارة" name="notes" id="notes"></textarea>
 
 					</div>
 				</div>
@@ -153,7 +150,7 @@
 						</tbody>
 					</table>
 					<hr>
-					<a class="btn_full" ui-sref="restaurants.checkOut">استمرار الى الدفع</a>
+					<a class="btn_full" ng-click='vm.submit()' >استمرار الى الدفع</a>
 					<a class="btn_full_outline" ui-sref="restaurants.menu"><i class="icon-right"></i> اضافة طلبات اخرى</a>
 				</div>
 				<!-- End cart_box -->

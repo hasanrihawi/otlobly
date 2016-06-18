@@ -19,7 +19,7 @@
         return service;
 
         function getMyInfo(userId) {
-            return $http.get('api/account/get?id=A144AAE4-3022-43C0-9A94-AEC8FBB6B0DE')
+            return $http.get('api/account/get?id=' + userId)
                 .then(getUserInfoComplete)
                 .catch(function (message) {
                     exception.catcher('XHR Failed for Getting Restaurants')(message);
@@ -32,7 +32,7 @@
         }
 
         function getAddress(userId) {
-            return $http.get('api/account/get?id=A144AAE4-3022-43C0-9A94-AEC8FBB6B0DE')
+            return $http.get('api/account/get?id=' + userId)
                 .then(getUserInfoComplete)
                 .catch(function (message) {
                     exception.catcher('XHR Failed for Getting Restaurants')(message);
@@ -43,23 +43,23 @@
             }
         }
 
-            function getLastOrders() {
+        function getLastOrders() {
 
-            }
+        }
 
-function updateMyInfo(info) {
-     return $http.post('api/account/update',info)
-            .then(getAllRestaurantsComplete)
-            .catch(function (message) {
-                exception.catcher('XHR Failed for Getting Restaurants')(message);
-            });
+        function updateMyInfo(info) {
+            return $http.post('api/account/update', info)
+                .then(getAllRestaurantsComplete)
+                .catch(function (message) {
+                    exception.catcher('XHR Failed for Getting Restaurants')(message);
+                });
 
             function getAllRestaurantsComplete(data, status, headers, config) {
                 return data.data.result;
             }
-}
-
         }
-    })();
+
+    }
+})();
 
 
