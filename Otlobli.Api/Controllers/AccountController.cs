@@ -190,17 +190,41 @@ namespace Otlobli.Controllers
             }
         }
 
+        // POST: /Account/UpdatePhoneNumber
+        [HttpPost]
+        [Authorize]
+        public async Task<IHttpActionResult> UpdatePhoneNumber(UpdatePhoneNumber model)
+        {
+            if (!ModelState.IsValid)
+                return ReturnValidatedResult(ModelState);
+
+            // Generate the token 
+            var smsCode = await AppUserManager.GenerateChangePhoneNumberTokenAsync(new Guid(CurrentUser.GetUserId()), model.PhoneNumber);
+            if (AppUserManager.SmsService != null)
+            {
+                var message = new IdentityMessage
+                {
+                    Destination = model.PhoneNumber,
+                    Body = "otloblee.net+code:+" + smsCode
+                };
+                // Send token
+                await AppUserManager.SmsService.SendAsync(message);
+            }
+
+            return ReturnValidatedResult(HttpStatusCode.OK);
+        }
+
         // POST: /Account/ConfirmPhoneNumber
         [HttpPost]
-        [AllowAnonymous]
+        [Authorize]
         public async Task<IHttpActionResult> ConfirmPhoneNumber(ConfirmPhoneNumber model)
         {
             if (!ModelState.IsValid)
                 return ReturnValidatedResult(ModelState);
 
-            var user = await AppUserManager.FindByIdAsync(model.UserId);
+            var user = await AppUserManager.FindByIdAsync(new Guid(CurrentUser.GetUserId()));
 
-            var result = await AppUserManager.ChangePhoneNumberAsync(model.UserId, user.PhoneNumber, model.Code);
+            var result = await AppUserManager.ChangePhoneNumberAsync(user.Id, user.PhoneNumber, model.Code);
             if (!result.Succeeded)
             {
                 ModelState.AddModelError("phone number", result.Errors.Aggregate((i, j) => i + j));

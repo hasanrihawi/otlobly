@@ -32,6 +32,14 @@ namespace Otlobli.Model
 
         public Guid UserId { get; set; }
 
+        public string FirstName { get; set; }
+
+        public string LastName { get; set; }
+
+        public string PhoneNumber { get; set; }
+
+        public string FullAddress { get; set; }
+
         public Guid RestaurantId { get; set; }
 
         public Guid CouponId { get; set; }

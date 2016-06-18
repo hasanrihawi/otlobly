@@ -111,6 +111,7 @@ namespace Otlobli.DataAccess
 
         public RestaurantForReturn AddNew(RestaurantForAdd resForAdd, string userName)
         {
+            resForAdd.Logo = resForAdd.Logo.ResizeImage();
             using (var context = new ApplicationDbContext())
             {
                 var rest = AutoMapping.DefaultInstanse.Map<Restaurant>(resForAdd);
@@ -165,6 +166,7 @@ namespace Otlobli.DataAccess
 
         public void Update(RestaurantForReturn resForUpdate)
         {
+            resForUpdate.Logo = resForUpdate.Logo.ResizeImage();
             using (var context = new ApplicationDbContext())
             {
                 resForUpdate.Managers = null;
@@ -218,6 +220,7 @@ namespace Otlobli.DataAccess
 
         public void UploadLogo(LogoForAdd logoForAdd)
         {
+            logoForAdd.Logo = logoForAdd.Logo.ResizeImage();
             using (var context = new ApplicationDbContext())
             {
                 var itemToUpdate = context.Restaurants.Single(r => r.Id == logoForAdd.ResturantId);

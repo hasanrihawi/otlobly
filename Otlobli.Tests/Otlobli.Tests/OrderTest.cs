@@ -36,6 +36,7 @@ namespace Otlobli.Tests
                 DeliveryAddress = "مرسين - بوزجو جانت الوطن للكمبيوتر",
                 UserId = users[0].Id,
                 RestaurantId = ress[0].Id,
+                FullAddress = "mersin - yenisehir",
                 OrderDetails = new List<OrderDetailForAdd>()
                 {
                     new OrderDetailForAdd()
