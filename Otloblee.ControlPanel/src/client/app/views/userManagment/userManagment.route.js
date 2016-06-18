@@ -40,6 +40,8 @@
                  state: 'userManagment.addNewUser',
                  config: {
                      url: '/userManagment/addNewUser',
+                     params: { restaurantId: null,backUrl:null },
+                     
                      data: {
                          access: access.User
                      },

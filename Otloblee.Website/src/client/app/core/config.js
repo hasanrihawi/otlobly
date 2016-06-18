@@ -41,6 +41,8 @@
             Restaurants: 'المطاعم',
             AboutUs: 'عن اطلبلي',
             Login: 'تسجيل الدخول',
+            MyProfile: 'حسابي',
+            Logout:'تسجيل خروج'
         },
         MainPage: {
             OrderTakeawayorDeliveryFood: 'الاختيار عليك والطلب علينــا',
@@ -70,6 +72,23 @@
         Restaurnts: {
             WeFoundThisAmountOfRestaurants: 'عدد المطاعم القريبة',
             WeFoundThisAmountOfRestaurantsComment: 'لقد اوجدنا المطاعم المحيطة بمنطقتك وبحسب التصنيف الموجود',
+        },
+        UserManagement: {
+            WelcomeToNewUser: 'فريق موقع اطلبلي يرحب بك معنا',
+            YouCanRegisterWithUsFree: 'يمكنك الحصول على جميع خدمات اطلبلي مجاناً, فقط قم بالسجيل معنا',
+            AddNewUser: 'اضافة مستخدم جديد',
+            UserName: 'اسم المستخدم',
+            FirstName: 'الاسم الاول',
+            Surname: 'الكنية',
+            Mobile: 'رقم الجوال',
+            Email: 'البريد الالكتروني',
+            Address: 'عنوانك',
+            Password: 'كلمة المرور',
+            ConfirmPassword: 'تأكيد كلمة المرور',
+            Code: 'الرمز',
+            ResendCode: 'اعادة ارسال الرمز',
+            MobileActivationPage : 'تفعيل هاتفك الجوال',
+            LoginPage: 'تسجيل الدخول الى الموقع'
         }
 
 
@@ -79,9 +98,12 @@
     core.config(['$translateProvider', function ($translateProvider) {
         // add translation table
         $translateProvider
-          .translations('ar', translations)
-          .preferredLanguage('ar');
+            .translations('ar', translations)
+            .preferredLanguage('ar');
     }]);
 
+    core.config(['cfpLoadingBarProvider', function(cfpLoadingBarProvider) {
+    cfpLoadingBarProvider.spinnerTemplate = '<div id="preloader"><div class="sk-spinner sk-spinner-wave" id="status"><div class="sk-rect1"></div><div class="sk-rect2"></div><div class="sk-rect3"></div><div class="sk-rect4"></div><div class="sk-rect5"></div></div></div>';
+  }])
 
 })();

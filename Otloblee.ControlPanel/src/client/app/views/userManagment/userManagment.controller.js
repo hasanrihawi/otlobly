@@ -17,6 +17,7 @@
         vm.changeStatus = changeStatus;
         activate();
 
+
         function changeStatus(userid, status) {
             askDialog.confirm(
                 "Messages.ChangeRoleQ", "warning", "Messages.ChangeRole", function (success) {
@@ -37,6 +38,7 @@
         function activate() {
             vm.roles = userManagmentService.getRoles();
             getUsers();
+           
         }
 
         function getUsers() {

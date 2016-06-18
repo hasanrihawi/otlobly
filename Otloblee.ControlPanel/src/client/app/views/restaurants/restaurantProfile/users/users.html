@@ -1,10 +1,8 @@
 ﻿<div class="pmb-block">
     <div class="pmbb-header">
         <ul class="p-menu">
-
-
+            <li><button ng-click="vm.addRoleUser()" class="btn bgm-green waves-effect"><i class="zmdi  zmdi-plus"></i><span translate="AddExistUser"></span></button></li>
             <li><button ng-click="vm.addNewUser()" class="btn bgm-green waves-effect"><i class="zmdi  zmdi-plus"></i><span translate="AddNewUser"></span></button></li>
-
         </ul>
     </div>
     <div class="table-responsive">
@@ -24,9 +22,10 @@
                     <td>{{user.userName}}</td>
                     <td>{{user.email}}</td>
                     <td>{{user.roles[0]}}</td>
-                    <td><button ng-click="vm.deleteUser(user.id)" tooltip-placement="top" uib-tooltip="{{ 'Remove' | translate }}" class="btn bgm-amber waves-effect"><i class="zmdi zmdi-close "></i></button></td>
+                    <td><button ng-click="vm.deleteUser(user.id)" tooltip-placement="top" uib-tooltip="{{ 'Remove' | translate }}"
+                            class="btn bgm-amber waves-effect"><i class="zmdi zmdi-close "></i></button></td>
                 </tr>
-             
+
             </tbody>
         </table>
     </div>

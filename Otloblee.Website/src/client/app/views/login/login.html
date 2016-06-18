@@ -1,154 +1,111 @@
-﻿<div class="login-content">
-    <!--<div class="row" style="position: fixed; top: 60%; left: 52%;  transform: translate(-50%, -50%);">
-        <img src="../../img/logo.png" />
-    </div>-->
-    <div>
-        <!-- Login -->
-        <form ng-submit="vm.submit(login)" class="lc-block" id="l-login" data-ng-class="{ 'toggled': vm.login === 1 }" data-ng-if="vm.login === 1">
-            
-            <div class="input-group m-b-20">
-                <span class="input-group-addon"><i class="zmdi zmdi-account"></i></span>
-                <div class="fg-line">
-                    <input type="text" ng-model="login.userName" name="username" class="form-control" placeholder="{{ 'Login.UserName' | translate }}" required>
-                </div>
-            </div>
-
-            <div class="input-group m-b-20">
-                <span class="input-group-addon"><i class="zmdi zmdi-male"></i></span>
-                <div class="fg-line">
-                    <input type="password" ng-model="login.password" class="form-control" placeholder="{{ 'Login.Password' | translate }}" required>
-                </div>
-            </div>
-
-            <!--<div class="facebookBtn">
-            <a href="" class="btn  bgm-blue waves-effect"><i class="zmdi zmdi-facebook"></i> <span>تسجيل دخول باستخدام الفيسبوك</span></a>
-        </div>-->
-                        <br />
-            <a translate="Login.Register" href="" class="btn btn-default btn-block waves-effect" data-block="#l-register" class="bgm-red" data-ng-click="vm.login = 0; vm.register = 1"></a><br />
-            <a translate="Login.ForgetPassword" href="" class="btn btn-default btn-block waves-effect" data-block="#l-forget-password" class="bgm-orange" data-ng-click="vm.login = 0; vm.forgot = 1"></a>
-                        <div class="clearfix"></div>
-                        <button href="" class="btn btn-login btn-danger btn-float"><i class="zmdi zmdi-arrow-forward"></i></button>
-
-                        <!--<ul class="login-navigation">
-                        <li translate="Login.Register">Register</li>
-                        <li translate="Login.ForgetPassword" >Forgot Password?</li>
-                    </ul>-->
-        </form>
-        <!-- Register -->
-        <form ng-submit="vm.registerUser(user)" class="lc-block" id="l-register" data-ng-class="{ 'toggled': vm.register === 1 }" data-ng-if="vm.register === 1">
-            <div class="input-group m-b-20">
-                <span class="input-group-addon"><i class="zmdi zmdi-account"></i></span>
-                <div class="fg-line">
-                    <input type="text" ng-model="user.firstName" class="form-control" placeholder="{{ 'Login.FirstName' | translate }}" required>
-                </div>
-            </div>
-            <div class="input-group m-b-20">
-                <span class="input-group-addon"><i class="zmdi zmdi-account"></i></span>
-                <div class="fg-line">
-                    <input type="text" ng-model="user.lastName" class="form-control" placeholder="{{ 'Login.LastName' | translate }}" required>
-                </div>
-            </div>
-            <div class="input-group m-b-20">
-                <span class="input-group-addon"><i class="zmdi zmdi-account"></i></span>
-                <div class="fg-line">
-                    <input ng-model="user.userName" type="text" class="form-control" placeholder="{{ 'Login.UserName' | translate }}" required>
-                </div>
-            </div>
-            <div class="input-group m-b-20">
-                <span class="input-group-addon"><i class="zmdi zmdi-email"></i></span>
-                <div class="fg-line">
-                    <input type="email" ng-model="user.email" class="form-control" placeholder="{{ 'Login.Email' | translate }}" required>
-                </div>
-            </div>
-            <div class="input-group m-b-20">
-                <span class="input-group-addon"><i class="zmdi zmdi-phone "></i></span>
-                <div class="fg-line">
-                    <input ng-model="user.phoneNumber" type="text" class="form-control" placeholder="{{ 'Login.PhoneNumber' | translate }}" required>
-                </div>
-            </div>
-            <div class="input-group m-b-20">
-                <span class="input-group-addon"><i class="zmdi zmdi-male"></i></span>
-                <div class="fg-line">
-                    <input type="password" ng-model="user.password" class="form-control" placeholder="{{ 'Login.Password' | translate }}" required>
-                </div>
-            </div>
-            <div class="input-group m-b-20">
-                <span class="input-group-addon"><i class="zmdi zmdi-male"></i></span>
-                <div class="fg-line">
-                    <input type="password" ng-model="user.confirmPassword" class="form-control" placeholder="{{ 'Login.ConfirmPassword' | translate }}" required>
-                </div>
-            </div>
-            <br />
-            <a href="" class="btn btn-default btn-block waves-effect" translate="Login.Login" data-block="#l-login" data-ng-click="vm.register = 0; vm.login = 1"></a><br />
-            <a href="" class="btn btn-default btn-block waves-effect" translate="Login.ForgetPassword" data-block="#l-forget-password" data-ng-click="vm.register = 0; vm.forgot = 1"></a>
-            <div class="clearfix"></div>
-            <button type="submit" class="btn btn-login btn-danger btn-float"><i class="zmdi zmdi-arrow-forward"></i></button>
-           
-            <!--<ul class="login-navigation">
-                <li translate="Login.Login" data-block="#l-login" class="bgm-green" data-ng-click="vm.register = 0; vm.login = 1">Login</li>
-                <li translate="Login.ForgetPassword" data-block="#l-forget-password" class="bgm-orange" data-ng-click="vm.register = 0; vm.forgot = 1">Forgot Password?</li>
-            </ul>-->
-        </form>
-        <!-- Forgot Password -->
-        <div class="lc-block" id="l-forget-password" data-ng-class="{ 'toggled': vm.forgot === 1 }" data-ng-if="vm.forgot === 1">
-            <p class="text-right">يمكنك اعادة تعيين كلمة المرور الخاصة بك بادخال بريدك الالكتروني الذي قمت بالتسجيل به, والضغط على اللينك المرسل اليك ثم تعيين كلمة مرور جديدة</p>
-            <div class="input-group m-b-20">
-                <span class="input-group-addon"><i class="zmdi zmdi-email"></i></span>
-                <div class="fg-line">
-                    <input type="text" class="form-control" placeholder="{{ 'Login.Email' | translate }}">
-                </div>
-            </div>
-            <br />
-            <a href="" class="btn btn-default btn-block waves-effect" translate="Login.Login" data-block="#l-login" class="bgm-green" data-ng-click="vm.forgot = 0; vm.login = 1"></a><br />
-            <a href="" class="btn btn-default btn-block waves-effect" translate="Login.Register" data-block="#l-register" class="bgm-red" data-ng-click="vm.forgot = 0; vm.register = 1"></a>
-
-                    <a href="" class="btn btn-login btn-danger btn-float"><i class="zmdi zmdi-arrow-forward"></i></a>
-                    <!--<ul class="login-navigation">
-                        <li translate="Login.Login" data-block="#l-login" class="bgm-green" data-ng-click="vm.forgot = 0; vm.login = 1">Login</li>
-                        <li translate="Login.Register" data-block="#l-register" class="bgm-red" data-ng-click="vm.forgot = 0; vm.register = 1">Register</li>
-                    </ul>-->
-</div>
-        <!-- Older IE warning message -->
-        <!--[if lt IE 9]>
-            <div class="ie-warning">
-                <h1 class="c-white">Warning!!</h1>
-                <p>You are using an outdated version of Internet Explorer, please upgrade <br/>to any of the following web browsers to access this website.</p>
-                <div class="iew-container">
-                    <ul class="iew-download">
-                        <li>
-                            <a href="http://www.google.com/chrome/">
-                                <img src="img/browsers/chrome.png" alt="">
-                                <div>Chrome</div>
-                            </a>
-                        </li>
-                        <li>
-                            <a href="https://www.mozilla.org/en-US/firefox/new/">
-                                <img src="img/browsers/firefox.png" alt="">
-                                <div>Firefox</div>
-                            </a>
-                        </li>
-                        <li>
-                            <a href="http://www.opera.com">
-                                <img src="img/browsers/opera.png" alt="">
-                                <div>Opera</div>
-                            </a>
-                        </li>
-                        <li>
-                            <a href="https://www.apple.com/safari/">
-                                <img src="img/browsers/safari.png" alt="">
-                                <div>Safari</div>
-                            </a>
-                        </li>
-                        <li>
-                            <a href="http://windows.microsoft.com/en-us/internet-explorer/download-ie">
-                                <img src="img/browsers/ie.png" alt="">
-                                <div>IE (New)</div>
-                            </a>
-                        </li>
-                    </ul>
-                </div>
-                <p>Sorry for the inconvenience!</p>
-            </div>
-        <![endif]-->
+﻿<!-- SubHeader =============================================== -->
+<section class="parallax-window" id="short" data-parallax="scroll" data-image-src="../../../img/thumb.php.jpg" data-natural-width="1400"
+    data-natural-height="350">
+    <div id="subheader">
+        <div id="sub_content">
+            <h1><span translate="UserManagement.WelcomeToNewUser"></span></h1>
+            <div><span translate="UserManagement.YouCanRegisterWithUsFree"></span></div>
+        </div>
+        <!-- End sub_content -->
+    </div>
+    <!-- End subheader -->
+</section>
+<!-- End section -->
+<!-- End SubHeader ============================================ -->
+<div id="position">
+    <div class="container">
+        <ul>
+            <li><a href="#0">Home</a></li>
+            <li><a href="#0">Category</a></li>
+            <li>Page active</li>
+        </ul>
     </div>
 </div>
+<!-- Position -->
+
+<!-- Content ================================================== -->
+<div class="container margin_60_35">
+    <div class="row">
+        <div class="col-md-3">
+            <div class="box_style_2 hidden-xs info">
+                <h4 class="nomargin_top">خدمات اطلبلي المجانية <i class="icon_clock_alt pull-right"></i></h4>
+                <p>
+                    خدمة مجانية لزوار موقع اطلبلي, يمكن استعراض جميع المطاعم المحيطة بك والطلب في اي وقت تشاء
+                </p>
+                <hr>
+                <h4><span>تطبيقات الجوال</span><i class="icon-mobile pull-right"></i></h4>
+                <p>
+                    يمكنك تحميل تطبيق اطلبلي والدخول الى حسابك لارسال الطلبات الى المطاعم عن طريقه ببساطة وسهولة
+                    <div class="row" style="text-align:center">
+                        <a href="" style="color:black;font-size:40px"><i class="icon-android-1 "></i></a>
+                        <a href="" style="color:black;font-size:40px"><i class="icon-apple"></i></a>
+                    </div>
+                </p>
+
+            </div>
+            <!-- End box_style_2 -->
+
+            <div class="box_style_2 hidden-xs" id="help">
+                <i class="icon_lifesaver"></i>
+                <h4>Need <span>Help?</span></h4>
+                <a href="tel://004542344599" class="phone">+45 423 445 99</a>
+                <small>Monday to Friday 9.00am - 7.30pm</small>
+            </div>
+        </div>
+        <!-- End col-md-3 -->
+        <div class="col-md-6">
+            <div class="box_style_2" id="order_process">
+                <form ng-submit="vm.submit(vm.user)">
+                    <h2 class="inner" translate="UserManagement.LoginPage"></h2>
+
+                    <div class="form-group">
+                        <label translate="UserManagement.UserName"></label>
+                        <input ng-model="vm.user.userName" type="text" class="form-control" id="userName_order" name="userName_order" required>
+                    </div>
+                    <div class="form-group">
+                        <label translate="UserManagement.Password"> </label>
+                        <input ng-model="vm.user.password" type="password" class="form-control" id="password_order" name="password_order" required>
+                    </div>
+
+                    <div class="row">
+                    </div>
+                    <hr>
+                    <button type="submit" class="btn_full" > <span style="font-size:20px">دخول</span></button>
+                </form>
+            </div>
+            <!-- End box_style_1 -->
+        </div>
+        <!-- End col-md-6 -->
+
+        <div data-ng-show="vm.addingInProcess" class="col-md-6">
+            <div class="box_style_2" id="order_process">
+
+            </div>
+            <!-- End box_style_1 -->
+        </div>
+        <!-- End col-md-6 -->
+
+        <div class="col-md-3" id="sidebar">
+            <div class="theiaStickySidebar">
+                <div id="cart_box">
+                    <hr>
+                    <a class="btn_full" ng-click="vm.sentOrder()">ادخل عن طريق الفيسبوك</a>
+                </div>
+                <!-- End cart_box -->
+
+
+
+            </div>
+            <!-- End theiaStickySidebar -->
+        </div>
+        <!-- End col-md-3 -->
+
+    </div>
+    <!-- End row -->
+</div>
+<!-- End container -->
+<!-- End Content =============================================== -->
+
+
+<script src="js/jquery-1.11.2.min.js"></script>
+<script src="js/common_scripts_min.js"></script>

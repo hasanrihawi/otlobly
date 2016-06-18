@@ -1,0 +1,63 @@
+<!-- SubHeader =============================================== -->
+<section class="parallax-window" id="short" data-parallax="scroll" data-image-src="img/sub_header_2.jpg" data-natural-width="1400"
+  data-natural-height="350">
+  <div id="subheader">
+    <div id="sub_content">
+      <h1>Frequently asked questions</h1>
+      <p>Qui debitis meliore ex, tollit debitis conclusionemque te eos.</p>
+    </div>
+    <!-- End sub_content -->
+  </div>
+  <!-- End subheader -->
+</section>
+<!-- End section -->
+<!-- End SubHeader ============================================ -->
+
+<div id="position">
+  <div class="container">
+    <ul>
+      <li><a href="#0">Home</a></li>
+      <li><a href="#0">Category</a></li>
+      <li>Page active</li>
+    </ul>
+  </div>
+</div>
+<!-- Position -->
+
+<!-- Content ================================================== -->
+<div class="container margin_60_35">
+  <div class="row">
+
+    <div class="col-md-3" id="sidebar">
+      <div class="theiaStickySidebar">
+        <div class="box_style_1" id="faq_box">
+          <ul style="font-size:17px" id="cat_nav">
+            <li><a href="" ui-sref="profile.myInfo" ui-sref-active="active">معلوماتي</a></li>
+            <li><a href="" ui-sref="profile.myAddress" ui-sref-active="active">عنواني</a></li>
+            <li><a href="" ui-sref="profile.lastOrders" ui-sref-active="active">طلباتي</a></li>
+          </ul>
+        </div>
+        <!-- End box_style_1 -->
+      </div>
+      <!-- End theiaStickySidebar -->
+    </div>
+    <!-- End col-md-3 -->
+
+    <div ui-view='subContent'></div>
+  </div>
+  <!-- End row -->
+</div>
+<!-- End container -->
+<!-- End Content =============================================== -->
+
+<!-- COMMON SCRIPTS -->
+<script src="js/jquery-1.11.2.min.js"></script>
+<script src="js/common_scripts_min.js"></script>
+
+<!-- SPECIFIC SCRIPTS -->
+<script src="js/theia-sticky-sidebar.js"></script>
+<script>
+    jQuery('#sidebar').theiaStickySidebar({
+      additionalMarginTop: 80
+    });
+</script>

@@ -39,7 +39,8 @@
                 lastName: user.lastName,
                 phoneNumber: user.phoneNumber,
                 password: user.password,
-                confirmPassword: user.confirmPassword
+                confirmPassword: user.confirmPassword,
+                address:user.address
             })
                .then(registerComplete)
                .catch(function (message) {

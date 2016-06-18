@@ -83,9 +83,17 @@
                    bill = newBill;
                 }
 
-        function submitOrder(order) {
+        function submitOrder(restaurantInfo) {
           return $http.post('api/Restaurant/Add', {
-                 
+                nameArabic: restaurantInfo.nameArabic,
+                  nameEnglish: restaurantInfo.nameEnglish,
+                  country: restaurantInfo.country,
+                  phoneNumber1: restaurantInfo.phoneNumber1,
+                  email: restaurantInfo.email,
+                  feesPaymentType: restaurantInfo.feesPaymentType,
+                  fees: restaurantInfo.fees,
+                  startWorkTime: '08:00',
+                  endWorkTime: '23:59'
             })
                   .then(addNewRestaurantComplete)
                   .catch(function (message) {

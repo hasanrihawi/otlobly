@@ -54,8 +54,9 @@
                 .then(loginSuccess, loginField);
 
             function loginSuccess(userInfo) {
-                console.log(auth.User);
-                $location.path('/');
+                if(userInfo){
+                    $state.go('profile.myInfo');
+                }
             }
             function loginField() {
                 vm.customValidation = true;

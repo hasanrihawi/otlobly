@@ -17,9 +17,9 @@
             {
                 state: 'userManagment',
                 config: {
-                    url: '/userManagment',
+                    url: '/user',
                     data: {
-                        access: access.User
+                        access: access.public
                     },
                     views: {
                         'header': {
@@ -28,7 +28,7 @@
                         'footer': {
                             templateUrl: 'app/layout/footer/footer.html'
                         },
-                        'content@': {
+                        'content': {
                             templateUrl: 'app/views/userManagment/userManagment.html',
                             controller: 'userManagmentController',
                             controllerAs: 'vm'
@@ -36,28 +36,22 @@
                     }
                 }
             },
-             {
-                 state: 'userManagment.addNewUser',
-                 config: {
-                     url: '/userManagment/addNewUser',
-                     data: {
-                         access: access.User
-                     },
-                     views: {
-                         'header': {
-                             templateUrl: 'app/layout/header/header.html'
-                         },
-                         'footer': {
-                             templateUrl: 'app/layout/footer/footer.html'
-                         },
-                         'content@': {
-                             templateUrl: 'app/views/userManagment/addUser/addUser.html',
-                             controller: 'addUserController',
-                             controllerAs: 'vm'
-                         }
-                     }
-                 }
-             }
+            {
+                state: 'userManagment.activeMobile',
+                config: {
+                    url: '/mobileActivation',
+                    data: {
+                        access: access.public
+                    },
+                    views: {
+                        'subContent': {
+                            templateUrl: 'app/views/userManagment/activateMobile/activateMobile.html',
+                            controller: 'activateMobileController',
+                            controllerAs: 'vm'
+                        }
+                    }
+                }
+            }
 
             
         ];

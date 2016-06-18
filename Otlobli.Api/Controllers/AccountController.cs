@@ -75,7 +75,8 @@ namespace Otlobli.Controllers
         //    }
         //}
 
-        [Authorize(Roles = RolesNames.WebsiteAdmin)]
+        [Authorize(Roles = RolesNames.AdminsAndUser)]
+        [HttpGet]
         public async Task<IHttpActionResult> Get(string id)
         {
             try

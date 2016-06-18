@@ -62,6 +62,8 @@
     <Content Include="src\client\app\views\restaurants\menu\menu.controller.js" />
     <Content Include="src\client\app\views\restaurants\menu\menu.html" />
     <Content Include="src\client\css\rightToLeft.css" />
+    <Content Include="src\client\img\dining.jpg" />
+    <Content Include="src\client\img\thumb.php.jpg" />
     <Content Include="src\client\js\bootstrap.js" />
     <Content Include="src\client\js\bootstrap.min.js" />
     <Content Include="src\client\js\cat_nav_mobile.js" />
@@ -726,6 +728,9 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="Properties\AssemblyInfo.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="src\client\app\views\restaurants\purchase\" />
   </ItemGroup>
   <PropertyGroup>
     <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>

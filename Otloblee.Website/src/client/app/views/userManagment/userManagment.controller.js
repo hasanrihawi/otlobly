@@ -5,65 +5,35 @@
         .module('app.views')
         .controller('userManagmentController', userManagmentController);
 
-    userManagmentController.$inject = ['$filter', 'common', '$stateParams', 'ngTableParams', 'userManagmentService', 'askDialog'];
-
-    function userManagmentController($filter, common, $stateParams, ngTableParams, userManagmentService,askDialog) {
-        /* jshint validthis:true */
+    userManagmentController.$inject = ['loginService', 'growlService', 'auth', '$state'];
+    function userManagmentController(loginService, growlService, auth, $state) {
         var vm = this;
-        var logger = common.logger;
-        vm.item = {};
-        vm.data;
-        vm.changeRole = changeRole;
-        vm.changeStatus = changeStatus;
+        vm.submit = submit;
+        vm.addingInProcess = false;
+        vm.addUserForm = true;
         activate();
+        ////////////////
 
-        function changeStatus(userid, status) {
-            askDialog.confirm(
-                "Messages.ChangeRoleQ", "warning", "Messages.ChangeRole", function (success) {
-                    success();
-                }
-                );
-        }
-        function changeRole(id, role) {
-            askDialog.confirm(
-                         'Messages.ChangeRoleQ', "warning", "Messages.ChangeRole", function (success) {
-                             userManagmentService.changeRole(id, role).then(function () {
-                                 success();
-                             });
-                         }
-                          );
-        }
-        
-        function activate() {
-            vm.roles = userManagmentService.getRoles();
-            getUsers();
-        }
+        function activate() { }
 
-        function getUsers() {
-
-            userManagmentService.getAllUsers()
-                  .then(getAllUsersSuccess);
-            function getAllUsersSuccess(result) {
-                vm.data = result;
-
-                //Binding  with Sorting
-                vm.tableSorting = new ngTableParams({
-                    page: 1,            // show first page
-                    count: 10,           // count per page
-                    sorting: {
-                        name: 'asc'     // initial sorting
+        function submit(user) {
+            vm.addUserForm = false;
+            vm.addingInProcess = true;
+            vm.addingInProcess
+            loginService.register(user)
+                .then(function (result) {
+                    if (result) {
+                        vm.addingInProcess = false;
+                        var loginData = { userName: user.userName, password: user.password };
+                        auth.login(loginData).then(function (result) {
+                            $state.go('userManagment.activeMobile');
+                        });
                     }
-                }, {
-                    total: vm.data.length, // length of data
-                    getData: function ($defer, params) {
-                        // use build-in angular filter
-                        var orderedData = params.sorting() ? $filter('orderBy')(vm.data, params.orderBy()) : vm.data;
-
-                        $defer.resolve(orderedData.slice((params.page() - 1) * params.count(), params.page() * params.count()));
+                    else {
+                        vm.addingInProcess = false;
+                        vm.addUserForm = true;
                     }
                 });
-            };
-
         }
     }
 })();

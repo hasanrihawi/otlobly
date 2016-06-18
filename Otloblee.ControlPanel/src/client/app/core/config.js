@@ -160,6 +160,7 @@
         PhoneNumber1                       : 'رقم الهاتف ',
         PhoneNumber2                       :'رقم الهاتف 2',
         AddNewUser                         :'اضافة مستخدم جديد',
+        AddExistUser                       :'اضافة مستخدم مسجل مسبقاً',
         Email                              : 'البريد الالكتروني'
     };
 
