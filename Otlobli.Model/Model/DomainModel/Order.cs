@@ -49,6 +49,16 @@ namespace Otlobli.Model
         [Required]
         public virtual User User { get; set; }
 
+
+        public string FirstName { get; set; }
+
+        public string LastName { get; set; }
+
+        public string PhoneNumber { get; set; }
+
+        public string FullAddress { get; set; }
+
+
         [Required]
         public virtual Restaurant Restaurant { get; set; }
 

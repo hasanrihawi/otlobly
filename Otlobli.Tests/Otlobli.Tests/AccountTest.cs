@@ -50,7 +50,6 @@ namespace Otlobli.Tests
         {
             var model = new ConfirmPhoneNumber()
             {
-                UserId = new Guid("b4dcf615-4bb3-438a-9f7c-b4edfc248a98"),
                 Code = "160707"
             };
             var response = await HttpClient.PostAsJsonAsync(serverUrl + "Account/ConfirmPhoneNumber", model);
