@@ -38,6 +38,7 @@ namespace Otlobli.DataAccess
 
         public ImageForRestaurantForReturn Add(ImageForRestaurantForAdd imageForAdd)
         {
+            imageForAdd.Data = imageForAdd.Data.ResizeImage();
             using (var context = new ApplicationDbContext())
             {
                 var img = AutoMapping.DefaultInstanse.Map<ImageForRestaurant>(imageForAdd);
