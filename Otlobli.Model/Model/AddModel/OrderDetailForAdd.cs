@@ -6,9 +6,6 @@ namespace Otlobli.Model
     public class OrderDetailForAdd
     {
         [Required]
-        public double Price { get; set; }
-
-        [Required]
         public int Count { get; set; }
 
         [Required]
@@ -17,6 +14,5 @@ namespace Otlobli.Model
         public Guid OrderId { get; set; }
 
         public string UserNotes { get; set; }
-
     }
 }

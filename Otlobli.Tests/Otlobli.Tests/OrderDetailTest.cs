@@ -32,7 +32,6 @@ namespace Otlobli.Tests
             var orderDetail = new OrderDetailForAdd()
             {
                 Count = 1,
-                Price = 10,
                 MealId = meals[0].Id,
                 UserNotes = "a very good ",
                 OrderId = orders[0].Id,

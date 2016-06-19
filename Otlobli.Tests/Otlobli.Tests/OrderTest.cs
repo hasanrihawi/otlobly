@@ -42,13 +42,11 @@ namespace Otlobli.Tests
                     new OrderDetailForAdd()
                     {
                         MealId = meals[0].Id,
-                        Price = 10,
                         Count = 1,
                     },
                     new OrderDetailForAdd()
                     {
                         MealId = meals[1].Id,
-                        Price = 15,
                         Count = 2,
                     }
                 }

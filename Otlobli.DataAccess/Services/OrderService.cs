@@ -7,14 +7,14 @@ namespace Otlobli.DataAccess
 {
     public class OrderService
     {
-        public PagedListResult<OrderForReturn> Search(SearchCriteria searchCriteria)
+        public PagedListResult<OrderForReturn> Search(SearchCriteria searchCriteria, Guid userId)
         {
-            var query = getQueryFromSearchCriteria(searchCriteria);
+            var query = getQueryFromSearchCriteria(searchCriteria, userId);
             var productRepository = new Repository<Order, OrderForReturn>();
             return productRepository.Search(query);
         }
 
-        private static SearchQuery<Order> getQueryFromSearchCriteria(SearchCriteria searchCriteria)
+        private static SearchQuery<Order> getQueryFromSearchCriteria(SearchCriteria searchCriteria, Guid userId)
         {
             var query = new SearchQuery<Order>
             {
@@ -23,6 +23,14 @@ namespace Otlobli.DataAccess
                 IncludeProperties = "Restaurant, User, Coupon, OrderDetails.Meal",
             };
 
+            using (var context = new ApplicationDbContext())
+            {
+                var user = context.Users.Include("Roles").First(x => x.Id == userId);
+                var roleId = user.Roles.First().RoleId;
+                var userRole = context.Roles.First(x => x.Id == roleId);
+                if (userRole.Name == RolesNames.User)
+                    query.AddFilter(order => order.User.Id == userId);
+            }
 
             return query;
         }
