@@ -10,6 +10,10 @@ namespace Otlobli.Model
         {
             Id = Guid.NewGuid();
             CreateDateTime = DateTime.UtcNow;
+            LastHitDateTime = DateTime.UtcNow;
+            Code = Convert.ToBase64String(Guid.NewGuid().ToByteArray())
+                .Replace("=", "").Replace("+", "").Substring(0, 6).ToLower();
+            IsActive = true;
         }
 
         [Key]
@@ -30,7 +34,7 @@ namespace Otlobli.Model
 
         [Required]
         public DateTime LastHitDateTime { get; set; }
-        
+
         [Required]
         public double DiscountValue { get; set; }
 
@@ -42,6 +46,6 @@ namespace Otlobli.Model
         [Required]
         public virtual Restaurant Restaurant { get; set; }
 
-        public virtual ICollection<User> Users{ get; set; }
+        public virtual ICollection<User> Users { get; set; }
     }
 }

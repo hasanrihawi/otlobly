@@ -11,7 +11,7 @@ namespace Otlobli.Controllers
     public class ImageForMealController : BaseApiController
     {
         // GET api/ImageForMeal/Search
-        [Authorize(Roles = RolesNames.WebsiteAdmin)]
+        [AllowAnonymous]
         [HttpGet]
         public IHttpActionResult Search([FromUri]SearchCriteria searchCriteria)
         {
@@ -32,7 +32,7 @@ namespace Otlobli.Controllers
 
         // GET api/ImageForMeal/Get
         [HttpGet]
-        [Authorize(Roles = RolesNames.AnyAdmin)]
+        [AllowAnonymous]
         public IHttpActionResult Get([FromUri]GetCriteria getCriteria)
         {
             try

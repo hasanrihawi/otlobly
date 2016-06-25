@@ -35,10 +35,15 @@ namespace Otlobli.DataAccess
             }
         }
 
-        public void AddNew(Coupon coupon)
+        public void AddNew(CouponForAdd couponForAdd)
         {
             using (var context = new ApplicationDbContext())
             {
+                var coupon = AutoMapping.DefaultInstanse.Map<Coupon>(couponForAdd);
+
+                var res = context.Restaurants.FirstOrDefault(x => x.Id == couponForAdd.RestaurantId);
+                coupon.Restaurant = res;
+
                 context.Coupons.Add(coupon);
                 context.SaveChanges();
             }
