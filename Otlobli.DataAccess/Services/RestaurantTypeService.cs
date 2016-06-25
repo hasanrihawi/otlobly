@@ -27,11 +27,11 @@ namespace Otlobli.DataAccess
                 LanguageFilter = searchCriteria.Lng,
             };
 
-            if (searchCriteria.DateTimeRangeMin.HasValue)
-                query.AddFilter(RestaurantType => RestaurantType.CreatedDateTime > searchCriteria.DateTimeRangeMin.Value);
+            //if (searchCriteria.DateTimeRangeMin.HasValue)
+            //    query.AddFilter(RestaurantType => RestaurantType.CreatedDateTime > searchCriteria.DateTimeRangeMin.Value);
 
-            if (searchCriteria.DateTimeRangeMax.HasValue)
-                query.AddFilter(RestaurantType => RestaurantType.CreatedDateTime < searchCriteria.DateTimeRangeMax.Value);
+            //if (searchCriteria.DateTimeRangeMax.HasValue)
+            //    query.AddFilter(RestaurantType => RestaurantType.CreatedDateTime < searchCriteria.DateTimeRangeMax.Value);
 
 
             return query;

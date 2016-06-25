@@ -67,6 +67,14 @@ namespace Otlobli.Tests
         }
 
         [Test]
+        public async void Seach_Orders_In_Last_Hour_Should_Return_Results()
+        {
+            var response = await HttpClient.GetAsync(serverUrl + "Order/Search?SpecificPeriodValue=1");
+            Debug.Print(response.Content.ReadAsStringAsync().Result);
+            Assert.AreEqual(HttpStatusCode.OK, response.StatusCode);
+        }
+
+        [Test]
         public async void GetByID_Not_Valid_Order_Should_Return_NotFound()
         {
             var response = await HttpClient.GetAsync(serverUrl + "Order/Get?id=9F9A78B3-00B0-44C5-B6E1-2C668977EE6E");

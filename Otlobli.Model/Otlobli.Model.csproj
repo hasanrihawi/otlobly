@@ -71,6 +71,7 @@
   <ItemGroup>
     <Compile Include="AppConfiguration.cs" />
     <Compile Include="Extensions\ByteArrayExtensions.cs" />
+    <Compile Include="PeriodUnits.cs" />
     <Compile Include="UpdatePhoneNumber.cs" />
     <Compile Include="ConfirmPhoneNumber.cs" />
     <Compile Include="Extensions\DbEntityValidationExceptionExtentions.cs" />

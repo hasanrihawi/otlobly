@@ -23,6 +23,13 @@ namespace Otlobli.DataAccess
                 IncludeProperties = "Restaurant, User, Coupon, OrderDetails.Meal",
             };
 
+            if (searchCriteria.SpecificPeriodValue > 0)
+            {
+                var date = DateTime.UtcNow.AddHours(-searchCriteria.SpecificPeriodValue);
+                query.AddFilter(x => x.CreatedDateTime > date);
+            }
+
+
             using (var context = new ApplicationDbContext())
             {
                 var user = context.Users.Include("Roles").First(x => x.Id == userId);
