@@ -22,6 +22,9 @@ namespace Otlobli.DataAccess
                 Skip = searchCriteria.DisplayStart,
                 IncludeProperties = "Restaurant, User, Coupon, OrderDetails.Meal",
             };
+            query.AddSortCriteria(new ExpressionSortCriteria<Order, DateTime>
+                                  (x => x.CreatedDateTime,
+                                   SortDirection.Descending));
 
             if (searchCriteria.SpecificPeriodValue > 0)
             {
