@@ -59,7 +59,7 @@ namespace Otlobli.Controllers
         // POST api/Coupon/Add
         [HttpPost]
         [Authorize(Roles = RolesNames.Admins)]
-        public IHttpActionResult Add(Coupon Coupon)
+        public IHttpActionResult Add(CouponForAdd Coupon)
         {
             try
             {

@@ -8,6 +8,7 @@ namespace Otlobli.Model
         [Required]
         public DateTime ExpiryDateTime { get; set; }
 
+        [Required]
         public int Limit { get; set; }
 
         [Required]
@@ -16,6 +17,7 @@ namespace Otlobli.Model
         [Required]
         public double MinimumBillValue { get; set; }
 
+        [Required]
         public Guid RestaurantId { get; set; }
     }
 }

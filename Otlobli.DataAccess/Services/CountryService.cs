@@ -29,11 +29,11 @@ namespace Otlobli.DataAccess
                 IncludeProperties = "Cities",
             };
 
-            if (searchCriteria.DateTimeRangeMin.HasValue)
-                query.AddFilter(x => x.CreatedDateTime > searchCriteria.DateTimeRangeMin.Value);
+            //if (searchCriteria.DateTimeRangeMin.HasValue)
+            //    query.AddFilter(x => x.CreatedDateTime > searchCriteria.DateTimeRangeMin.Value);
 
-            if (searchCriteria.DateTimeRangeMax.HasValue)
-                query.AddFilter(x => x.CreatedDateTime < searchCriteria.DateTimeRangeMax.Value);
+            //if (searchCriteria.DateTimeRangeMax.HasValue)
+            //    query.AddFilter(x => x.CreatedDateTime < searchCriteria.DateTimeRangeMax.Value);
 
             return query;
         }

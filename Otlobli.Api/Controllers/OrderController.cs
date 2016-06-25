@@ -3,6 +3,7 @@ using System.Linq;
 using System.Net;
 using System.Threading.Tasks;
 using System.Web.Http;
+using Microsoft.AspNet.Identity;
 using Otlobli.DataAccess;
 using Otlobli.Hubs;
 using Otlobli.Infrastructure;
@@ -15,13 +16,13 @@ namespace Otlobli.Controllers
     public class OrderController : BaseApiController
     {
         // GET api/order/Search
-        [Authorize(Roles = RolesNames.Admins)]
+        [Authorize(Roles = RolesNames.AdminsAndUser)]
         [HttpGet]
         public IHttpActionResult Search([FromUri]SearchCriteria searchCriteria)
         {
             try
             {
-                var pagedListResult = new OrderService().Search(searchCriteria);
+                var pagedListResult = new OrderService().Search(searchCriteria,new Guid(CurrentUser.GetUserId()));
                 return ReturnValidatedResult(pagedListResult);
             }
             catch (Exception ex)

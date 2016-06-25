@@ -7,14 +7,14 @@ namespace Otlobli.DataAccess
 {
     public class OrderService
     {
-        public PagedListResult<OrderForReturn> Search(SearchCriteria searchCriteria)
+        public PagedListResult<OrderForReturn> Search(SearchCriteria searchCriteria, Guid userId)
         {
-            var query = getQueryFromSearchCriteria(searchCriteria);
+            var query = getQueryFromSearchCriteria(searchCriteria, userId);
             var productRepository = new Repository<Order, OrderForReturn>();
             return productRepository.Search(query);
         }
 
-        private static SearchQuery<Order> getQueryFromSearchCriteria(SearchCriteria searchCriteria)
+        private static SearchQuery<Order> getQueryFromSearchCriteria(SearchCriteria searchCriteria, Guid userId)
         {
             var query = new SearchQuery<Order>
             {
@@ -22,7 +22,25 @@ namespace Otlobli.DataAccess
                 Skip = searchCriteria.DisplayStart,
                 IncludeProperties = "Restaurant, User, Coupon, OrderDetails.Meal",
             };
+            query.AddSortCriteria(new ExpressionSortCriteria<Order, DateTime>
+                                  (x => x.CreatedDateTime,
+                                   SortDirection.Descending));
 
+            if (searchCriteria.SpecificPeriodValue > 0)
+            {
+                var date = DateTime.UtcNow.AddHours(-searchCriteria.SpecificPeriodValue);
+                query.AddFilter(x => x.CreatedDateTime > date);
+            }
+
+
+            using (var context = new ApplicationDbContext())
+            {
+                var user = context.Users.Include("Roles").First(x => x.Id == userId);
+                var roleId = user.Roles.First().RoleId;
+                var userRole = context.Roles.First(x => x.Id == roleId);
+                if (userRole.Name == RolesNames.User)
+                    query.AddFilter(order => order.User.Id == userId);
+            }
 
             return query;
         }

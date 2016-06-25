@@ -62,6 +62,7 @@
     <Reference Include="System.Configuration" />
     <Reference Include="System.Core" />
     <Reference Include="System.Drawing" />
+    <Reference Include="System.Net.Http" />
     <Reference Include="System.Xml.Linq" />
     <Reference Include="System.Data.DataSetExtensions" />
     <Reference Include="Microsoft.CSharp" />
@@ -71,6 +72,8 @@
   <ItemGroup>
     <Compile Include="AppConfiguration.cs" />
     <Compile Include="Extensions\ByteArrayExtensions.cs" />
+    <Compile Include="Extensions\HttpResponseMessageExtentions.cs" />
+    <Compile Include="PeriodUnits.cs" />
     <Compile Include="UpdatePhoneNumber.cs" />
     <Compile Include="ConfirmPhoneNumber.cs" />
     <Compile Include="Extensions\DbEntityValidationExceptionExtentions.cs" />

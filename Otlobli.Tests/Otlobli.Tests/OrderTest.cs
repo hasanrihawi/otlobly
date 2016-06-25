@@ -42,13 +42,11 @@ namespace Otlobli.Tests
                     new OrderDetailForAdd()
                     {
                         MealId = meals[0].Id,
-                        Price = 10,
                         Count = 1,
                     },
                     new OrderDetailForAdd()
                     {
                         MealId = meals[1].Id,
-                        Price = 15,
                         Count = 2,
                     }
                 }
@@ -64,6 +62,14 @@ namespace Otlobli.Tests
         public async void Seach_Orders_Should_Return_All()
         {
             var response = await HttpClient.GetAsync(serverUrl + "Order/Search");
+            Debug.Print(response.Content.ReadAsStringAsync().Result);
+            Assert.AreEqual(HttpStatusCode.OK, response.StatusCode);
+        }
+
+        [Test]
+        public async void Seach_Orders_In_Last_Hour_Should_Return_Results()
+        {
+            var response = await HttpClient.GetAsync(serverUrl + "Order/Search?SpecificPeriodValue=1");
             Debug.Print(response.Content.ReadAsStringAsync().Result);
             Assert.AreEqual(HttpStatusCode.OK, response.StatusCode);
         }

@@ -29,11 +29,11 @@ namespace Otlobli.DataAccess
                 IncludeProperties = "RestaurantType, FoodType, Country, City, Menus.Meals.Images, Menus.Category, Managers",
             };
 
-            if (searchCriteria.DateTimeRangeMin.HasValue)
-                query.AddFilter(restaurant => restaurant.CreatedDateTime > searchCriteria.DateTimeRangeMin.Value);
+            //if (searchCriteria.DateTimeRangeMin.HasValue)
+            //    query.AddFilter(restaurant => restaurant.CreatedDateTime > searchCriteria.DateTimeRangeMin.Value);
 
-            if (searchCriteria.DateTimeRangeMax.HasValue)
-                query.AddFilter(restaurant => restaurant.CreatedDateTime < searchCriteria.DateTimeRangeMax.Value);
+            //if (searchCriteria.DateTimeRangeMax.HasValue)
+            //    query.AddFilter(restaurant => restaurant.CreatedDateTime < searchCriteria.DateTimeRangeMax.Value);
 
             if (searchCriteria.PriceRangeMin.HasValue)
                 query.AddFilter(restaurant => restaurant.DeliveryFees > searchCriteria.PriceRangeMin.Value);

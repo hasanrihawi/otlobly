@@ -11,8 +11,6 @@ namespace Otlobli.Model
 
         public int Order { get; set; }
 
-        public byte[] Data { get; set; }
-
         public Guid MealId { get; set; }
     }
 }
