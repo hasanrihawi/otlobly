@@ -44,10 +44,16 @@
                 if (vm.bill.orders[i].id === meal.id) {
                     addedBefore = i;
                     console.log(addedBefore);
-
                 }
             }
             if (addedBefore == -1) {
+                meal.mealId= meal.id;
+                var mealForAdd = {
+                    price: meal.price,
+                    mealId:meal.id,
+                    count:1,
+                    id : meal.id                    
+                };
                 vm.bill.orders.push(meal);
             } else {
                 vm.bill.orders[addedBefore].count = vm.bill.orders[addedBefore].count + 1;
@@ -77,20 +83,20 @@
                 vm.restaurantID = $stateParams.restaurantID;
             }
             getResturantByID(vm.restaurantID);
-
-            vm.bill.restaurantId = vm.restaurantID;
-            restaurantsService.bill.set(vm.bill);
             
+            
+            restaurantsService.bill.set(vm.bill);
+
         }
 
         function getResturantByID(id) {
             restaurantsService.getById(id).then(function (results) {
                 vm.restaurantInfo = results;
+                vm.bill.restaurantId = vm.restaurantID;
+                vm.bill.currency= vm.restaurantInfo.currency
                 if (!results) {
                     $state.go('main');
                 }
-                console.log('-------vm.menu-------');
-                console.log(vm.menu);
             });
         }
 

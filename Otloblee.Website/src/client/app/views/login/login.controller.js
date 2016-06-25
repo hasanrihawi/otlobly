@@ -30,23 +30,23 @@
             if ($stateParams.code && $stateParams.userId) {
                 vm.successfulAddPage = false;
                 sendConfirmEmail($stateParams.code, $stateParams.userId);
-             
+
             }
         }
 
 
         function registerUser(user) {
             loginService.register(user)
-                            .then(loginSuccess, loginField);
-                                  function loginSuccess(userInfo) {
-                                      var loginData = { userName: user.userName, password: user.password };
-                                      return auth.login(loginData).then(function (result) {
-                                          $state.go('loginApp.confirm');
-                                      });
-                             }
-                             function loginField() {
-                                 logger.error("please try register again")
-                             }
+                .then(loginSuccess, loginField);
+            function loginSuccess(userInfo) {
+                var loginData = { userName: user.userName, password: user.password };
+                return auth.login(loginData).then(function (result) {
+                    $state.go('loginApp.confirm');
+                });
+            }
+            function loginField() {
+                logger.error("please try register again")
+            }
         }
         function getlogin(login) {
             var loginData = { userName: login.userName, password: login.password };
@@ -54,7 +54,10 @@
                 .then(loginSuccess, loginField);
 
             function loginSuccess(userInfo) {
-                if(userInfo){
+                if (userInfo) {
+                    if ($stateParams.returnTo) {
+                        $state.go($stateParams.returnTo);
+                    }else
                     $state.go('profile.myInfo');
                 }
             }
@@ -70,14 +73,14 @@
             return getlogin(login);
         }
 
-        function sendConfirmEmail(code,userid) {
+        function sendConfirmEmail(code, userid) {
             loginService.confirmEmail(code, userid)
-                             .then(confirmEmailSuccess);
+                .then(confirmEmailSuccess);
             function confirmEmailSuccess(userInfo) {
-                if (userInfo && userInfo.status=='OK') {
+                if (userInfo && userInfo.status == 'OK') {
                     $state.go('loginApp.emailConfirmed');
                 }
-                }
+            }
         }
     }
 })();

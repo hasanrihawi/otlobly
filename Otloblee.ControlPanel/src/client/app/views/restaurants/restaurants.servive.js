@@ -40,7 +40,7 @@
                     deleteMeal: deleteMeal
                 }
             },
-            Photos: {
+            photos: {
                 get: getPhotos,
                 add: addPhotos,
                 edit: editPhotos
@@ -77,10 +77,10 @@
                 startWorkTime: '08:00',
                 endWorkTime: '23:59'
             })
-                  .then(addNewRestaurantComplete)
-                  .catch(function (message) {
-                      exception.catcher('XHR Failed for add new restaurant')(message);
-                  });
+                .then(addNewRestaurantComplete)
+                .catch(function (message) {
+                    exception.catcher('XHR Failed for add new restaurant')(message);
+                });
 
             function addNewRestaurantComplete(data, status, headers, config) {
                 console.log(data);
@@ -90,10 +90,10 @@
         }
         function getAllRestaurantsIAdded() {
             return $http.get('api/Restaurant/Search')
-                      .then(getAllRestaurantsIAddedComplete)
-                      .catch(function (message) {
-                          exception.catcher('XHR Failed for Getting Restaurants')(message);
-                      });
+                .then(getAllRestaurantsIAddedComplete)
+                .catch(function (message) {
+                    exception.catcher('XHR Failed for Getting Restaurants')(message);
+                });
 
             function getAllRestaurantsIAddedComplete(data, status, headers, config) {
                 return data.data.result;
@@ -102,10 +102,10 @@
 
         function getAllRestaurants() {
             return $http.get('api/Restaurant/Search?DisplayCount=100000')
-         .then(getAllRestaurantsComplete)
-         .catch(function (message) {
-             exception.catcher('XHR Failed for Getting Restaurants')(message);
-         });
+                .then(getAllRestaurantsComplete)
+                .catch(function (message) {
+                    exception.catcher('XHR Failed for Getting Restaurants')(message);
+                });
 
             function getAllRestaurantsComplete(data, status, headers, config) {
                 console.log(data);
@@ -137,8 +137,8 @@
             return common.$q.when(null);
         }
 
-        function getRestaurantInfo(restaurantId,force) {
-            if (localRestaurantInfo && localRestaurantInfo.id == restaurantId && force!= true) {
+        function getRestaurantInfo(restaurantId, force) {
+            if (localRestaurantInfo && localRestaurantInfo.id == restaurantId && force != true) {
                 return common.$q.when(localRestaurantInfo);
             }
             selectedResturantId = restaurantId;
@@ -198,10 +198,10 @@
             restaurant.logo = undefined;
 
             return $http.post('api/Restaurant/update', restaurant)
-            .then(getAllRestaurantsComplete)
-            .catch(function (message) {
-                exception.catcher('XHR Failed for Getting Restaurants')(message);
-            });
+                .then(getAllRestaurantsComplete)
+                .catch(function (message) {
+                    exception.catcher('XHR Failed for Getting Restaurants')(message);
+                });
 
             function getAllRestaurantsComplete(data, status, headers, config) {
                 return data.data.result;
@@ -214,10 +214,10 @@
                 logo: logo.split("base64,")[1]
 
             })
-           .then(getAllRestaurantsComplete)
-           .catch(function (message) {
-               exception.catcher('XHR Failed for Getting Restaurants')(message);
-           });
+                .then(getAllRestaurantsComplete)
+                .catch(function (message) {
+                    exception.catcher('XHR Failed for Getting Restaurants')(message);
+                });
 
             function getAllRestaurantsComplete(data, status, headers, config) {
                 return data.data.result;
@@ -231,10 +231,10 @@
         function getMenus(restaurantId) {
 
             return $http.get('api/menu/Search?RestaurantId=' + restaurantId + '&Lng=' + getLang())
-               .then(getMenusComplete)
-               .catch(function (message) {
-                   exception.catcher('XHR Failed for get menus')(message);
-               });
+                .then(getMenusComplete)
+                .catch(function (message) {
+                    exception.catcher('XHR Failed for get menus')(message);
+                });
 
             function getMenusComplete(data, status, headers, config) {
                 return data.data.result;
@@ -250,10 +250,10 @@
                 return common.$q.when(localMenusCategorise);
             }
             return $http.get('api/MenuCategory/Search?Lng=' + getLang())
-           .then(getMenusCategoriseComplete)
-           .catch(function (message) {
-               exception.catcher('XHR Failed for get menus')(message);
-           });
+                .then(getMenusCategoriseComplete)
+                .catch(function (message) {
+                    exception.catcher('XHR Failed for get menus')(message);
+                });
 
             function getMenusCategoriseComplete(data, status, headers, config) {
                 localMenusCategorise = data.data.result;
@@ -268,10 +268,10 @@
                 restaurantId: restaurantId,
                 categoryId: menu.categoryId
             })
-                     .then(AddMenusComplete)
-                     .catch(function (message) {
-                         exception.catcher('XHR Failed for Add Menus')(message);
-                     });
+                .then(AddMenusComplete)
+                .catch(function (message) {
+                    exception.catcher('XHR Failed for Add Menus')(message);
+                });
 
             function AddMenusComplete(data, status, headers, config) {
                 return data.data.result;
@@ -301,15 +301,15 @@
                 isActive: true,
                 menuId: meal.menuId,
                 images: [
-                {
-                    data: meal.image.split("base64,")[1]
-                }
+                    {
+                        data: meal.image.split("base64,")[1]
+                    }
                 ]
             })
-                    .then(addMealsComplete)
-                    .catch(function (message) {
-                        exception.catcher('XHR Failed for add Meals')(message);
-                    });
+                .then(addMealsComplete)
+                .catch(function (message) {
+                    exception.catcher('XHR Failed for add Meals')(message);
+                });
 
             function addMealsComplete(data, status, headers, config) {
                 return data.data.result;
@@ -328,10 +328,10 @@
                 isActive: true,
                 menuId: meal.menuId
             })
-                              .then(addMealsComplete)
-                              .catch(function (message) {
-                                  exception.catcher('XHR Failed for add Meals')(message);
-                              });
+                .then(addMealsComplete)
+                .catch(function (message) {
+                    exception.catcher('XHR Failed for add Meals')(message);
+                });
 
             function addMealsComplete(data, status, headers, config) {
                 return data.data.result;
@@ -340,22 +340,44 @@
         }
 
         function deleteMeal(mealId) {
-            return $http.post('api/meal/Delete', { "id":  mealId.toString() })
-            
-.then(deleteMealComplete)
-.catch(function (message) {
-    exception.catcher('XHR Failed for delete Meal ')(message);
-});
+            return $http.post('api/meal/Delete', { "id": mealId.toString() })
+
+                .then(deleteMealComplete)
+                .catch(function (message) {
+                    exception.catcher('XHR Failed for delete Meal ')(message);
+                });
 
             function deleteMealComplete(data, status, headers, config) {
                 return data.data;
             }
         }
         function getPhotos(restaurantId) {
+            return $http.get('api/ImageForRestaurant/Search', {
+                restaurantId: restaurantId
+            })
+                .then(getPhotosComplete)
+                .catch(function (message) {
+                    exception.catcher('XHR Failed for get Photos')(message);
+                });
 
+            function getPhotosComplete(data, status, headers, config) {
+                return data.data.result;
+            }
         }
-        function addPhotos(restaurantId) {
+        function addPhotos(data) {
+            return $http.post('api/ImageForRestaurant/Add', {
+                restaurantId: data.restaurantId,
+                data:data.image.split("base64,")[1]
+            })
+                .then(addPhotosComplete)
+                .catch(function (message) {
+                    exception.catcher('XHR Failed for add Photos')(message);
+                });
 
+            function addPhotosComplete(data, status, headers, config) {
+                return data.data;
+
+            }
         }
         function editPhotos(photoId) {
 
@@ -363,10 +385,10 @@
 
         function getUsers(restaurantId) {
             return $http.get('api/users/Search?Lng=' + getLang())
-  .then(getFoodTypesComplete)
-  .catch(function (message) {
-      exception.catcher('XHR Failed for get FoodTypes')(message);
-  });
+                .then(getFoodTypesComplete)
+                .catch(function (message) {
+                    exception.catcher('XHR Failed for get FoodTypes')(message);
+                });
 
             function getFoodTypesComplete(data, status, headers, config) {
                 return data.data.result;
@@ -383,10 +405,10 @@
                 ResturantId: restaurantId,
                 Role: roleName
             })
-         .then(addUserComplete)
-         .catch(function (message) {
-             exception.catcher('XHR Failed for add User ')(message);
-         });
+                .then(addUserComplete)
+                .catch(function (message) {
+                    exception.catcher('XHR Failed for add User ')(message);
+                });
 
             function addUserComplete(data, status, headers, config) {
                 return localRestaurantInfo;
@@ -403,27 +425,27 @@
                     DisplayName: 'الامارات العربية',
                     Value: 'الامارات العربية'
                 },
-             {
-                 DisplayName: 'الكويت',
-                 Value: 'الكويت'
-             },
-               {
-                   DisplayName: 'تركيا',
-                   Value: 'تركيا'
-               },
-                 {
-                     DisplayName: 'مصر',
-                     Value: 'مصر'
-                 }
+                {
+                    DisplayName: 'الكويت',
+                    Value: 'الكويت'
+                },
+                {
+                    DisplayName: 'تركيا',
+                    Value: 'تركيا'
+                },
+                {
+                    DisplayName: 'مصر',
+                    Value: 'مصر'
+                }
             ]);
         }
 
         function getFoodTypes() {
             return $http.get('api/FoodType/Search?Lng=' + getLang())
-    .then(getFoodTypesComplete)
-    .catch(function (message) {
-        exception.catcher('XHR Failed for get FoodTypes')(message);
-    });
+                .then(getFoodTypesComplete)
+                .catch(function (message) {
+                    exception.catcher('XHR Failed for get FoodTypes')(message);
+                });
 
             function getFoodTypesComplete(data, status, headers, config) {
                 return data.data.result;
@@ -432,10 +454,10 @@
         function getRestaurantTypes() {
 
             return $http.get('api/RestaurantType/Search?Lng=' + getLang())
-          .then(RestaurantTypeComplete)
-          .catch(function (message) {
-              exception.catcher('XHR Failed for get RestaurantType')(message);
-          });
+                .then(RestaurantTypeComplete)
+                .catch(function (message) {
+                    exception.catcher('XHR Failed for get RestaurantType')(message);
+                });
 
             function RestaurantTypeComplete(data, status, headers, config) {
 

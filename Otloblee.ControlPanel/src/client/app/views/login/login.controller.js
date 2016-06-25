@@ -54,6 +54,7 @@
                 .then(loginSuccess, loginField);
 
             function loginSuccess(userInfo) {
+        
                 console.log(auth.User);
                 $location.path('/');
             }

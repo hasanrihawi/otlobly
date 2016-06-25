@@ -1,6 +1,6 @@
 
 <!-- SubHeader =============================================== -->
-<section class="parallax-window"  id="short"  data-parallax="scroll" data-image-src="img/sub_header_cart.jpg" data-natural-width="1400" data-natural-height="350">
+<section class="parallax-window"  id="short"  data-parallax="scroll" data-image-src="../../../img/thumb.php.jpg" data-natural-width="1400" data-natural-height="350">
     <div id="subheader">
     	<div id="sub_content">
     	 <h1>Place your order</h1>
@@ -61,17 +61,17 @@
 					<small>Monday to Friday 9.00am - 7.30pm</small>
 				</div>
 			</div><!-- End col-md-3 -->
-            
+            <form ng-submit="vm.sentOrder(vm.payment)">
 			<div class="col-md-6">
 				<div class="box_style_2">
 					<h2 class="inner">كيف تفضل ان تدفع؟</h2>
-					<div class="payment_select">
-						<label><input type="radio" value="" checked name="payment_method" class="icheck">بطاقة ائتمان(كريديت كارد)</label>
+					<div  class="payment_select">
+						<label><input ng-model="vm.payment.paymentType" value="AtmCard" type="radio"  name="payment_method" class="icheck">بطاقة ائتمان(كريديت كارد)</label>
 						<i class="icon_creditcard"></i>
 					</div>
 				
 					<div class="payment_select nomargin">
-						<label><input type="radio" value="" name="payment_method" class="icheck">دفع كاش</label>
+						<label><input ng-model="vm.payment.paymentType" ng-value="Cash" type="radio" checked="checked"  name="payment_method" class="icheck">دفع كاش</label>
 						<i class="icon_wallet"></i>
 					</div>
 				</div><!-- End box_style_1 -->
@@ -114,7 +114,7 @@
                         </tbody>
                     </table>
                     <hr>
-                 <a class="btn_full" ng-click="vm.sentOrder()">ارسال الطلب</a>
+                 <button type="submit" class="btn_full" >ارسال الطلب</button>
 					<a class="btn_full_outline" ui-sref="restaurants.menu"><i class="icon-right"></i> اضافة طلبات اخرى</a>
                 </div><!-- End cart_box -->
 
@@ -122,7 +122,7 @@
 				
                 </div><!-- End theiaStickySidebar -->
 			</div><!-- End col-md-3 -->
-            
+            </form>
 		</div><!-- End row -->
 </div><!-- End container -->
 <!-- End Content =============================================== -->

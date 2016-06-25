@@ -103,7 +103,30 @@
                         }
                     },
                     data: {
-                        access: access.public
+                        access: access.User
+                    }
+                }
+            },
+            {
+                state: 'restaurants.orderHasSent',
+                config: {
+                    url: '/orderHasSent',
+
+                    views: {
+                        'header': {
+                            templateUrl: 'app/layout/header/header.html'
+                        },
+                        'footer': {
+                            templateUrl: 'app/layout/footer/footer.html'
+                        },
+                        'content@': {
+                            templateUrl: 'app/views/restaurants/orderHasSent/orderHasSent.html',
+                            controller: 'orderHasSentController',
+                            controllerAs: 'vm'
+                        }
+                    },
+                    data: {
+                        access: access.User
                     }
                 }
             }

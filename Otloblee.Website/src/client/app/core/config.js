@@ -103,7 +103,7 @@
     }]);
 
     core.config(['cfpLoadingBarProvider', function(cfpLoadingBarProvider) {
-    cfpLoadingBarProvider.spinnerTemplate = '<div id="preloader"><div class="sk-spinner sk-spinner-wave" id="status"><div class="sk-rect1"></div><div class="sk-rect2"></div><div class="sk-rect3"></div><div class="sk-rect4"></div><div class="sk-rect5"></div></div></div>';
+    cfpLoadingBarProvider.spinnerTemplate = '<div id="preloader" "><div class="spinner2">  <div class="rect1"></div>  <div class="rect2"></div>  <div class="rect3"></div>  <div class="rect4"></div>  <div class="rect5"></div></div></div>';
   }])
 
 })();

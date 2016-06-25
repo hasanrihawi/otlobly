@@ -11,7 +11,7 @@
 </style>
 <!-- SubHeader =============================================== -->
 <section class="parallax-window" data-parallax="scroll" data-image-src="img/sub_header_2.jpg" data-natural-width="1400" data-natural-height="350">
-    <div id="subheader">
+    <div ng-cloak id="subheader">
         <div id="sub_content">
             <div id="thumb"><img src="{{'data:image/png;base64,'+vm.restaurantInfo.logo}}" alt=""></div>
             <div class="rating"><i class="icon_star voted"></i><i class="icon_star voted"></i><i class="icon_star voted"></i><i class="icon_star voted"></i><i class="icon_star"></i> </div>
@@ -39,7 +39,7 @@
             <p><a href="list_page.html" class="btn_side">العودة الى المطاعم</a></p>
             <div class="box_style_1">
                 <ul id="cat_nav">
-                    <li ng-repeat="menu in vm.restaurantInfo.menus"><a>{{menu.nameArabic}} <span>({{menu.meals.length}})</span></a></li>
+                    <li  ng-cloak ng-repeat="menu in vm.restaurantInfo.menus"><a>{{menu.nameArabic}} <span>({{menu.meals.length}})</span></a></li>
                 </ul>
             </div><!-- End box_style_1 -->
         </div><!-- End col-md-3 -->
@@ -48,7 +48,7 @@
             <div class="box_style_2" id="main_menu">
                 <h2 class="inner">قائمة المطعم</h2>
                 <div ng-repeat="menuItem in vm.restaurantInfo.menus">
-                    <h3 class="nomargin_top" id="starters">{{menuItem.nameArabic}}</h3>
+                    <h3  class="nomargin_top" id="starters">{{menuItem.nameArabic}}</h3>
                     <p>
                         {{menuItem.categoryName}}
                     </p>

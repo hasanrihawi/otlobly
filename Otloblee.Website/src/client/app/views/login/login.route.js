@@ -17,9 +17,15 @@
             {
                 state: 'loginApp',
                 config: {
-                    url: '/login',
+                    url: '/login?returnTo',
                     views: {
-                        'all': {
+                        'header': {
+                            templateUrl: 'app/layout/header/header.html'
+                        },
+                        'footer': {
+                            templateUrl: 'app/layout/footer/footer.html'
+                        },
+                        'content': {
                             templateUrl: 'app/views/login/login.html',
                             controller: 'loginController',
                             controllerAs: 'vm'
@@ -30,37 +36,37 @@
                     }
                 }
             },
-             {
-                 state: 'loginApp.confirm',
-                 config: {
-                     url: '/confirm?userId&code',
-                     views: {
-                         'all@': {
-                             templateUrl: 'app/views/login/confirm.html',
-                             controller: 'loginController',
-                             controllerAs: 'vm'
-                         }
-                     },
-                     data: {
-                         access: access.public
-                     }
-                 }
-             },
-             {
-                 state: 'loginApp.emailConfirmed',
-                 config: {
-                     url: '/emailConfirmed',
-                     views: {
-                         'all@': {
-                             templateUrl: 'app/views/login/emailConfirmed.html'
-                         }
-                     },
-                     data: {
-                         access: access.public
-                     }
-                 }
-             }
-         
+            {
+                state: 'loginApp.confirm',
+                config: {
+                    url: '/confirm?userId&code',
+                    views: {
+                        'all@': {
+                            templateUrl: 'app/views/login/confirm.html',
+                            controller: 'loginController',
+                            controllerAs: 'vm'
+                        }
+                    },
+                    data: {
+                        access: access.public
+                    }
+                }
+            },
+            {
+                state: 'loginApp.emailConfirmed',
+                config: {
+                    url: '/emailConfirmed',
+                    views: {
+                        'all@': {
+                            templateUrl: 'app/views/login/emailConfirmed.html'
+                        }
+                    },
+                    data: {
+                        access: access.public
+                    }
+                }
+            }
+
         ];
     }
 })();

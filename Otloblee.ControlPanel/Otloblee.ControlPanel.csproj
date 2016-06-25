@@ -120,6 +120,14 @@
     <Content Include="src\client\app\views\login\login.html" />
     <Content Include="src\client\app\views\login\login.route.js" />
     <Content Include="src\client\app\views\login\login.service.js" />
+    <Content Include="src\client\app\views\orders\newOrders\newOrders.controller.js" />
+    <Content Include="src\client\app\views\orders\newOrders\newOrders.html" />
+    <Content Include="src\client\app\views\orders\orderDetails\orderDetails.controller.js" />
+    <Content Include="src\client\app\views\orders\orderDetails\orderDetails.html" />
+    <Content Include="src\client\app\views\orders\orders.controller.js" />
+    <Content Include="src\client\app\views\orders\orders.html" />
+    <Content Include="src\client\app\views\orders\orders.route.js" />
+    <Content Include="src\client\app\views\orders\orders.service.js" />
     <Content Include="src\client\app\views\restaurants\addNewRestaurant\addNewRestaurant.controller.js" />
     <Content Include="src\client\app\views\restaurants\addNewRestaurant\addNewRestaurant.html" />
     <Content Include="src\client\app\views\restaurants\restaurantProfile\about\restaurantAbout.controller.js" />

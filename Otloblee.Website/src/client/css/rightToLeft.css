@@ -54,3 +54,8 @@ ul.opening_list li span{
 
     float: left;
 }
+
+
+#tools .styled-select {
+ background: rgba(0, 0, 0, 0) url("../img/arrow_down.svg") no-repeat scroll left center;
+}

@@ -1,5 +1,5 @@
 <!-- SubHeader =============================================== -->
-<section class="parallax-window" id="short" data-parallax="scroll" data-image-src="img/sub_header_cart.jpg" data-natural-width="1400"
+<section class="parallax-window" id="short" data-parallax="scroll" data-image-src="../../../img/thumb.php.jpg" data-natural-width="1400"
 	data-natural-height="350">
 	<div id="subheader">
 		<div id="sub_content">
@@ -124,7 +124,7 @@
 									<a href="" ng-click="vm.removeOrder(order)" class="remove_item"><i class="icon_minus_alt"></i></a> <strong>{{order.count}}x</strong>									{{order.nameArabic}}
 								</td>
 								<td>
-									<strong class="pull-right">{{vm.restaurantInfo.currency}}{{order.price}}</strong>
+									<strong class="pull-right"> {{vm.bill.currency}} {{order.price}} </strong>
 								</td>
 							</tr>
 						</tbody>
@@ -134,17 +134,17 @@
 						<tbody>
 							<tr>
 								<td>
-									<span>قيمة طلبك</span><span class="pull-right">  {{vm.restaurantInfo.currency}}  {{vm.bill.subTotal}}  </span>
+									<span>قيمة طلبك</span><span class="pull-right">  {{vm.bill.currency}}  {{vm.bill.subTotal}}  </span>
 								</td>
 							</tr>
 							<tr>
 								<td>
-									<span>سعر التوصيل</span> <span class="pull-right">  {{vm.restaurantInfo.currency}}  {{vm.bill.deliveryFees}}  </span>
+									<span>سعر التوصيل</span> <span class="pull-right">  {{vm.bill.currency}}  {{vm.bill.deliveryFees}}  </span>
 								</td>
 							</tr>
 							<tr>
 								<td class="total">
-									<span>المجموع الكلي</span><span class="pull-right">  {{vm.restaurantInfo.currency}}  {{vm.bill.total}}  </span>
+									<span>المجموع الكلي</span><span class="pull-right">  {{vm.bill.currency}}  {{vm.bill.total}}  </span>
 								</td>
 							</tr>
 						</tbody>

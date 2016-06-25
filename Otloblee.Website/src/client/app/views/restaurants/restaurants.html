@@ -12,9 +12,8 @@
 <div id="position">
     <div class="container">
         <ul>
-            <li><a href="#0">Home</a></li>
-            <li><a href="#0">Category</a></li>
-            <li>Page active</li>
+            <li><a href="#0">الصفحة الرئيسية</a></li>
+            <li><a href="">المطاعم</a></li>
         </ul>
     </div>
 </div><!-- Position -->
@@ -24,22 +23,24 @@
         height: 100%;
     }
 </style>
-<div  class="collapse" id="collapseOne">
-    <div id="map" class="map">
-        <ng-map heigt="600" default-style="true" center="{{vm.currentLocation}}" styles='[{"featureType":"landscape","stylers":[{"hue":"#FFBB00"},{"saturation":43.400000000000006},{"lightness":37.599999999999994},{"gamma":1}]},{"featureType":"road.highway","stylers":[{"hue":"#FFC200"},{"saturation":-61.8},{"lightness":45.599999999999994},{"gamma":1}]},{"featureType":"road.arterial","stylers":[{"hue":"#FF0300"},{"saturation":-100},{"lightness":51.19999999999999},{"gamma":1}]},{"featureType":"road.local","stylers":[{"hue":"#FF0300"},{"saturation":-100},{"lightness":52},{"gamma":1}]},{"featureType":"water","stylers":[{"hue":"#0078FF"},{"saturation":-13.200000000000003},{"lightness":2.4000000000000057},{"gamma":1}]},{"featureType":"poi","stylers":[{"hue":"#00FF6A"},{"saturation":-1.0989010989011234},{"lightness":11.200000000000017},{"gamma":1}]}]'>
-            <info-window id="bar">
-                <div class="marker_info" id="marker_info">
-                    <img src="{{'data:image/png;base64,'+ vm.resturantInfo.logo}}" alt="" />
-                    <h3>{{vm.resturantInfo.nameArabic}}</h3>
-                    <em> {{vm.resturantInfo.foodType}}/{{vm.resturantInfo.restaurantType}}</em>
-                    <span>item.address</span>
-                    <a href="{{vm.resturantInfo.url_point}}" class="btn_1">Details</a>
-                </div>
-            </info-window>
-            <marker ng-repeat="pos in  vm.positions" position="{{pos.gpsLat +',' + pos.gpsLng}}"
-                    optimized="false" on-click="vm.showStore(event,pos.restid)"
-                    icon="{url:'img/pins/1.png'}"></marker>
-        </ng-map>
+<div>
+    <div >
+        
+       <ng-map default-style="true" center="{{vm.currentLocation}}" styles='[{"featureType":"landscape","stylers":[{"hue":"#FFBB00"},{"saturation":43.400000000000006},{"lightness":37.599999999999994},{"gamma":1}]},{"featureType":"road.highway","stylers":[{"hue":"#FFC200"},{"saturation":-61.8},{"lightness":45.599999999999994},{"gamma":1}]},{"featureType":"road.arterial","stylers":[{"hue":"#FF0300"},{"saturation":-100},{"lightness":51.19999999999999},{"gamma":1}]},{"featureType":"road.local","stylers":[{"hue":"#FF0300"},{"saturation":-100},{"lightness":52},{"gamma":1}]},{"featureType":"water","stylers":[{"hue":"#0078FF"},{"saturation":-13.200000000000003},{"lightness":2.4000000000000057},{"gamma":1}]},{"featureType":"poi","stylers":[{"hue":"#00FF6A"},{"saturation":-1.0989010989011234},{"lightness":11.200000000000017},{"gamma":1}]}]'>
+    <info-window id="bar">
+        <div class="marker_info" id="marker_info">
+            <img src="{{vm.resturantInfo.logo}}" alt="" />
+            <h3>{{vm.resturantInfo.nameArabic}}</h3>
+            <em> {{vm.resturantInfo.foodType}}/{{vm.resturantInfo.restaurantType}}</em>
+            <span>item.address</span>
+            <a href="{{vm.resturantInfo.url_point}}" class="btn_1">Details</a>
+        </div>
+    </info-window>
+    <marker ng-repeat="pos in  vm.positions" position="{{pos.gpsLat +',' + pos.gpsLng}}"
+            optimized="false" on-click="vm.showStore(event,pos.restid)"
+            icon="{url:'img/pins/1.png'}"></marker>
+</ng-map>
+
     </div>
 </div><!-- End Map -->
 
@@ -124,7 +125,7 @@
 
         <div class="col-md-9">
 
-            <div id="tools">
+           <!-- <div id="tools">
                 <div class="row">
                     <div class="col-md-3 col-sm-3 col-xs-6">
                         <div class="styled-select">
@@ -139,7 +140,7 @@
                         <a href="grid_list.html" class="bt_filters"><i class="icon-th"></i></a>
                     </div>
                 </div>
-            </div><!--End tools -->
+            </div>--><!--End tools -->
 
             <div ng-repeat="restaurant in vm.restaurants" class="strip_list wow fadeIn" data-wow-delay="0.1s">
                 <div class="row">
@@ -175,7 +176,7 @@
             </div><!-- End strip_list-->
 
 
-            <a href="#0" class="load_more_bt wow fadeIn" data-wow-delay="0.2s">Load more...</a>
+            <a href="" ng-hide="vm.showAll" ng-click="vm.showMoreRestaurants()" class="load_more_bt wow fadeIn" data-wow-delay="0.2s">عرض المزيد...</a>
         </div><!-- End col-md-9-->
 
     </div><!-- End row -->
@@ -188,7 +189,6 @@
 <script src="js/common_scripts_min.js"></script>
 <script src="js/functions.js"></script>
 <script src="assets/validate.js"></script>
-
     <!-- SPECIFIC SCRIPTS -->
 <script src="js/cat_nav_mobile.js"></script>
 <script>$('#cat_nav').mobileMenu();</script>

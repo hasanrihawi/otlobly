@@ -1,7 +1,45 @@
-﻿<div class="pmb-block">
-    <div class="pmbb-header">
-        <h2><i class="zmdi zmdi-equalizer m-r-5"></i> Restaurant Photos</h2>
+﻿<div class="pmb-block clearfix photos">
+    <div class="p-header">
+        <ul class="p-menu">
+            <li class="active"><a href=""><i class="zmdi zmdi-image"></i> Photos</a></li>
+        </ul>
 
-        <ul class="actions"></ul>
+
+    </div>
+    
+    <form ng-submit="vm.addImage()">
+    <div class="row">
+        <div class="input-group">
+            <div class="fg-line">
+                <input type="file" dr-on-change="vm.onFile" id="step1upload" required />
+        <button style="float:left;" type="submit" class="btn  btn-danger"><i class="zmdi zmdi-plus"></i></button>
+           
+            </div>
+        </div>
+        </div>
+        
+    </form>
+
+
+    <div class="lightbox row">
+        <div  ng-repeat="photo in vm.photos" on-finish-render="vm.initPhotoViewer()" data-ng-src="{{vm.prefix + photo.id}}" class="col-md-3 col-sm-4 col-xs-6">
+            <div class="lightbox-item p-item">
+                <img style="width:280px;height:290px" data-ng-src="{{vm.prefix + photo.id}}"  alt="" />
+            </div>
+        </div>
+
+        <div data-src="media/gallery/2.jpg" class="col-md-3 col-sm-4 col-xs-6">
+            <div class="lightbox-item p-item">
+                <img src="media/gallery/thumbs/2.jpg" alt="" />
+            </div>
+        </div>
+
+      
+    </div>
+
+    <div class="clearfix"></div>
+
+    <div class="load-more m-t-30">
+        <a href=""><i class="zmdi zmdi-refresh-alt"></i> Load More...</a>
     </div>
 </div>
