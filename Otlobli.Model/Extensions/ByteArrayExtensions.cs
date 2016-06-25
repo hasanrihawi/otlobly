@@ -9,7 +9,7 @@ namespace Otlobli.Model
         public static byte[] ResizeImage(this byte[] byteImageIn)
         {
             var scale = AppConfiguration.GetAsInt("ImageScale", 2);
-            if (byteImageIn == null)
+            if (byteImageIn == null || byteImageIn.Length == 0)
                 return null;
             MemoryStream myMemStream = new MemoryStream(byteImageIn);
             Image fullsizeImage = Image.FromStream(myMemStream);

@@ -101,6 +101,9 @@
     <Compile Include="RestaurantTest.cs" />
   </ItemGroup>
   <ItemGroup>
+    <EmbeddedResource Include="res-img.jpg">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </EmbeddedResource>
     <None Include="packages.config" />
     <Content Include="App.config" />
     <None Include="Web.Debug.config">

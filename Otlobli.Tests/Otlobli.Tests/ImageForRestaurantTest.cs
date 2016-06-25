@@ -6,6 +6,7 @@ using NUnit.Framework;
 using Otlobli.Model;
 using Assert = NUnit.Framework.Assert;
 using System.Collections.Generic;
+using System.IO;
 using System.Threading.Tasks;
 using Newtonsoft.Json;
 
@@ -31,7 +32,7 @@ namespace Otlobli.Tests
             var Image = new ImageForRestaurantForAdd()
             {
                 Order = 0,
-                Data = new byte[1],
+                Data = File.ReadAllBytes("res-img.jpg"),
                 RestaurantId = items[0].Id,
             };
             var response = await HttpClient.PostAsJsonAsync(serverUrl + "ImageForRestaurant/Add", Image);

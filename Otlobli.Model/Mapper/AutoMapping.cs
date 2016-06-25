@@ -136,8 +136,12 @@ namespace Otlobli.Model
 
                 cfg.CreateMap<OrderDetailForReturn, OrderDetail>();
 
+                cfg.CreateMap<CountryForReturn, Country>();
+                cfg.CreateMap<CountryForAdd, Country>();
                 cfg.CreateMap<Country, CountryForReturn>()
                     .ForMember(d => d.Name, y => y.MapFrom(s => s.NameArabic));
+
+                cfg.CreateMap<CityForAdd, City>();
                 cfg.CreateMap<City, CityForReturn>()
                     .ForMember(d => d.Name, y => y.MapFrom(s => s.NameArabic));
 
@@ -262,8 +266,12 @@ namespace Otlobli.Model
                     .ForMember(d => d.OrderId, y => y.MapFrom(s => s.Order.Id));
                 cfg.CreateMap<OrderDetailForReturn, OrderDetail>();
 
+                cfg.CreateMap<CountryForReturn, Country>();
+                cfg.CreateMap<CountryForAdd, Country>();
                 cfg.CreateMap<Country, CountryForReturn>()
                     .ForMember(d => d.Name, y => y.MapFrom(s => s.NameEnglish));
+
+                cfg.CreateMap<CityForAdd, City>();
                 cfg.CreateMap<City, CityForReturn>()
                     .ForMember(d => d.Name, y => y.MapFrom(s => s.NameEnglish));
 
