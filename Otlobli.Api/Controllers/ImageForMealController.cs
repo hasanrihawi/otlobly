@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Net;
+using System.Net.Http;
 using System.Web.Http;
 using Otlobli.DataAccess;
 using Otlobli.Infrastructure;
@@ -33,26 +34,25 @@ namespace Otlobli.Controllers
         // GET api/ImageForMeal/Get
         [HttpGet]
         [AllowAnonymous]
-        public IHttpActionResult Get([FromUri]GetCriteria getCriteria)
+        public HttpResponseMessage Get([FromUri]GetCriteria getCriteria)
         {
             try
             {
                 if (getCriteria.Id == Guid.Empty)
                 {
                     ModelState.AddModelError("id", "Image id is required as a valid guid");
-                    return ReturnValidatedResult(ModelState, HttpStatusCode.BadRequest);
+                    return new HttpResponseMessage(HttpStatusCode.BadRequest);
                 }
 
-                var Image = new ImageForMealService().GetById(getCriteria);
-                return ReturnValidatedResult(Image);
+                var image = new ImageForMealService().GetById(getCriteria);
+                if (image.Data == null)
+                    return new HttpResponseMessage(HttpStatusCode.NotFound);
+
+                return new HttpResponseMessage(HttpStatusCode.OK).ReturnContent(image.Data);
             }
             catch (Exception ex)
             {
-                return ReturnValidatedResult(new Error()
-                {
-                    Message = ex.Message,
-                    StackTrace = ex.StackTrace,
-                });
+                return new HttpResponseMessage(HttpStatusCode.InternalServerError);
             }
         }
 
