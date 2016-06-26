@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Data.Entity.Validation;
 using System.Net;
 using System.Web.Http;
 using Otlobli.DataAccess;
@@ -10,7 +11,7 @@ namespace Otlobli.Controllers
 {
     public class CouponController : BaseApiController
     {
-        // GET api/Coupon/Search
+        // GET api/coupon/Search
         [Authorize(Roles = RolesNames.WebsiteAdmin)]
         [HttpGet]
         public IHttpActionResult Search([FromUri]SearchCriteria searchCriteria)
@@ -30,7 +31,7 @@ namespace Otlobli.Controllers
             }
         }
 
-        // GET api/Coupon/Get
+        // GET api/coupon/Get
         [HttpGet]
         [Authorize(Roles = RolesNames.AnyAdmin)]
         public IHttpActionResult Get([FromUri]GetCriteria getCriteria)
@@ -56,7 +57,7 @@ namespace Otlobli.Controllers
             }
         }
 
-        // POST api/Coupon/Add
+        // POST api/coupon/Add
         [HttpPost]
         [Authorize(Roles = RolesNames.Admins)]
         public IHttpActionResult Add(CouponForAdd Coupon)
@@ -79,18 +80,27 @@ namespace Otlobli.Controllers
             }
         }
 
-        // POST api/Coupon/Update
+        // POST api/coupon/Update
         [HttpPost]
         [Authorize(Roles = RolesNames.AdminsAndOwner)]
-        public IHttpActionResult Update(Coupon Coupon)
+        public IHttpActionResult Update(CouponForReturn couponForReturn)
         {
             try
             {
                 if (!ModelState.IsValid)
                     return ReturnValidatedResult(ModelState);
 
-                new CouponService().Update(Coupon);
-                return ReturnValidatedResult(Coupon);
+                new CouponService().Update(couponForReturn);
+                return ReturnValidatedResult(couponForReturn);
+            }
+            catch (DbEntityValidationException dbE)
+            {
+                var results = dbE.HandleValidatedResult();
+                return ReturnValidatedResult(new Error()
+                {
+                    Message = results[0],
+                    StackTrace = results[1],
+                });
             }
             catch (Exception ex)
             {
@@ -102,7 +112,7 @@ namespace Otlobli.Controllers
             }
         }
 
-        // DELETE api/Coupon/Delete
+        // DELETE api/coupon/Delete
         [HttpPost]
         [Authorize(Roles = RolesNames.WebsiteAdmin)]
         public IHttpActionResult Delete(DeleteCriteria deleteCriteria)
@@ -112,7 +122,9 @@ namespace Otlobli.Controllers
                 if (!ModelState.IsValid)
                     return ReturnValidatedResult(ModelState);
 
-                new CouponService().DeleteById(deleteCriteria.Id);
+                if (!new CouponService().DeleteById(deleteCriteria.Id))
+                    return ReturnValidatedResult(HttpStatusCode.NotFound);
+                
                 return ReturnValidatedResult(HttpStatusCode.OK);
             }
             catch (Exception ex)
