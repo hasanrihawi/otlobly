@@ -61,9 +61,9 @@ namespace Otlobli.Model
 
         public double DeliveryFees { get; set; }
 
-        public string GpsLng { get; set; }
-
         public string GpsLat { get; set; }
+
+        public string GpsLng { get; set; }
 
         public bool IsAvailable { get; set; }
 
