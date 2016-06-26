@@ -103,6 +103,20 @@ namespace Otlobli.Tests
         }
 
         [Test]
+        public async void Update_Status_Valid_Order_Should_Return_Created()
+        {
+            var orders = await getOrders();
+            var ord = new OrderForReturnSummary()
+            {
+                Id = orders[0].Id,
+                State = OrderStates.Confirmed
+            };
+            var response = await HttpClient.PostAsJsonAsync(serverUrl + "Order/UpdateStatus", ord);
+            Debug.Print(response.Content.ReadAsStringAsync().Result);
+            Assert.AreEqual(HttpStatusCode.Created, response.StatusCode);
+        }
+
+        [Test]
         public async void Delete_Valid_Order_Should_Return_OK()
         {
             var ress = await getOrders();
