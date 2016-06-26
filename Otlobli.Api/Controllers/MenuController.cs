@@ -21,6 +21,15 @@ namespace Otlobli.Controllers
                 var pagedListResult = new MenuService().Search(searchCriteria);
                 return ReturnValidatedResult(pagedListResult);
             }
+            catch (DbEntityValidationException dbE)
+            {
+                var results = dbE.HandleValidatedResult();
+                return ReturnValidatedResult(new Error()
+                {
+                    Message = results[0],
+                    StackTrace = results[1],
+                });
+            }
             catch (Exception ex)
             {
                 return ReturnValidatedResult(new Error()
@@ -47,6 +56,15 @@ namespace Otlobli.Controllers
                 var menu = new MenuService().GetById(getCriteria);
                 return ReturnValidatedResult(menu);
             }
+            catch (DbEntityValidationException dbE)
+            {
+                var results = dbE.HandleValidatedResult();
+                return ReturnValidatedResult(new Error()
+                {
+                    Message = results[0],
+                    StackTrace = results[1],
+                });
+            }
             catch (Exception ex)
             {
                 return ReturnValidatedResult(new Error()
@@ -70,6 +88,15 @@ namespace Otlobli.Controllers
                 var menuforReturn = new MenuService().AddNew(menu);
                 return ReturnValidatedResult(menuforReturn);
             }
+            catch (DbEntityValidationException dbE)
+            {
+                var results = dbE.HandleValidatedResult();
+                return ReturnValidatedResult(new Error()
+                {
+                    Message = results[0],
+                    StackTrace = results[1],
+                });
+            }
             catch (Exception ex)
             {
                 return ReturnValidatedResult(new Error()
@@ -92,6 +119,15 @@ namespace Otlobli.Controllers
 
                 new MenuService().Update(Menu);
                 return ReturnValidatedResult(HttpStatusCode.Created);
+            }
+            catch (DbEntityValidationException dbE)
+            {
+                var results = dbE.HandleValidatedResult();
+                return ReturnValidatedResult(new Error()
+                {
+                    Message = results[0],
+                    StackTrace = results[1],
+                });
             }
             catch (Exception ex)
             {

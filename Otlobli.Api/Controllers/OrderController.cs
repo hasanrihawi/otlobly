@@ -26,6 +26,15 @@ namespace Otlobli.Controllers
                 var pagedListResult = new OrderService().Search(searchCriteria,new Guid(CurrentUser.GetUserId()));
                 return ReturnValidatedResult(pagedListResult);
             }
+            catch (DbEntityValidationException dbE)
+            {
+                var results = dbE.HandleValidatedResult();
+                return ReturnValidatedResult(new Error()
+                {
+                    Message = results[0],
+                    StackTrace = results[1],
+                });
+            }
             catch (Exception ex)
             {
                 return ReturnValidatedResult(new Error()
@@ -51,6 +60,15 @@ namespace Otlobli.Controllers
 
                 var resturant = new OrderService().GetById(getCriteria);
                 return ReturnValidatedResult(resturant);
+            }
+            catch (DbEntityValidationException dbE)
+            {
+                var results = dbE.HandleValidatedResult();
+                return ReturnValidatedResult(new Error()
+                {
+                    Message = results[0],
+                    StackTrace = results[1],
+                });
             }
             catch (Exception ex)
             {
@@ -83,6 +101,15 @@ namespace Otlobli.Controllers
 
                 return ReturnValidatedResult(orderForReturn);
             }
+            catch (DbEntityValidationException dbE)
+            {
+                var results = dbE.HandleValidatedResult();
+                return ReturnValidatedResult(new Error()
+                {
+                    Message = results[0],
+                    StackTrace = results[1],
+                });
+            }
             catch (Exception ex)
             {
                 return ReturnValidatedResult(new Error()
@@ -105,6 +132,15 @@ namespace Otlobli.Controllers
 
                 new OrderService().Update(order);
                 return ReturnValidatedResult(HttpStatusCode.Created);
+            }
+            catch (DbEntityValidationException dbE)
+            {
+                var results = dbE.HandleValidatedResult();
+                return ReturnValidatedResult(new Error()
+                {
+                    Message = results[0],
+                    StackTrace = results[1],
+                });
             }
             catch (Exception ex)
             {
@@ -169,6 +205,15 @@ namespace Otlobli.Controllers
                 if (!new OrderService().DeleteById(deleteCriteria.Id))
                     return ReturnValidatedResult(HttpStatusCode.NotFound);
                 return ReturnValidatedResult(HttpStatusCode.OK);
+            }
+            catch (DbEntityValidationException dbE)
+            {
+                var results = dbE.HandleValidatedResult();
+                return ReturnValidatedResult(new Error()
+                {
+                    Message = results[0],
+                    StackTrace = results[1],
+                });
             }
             catch (Exception ex)
             {

@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Data.Entity.Validation;
 using System.Net;
 using System.Web.Http;
 using Otlobli.DataAccess;
@@ -19,6 +20,15 @@ namespace Otlobli.Controllers
                 var pagedListResult = new CountryService().Search(searchCriteria);
 
                 return ReturnValidatedResult(pagedListResult);
+            }
+            catch (DbEntityValidationException dbE)
+            {
+                var results = dbE.HandleValidatedResult();
+                return ReturnValidatedResult(new Error()
+                {
+                    Message = results[0],
+                    StackTrace = results[1],
+                });
             }
             catch (Exception ex)
             {
@@ -48,6 +58,15 @@ namespace Otlobli.Controllers
                     return ReturnValidatedResult(HttpStatusCode.NotFound);
                 return ReturnValidatedResult(resturant);
             }
+            catch (DbEntityValidationException dbE)
+            {
+                var results = dbE.HandleValidatedResult();
+                return ReturnValidatedResult(new Error()
+                {
+                    Message = results[0],
+                    StackTrace = results[1],
+                });
+            }
             catch (Exception ex)
             {
                 return ReturnValidatedResult(new Error()
@@ -70,6 +89,15 @@ namespace Otlobli.Controllers
 
                 var rest = new CountryService().AddNew(Country);
                 return ReturnValidatedResult(rest);
+            }
+            catch (DbEntityValidationException dbE)
+            {
+                var results = dbE.HandleValidatedResult();
+                return ReturnValidatedResult(new Error()
+                {
+                    Message = results[0],
+                    StackTrace = results[1],
+                });
             }
             catch (Exception ex)
             {
@@ -94,6 +122,15 @@ namespace Otlobli.Controllers
                 new CountryService().Update(Country);
                 return ReturnValidatedResult(HttpStatusCode.Created);
             }
+            catch (DbEntityValidationException dbE)
+            {
+                var results = dbE.HandleValidatedResult();
+                return ReturnValidatedResult(new Error()
+                {
+                    Message = results[0],
+                    StackTrace = results[1],
+                });
+            }
             catch (Exception ex)
             {
                 return ReturnValidatedResult(new Error()
@@ -117,6 +154,15 @@ namespace Otlobli.Controllers
                 if (!new CountryService().DeleteById(deleteCriteria.Id))
                     return ReturnValidatedResult(HttpStatusCode.NotFound);
                 return ReturnValidatedResult(HttpStatusCode.OK);
+            }
+            catch (DbEntityValidationException dbE)
+            {
+                var results = dbE.HandleValidatedResult();
+                return ReturnValidatedResult(new Error()
+                {
+                    Message = results[0],
+                    StackTrace = results[1],
+                });
             }
             catch (Exception ex)
             {

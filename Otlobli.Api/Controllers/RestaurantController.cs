@@ -25,6 +25,15 @@ namespace Otlobli.Controllers
 
                 return ReturnValidatedResult(pagedListResult);
             }
+            catch (DbEntityValidationException dbE)
+            {
+                var results = dbE.HandleValidatedResult();
+                return ReturnValidatedResult(new Error()
+                {
+                    Message = results[0],
+                    StackTrace = results[1],
+                });
+            }
             catch (Exception ex)
             {
                 return ReturnValidatedResult(new Error()
@@ -82,6 +91,15 @@ namespace Otlobli.Controllers
                     return ReturnValidatedResult(HttpStatusCode.NotFound);
                 return ReturnValidatedResult(resturant);
             }
+            catch (DbEntityValidationException dbE)
+            {
+                var results = dbE.HandleValidatedResult();
+                return ReturnValidatedResult(new Error()
+                {
+                    Message = results[0],
+                    StackTrace = results[1],
+                });
+            }
             catch (Exception ex)
             {
                 return ReturnValidatedResult(new Error()
@@ -104,6 +122,15 @@ namespace Otlobli.Controllers
 
                 var rest = new RestaurantService().AddNew(restaurant, CurrentUser.Name);
                 return ReturnValidatedResult(rest);
+            }
+            catch (DbEntityValidationException dbE)
+            {
+                var results = dbE.HandleValidatedResult();
+                return ReturnValidatedResult(new Error()
+                {
+                    Message = results[0],
+                    StackTrace = results[1],
+                });
             }
             catch (Exception ex)
             {
@@ -130,6 +157,15 @@ namespace Otlobli.Controllers
                     return ReturnValidatedResult(HttpStatusCode.BadRequest, resultCode);
                 return ReturnValidatedResult(HttpStatusCode.Created);
             }
+            catch (DbEntityValidationException dbE)
+            {
+                var results = dbE.HandleValidatedResult();
+                return ReturnValidatedResult(new Error()
+                {
+                    Message = results[0],
+                    StackTrace = results[1],
+                });
+            }
             catch (Exception ex)
             {
                 return ReturnValidatedResult(new Error()
@@ -152,6 +188,15 @@ namespace Otlobli.Controllers
 
                 new RestaurantService().RemoveAdmin(resUserForRemove);
                 return ReturnValidatedResult(HttpStatusCode.OK);
+            }
+            catch (DbEntityValidationException dbE)
+            {
+                var results = dbE.HandleValidatedResult();
+                return ReturnValidatedResult(new Error()
+                {
+                    Message = results[0],
+                    StackTrace = results[1],
+                });
             }
             catch (Exception ex)
             {
@@ -176,6 +221,15 @@ namespace Otlobli.Controllers
                 new RestaurantService().Update(restaurant);
                 return ReturnValidatedResult(HttpStatusCode.Created);
             }
+            catch (DbEntityValidationException dbE)
+            {
+                var results = dbE.HandleValidatedResult();
+                return ReturnValidatedResult(new Error()
+                {
+                    Message = results[0],
+                    StackTrace = results[1],
+                });
+            }
             catch (Exception ex)
             {
                 return ReturnValidatedResult(new Error()
@@ -198,6 +252,15 @@ namespace Otlobli.Controllers
 
                 new RestaurantService().UploadLogo(logoForAdd);
                 return ReturnValidatedResult(HttpStatusCode.Created);
+            }
+            catch (DbEntityValidationException dbE)
+            {
+                var results = dbE.HandleValidatedResult();
+                return ReturnValidatedResult(new Error()
+                {
+                    Message = results[0],
+                    StackTrace = results[1],
+                });
             }
             catch (Exception ex)
             {
@@ -254,6 +317,15 @@ namespace Otlobli.Controllers
                 new RestaurantService().UpdateAvailability(status);
                 return ReturnValidatedResult(HttpStatusCode.Created);
             }
+            catch (DbEntityValidationException dbE)
+            {
+                var results = dbE.HandleValidatedResult();
+                return ReturnValidatedResult(new Error()
+                {
+                    Message = results[0],
+                    StackTrace = results[1],
+                });
+            }
             catch (Exception ex)
             {
                 return ReturnValidatedResult(new Error()
@@ -277,6 +349,15 @@ namespace Otlobli.Controllers
                 if (!new RestaurantService().DeleteById(deleteCriteria.Id))
                     return ReturnValidatedResult(HttpStatusCode.NotFound);
                 return ReturnValidatedResult(HttpStatusCode.OK);
+            }
+            catch (DbEntityValidationException dbE)
+            {
+                var results = dbE.HandleValidatedResult();
+                return ReturnValidatedResult(new Error()
+                {
+                    Message = results[0],
+                    StackTrace = results[1],
+                });
             }
             catch (Exception ex)
             {

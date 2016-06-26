@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Data.Entity.Validation;
 using System.Net;
 using System.Web.Http;
 using Otlobli.DataAccess;
@@ -18,6 +19,15 @@ namespace Otlobli.Controllers
             {
                 var pagedListResult = new FoodTypeService().Search(searchCriteria);
                 return ReturnValidatedResult(pagedListResult);
+            }
+            catch (DbEntityValidationException dbE)
+            {
+                var results = dbE.HandleValidatedResult();
+                return ReturnValidatedResult(new Error()
+                {
+                    Message = results[0],
+                    StackTrace = results[1],
+                });
             }
             catch (Exception ex)
             {
@@ -45,6 +55,15 @@ namespace Otlobli.Controllers
                 var resturant = new FoodTypeService().GetById(getCriteria);
                 return ReturnValidatedResult(resturant);
             }
+            catch (DbEntityValidationException dbE)
+            {
+                var results = dbE.HandleValidatedResult();
+                return ReturnValidatedResult(new Error()
+                {
+                    Message = results[0],
+                    StackTrace = results[1],
+                });
+            }
             catch (Exception ex)
             {
                 return ReturnValidatedResult(new Error()
@@ -67,6 +86,15 @@ namespace Otlobli.Controllers
 
                 var rest = new FoodTypeService().AddNew(FoodType);
                 return ReturnValidatedResult(rest);
+            }
+            catch (DbEntityValidationException dbE)
+            {
+                var results = dbE.HandleValidatedResult();
+                return ReturnValidatedResult(new Error()
+                {
+                    Message = results[0],
+                    StackTrace = results[1],
+                });
             }
             catch (Exception ex)
             {
@@ -91,6 +119,15 @@ namespace Otlobli.Controllers
                 new FoodTypeService().Update(FoodType);
                 return ReturnValidatedResult(HttpStatusCode.Created);
             }
+            catch (DbEntityValidationException dbE)
+            {
+                var results = dbE.HandleValidatedResult();
+                return ReturnValidatedResult(new Error()
+                {
+                    Message = results[0],
+                    StackTrace = results[1],
+                });
+            }
             catch (Exception ex)
             {
                 return ReturnValidatedResult(new Error()
@@ -114,6 +151,15 @@ namespace Otlobli.Controllers
                 if (!new FoodTypeService().DeleteById(deleteCriteria.Id))
                     return ReturnValidatedResult(HttpStatusCode.NotFound);
                 return ReturnValidatedResult(HttpStatusCode.OK);
+            }
+            catch (DbEntityValidationException dbE)
+            {
+                var results = dbE.HandleValidatedResult();
+                return ReturnValidatedResult(new Error()
+                {
+                    Message = results[0],
+                    StackTrace = results[1],
+                });
             }
             catch (Exception ex)
             {
