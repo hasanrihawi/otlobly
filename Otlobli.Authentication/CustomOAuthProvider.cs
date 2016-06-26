@@ -6,6 +6,7 @@ using System.Threading.Tasks;
 using Microsoft.AspNet.Identity.Owin;
 using Microsoft.Owin.Security;
 using Microsoft.Owin.Security.OAuth;
+using Otlobli.DataAccess;
 using Otlobli.Model;
 
 namespace Otlobli.Authentication
@@ -33,7 +34,9 @@ namespace Otlobli.Authentication
             //    context.SetError("invalid_grant", "User did not confirm email.");
             //    return;
             //}
-            ClaimsIdentity oAuthIdentity = await user.GenerateUserIdentityAsync(userManager, "JWT");
+            var oAuthIdentity = await user.GenerateUserIdentityAsync(userManager, "JWT");
+
+            var userFull = new AccountService().GetUserById(user.Id);
 
             var currentRoles = await userManager.GetRolesAsync(user.Id);
             var props = new AuthenticationProperties();
@@ -46,7 +49,9 @@ namespace Otlobli.Authentication
             props.Dictionary.Add("EmailConfirmed", user.EmailConfirmed.ToString());
             props.Dictionary.Add("PhoneNumberConfirmed", user.PhoneNumberConfirmed.ToString());
             props.Dictionary.Add("Roles", String.Join(",", currentRoles));
-
+            if (userFull.Restaurant != null)
+            props.Dictionary.Add("RestaurantId", userFull.Restaurant.Id.ToString());
+            
             var ticket = new AuthenticationTicket(oAuthIdentity, props);
             context.Validated(ticket);
         }

@@ -55,6 +55,8 @@ namespace Otlobli.Model
 
         public virtual ICollection<Order> Orders { get; set; }
 
+        public virtual Restaurant Restaurant { get; set; }
+
 
         public async Task<ClaimsIdentity> GenerateUserIdentityAsync(UserManager<User, Guid> manager, string authenticationType)
         {

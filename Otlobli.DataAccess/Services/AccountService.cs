@@ -45,5 +45,14 @@ namespace Otlobli.DataAccess
                 context.SaveChanges();
             }
         }
+
+        public User GetUserById(Guid id)
+        {
+            using (var context = new ApplicationDbContext())
+            {
+                var user = context.Users.Include("Restaurant").FirstOrDefault(x => x.Id == id);
+                return user;
+            }
+        }
     }
 }
