@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Data.Entity.Validation;
 using System.Net;
 using System.Web.Http;
 using Otlobli.DataAccess;
@@ -19,6 +20,15 @@ namespace Otlobli.Controllers
             {
                 var pagedListResult = new RatingService().Search(searchCriteria);
                 return ReturnValidatedResult(pagedListResult);
+            }
+            catch (DbEntityValidationException dbE)
+            {
+                var results = dbE.HandleValidatedResult();
+                return ReturnValidatedResult(new Error()
+                {
+                    Message = results[0],
+                    StackTrace = results[1],
+                });
             }
             catch (Exception ex)
             {
@@ -46,6 +56,15 @@ namespace Otlobli.Controllers
                 var Rating = new RatingService().GetById(getCriteria);
                 return ReturnValidatedResult(Rating);
             }
+            catch (DbEntityValidationException dbE)
+            {
+                var results = dbE.HandleValidatedResult();
+                return ReturnValidatedResult(new Error()
+                {
+                    Message = results[0],
+                    StackTrace = results[1],
+                });
+            }
             catch (Exception ex)
             {
                 return ReturnValidatedResult(new Error()
@@ -68,6 +87,15 @@ namespace Otlobli.Controllers
 
                 new RatingService().AddNew(Rating);
                 return ReturnValidatedResult(Rating);
+            }
+            catch (DbEntityValidationException dbE)
+            {
+                var results = dbE.HandleValidatedResult();
+                return ReturnValidatedResult(new Error()
+                {
+                    Message = results[0],
+                    StackTrace = results[1],
+                });
             }
             catch (Exception ex)
             {
@@ -92,6 +120,15 @@ namespace Otlobli.Controllers
                 new RatingService().Update(Rating);
                 return ReturnValidatedResult(Rating);
             }
+            catch (DbEntityValidationException dbE)
+            {
+                var results = dbE.HandleValidatedResult();
+                return ReturnValidatedResult(new Error()
+                {
+                    Message = results[0],
+                    StackTrace = results[1],
+                });
+            }
             catch (Exception ex)
             {
                 return ReturnValidatedResult(new Error()
@@ -114,6 +151,15 @@ namespace Otlobli.Controllers
 
                 new RatingService().DeleteById(deleteCriteria.Id);
                 return ReturnValidatedResult(HttpStatusCode.OK);
+            }
+            catch (DbEntityValidationException dbE)
+            {
+                var results = dbE.HandleValidatedResult();
+                return ReturnValidatedResult(new Error()
+                {
+                    Message = results[0],
+                    StackTrace = results[1],
+                });
             }
             catch (Exception ex)
             {

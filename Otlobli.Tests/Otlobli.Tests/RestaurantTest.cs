@@ -6,6 +6,7 @@ using NUnit.Framework;
 using Otlobli.Model;
 using Assert = NUnit.Framework.Assert;
 using System.Collections.Generic;
+using System.Device.Location;
 using System.Threading.Tasks;
 using Newtonsoft.Json;
 
@@ -116,6 +117,14 @@ namespace Otlobli.Tests
         }
 
         [Test]
+        public async void Seach_By_Coords_Restaurants_Should_Return_Near_Rest()
+        {
+            var response = await HttpClient.GetAsync(serverUrl + "Restaurant/Search?GpsLat=36.777437&GpsLng=34.568902&GpsDistance=2");
+            Debug.Print(response.Content.ReadAsStringAsync().Result);
+            Assert.AreEqual(HttpStatusCode.OK, response.StatusCode);
+        }
+
+        [Test]
         public async void Seach_Summary_Restaurants_Should_Return_All_Summaries()
         {
             var response = await HttpClient.GetAsync(serverUrl + "Restaurant/SearchSummary");
@@ -198,6 +207,17 @@ namespace Otlobli.Tests
             var response = await HttpClient.PostAsJsonAsync(serverUrl + "Restaurant/Delete", new DeleteCriteria() { Id = ress[0].Id });
             Debug.Print(response.Content.ReadAsStringAsync().Result);
             Assert.AreEqual(HttpStatusCode.OK, response.StatusCode);
+        }
+
+        [Test]
+        public void Calculate_Two_Resturants_Coords_Should_Return_OK()
+        {
+            var sCoord = new GeoCoordinate(42.990967, -71.463767);
+            var eCoord = new GeoCoordinate(36.777538, 34.568836);
+
+            Debug.Print(sCoord.GetDistanceTo(eCoord).ToString());
+
+            Assert.AreEqual(HttpStatusCode.OK, HttpStatusCode.OK);
         }
 
         private async Task<List<RestaurantForReturn>> getRestaurants()

@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Data.Entity;
+using System.Device.Location;
 using System.Linq;
 using Otlobli.Model;
 
@@ -28,6 +29,25 @@ namespace Otlobli.DataAccess
                 LanguageFilter = searchCriteria.Lng,
                 IncludeProperties = "RestaurantType, FoodType, Country, City, Menus.Meals.Images, Menus.Category, Managers",
             };
+
+            if (!string.IsNullOrWhiteSpace(searchCriteria.GpsLat) && !string.IsNullOrWhiteSpace(searchCriteria.GpsLng))
+            {
+                var currentCoord = new GeoCoordinate(Convert.ToDouble(searchCriteria.GpsLat), Convert.ToDouble(searchCriteria.GpsLng));
+                using (var context = new ApplicationDbContext())
+                {
+                    var allResturants = context.Restaurants.Select(p => new { Id = p.Id, GpsLat = p.GpsLat, GpsLng = p.GpsLng }).ToList();
+                    int maxDistance = string.IsNullOrWhiteSpace(searchCriteria.GpsDistance)
+                        ? 5 : Convert.ToInt32(searchCriteria.GpsDistance);
+                    foreach (var item in allResturants)
+                    {
+                        var resCoord = new GeoCoordinate(Convert.ToDouble(item.GpsLat), Convert.ToDouble(item.GpsLng));
+                        // distanse in km between the user location and the current resturant
+                        var distanse = currentCoord.GetDistanceTo(resCoord) / 1000;
+                        if (distanse > maxDistance)
+                            query.AddFilter(restaurant => restaurant.Id != item.Id);
+                    }
+                }
+            }
 
             //if (searchCriteria.DateTimeRangeMin.HasValue)
             //    query.AddFilter(restaurant => restaurant.CreatedDateTime > searchCriteria.DateTimeRangeMin.Value);

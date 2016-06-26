@@ -21,23 +21,13 @@ namespace Otlobli.Controllers
                 var pagedListResult = new MealService().Search(searchCriteria);
                 return ReturnValidatedResult(pagedListResult);
             }
-            catch (DbEntityValidationException e)
+            catch (DbEntityValidationException dbE)
             {
-                var result = string.Empty;
-                foreach (var eve in e.EntityValidationErrors)
-                {
-                    result+=string.Format("Entity of type \"{0}\" in state \"{1}\" has the following validation errors:",
-                        eve.Entry.Entity.GetType().Name, eve.Entry.State);
-                    foreach (var ve in eve.ValidationErrors)
-                    {
-                        result += string.Format("- Property: \"{0}\", Error: \"{1}\"",
-                            ve.PropertyName, ve.ErrorMessage);
-                    }
-                }
+                var results = dbE.HandleValidatedResult();
                 return ReturnValidatedResult(new Error()
                 {
-                    Message = result,
-                    StackTrace = e.StackTrace,
+                    Message = results[0],
+                    StackTrace = results[1],
                 });
             }
             catch (Exception ex)

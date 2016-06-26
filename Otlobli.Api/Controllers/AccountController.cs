@@ -45,6 +45,15 @@ namespace Otlobli.Controllers
                     Count = resultCount
                 });
             }
+            catch (DbEntityValidationException dbE)
+            {
+                var results = dbE.HandleValidatedResult();
+                return ReturnValidatedResult(new Error()
+                {
+                    Message = results[0],
+                    StackTrace = results[1],
+                });
+            }
             catch (Exception ex)
             {
                 return ReturnValidatedResult(new Error()
@@ -79,6 +88,15 @@ namespace Otlobli.Controllers
 
                 return ReturnValidatedResult(HttpStatusCode.NotFound);
             }
+            catch (DbEntityValidationException dbE)
+            {
+                var results = dbE.HandleValidatedResult();
+                return ReturnValidatedResult(new Error()
+                {
+                    Message = results[0],
+                    StackTrace = results[1],
+                });
+            }
             catch (Exception ex)
             {
                 return ReturnValidatedResult(new Error()
@@ -110,6 +128,15 @@ namespace Otlobli.Controllers
                 }
 
                 return ReturnValidatedResult(HttpStatusCode.NotFound);
+            }
+            catch (DbEntityValidationException dbE)
+            {
+                var results = dbE.HandleValidatedResult();
+                return ReturnValidatedResult(new Error()
+                {
+                    Message = results[0],
+                    StackTrace = results[1],
+                });
             }
             catch (Exception ex)
             {
@@ -195,23 +222,43 @@ namespace Otlobli.Controllers
         [Authorize]
         public async Task<IHttpActionResult> UpdatePhoneNumber(UpdatePhoneNumber model)
         {
-            if (!ModelState.IsValid)
-                return ReturnValidatedResult(ModelState);
-
-            // Generate the token 
-            var smsCode = await AppUserManager.GenerateChangePhoneNumberTokenAsync(new Guid(CurrentUser.GetUserId()), model.PhoneNumber);
-            if (AppUserManager.SmsService != null)
+            try
             {
-                var message = new IdentityMessage
-                {
-                    Destination = model.PhoneNumber,
-                    Body = "otloblee.net+code:+" + smsCode
-                };
-                // Send token
-                await AppUserManager.SmsService.SendAsync(message);
-            }
+                if (!ModelState.IsValid)
+                    return ReturnValidatedResult(ModelState);
 
-            return ReturnValidatedResult(HttpStatusCode.OK);
+                // Generate the token 
+                var smsCode = await AppUserManager.GenerateChangePhoneNumberTokenAsync(new Guid(CurrentUser.GetUserId()), model.PhoneNumber);
+                if (AppUserManager.SmsService != null)
+                {
+                    var message = new IdentityMessage
+                    {
+                        Destination = model.PhoneNumber,
+                        Body = "otloblee.net+code:+" + smsCode
+                    };
+                    // Send token
+                    await AppUserManager.SmsService.SendAsync(message);
+                }
+
+                return ReturnValidatedResult(HttpStatusCode.OK);
+            }
+            catch (DbEntityValidationException dbE)
+            {
+                var results = dbE.HandleValidatedResult();
+                return ReturnValidatedResult(new Error()
+                {
+                    Message = results[0],
+                    StackTrace = results[1],
+                });
+            }
+            catch (Exception ex)
+            {
+                return ReturnValidatedResult(new Error()
+                {
+                    Message = ex.Message,
+                    StackTrace = ex.StackTrace,
+                });
+            }
         }
 
         // POST: /Account/ConfirmPhoneNumber
@@ -219,19 +266,39 @@ namespace Otlobli.Controllers
         [Authorize]
         public async Task<IHttpActionResult> ConfirmPhoneNumber(ConfirmPhoneNumber model)
         {
-            if (!ModelState.IsValid)
-                return ReturnValidatedResult(ModelState);
-
-            var user = await AppUserManager.FindByIdAsync(new Guid(CurrentUser.GetUserId()));
-
-            var result = await AppUserManager.ChangePhoneNumberAsync(user.Id, user.PhoneNumber, model.Code);
-            if (!result.Succeeded)
+            try
             {
-                ModelState.AddModelError("phone number", result.Errors.Aggregate((i, j) => i + j));
-                return ReturnValidatedResult(ModelState);
-            }
+                if (!ModelState.IsValid)
+                    return ReturnValidatedResult(ModelState);
 
-            return ReturnValidatedResult(HttpStatusCode.OK);
+                var user = await AppUserManager.FindByIdAsync(new Guid(CurrentUser.GetUserId()));
+
+                var result = await AppUserManager.ChangePhoneNumberAsync(user.Id, user.PhoneNumber, model.Code);
+                if (!result.Succeeded)
+                {
+                    ModelState.AddModelError("phone number", result.Errors.Aggregate((i, j) => i + j));
+                    return ReturnValidatedResult(ModelState);
+                }
+
+                return ReturnValidatedResult(HttpStatusCode.OK);
+            }
+            catch (DbEntityValidationException dbE)
+            {
+                var results = dbE.HandleValidatedResult();
+                return ReturnValidatedResult(new Error()
+                {
+                    Message = results[0],
+                    StackTrace = results[1],
+                });
+            }
+            catch (Exception ex)
+            {
+                return ReturnValidatedResult(new Error()
+                {
+                    Message = ex.Message,
+                    StackTrace = ex.StackTrace,
+                });
+            }
         }
 
         [AllowAnonymous]
@@ -250,6 +317,15 @@ namespace Otlobli.Controllers
                 var result = await AppUserManager.ConfirmEmailAsync(new Guid(userId), code);
 
                 return ReturnValidatedResult(HttpStatusCode.OK);
+            }
+            catch (DbEntityValidationException dbE)
+            {
+                var results = dbE.HandleValidatedResult();
+                return ReturnValidatedResult(new Error()
+                {
+                    Message = results[0],
+                    StackTrace = results[1],
+                });
             }
             catch (Exception ex)
             {
@@ -272,6 +348,15 @@ namespace Otlobli.Controllers
                 IdentityResult result = await AppUserManager.ChangePasswordAsync(new Guid(User.Identity.GetUserId()), model.OldPassword, model.NewPassword);
 
                 return ReturnValidatedResult(result);
+            }
+            catch (DbEntityValidationException dbE)
+            {
+                var results = dbE.HandleValidatedResult();
+                return ReturnValidatedResult(new Error()
+                {
+                    Message = results[0],
+                    StackTrace = results[1],
+                });
             }
             catch (Exception ex)
             {
@@ -302,6 +387,15 @@ namespace Otlobli.Controllers
 
                 return ReturnValidatedResult(HttpStatusCode.NotFound);
             }
+            catch (DbEntityValidationException dbE)
+            {
+                var results = dbE.HandleValidatedResult();
+                return ReturnValidatedResult(new Error()
+                {
+                    Message = results[0],
+                    StackTrace = results[1],
+                });
+            }
             catch (Exception ex)
             {
                 return ReturnValidatedResult(new Error()
@@ -326,6 +420,15 @@ namespace Otlobli.Controllers
 
                 return ReturnValidatedResult(userForReturn);
             }
+            catch (DbEntityValidationException dbE)
+            {
+                var results = dbE.HandleValidatedResult();
+                return ReturnValidatedResult(new Error()
+                {
+                    Message = results[0],
+                    StackTrace = results[1],
+                });
+            }
             catch (Exception ex)
             {
                 return ReturnValidatedResult(new Error()
@@ -348,6 +451,15 @@ namespace Otlobli.Controllers
 
                 new AccountService().UpdateStatus(status);
                 return ReturnValidatedResult(HttpStatusCode.Created);
+            }
+            catch (DbEntityValidationException dbE)
+            {
+                var results = dbE.HandleValidatedResult();
+                return ReturnValidatedResult(new Error()
+                {
+                    Message = results[0],
+                    StackTrace = results[1],
+                });
             }
             catch (Exception ex)
             {
@@ -402,6 +514,15 @@ namespace Otlobli.Controllers
                 }
 
                 return ReturnValidatedResult(HttpStatusCode.OK);
+            }
+            catch (DbEntityValidationException dbE)
+            {
+                var results = dbE.HandleValidatedResult();
+                return ReturnValidatedResult(new Error()
+                {
+                    Message = results[0],
+                    StackTrace = results[1],
+                });
             }
             catch (Exception ex)
             {

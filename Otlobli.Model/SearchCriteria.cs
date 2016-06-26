@@ -43,6 +43,13 @@ namespace Otlobli.Model
 
         public string CreatedByUser { get; set; }
 
+        public string GpsLat { get; set; }
+
+        public string GpsLng { get; set; }
+
+        public string GpsDistance { get; set; }
+
+
         //public string SortFieldName { get; set; }
 
         //public string SortType { get; set; }

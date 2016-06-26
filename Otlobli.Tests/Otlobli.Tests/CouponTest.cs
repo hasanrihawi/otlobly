@@ -72,9 +72,9 @@ namespace Otlobli.Tests
         public async void Update_Valid_Coupon_Should_Return_Created()
         {
             var coupons = await getCoupons();
-            var ordToupdate = coupons[0];
-            ordToupdate.HitsCount = 3;
-            var response = await HttpClient.PostAsJsonAsync(serverUrl + "Coupon/Update", ordToupdate);
+            var couponToupdate = coupons[0];
+            couponToupdate.HitsCount = 3;
+            var response = await HttpClient.PostAsJsonAsync(serverUrl + "Coupon/Update", couponToupdate);
             Debug.Print(response.Content.ReadAsStringAsync().Result);
             Assert.AreEqual(HttpStatusCode.Created, response.StatusCode);
         }

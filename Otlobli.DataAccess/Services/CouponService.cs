@@ -20,7 +20,8 @@ namespace Otlobli.DataAccess
             var query = new SearchQuery<Coupon>
             {
                 Take = searchCriteria.DisplayCount,
-                Skip = searchCriteria.DisplayStart
+                Skip = searchCriteria.DisplayStart,
+                IncludeProperties = "Restaurant",
             };
 
 
@@ -49,23 +50,33 @@ namespace Otlobli.DataAccess
             }
         }
 
-        public void Update(Coupon coupon)
+        public void Update(CouponForReturn couponForReturn)
         {
             using (var context = new ApplicationDbContext())
             {
+                var coupon = AutoMapping.DefaultInstanse.Map<Coupon>(couponForReturn);
+
+                var res = context.Restaurants.FirstOrDefault(x => x.Id == couponForReturn.RestaurantId);
+                coupon.Restaurant = res;
+
                 context.Coupons.Attach(coupon);
                 context.Entry(coupon).State = EntityState.Modified;
                 context.SaveChanges();
             }
         }
 
-        public void DeleteById(Guid id)
+        public bool DeleteById(Guid id)
         {
             using (var context = new ApplicationDbContext())
             {
-                var itemToDelete = context.Restaurants.SingleOrDefault(it => it.Id == id);
-                context.Restaurants.Remove(itemToDelete);
+                var itemToDelete = context.Coupons.Include("Restaurant").SingleOrDefault(it => it.Id == id);
+                if (itemToDelete == null)
+                    return false;
+                itemToDelete.IsActive = false;
+                context.Coupons.Attach(itemToDelete);
+                context.Entry(itemToDelete).State = EntityState.Modified;
                 context.SaveChanges();
+                return true;
             }
         }
     }

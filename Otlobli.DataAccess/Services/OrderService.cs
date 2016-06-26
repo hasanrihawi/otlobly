@@ -106,7 +106,7 @@ namespace Otlobli.DataAccess
         {
             using (var context = new ApplicationDbContext())
             {
-                var order = context.Orders.FirstOrDefault(x => x.Id == orderForReturn.Id);
+                var order = context.Orders.Include("Restaurant").Include("User").FirstOrDefault(x => x.Id == orderForReturn.Id);
                 context.Orders.Attach(order);
                 context.Entry(order).State = EntityState.Modified;
                 context.SaveChanges();
