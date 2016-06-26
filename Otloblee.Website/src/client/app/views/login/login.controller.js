@@ -12,6 +12,8 @@
         /* jshint validthis:true */
         var vm = this;
         var logger = common.logger;
+               
+        
         vm.title = 'login';
         vm.content = [];
         vm.cridential = {};
@@ -59,7 +61,9 @@
                         $state.go($stateParams.returnTo);
                     }else
                     $state.go('profile.myInfo');
-                }
+                }else
+                logger.error("لقد قمت بادخال اسم مستخدم/كلمة مرور خاطئة, يرجى التحقق واعادة المحاولة")
+                
             }
             function loginField() {
                 vm.customValidation = true;

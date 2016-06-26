@@ -6,21 +6,21 @@
     	 <h1>Place your order</h1>
             <div class="bs-wizard">
                 <div class="col-xs-4 bs-wizard-step complete">
-                  <div class="text-center bs-wizard-stepnum"><strong>1.</strong> Your details</div>
+                  <div class="text-center bs-wizard-stepnum"><strong>1.</strong> معلوماتك</div>
                   <div class="progress"><div class="progress-bar"></div></div>
-                  <a href="cart.html" class="bs-wizard-dot"></a>
+                  <a href="" class="bs-wizard-dot"></a>
                 </div>
                                
                 <div class="col-xs-4 bs-wizard-step active">
-                  <div class="text-center bs-wizard-stepnum"><strong>2.</strong> Payment</div>
+                  <div class="text-center bs-wizard-stepnum"><strong>2.</strong> طريقة الدفع</div>
                   <div class="progress"><div class="progress-bar"></div></div>
-                  <a href="#0" class="bs-wizard-dot"></a>
+                  <a href="" class="bs-wizard-dot"></a>
                 </div>
             
               <div class="col-xs-4 bs-wizard-step disabled">
-                  <div class="text-center bs-wizard-stepnum"><strong>3.</strong> Finish!</div>
+                  <div class="text-center bs-wizard-stepnum"><strong>3.</strong> تم توصيل الطلب !</div>
                   <div class="progress"><div class="progress-bar"></div></div>
-                  <a href="cart_3.html" class="bs-wizard-dot"></a>
+                  <a href="" class="bs-wizard-dot"></a>
                 </div>  
 		</div><!-- End bs-wizard --> 
         </div><!-- End sub_content -->
@@ -31,9 +31,9 @@
     <div id="position">
         <div class="container">
             <ul>
-                <li><a href="#0">Home</a></li>
-                <li><a href="#0">Category</a></li>
-                <li>Page active</li>
+              	<li><a ui-sref='main' href="">الصفحة الرئيسية</a></li>
+			<li><a href="">المطاعم</a></li>
+			<li> طريقة الدفع </li>
             </ul>
         </div>
     </div><!-- Position -->
@@ -43,15 +43,19 @@
 		<div class="row">
 			<div class="col-md-3">
 				<div class="box_style_2 hidden-xs info">
-					<h4 class="nomargin_top">Delivery time <i class="icon_clock_alt pull-right"></i></h4>
+					<h4 class="nomargin_top">خدمات اطلبلي المجانية <i class="icon_clock_alt pull-right"></i></h4>
 					<p>
-						Lorem ipsum dolor sit amet, in pri partem essent. Qui debitis meliore ex, tollit debitis conclusionemque te eos.
+						خدمة مجانية لزوار موقع اطلبلي, يمكن استعراض جميع المطاعم المحيطة بك والطلب في اي وقت تشاء
 					</p>
 					<hr>
-					<h4>Secure payment <i class="icon_creditcard pull-right"></i></h4>
+					<h4><span>تطبيقات الجوال</span><i class="icon-mobile pull-right"></i></h4>
 					<p>
-						Lorem ipsum dolor sit amet, in pri partem essent. Qui debitis meliore ex, tollit debitis conclusionemque te eos.
-					</p>
+						يمكنك تحميل تطبيق اطلبلي والدخول الى حسابك لارسال الطلبات الى المطاعم عن طريقه ببساطة وسهولة
+                   <div class="row" style="text-align:center"> 
+                      <a href="" style="color:black;font-size:40px"><i class="icon-android-1 "></i></a>
+                        <a href="" style="color:black;font-size:40px"><i class="icon-apple"></i></a>
+				</div>
+                	</p>
 				</div><!-- End box_style_2 -->
                 
 				<div class="box_style_2 hidden-xs" id="help">
@@ -115,7 +119,6 @@
                     </table>
                     <hr>
                  <button type="submit" class="btn_full" >ارسال الطلب</button>
-					<a class="btn_full_outline" ui-sref="restaurants.menu"><i class="icon-right"></i> اضافة طلبات اخرى</a>
                 </div><!-- End cart_box -->
 
 					

@@ -11,7 +11,7 @@
 
         var accessLevels = routingConfig.accessLevels,
             userRoles = routingConfig.userRoles,
-            currentUser = $cookieStore.get('user') || { id: '', username: '', email: '', token: '', firstName: '', lastName: '', expired: '', role: userRoles.public };
+            currentUser = $cookieStore.get('otlobleeuser') || { id: '',phoneNumber:'', username: '', email: '', token: '', firstName: '', lastName: '', expired: '', role: userRoles.public };
         //$cookieStore.remove('user');
 
         var service = {
@@ -39,10 +39,10 @@
         }
         function changeUser(userInfo) {
             console.log(userInfo);
-            var _user = {id:userInfo.Id,email:userInfo.Email,username:userInfo.UserName, firstName: userInfo.FirstName, lastName: userInfo.LastName, expired: userInfo.expires_in, token: userInfo.access_token, role: getRole(userInfo.Roles) };
+            var _user = {id:userInfo.Id,email:userInfo.Email,username:userInfo.UserName,phoneNumber:userInfo.PhoneNumber, firstName: userInfo.FirstName, lastName: userInfo.LastName, expired: userInfo.expires_in, token: userInfo.access_token, role: getRole(userInfo.Roles) };
             console.log(_user);
 
-            $cookieStore.put('user', _user);
+            $cookieStore.put('otlobleeuser', _user);
             angular.extend(currentUser, _user);
         }
 
@@ -134,7 +134,7 @@
             return hasRole;
         };
         function resetUser() {
-            $cookieStore.remove('user');
+            $cookieStore.remove('otlobleeuser');
             angular.extend(currentUser, {
                 id: '', username: '', email: '', token: '', role: userRoles.public
             });

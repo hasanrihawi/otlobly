@@ -64,8 +64,11 @@
             Done: 'تم!',
             UnderConstruction: 'هذه الصفحة قيد التطوير',
             Sorry: 'عذراً!',
-            SucesssAddMenu: 'تم اضافة القائمة بنجاح'
-
+            SucesssAddMenu: 'تم اضافة القائمة بنجاح',
+            ChangeActivationQ: 'هل بالتأكيد تريد تغيير التفعيل للمطعم الذي اخترته؟',
+            ChangeActivation: 'تغيير حالة التفعيل',
+            DeleteResturantQ: 'هل بالتأكيد تريد حذف المطعم الذي اخترته؟',
+            DeleteResturant: 'حذف المطعم'
 
         },
         Login: {
@@ -110,6 +113,13 @@
                     Role: 'السماحيات',
                     PaymentType: 'طريثة الدفع',
                     FullAddress: 'العنوان الكامل',
+                },
+                Coupons: {
+                    Code: 'الكود',
+                    Ammount: 'قيمة الخصم',
+                    Count: 'عدد الكوبونات',
+                    Taken: 'عدد الكوبونات المأخوذة',
+                    ExpireDate: 'تاريخ انتهاء الصلاحية'
                 }
             },
             Orders: {
@@ -174,10 +184,10 @@
         State: 'الحالة',
         ReferenceNumber: 'الرقم المرجعي',
         PaymentType: 'طريقة الدفع',
-        DeliveryFees:'تكلفة التوصيل',
+        DeliveryFees: 'تكلفة التوصيل',
         CreateTime: 'وقت الارسال',
         FullName: 'الاسم الكامل',
-        UserNotes:'ملاحظات الزبون'
+        UserNotes: 'ملاحظات الزبون'
     };
 
     core.config(['$translateProvider', function ($translateProvider) {

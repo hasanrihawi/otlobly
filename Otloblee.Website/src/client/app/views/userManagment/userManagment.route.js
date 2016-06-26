@@ -41,7 +41,7 @@
                 config: {
                     url: '/mobileActivation',
                     data: {
-                        access: access.public
+                        access: access.User
                     },
                     views: {
                         'subContent': {

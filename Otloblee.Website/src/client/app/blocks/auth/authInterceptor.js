@@ -18,8 +18,8 @@
                     configuration.url = config.basePath + configuration.url
                 }
                 
-                if ($cookieStore.get('user') !== undefined) {
-                    configuration.headers.Authorization = 'Bearer ' + $cookieStore.get('user').token;
+                if ($cookieStore.get('otlobleeuser') !== undefined) {
+                    configuration.headers.Authorization = 'Bearer ' + $cookieStore.get('otlobleeuser').token;
                 }
                 return configuration;
             },

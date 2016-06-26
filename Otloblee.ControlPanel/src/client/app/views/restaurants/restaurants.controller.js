@@ -15,7 +15,8 @@
         var data;
         vm.changeStatus = changeStatus;
         vm.addNewRestaurant = addNewRestaurant;
-    
+        vm.deleteResturant = deleteResturant;
+
         function addNewRestaurant() {
             ngDialog.open({
                 template: 'app/views/restaurants/addNewRestaurant/addNewRestaurant.html',
@@ -36,13 +37,13 @@
                         name: 'asc'     // initial sorting
                     }
                 }, {
-                    total: data.length, // length of data
-                    getData: function ($defer, params) {
-                        // use build-in angular filter
-                        var orderedData = params.sorting() ? $filter('orderBy')(data, params.orderBy()) : data;
-                        $defer.resolve(orderedData.slice((params.page() - 1) * params.count(), params.page() * params.count()));
-                    }
-                })
+                        total: data.length, // length of data
+                        getData: function ($defer, params) {
+                            // use build-in angular filter
+                            var orderedData = params.sorting() ? $filter('orderBy')(data, params.orderBy()) : data;
+                            $defer.resolve(orderedData.slice((params.page() - 1) * params.count(), params.page() * params.count()));
+                        }
+                    })
 
             });
         }
@@ -50,14 +51,25 @@
 
         function changeStatus(userid, status) {
             askDialog.confirm(
-                "Are you sure you want to change status of this user", "warning", "Are you sure?", "Ok", "ok, it's changed", function () { console.log("done"); }
-                );
+                'Messages.ChangeActivationQ', "warning", "Messages.ChangeActivation", function (success) {
+                    restaurantsService.changeActivation(userid, status).then(function () {
+                        activate();
+                        success();
+                    });
+                }
+            );
         }
 
-   
- 
-
-      
+        function deleteResturant(id) {
+            askDialog.confirm(
+                'Messages.DeleteResturantQ', "warning", "Messages.DeleteResturant", function (success) {
+                    restaurantsService.deleteRestaurant(id, status).then(function () {
+                        activate();
+                        success();
+                    });
+                }
+            );
+        }
 
 
     }

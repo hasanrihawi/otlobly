@@ -10,7 +10,7 @@
    
 </style>
 <!-- SubHeader =============================================== -->
-<section class="parallax-window" data-parallax="scroll" data-image-src="img/sub_header_2.jpg" data-natural-width="1400" data-natural-height="350">
+<section class="parallax-window" data-parallax="scroll" data-image-src="../../../img/thumb.php.jpg" data-natural-width="1400" data-natural-height="350">
     <div ng-cloak id="subheader">
         <div id="sub_content">
             <div id="thumb"><img src="{{'data:image/png;base64,'+vm.restaurantInfo.logo}}" alt=""></div>
@@ -25,9 +25,9 @@
 <div id="position">
     <div class="container">
         <ul>
-            <li><a href="#0">Home</a></li>
-            <li><a href="#0">Category</a></li>
-            <li>Page active</li>
+            <li><a ui-sref='main' href="">الصفحة الرئيسية</a></li>
+            <li><a  href="">المطاعم</a></li>
+            <li>مينيو المطعم</li>
         </ul>
     </div>
 </div><!-- Position -->
@@ -36,7 +36,7 @@
     <div class="row">
 
         <div class="col-md-3">
-            <p><a href="list_page.html" class="btn_side">العودة الى المطاعم</a></p>
+            <p><a href="" class="btn_side">العودة الى المطاعم</a></p>
             <div class="box_style_1">
                 <ul id="cat_nav">
                     <li  ng-cloak ng-repeat="menu in vm.restaurantInfo.menus"><a>{{menu.nameArabic}} <span>({{menu.meals.length}})</span></a></li>
@@ -55,6 +55,8 @@
                     <table class="table table-striped cart-list">
                         <thead>
                             <tr>
+                                 <th>
+                                </th>
                                 <th>
                                     الاسم
                                 </th>
@@ -68,6 +70,7 @@
                         </thead>
                         <tbody>
                             <tr ng-show="meal.isActive" ng-repeat="meal in menuItem.meals">
+                                <td><img style="max-width:110px;max-height:110px" src="{{meal.image}}" /></td>
                                 <td style="width:350px">
                                     <h5>{{meal.nameArabic}}</h5>
                                     <p>

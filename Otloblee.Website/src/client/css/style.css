@@ -1238,7 +1238,7 @@ ul.opening_list li span{
 .features-bg {
     position: relative;
     min-height: 400px;
-    background: url(../img/features-intro-01.jpg) no-repeat center center;
+    background: url(../img/tech.jpg) no-repeat center center;
     background-size: cover;
 }
 .features-img {

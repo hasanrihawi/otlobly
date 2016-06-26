@@ -12,7 +12,9 @@
         var logger = common.logger;
 
         var service = {
-         getUserInfo: getUserInfo
+         getUserInfo: getUserInfo,
+         checkActivationCode: checkActivationCode ,
+         changeNumber: changeNumber
         };
 
         return service;
@@ -29,6 +31,36 @@
                 return data.data.result;
             }
             //return common.$q.when(auth.user);
+        }
+
+
+        function checkActivationCode(data) {
+              return $http.post('api/Account/ConfirmPhoneNumber', {
+                  code: data
+            })
+                .then(checkActivationCodeComplete)
+                .catch(function (message) {
+                    exception.catcher('XHR Failed for check Activation Code')(message);
+                });
+
+            function checkActivationCodeComplete(data, status, headers, config) {
+                return data.data;
+
+            }
+        }
+        function  changeNumber(number) {
+              return $http.post('api/Account/UpdatePhoneNumber', {
+                  phoneNumber: number
+            })
+                .then(checkActivationCodeComplete)
+                .catch(function (message) {
+                    exception.catcher('XHR Failed for check Activation Code')(message);
+                });
+
+            function checkActivationCodeComplete(data, status, headers, config) {
+                return data.data;
+
+            }
         }
     }
 

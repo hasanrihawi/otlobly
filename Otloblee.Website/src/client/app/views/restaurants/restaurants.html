@@ -23,7 +23,7 @@
         height: 100%;
     }
 </style>
-<div>
+<div ng-show='showMap'>
     <div >
         
        <ng-map default-style="true" center="{{vm.currentLocation}}" styles='[{"featureType":"landscape","stylers":[{"hue":"#FFBB00"},{"saturation":43.400000000000006},{"lightness":37.599999999999994},{"gamma":1}]},{"featureType":"road.highway","stylers":[{"hue":"#FFC200"},{"saturation":-61.8},{"lightness":45.599999999999994},{"gamma":1}]},{"featureType":"road.arterial","stylers":[{"hue":"#FF0300"},{"saturation":-100},{"lightness":51.19999999999999},{"gamma":1}]},{"featureType":"road.local","stylers":[{"hue":"#FF0300"},{"saturation":-100},{"lightness":52},{"gamma":1}]},{"featureType":"water","stylers":[{"hue":"#0078FF"},{"saturation":-13.200000000000003},{"lightness":2.4000000000000057},{"gamma":1}]},{"featureType":"poi","stylers":[{"hue":"#00FF6A"},{"saturation":-1.0989010989011234},{"lightness":11.200000000000017},{"gamma":1}]}]'>
@@ -50,7 +50,7 @@
     <div class="row">
         <div class="col-md-3">
             <p>
-                <a class="btn_map" href="javascript:;" data-toggle="collapse" data-target="#collapseOne" aria-expanded="false" aria-controls="collapseMap">View on map</a>
+                <a class="btn_map" href="" ng-click='showMap = !showMap'>View on map</a>
             </p>
             <div id="filters_col">
                 <a id="filters_col_bt">Filters </a>
@@ -147,7 +147,7 @@
                     <div class="col-md-9 col-sm-9">
                         <div class="desc">
                             <div class="thumb_strip">
-                                <a href="detail_page.html"><img src="{{'data:image/png;base64,'+restaurant.logo}}" alt=""></a>
+                                <a ui-sref="restaurants.menu({ restaurantID : restaurant.id})"><img src="{{restaurant.logoImg}}" alt=""></a>
                             </div>
                             <div class="rating">
                                 <i class="icon_star voted"></i><i class="icon_star voted"></i><i class="icon_star voted"></i><i class="icon_star voted"></i><i class="icon_star"></i> <!--(<small><a href="#0">0 تقييم</a></small>)-->
@@ -160,8 +160,8 @@
                                 {{restaurant.fullAddress}} <span class="opening">يبدأ العمل الساعة {{restaurant.startWorkTime}}.</span> اقل قيمة للطلب: {{restaurant.currency +' '+restaurant.minAmountForFreeDelivery}}
                             </div>
                             <ul>
-                                <li>جاهز لتلقي الطلبات   <i class="icon_check_alt2 ok"></i></li>
-                                <li>مغلق حالياً   <i class="icon_check_alt2 no"></i></li>
+                                <li ng-show='restaurant.isOpen'>جاهز لتلقي الطلبات   <i class="icon_check_alt2 ok"></i></li>
+                                <li ng-show='!restaurant.isOpen'>مغلق حالياً   <i class="icon_check_alt2 no"></i></li>
                             </ul>
                         </div>
                     </div>

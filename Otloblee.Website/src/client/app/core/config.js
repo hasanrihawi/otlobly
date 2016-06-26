@@ -76,7 +76,7 @@
         UserManagement: {
             WelcomeToNewUser: 'فريق موقع اطلبلي يرحب بك معنا',
             YouCanRegisterWithUsFree: 'يمكنك الحصول على جميع خدمات اطلبلي مجاناً, فقط قم بالسجيل معنا',
-            AddNewUser: 'اضافة مستخدم جديد',
+            AddNewUser: 'تسجيل مستخدم جديد',
             UserName: 'اسم المستخدم',
             FirstName: 'الاسم الاول',
             Surname: 'الكنية',

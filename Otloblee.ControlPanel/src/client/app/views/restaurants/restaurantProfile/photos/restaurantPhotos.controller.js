@@ -43,7 +43,7 @@
                 image: vm.dataUrl
             };
             restaurantsService.photos.add(imageForAdd).then(function (results) {
-                vm.photos = results;
+            getImages();
             });
         }
 

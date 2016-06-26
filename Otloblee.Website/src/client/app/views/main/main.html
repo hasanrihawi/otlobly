@@ -233,22 +233,24 @@
     <div class="container">
         <h3 translate="MainPage.ChooseFromOverRestaurants">Choose from over 2,000 Restaurants</h3>
         <p translate="MainPage.ChooseFromOverRestaurantsComment">Ridiculus sociosqu cursus neque cursus curae ante scelerisque vehicula.</p>
-        <a href="list_page.html" translate="MainPage.ViewAllRestaurants">View all Restaurants</a>
+        <a ng-click="vm.getLocation()" translate="MainPage.ViewAllRestaurants">View all Restaurants</a>
     </div><!-- End container -->
 </div><!-- End hight_light -->
 
-<section class="parallax-window" data-parallax="scroll" data-image-src="img/bg_office.jpg" data-natural-width="1200" data-natural-height="600">
+<section class="parallax-window" data-parallax="scroll" data-image-src="img/mainpage.jpg" data-natural-width="1200" data-natural-height="600">
     <div class="parallax-content">
         <div class="sub_content">
             <i class="icon_mug"></i>
-            <h3>We also deliver to your office</h3>
+            <h3>توصيل وجبتك الى اي مكان تريده</h3>
             <p>
-                Ridiculus sociosqu cursus neque cursus curae ante scelerisque vehicula.
+                هل انت في منزلك, عملك, مكان آخر. فقط قم باختيار وجبتك وموقع اطلبلي سيقوم بالطلب
             </p>
         </div><!-- End sub_content -->
     </div><!-- End subheader -->
 </section><!-- End section -->
 <!-- End Content =============================================== -->
+<script src="js/jquery-1.11.2.min.js"></script>
+<script src="js/common_scripts_min.js"></script>
 <script src="js/video_header.js"></script>
 <script>
     $(document).ready(function () {

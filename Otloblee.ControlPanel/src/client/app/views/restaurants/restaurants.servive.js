@@ -15,6 +15,7 @@
         var selectedResturantId;
         var service = {
             getAll: getAllRestaurants,
+            getAllSummary: getAllRestaurantsSummary,
             getAllIAdded: getAllRestaurantsIAdded,
             add: addNewRestaurant,
             changeActivation: changeRestaurantActivation,
@@ -111,20 +112,19 @@
                 console.log(data);
                 return data.data.result;
             }
-            // return [
-            //   {
-            //       "id": 'fb34546e-de7a-4d78-8912-6b2963c80833',
-            //       "name": "مطعم الدانا",
-            //       "email": "safwat.exe@hotmail.com",
-            //       "createdByUser": "Safwat Ghannoum",
-            //       "createdByUserId": "fb34546e-de7a-4d78-8912-6b2963c80333",
-            //       "country": "Syria",
-            //       "isAvailable": false,
-            //       "isSuspended": true,
-            //       "feesPaymentType": "Monthly",
-            //   },
+        }
 
-            // ];
+        function getAllRestaurantsSummary() {
+            return $http.get('api/Restaurant/SearchSummary?DisplayCount=100000')
+                .then(getAllRestaurantsComplete)
+                .catch(function (message) {
+                    exception.catcher('XHR Failed for Getting Restaurants')(message);
+                });
+
+            function getAllRestaurantsComplete(data, status, headers, config) {
+                console.log(data);
+                return data.data.result;
+            }
 
         }
 
@@ -185,11 +185,32 @@
         }
 
         function changeRestaurantActivation(restaurantId, state) {
+            return $http.post('api/Restaurant/UpdateStatus', {
+                resturantId: restaurantId,
+                isActive: state,
+            })
+                .then(changeRestaurantActivationComplete)
+                .catch(function (message) {
+                    exception.catcher('XHR Failed for change Restaurant Activation')(message);
+                });
 
+            function changeRestaurantActivationComplete(data, status, headers, config) {
+                return data.data.result;
+            }
         }
 
         function deleteRestaurant(restaurantId) {
+            return $http.post('api/Restaurant/Delete', {
+                id: restaurantId,
+            })
+                .then(changeRestaurantActivationComplete)
+                .catch(function (message) {
+                    exception.catcher('XHR Failed for change Restaurant Activation')(message);
+                });
 
+            function changeRestaurantActivationComplete(data, status, headers, config) {
+                return data.data.result;
+            }
         }
 
 
@@ -367,7 +388,7 @@
         function addPhotos(data) {
             return $http.post('api/ImageForRestaurant/Add', {
                 restaurantId: data.restaurantId,
-                data:data.image.split("base64,")[1]
+                data: data.image.split("base64,")[1]
             })
                 .then(addPhotosComplete)
                 .catch(function (message) {
@@ -376,7 +397,6 @@
 
             function addPhotosComplete(data, status, headers, config) {
                 return data.data;
-
             }
         }
         function editPhotos(photoId) {

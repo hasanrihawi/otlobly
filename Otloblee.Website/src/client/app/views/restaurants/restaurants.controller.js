@@ -95,6 +95,16 @@
         function activate() {
             restaurantsService.bill.clear();
             restaurantsService.getAll().then(function (results) {
+                for (var index = 0; index < results.length; index++) {
+                    if (!results[index].logoImg) {
+                        if (!results[index].logo) {
+                            results[index].logoImg = 'img/noPicture110.jpg';
+                        }
+                        else {
+                            results[index].logoImg = 'data:image/png;base64,' + results[index].logo;
+                        }
+                    }
+                }
                 vm.restaurants = results;
                 getLocations(results);
                 NgMap.getMap().then(function (map) {

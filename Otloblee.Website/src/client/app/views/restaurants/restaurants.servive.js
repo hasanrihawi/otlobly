@@ -181,7 +181,7 @@
                 });
             function getAllRestaurantsComplete(data, status, headers, config) {
                 localAllRestaurants = data.data.result;
-                if (localAllRestaurants.length <= veiwResturantsNumber) {
+                if (data.data.result.length <= veiwResturantsNumber) {
                     veiwResturantsNumber = localAllRestaurants.length;
                 }
                 var returnedItems = [];

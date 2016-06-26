@@ -47,12 +47,13 @@
                             {{ w.isAvailable === true ? 'Active': 'Not Active' }}
                         </td>
                         <td data-title="'Pages.Admin.Restaurants.IsSuspended' | translate" sortable=" 'isSuspended' ">
-                            {{ w.isSuspended === false ? 'Working': 'Suspended' }}
+                            {{ w.isActive === true ? 'مفعل': 'غير مفعل' }}
                         </td>
                             <td>
                                 <a href="" data-ui-sref="restaurants.profile({resturantId:w.id})" class="btn btn-default"><i class="zmdi zmdi-edit"></i></a>
-                                <!--<button ng-show="w.status" type="button" ng-click="vm.changeStatus(w.id,false)" class="btn btn-default"><i class="zmdi zmdi-block"></i></button>
-                                <button ng-show="!w.status" type="button" ng-click="vm.changeStatus(w.id,true)" class="btn btn-default"><i class="zmdi zmdi-check"></i></button>-->
+                                <a href="" ng-click="vm.deleteResturant(w.id)" class="btn btn-default"><i class="zmdi zmdi-delete"></i></a>
+                                <a href="" ng-show="w.isActive" type="button" ng-click="vm.changeStatus(w.id,false)" class="btn btn-default"><i class="zmdi zmdi-block"></i></a>
+                                <a href="" ng-show="!w.isActive" type="button" ng-click="vm.changeStatus(w.id,true)" class="btn btn-default"><i class="zmdi zmdi-check"></i></a>
 
                             </td>
 </tr>

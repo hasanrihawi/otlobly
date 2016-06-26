@@ -59,3 +59,8 @@ ul.opening_list li span{
 #tools .styled-select {
  background: rgba(0, 0, 0, 0) url("../img/arrow_down.svg") no-repeat scroll left center;
 }
+
+.bs-wizard > .bs-wizard-step:first-child  > .progress{
+left:auto;
+    right:50%
+}

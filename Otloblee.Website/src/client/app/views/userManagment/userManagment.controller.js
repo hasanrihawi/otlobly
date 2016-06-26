@@ -11,6 +11,7 @@
         vm.submit = submit;
         vm.addingInProcess = false;
         vm.addUserForm = true;
+        
         activate();
         ////////////////
 
@@ -26,7 +27,9 @@
                         vm.addingInProcess = false;
                         var loginData = { userName: user.userName, password: user.password };
                         auth.login(loginData).then(function (result) {
+                            if(result){
                             $state.go('userManagment.activeMobile');
+                            }
                         });
                     }
                     else {
