@@ -14681,14 +14681,7 @@ a.thumbnail.active {
   }
 }
 
-@media screen and (max-width: 991px) {
-  .carousel .carousel-control .zmdi {
-    width: 24px;
-    height: 24px;
-    margin-top: -12px;
-    margin-left: -12px;
-  }
-}
+
 
 .carousel:hover .carousel-control {
   opacity: 1;

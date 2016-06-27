@@ -12,10 +12,11 @@
         vm.logout = logout;
         activate();
         vm.user = {
-            userName: 'Safwat Ghannoum',
-            userimage: '',
-        }
+            userName:auth.user.firstName + ' ' + auth.user.lastName,
+            userimage: ''
+        };
         function activate() {
+          
         }
         function logout() {
          

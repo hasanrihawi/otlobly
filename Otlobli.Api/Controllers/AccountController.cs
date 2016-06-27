@@ -64,7 +64,8 @@ namespace Otlobli.Controllers
             }
         }
 
-        [Authorize(Roles = RolesNames.WebsiteAdmin)]
+        [Authorize(Roles = RolesNames.AdminsAndUser)]
+        [HttpGet]
         public async Task<IHttpActionResult> Get(string id)
         {
             try
@@ -174,7 +175,7 @@ namespace Otlobli.Controllers
                 string confirmEmailUrl = string.Format("{0}?userId={1}&code={2}",
                     AppConfiguration.Get("Account:ConfirmEmailRedirectUrl"),
                     user.Id, code);
-
+                
                 await AppUserManager.SendEmailAsync(user.Id,
                     "Confirm your account",
                     string.Format("Please confirm your account by clicking <a href=\"{0}\">here</a>", confirmEmailUrl));
@@ -489,7 +490,7 @@ namespace Otlobli.Controllers
                     return ReturnValidatedResult(HttpStatusCode.NotFound);
 
                 var currentRoles = await AppUserManager.GetRolesAsync(appUser.Id);
-
+                
                 if (!AppRoleManager.Roles.Any(x => x.Name == roleForAdd.Role))
                 {
                     ModelState.AddModelError("", String.Format("Role '{0}' does not exixts in the system", roleForAdd.Role));

@@ -3,36 +3,36 @@
 </div>
     <div ng-init="showAddMeal=true" >
         <br />
-        <form data-ng-submit="vm.submit(mealModel)" class="pmbb-edit">
+        <form data-ng-submit="vm.submit(vm.mealModel)" class="pmbb-edit">
             <div class="col-sm-6">
                 <div class="input-group">
                     <div class="fg-line">
-                        <input type="text" ng-model="mealModel.nameArabic" class="form-control" placeholder="{{ 'ArabicName' | translate }}" required>
+                        <input type="text" ng-model="vm.mealModel.nameArabic" class="form-control" placeholder="{{ 'ArabicName' | translate }}" required>
                     </div>
                 </div>
                 <div class="input-group">
                     <div class="fg-line">
-                        <input type="text" ng-model="mealModel.nameEnglish" class=" form-control" placeholder="{{ 'EnglishName' | translate }}" required>
+                        <input type="text" ng-model="vm.mealModel.nameEnglish" class=" form-control" placeholder="{{ 'EnglishName' | translate }}" required>
                     </div>
                 </div>
                 <div class="input-group">
                     <div class="fg-line">
-                        <input type="text" ng-model="mealModel.descriptionArabic" class=" form-control" placeholder="{{ 'DescriptionArabic' | translate }}" required>
+                        <input type="text" ng-model="vm.mealModel.descriptionArabic" class=" form-control" placeholder="{{ 'DescriptionArabic' | translate }}" required>
                     </div>
                 </div>
                 <div class="input-group">
                     <div class="fg-line">
-                        <input type="text" ng-model="mealModel.descriptionEnglish" class=" form-control" placeholder="{{ 'DescriptionEnglish' | translate }}" required>
+                        <input type="text" ng-model="vm.mealModel.descriptionEnglish" class=" form-control" placeholder="{{ 'DescriptionEnglish' | translate }}" required>
                     </div>
                 </div>
                 <div class="input-group">
                     <div class="fg-line">
-                        <input type="text" ng-model="mealModel.price" class=" form-control" placeholder="{{ 'Price' | translate }}" required>
+                        <input type="text" ng-model="vm.mealModel.price" class=" form-control" placeholder="{{ 'Price' | translate }}" required>
                     </div>
                 </div>
                 <div class="m-t-30">
                     <a translate="Cancel" ng-click="closeThisDialog()" class="btn btn-primary btn-sm"></a>
-                    <button translate="Add" class="btn btn-primary btn-sm" type="submit"></button>
+                    <button translate="Save" class="btn btn-primary btn-sm" type="submit"></button>
                 </div>
             </div>
 

@@ -98,7 +98,7 @@
                 <dd>
                     <div class="fg-line">
                         <select ng-model="vm.edit.restaurantType" class="form-control">
-                            <option ng-selected="{{restaurantType.nameEnglish == vm.restaurantInfo.restaurantType}}"
+                            <option ng-selected="{{restaurantType.nameArabic == vm.restaurantInfo.restaurantType}}"
                                     ng-repeat="restaurantType in vm.resturantTypes"
                                     value="{{restaurantType.nameEnglish}}">
                                 {{restaurantType.name}}
@@ -113,7 +113,7 @@
                     <div class="fg-line">
                   
                         <select ng-model="vm.edit.foodType" class="form-control">
-                            <option ng-selected="{{foodType.nameEnglish == vm.restaurantInfo.foodType}}"
+                            <option ng-selected="{{foodType.nameArabic == vm.restaurantInfo.foodType}}"
                                     ng-repeat="foodType in vm.foodTypes"
                                     value="{{foodType.nameEnglish}}">
                                 {{foodType.name}}
@@ -282,7 +282,7 @@
     <div class="pmbb-body p-l-30">
         <div class="pmbb-view" data-ng-if="vm.editContact === 0">
             <dl class="dl-horizontal">
-                <dt translate="MobilePhone">Mobile Phone</dt>
+                <dt translate="PhoneNumber1">Mobile Phone</dt>
                 <dd>{{ vm.restaurantInfo.phoneNumber1 }}</dd>
             </dl>
             <dl class="dl-horizontal">
@@ -305,7 +305,7 @@
                 </dd>
             </dl>
             <dl class="dl-horizontal">
-                <dt translate="PhoneNumber2" class="p-t-10">Mobile Phone</dt>
+                <dt translate="MobilePhone" class="p-t-10">Mobile Phone</dt>
                 <dd>
                     <div class="fg-line">
                         <input data-ng-model="vm.edit.phoneNumber2" type="text" class="form-control" value="{{ vm.restaurantInfo.phoneNumber2 }}" placeholder="eg. 00971 12345678 9">

@@ -35,7 +35,33 @@
                         }
                     }
                 }
-            }
+            },
+             {
+                 state: 'userManagment.addNewUser',
+                 config: {
+                     url: '/userManagment/addNewUser',
+                     params: { restaurantId: null,backUrl:null },
+                     
+                     data: {
+                         access: access.User
+                     },
+                     views: {
+                         'header': {
+                             templateUrl: 'app/layout/header/header.html'
+                         },
+                         'footer': {
+                             templateUrl: 'app/layout/footer/footer.html'
+                         },
+                         'content@': {
+                             templateUrl: 'app/views/userManagment/addUser/addUser.html',
+                             controller: 'addUserController',
+                             controllerAs: 'vm'
+                         }
+                     }
+                 }
+             }
+
+            
         ];
     }
 })();

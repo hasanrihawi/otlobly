@@ -2,7 +2,7 @@
     <div class="profile-menu">
         <a href="" toggle-submenu>
             <div class="profile-pic">
-                <img src="img/profile-pics/1.jpg" alt="">
+                <img src="img/logo.png" alt="">
             </div>
 
             <div class="profile-info">
@@ -33,14 +33,17 @@
         <li allowed="WebsiteAdmin" data-ui-sref-active="active">
             <a data-ui-sref="underConstraction" data-ng-click="mactrl.sidebarStat($event)"><i class="zmdi zmdi-format-underlined"></i><span translate="Slider.Settings">Settings</span>  </a>
         </li>
-        <li  class="sub-menu" data-ng-class="{ 'active toggled': mactrl.$state.includes('widgets') }">
+        <li  allowed="WebsiteAdmin"  class="sub-menu" data-ng-class="{ 'active toggled': mactrl.$state.includes('widgets') }">
             <a href="" toggle-submenu><i class="zmdi zmdi-widgets"></i><span translate="Slider.UserManagement"></span></a>
             <ul>
                 <li allowed="WebsiteAdmin"><a data-ui-sref-active="active" data-ui-sref="userManagment" data-ng-click="mactrl.sidebarStat($event)" translate="Slider.ViewAllUsers">View All Users</a></li>
-            </ul>
+                <li allowed="WebsiteAdmin"><a data-ui-sref-active="active" data-ui-sref="userManagment.addNewUser" data-ng-click="mactrl.sidebarStat($event)" translate="Slider.AddUser">View All Users</a></li>
+          
+               
+              </ul>
         </li>
         
-        <li class="sub-menu" data-ng-class="{ 'active toggled': mactrl.$state.includes('tables') }">
+        <li allowed="WebsiteAdmin,WebsiteManager" class="sub-menu" data-ng-class="{ 'active toggled': mactrl.$state.includes('tables') }">
             <a href="" toggle-submenu><i class="zmdi zmdi-view-list"></i> <span translate="Slider.RestaurantsManagement"></span></a>
 
             <ul>
@@ -49,7 +52,15 @@
             </ul>
         </li>
         
-        <li allowed="WebsiteAdmin" class="sub-menu" data-ng-class="{ 'active toggled': mactrl.$state.includes('form') }">
+         <li allowed="RestaurantManager,RestaurantAdmin" class="sub-menu" data-ng-class="{ 'active toggled': mactrl.$state.includes('tables') }">
+            <a href="" toggle-submenu><i class="zmdi zmdi-view-list"></i> <span translate="Slider.Orders"></span></a>
+
+            <ul>
+                <li allowed="RestaurantManager,RestaurantAdmin"><a data-ui-sref-active="active" data-ui-sref="orders.newOrders" data-ng-click="mactrl.sidebarStat($event)" translate="Slider.NewOrders">عرض المطاعم التي قمت بإضفتها</a></li>
+                <li allowed="RestaurantManager,RestaurantAdmin"><a data-ui-sref-active="active" data-ui-sref="orders" data-ng-click="mactrl.sidebarStat($event)" translate="Slider.AllOrders">عرض المطاعم التي قمت بإضفتها</a></li>
+            </ul>
+        </li>
+        <li allowed="WebsiteAdmin,WebsiteManager"  allowed="WebsiteAdmin" class="sub-menu" data-ng-class="{ 'active toggled': mactrl.$state.includes('form') }">
             <a href="" toggle-submenu><i class="zmdi zmdi-collection-text"></i><span translate="Slider.Reports"></span> </a>
             <ul>
                 <li><a data-ui-sref-active="active" data-ui-sref="underConstraction" data-ng-click="mactrl.sidebarStat($event)">تقارير عن المطاعم</a></li>

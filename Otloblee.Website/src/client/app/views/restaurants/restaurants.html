@@ -1,0 +1,213 @@
+﻿
+<!-- SubHeader =============================================== -->
+<section class="parallax-window" id="short" data-parallax="scroll" data-image-src="../../../img/thumb.php.jpg" data-natural-width="1400" data-natural-height="350">
+    <div id="subheader">
+        <div id="sub_content">
+            <h1><span>20</span> <span translate="Restaurnts.WeFoundThisAmountOfRestaurants"></span></h1>
+            <div><i class="icon_pin"></i> <span translate="Restaurnts.WeFoundThisAmountOfRestaurantsComment"></span></div>
+        </div><!-- End sub_content -->
+    </div><!-- End subheader -->
+</section><!-- End section -->
+<!-- End SubHeader ============================================ -->
+<div id="position">
+    <div class="container">
+        <ul>
+            <li><a href="#0">الصفحة الرئيسية</a></li>
+            <li><a href="">المطاعم</a></li>
+        </ul>
+    </div>
+</div><!-- Position -->
+<style>
+    #map {
+        width: 100%;
+        height: 100%;
+    }
+</style>
+<div ng-show='showMap'>
+    <div >
+        
+       <ng-map default-style="true" center="{{vm.currentLocation}}" styles='[{"featureType":"landscape","stylers":[{"hue":"#FFBB00"},{"saturation":43.400000000000006},{"lightness":37.599999999999994},{"gamma":1}]},{"featureType":"road.highway","stylers":[{"hue":"#FFC200"},{"saturation":-61.8},{"lightness":45.599999999999994},{"gamma":1}]},{"featureType":"road.arterial","stylers":[{"hue":"#FF0300"},{"saturation":-100},{"lightness":51.19999999999999},{"gamma":1}]},{"featureType":"road.local","stylers":[{"hue":"#FF0300"},{"saturation":-100},{"lightness":52},{"gamma":1}]},{"featureType":"water","stylers":[{"hue":"#0078FF"},{"saturation":-13.200000000000003},{"lightness":2.4000000000000057},{"gamma":1}]},{"featureType":"poi","stylers":[{"hue":"#00FF6A"},{"saturation":-1.0989010989011234},{"lightness":11.200000000000017},{"gamma":1}]}]'>
+    <info-window id="bar">
+        <div class="marker_info" id="marker_info">
+            <img src="{{vm.resturantInfo.logo}}" alt="" />
+            <h3>{{vm.resturantInfo.nameArabic}}</h3>
+            <em> {{vm.resturantInfo.foodType}}/{{vm.resturantInfo.restaurantType}}</em>
+            <span>item.address</span>
+            <a href="{{vm.resturantInfo.url_point}}" class="btn_1">Details</a>
+        </div>
+    </info-window>
+    <marker ng-repeat="pos in  vm.positions" position="{{pos.gpsLat +',' + pos.gpsLng}}"
+            optimized="false" on-click="vm.showStore(event,pos.restid)"
+            icon="{url:'img/pins/1.png'}"></marker>
+</ng-map>
+
+    </div>
+</div><!-- End Map -->
+
+<!-- Content ================================================== -->
+<div class="container margin_60_35" ng-cloak>
+
+    <div class="row">
+        <div class="col-md-3">
+            <p>
+                <a class="btn_map" href="" ng-click='showMap = !showMap'>View on map</a>
+            </p>
+            <div id="filters_col">
+                <a id="filters_col_bt">Filters </a>
+                <div id="collapseFilters">
+                    <div class="filter_type">
+                        <h6>Distance</h6>
+                        <input type="text" id="range" value="" name="range">
+                        <h6>Type</h6>
+                        <ul>
+                            <li><label><input type="checkbox" checked class="icheck">All <small>(49)</small></label></li>
+                            <li><label><input type="checkbox" class="icheck">American <small>(12)</small></label><i class="color_1"></i></li>
+                            <li><label><input type="checkbox" class="icheck">Chinese <small>(5)</small></label><i class="color_2"></i></li>
+                            <li><label><input type="checkbox" class="icheck">Hamburger <small>(7)</small></label><i class="color_3"></i></li>
+                            <li><label><input type="checkbox" class="icheck">Fish <small>(1)</small></label><i class="color_4"></i></li>
+                            <li><label><input type="checkbox" class="icheck">Mexican <small>(49)</small></label><i class="color_5"></i></li>
+                            <li><label><input type="checkbox" class="icheck">Pizza <small>(22)</small></label><i class="color_6"></i></li>
+                            <li><label><input type="checkbox" class="icheck">Sushi <small>(43)</small></label><i class="color_7"></i></li>
+                        </ul>
+                    </div>
+                    <div class="filter_type">
+                        <h6>Rating</h6>
+                        <ul>
+                            <li>
+                                <label>
+                                    <input type="checkbox" class="icheck"><span class="rating">
+                                        <i class="icon_star voted"></i><i class="icon_star voted"></i><i class="icon_star voted"></i><i class="icon_star voted"></i><i class="icon_star voted"></i>
+                                    </span>
+                                </label>
+                            </li>
+                            <li>
+                                <label>
+                                    <input type="checkbox" class="icheck"><span class="rating">
+                                        <i class="icon_star voted"></i><i class="icon_star voted"></i><i class="icon_star voted"></i><i class="icon_star voted"></i><i class="icon_star"></i>
+                                    </span>
+                                </label>
+                            </li>
+                            <li>
+                                <label>
+                                    <input type="checkbox" class="icheck"><span class="rating">
+                                        <i class="icon_star voted"></i><i class="icon_star voted"></i><i class="icon_star voted"></i><i class="icon_star"></i><i class="icon_star"></i>
+                                    </span>
+                                </label>
+                            </li>
+                            <li>
+                                <label>
+                                    <input type="checkbox" class="icheck"><span class="rating">
+                                        <i class="icon_star voted"></i><i class="icon_star voted"></i><i class="icon_star"></i><i class="icon_star"></i><i class="icon_star"></i>
+                                    </span>
+                                </label>
+                            </li>
+                            <li>
+                                <label>
+                                    <input type="checkbox" class="icheck"><span class="rating">
+                                        <i class="icon_star voted"></i><i class="icon_star"></i><i class="icon_star"></i><i class="icon_star"></i><i class="icon_star"></i>
+                                    </span>
+                                </label>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="filter_type">
+                        <h6>Options</h6>
+                        <ul class="nomargin">
+                            <li><label><input type="checkbox" class="icheck">Delivery</label></li>
+                            <li><label><input type="checkbox" class="icheck">Take Away</label></li>
+                            <li><label><input type="checkbox" class="icheck">Distance 10Km</label></li>
+                            <li><label><input type="checkbox" class="icheck">Distance 5Km</label></li>
+                        </ul>
+                    </div>
+                </div><!--End collapse -->
+            </div><!--End filters col-->
+        </div><!--End col-md -->
+
+        <div class="col-md-9">
+
+           <!-- <div id="tools">
+                <div class="row">
+                    <div class="col-md-3 col-sm-3 col-xs-6">
+                        <div class="styled-select">
+                            <select name="sort_rating" id="sort_rating">
+                                <option value="" selected>Sort by ranking</option>
+                                <option value="lower">Lowest ranking</option>
+                                <option value="higher">Highest ranking</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col-md-9 col-sm-6 hidden-xs">
+                        <a href="grid_list.html" class="bt_filters"><i class="icon-th"></i></a>
+                    </div>
+                </div>
+            </div>--><!--End tools -->
+
+            <div ng-repeat="restaurant in vm.restaurants" class="strip_list wow fadeIn" data-wow-delay="0.1s">
+                <div class="row">
+                    <div class="col-md-9 col-sm-9">
+                        <div class="desc">
+                            <div class="thumb_strip">
+                                <a ui-sref="restaurants.menu({ restaurantID : restaurant.id})"><img src="{{restaurant.logoImg}}" alt=""></a>
+                            </div>
+                            <div class="rating">
+                                <i class="icon_star voted"></i><i class="icon_star voted"></i><i class="icon_star voted"></i><i class="icon_star voted"></i><i class="icon_star"></i> <!--(<small><a href="#0">0 تقييم</a></small>)-->
+                            </div>
+                            <h3>{{restaurant.nameArabic}}</h3>
+                            <div class="type">
+                                {{restaurant.foodType}} / {{restaurant.restaurantType}}
+                            </div>
+                            <div class="location">
+                                {{restaurant.fullAddress}} <span class="opening">يبدأ العمل الساعة {{restaurant.startWorkTime}}.</span> اقل قيمة للطلب: {{restaurant.currency +' '+restaurant.minAmountForFreeDelivery}}
+                            </div>
+                            <ul>
+                                <li ng-show='restaurant.isOpen'>جاهز لتلقي الطلبات   <i class="icon_check_alt2 ok"></i></li>
+                                <li ng-show='!restaurant.isOpen'>مغلق حالياً   <i class="icon_check_alt2 no"></i></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-sm-3">
+                        <div class="go_to">
+                            <div>
+                                <a ui-sref="restaurants.menu({ restaurantID : restaurant.id})" class="btn_1">View Menu</a>
+                            </div>
+                        </div>
+                    </div>
+                </div><!-- End row-->
+            </div><!-- End strip_list-->
+
+
+            <a href="" ng-hide="vm.showAll" ng-click="vm.showMoreRestaurants()" class="load_more_bt wow fadeIn" data-wow-delay="0.2s">عرض المزيد...</a>
+        </div><!-- End col-md-9-->
+
+    </div><!-- End row -->
+</div><!-- End container -->
+<!-- End Content =============================================== -->
+
+<script src="js/jquery-1.11.2.min.js"></script>
+
+
+<script src="js/common_scripts_min.js"></script>
+<script src="js/functions.js"></script>
+<script src="assets/validate.js"></script>
+    <!-- SPECIFIC SCRIPTS -->
+<script src="js/cat_nav_mobile.js"></script>
+<script>$('#cat_nav').mobileMenu();</script>
+<script src="js/infobox.js"></script>
+<script src="js/ion.rangeSlider.js"></script>
+<script>
+    $(function () {
+        'use strict';
+        $("#range").ionRangeSlider({
+            hide_min_max: true,
+            keyboard: true,
+            min: 0,
+            max: 15,
+            from: 0,
+            to: 5,
+            type: 'double',
+            step: 1,
+            prefix: "Km ",
+            grid: true
+        });
+    });
+</script>

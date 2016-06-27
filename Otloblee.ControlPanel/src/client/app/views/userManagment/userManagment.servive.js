@@ -81,10 +81,10 @@
                 userId: userId,
                 role: roleName
             })
-         .then(changeRoleComplete)
-         .catch(function (message) {
-             exception.catcher('XHR Failed for Change Role')(message);
-         });
+                .then(changeRoleComplete)
+                .catch(function (message) {
+                    exception.catcher('XHR Failed for Change Role')(message);
+                });
 
             function changeRoleComplete(data, status, headers, config) {
                 console.log(data);

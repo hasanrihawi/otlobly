@@ -10,6 +10,7 @@ namespace Otlobli.Model
         {
             IsCustomDelivery = false;
             CustomDeliveryDateTime = DateTime.UtcNow.AddYears(-10);
+            OrderDetails = new List<OrderDetailForAdd>();
         }
         public bool IsCustomDelivery { get; set; }
 
