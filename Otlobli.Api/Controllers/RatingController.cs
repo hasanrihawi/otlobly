@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Data.Entity.Validation;
 using System.Net;
 using System.Web.Http;
+using Microsoft.AspNet.Identity;
 using Otlobli.DataAccess;
 using Otlobli.Infrastructure;
 using Otlobli.Model;
@@ -78,15 +79,15 @@ namespace Otlobli.Controllers
         // POST api/Rating/Add
         [HttpPost]
         [Authorize(Roles = RolesNames.Admins)]
-        public IHttpActionResult Add(Rating Rating)
+        public IHttpActionResult Add(RatingForAdd ratingForAdd)
         {
             try
             {
-                if (!ModelState.IsValid)
+                if (!ModelState.IsValid || ratingForAdd.OrderId == Guid.Empty)
                     return ReturnValidatedResult(ModelState);
 
-                new RatingService().AddNew(Rating);
-                return ReturnValidatedResult(Rating);
+                new RatingService().AddNew(ratingForAdd, new Guid(CurrentUser.GetUserId()));
+                return ReturnValidatedResult(ratingForAdd);
             }
             catch (DbEntityValidationException dbE)
             {
@@ -110,15 +111,15 @@ namespace Otlobli.Controllers
         // POST api/Rating/Update
         [HttpPost]
         [Authorize(Roles = RolesNames.AdminsAndOwner)]
-        public IHttpActionResult Update(Rating Rating)
+        public IHttpActionResult Update(RatingForReturn ratingForReturn)
         {
             try
             {
                 if (!ModelState.IsValid)
                     return ReturnValidatedResult(ModelState);
 
-                new RatingService().Update(Rating);
-                return ReturnValidatedResult(Rating);
+                new RatingService().Update(ratingForReturn);
+                return ReturnValidatedResult(ratingForReturn);
             }
             catch (DbEntityValidationException dbE)
             {

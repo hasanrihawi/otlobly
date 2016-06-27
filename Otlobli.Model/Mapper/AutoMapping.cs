@@ -150,6 +150,12 @@ namespace Otlobli.Model
                     .ForMember(d => d.RestaurantId, y => y.MapFrom(s => s.Restaurant.Id));
                 cfg.CreateMap<CouponForReturn, Coupon>();
 
+                cfg.CreateMap<RatingForAdd, Rating>();
+                cfg.CreateMap<Rating, RatingForReturn>()
+                    .ForMember(d => d.UserId, y => y.MapFrom(s => s.User.Id))
+                    .ForMember(d => d.OrderId, y => y.MapFrom(s => s.Order.Id));
+                cfg.CreateMap<RatingForReturn, Rating>();
+
             });
             mapperConfigurationEnglish = new MapperConfiguration(cfg =>
             {
@@ -284,6 +290,11 @@ namespace Otlobli.Model
                     .ForMember(d => d.RestaurantId, y => y.MapFrom(s => s.Restaurant.Id));
                 cfg.CreateMap<CouponForReturn, Coupon>();
 
+                cfg.CreateMap<RatingForAdd, Rating>();
+                cfg.CreateMap<Rating, RatingForReturn>()
+                    .ForMember(d => d.UserId, y => y.MapFrom(s => s.User.Id))
+                    .ForMember(d => d.OrderId, y => y.MapFrom(s => s.Order.Id));
+                cfg.CreateMap<RatingForReturn, Rating>();
             });
             InstanseArabic = mapperConfigurationArabic.CreateMapper();
             InstanseEnglish = mapperConfigurationEnglish.CreateMapper();

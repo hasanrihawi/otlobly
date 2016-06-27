@@ -19,30 +19,22 @@ namespace Otlobli.Tests
         [Test]
         public async void Add_UnValid_Rating_Return_BadRequest()
         {
-            var response = await HttpClient.PostAsJsonAsync(serverUrl + "Rating/Add", new Rating());
+            var response = await HttpClient.PostAsJsonAsync(serverUrl + "Rating/Add", new RatingForAdd());
             Debug.Print(response.Content.ReadAsStringAsync().Result);
             Assert.AreEqual(HttpStatusCode.BadRequest, response.StatusCode);
-
-            //Assert.NotNull(response);
-            //    var result = response.Result.StatusCode;
-            //    var result2 = await response.Result.Content.ReadAsAsync<dynamic>();
-            //    Console.WriteLine((object)result2);
-
-            //var body = response.Content.ReadAsStringAsync().Result;
-            //Assert.That(body, Is.StringContaining("5"));
-            //Assert.That(response.IsSuccessStatusCode, Is.False);
-            //Assert.That(body, Is.StringContaining("The request is invalid."));
         }
 
         [Test]
         public async void Add_Valid_Rating_Return_Created()
         {
-            var Rating = new RatingForAdd()
+            var orders = await getOrders();
+            var rating = new RatingForAdd()
             {
                 Rate = 4,
-
+                Comment = "وجبة طيبة كتيير, والتوصيل سريع",
+                OrderId = orders[0].Id
             };
-            var response = await HttpClient.PostAsJsonAsync(serverUrl + "Rating/Add", Rating);
+            var response = await HttpClient.PostAsJsonAsync(serverUrl + "Rating/Add", rating);
             Debug.Print(response.Content.ReadAsStringAsync().Result);
             Assert.AreEqual(HttpStatusCode.Created, response.StatusCode);
         }
@@ -51,14 +43,6 @@ namespace Otlobli.Tests
         public async void Seach_Ratings_Should_Return_All()
         {
             var response = await HttpClient.GetAsync(serverUrl + "Rating/Search");
-            Debug.Print(response.Content.ReadAsStringAsync().Result);
-            Assert.AreEqual(HttpStatusCode.OK, response.StatusCode);
-        }
-
-        [Test]
-        public async void Seach_Summary_Ratings_Should_Return_All_Summaries()
-        {
-            var response = await HttpClient.GetAsync(serverUrl + "Rating/SearchSummary");
             Debug.Print(response.Content.ReadAsStringAsync().Result);
             Assert.AreEqual(HttpStatusCode.OK, response.StatusCode);
         }
@@ -85,7 +69,7 @@ namespace Otlobli.Tests
         {
             var ress = await getRatings();
             var resToupdate = ress[0];
-            //resToupdate.Key = "KeyUpdated";
+            resToupdate.Rate = 1;
             var response = await HttpClient.PostAsJsonAsync(serverUrl + "Rating/Update", resToupdate);
             Debug.Print(response.Content.ReadAsStringAsync().Result);
             Assert.AreEqual(HttpStatusCode.Created, response.StatusCode);
@@ -100,13 +84,23 @@ namespace Otlobli.Tests
             Assert.AreEqual(HttpStatusCode.OK, response.StatusCode);
         }
 
-        private async Task<List<Rating>> getRatings()
+        private async Task<List<RatingForReturn>> getRatings()
         {
             var resResponse = await HttpClient.GetAsync(serverUrl + "Rating/Search");
             var data = resResponse.Content.ReadAsStringAsync().Result;
             dynamic jsonResponse = JsonConvert.DeserializeObject<dynamic>(data);
-            List<Rating> summaries = JsonConvert.DeserializeObject<List<Rating>>(jsonResponse.result.ToString());
+            List<RatingForReturn> summaries = JsonConvert.DeserializeObject<List<RatingForReturn>>(jsonResponse.result.ToString());
             return summaries;
         }
+
+        private async Task<List<OrderForReturn>> getOrders()
+        {
+            var resResponse = await HttpClient.GetAsync(serverUrl + "Order/Search");
+            var data = resResponse.Content.ReadAsStringAsync().Result;
+            dynamic jsonResponse = JsonConvert.DeserializeObject<dynamic>(data);
+            List<OrderForReturn> summaries = JsonConvert.DeserializeObject<List<OrderForReturn>>(jsonResponse.result.ToString());
+            return summaries;
+        }
+
     }
 }
