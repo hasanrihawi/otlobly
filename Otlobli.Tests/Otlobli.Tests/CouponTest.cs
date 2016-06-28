@@ -97,15 +97,6 @@ namespace Otlobli.Tests
             return summaries;
         }
 
-        private async Task<List<UserForReturn>> getUsers()
-        {
-            var resResponse = await HttpClient.GetAsync(serverUrl + "Account/Search");
-            var data = resResponse.Content.ReadAsStringAsync().Result;
-            dynamic jsonResponse = JsonConvert.DeserializeObject<dynamic>(data);
-            List<UserForReturn> summaries = JsonConvert.DeserializeObject<List<UserForReturn>>(jsonResponse.result.ToString());
-            return summaries;
-        }
-
         private async Task<List<RestaurantForReturn>> getRestaurants()
         {
             var resResponse = await HttpClient.GetAsync(serverUrl + "Restaurant/Search");
@@ -115,13 +106,5 @@ namespace Otlobli.Tests
             return summaries;
         }
 
-        private async Task<List<MealForReturn>> getMeals()
-        {
-            var resResponse = await HttpClient.GetAsync(serverUrl + "Meal/Search");
-            var data = resResponse.Content.ReadAsStringAsync().Result;
-            dynamic jsonResponse = JsonConvert.DeserializeObject<dynamic>(data);
-            List<MealForReturn> summaries = JsonConvert.DeserializeObject<List<MealForReturn>>(jsonResponse.result.ToString());
-            return summaries;
-        }
     }
 }

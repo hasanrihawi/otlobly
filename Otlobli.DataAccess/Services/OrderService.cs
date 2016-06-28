@@ -63,24 +63,60 @@ namespace Otlobli.DataAccess
             {
                 var order = AutoMapping.DefaultInstanse.Map<Order>(orderForAdd);
 
-                var rest = context.Restaurants.Single(r => r.Id == orderForAdd.RestaurantId);
-                order.Restaurant = rest;
-
-                var user = context.Users.Single(r => r.Id == orderForAdd.UserId);
-                order.User = user;
-
                 foreach (var orderDetailForAdd in orderForAdd.OrderDetails)
                 {
                     var orderDetail = AutoMapping.DefaultInstanse.Map<OrderDetail>(orderDetailForAdd);
                     var meal = context.Meals.Single(x => x.Id == orderDetailForAdd.MealId);
                     orderDetail.Order = order;
                     orderDetail.Meal = meal;
+                    orderDetail.Price = meal.Price;
                     order.OrderDetails.Add(orderDetail);
                 }
 
+                var subTotalPrice = order.OrderDetails.Sum(x => x.Price * x.Count);
+
+                if (!string.IsNullOrWhiteSpace(orderForAdd.CouponCode))
+                {
+                    var coupon = context.Coupons.Include("Restaurant").FirstOrDefault(r => r.Code == orderForAdd.CouponCode);
+
+                    if (coupon == null)
+                        throw new BadRequestException("Specified Coupon is not valid");
+
+                    if (coupon.Restaurant.Id != orderForAdd.RestaurantId)
+                        throw new BadRequestException("Specified Coupon is not valid with current resturant");
+
+                    if (coupon.HitsCount >= coupon.Limit)
+                        throw new BadRequestException("Specified Coupon exceeded the max limit");
+
+                    if (subTotalPrice < coupon.MinimumBillValue)
+                        throw new BadRequestException("Order Price less than Minimum Order Value");
+
+                    coupon.LastHitDateTime = DateTime.UtcNow;
+                    coupon.HitsCount += 1;
+
+                    context.Coupons.Attach(coupon);
+                    context.Entry(coupon).State = EntityState.Modified;
+
+                    order.Coupon = coupon;
+
+                }
+
+                var rest = context.Restaurants.Single(r => r.Id == orderForAdd.RestaurantId);
+                order.Restaurant = rest;
+
+                var user = context.Users.Single(r => r.Id == orderForAdd.UserId);
+                order.User = user;
+
                 context.Orders.Add(order);
                 context.SaveChanges();
-                return AutoMapping.DefaultInstanse.Map<OrderForReturn>(order);
+
+                var orderForReturn = AutoMapping.DefaultInstanse.Map<OrderForReturn>(order);
+                orderForReturn.SubTotalPrice = subTotalPrice;
+                orderForReturn.TotalPrice = subTotalPrice + orderForReturn.DeliveryFees;
+                if (order.Coupon != null)
+                    orderForReturn.TotalPrice -= order.Coupon.DiscountValue;
+
+                return orderForReturn;
             }
         }
 

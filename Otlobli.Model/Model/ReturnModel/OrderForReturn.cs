@@ -44,6 +44,10 @@ namespace Otlobli.Model
 
         public Guid CouponId { get; set; }
 
+        public double SubTotalPrice { get; set; }
+
+        public double TotalPrice { get; set; }
+
         public List<OrderDetailForReturn> OrderDetails { get; set; }
 
     }

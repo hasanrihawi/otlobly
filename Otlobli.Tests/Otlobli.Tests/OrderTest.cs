@@ -6,6 +6,7 @@ using NUnit.Framework;
 using Otlobli.Model;
 using Assert = NUnit.Framework.Assert;
 using System.Collections.Generic;
+using System.Linq;
 using System.Threading.Tasks;
 using Newtonsoft.Json;
 
@@ -56,6 +57,93 @@ namespace Otlobli.Tests
             var response2 = await HttpClient.PostAsJsonAsync(serverUrl + "Order/Add", Order);
             Debug.Print(response.Content.ReadAsStringAsync().Result);
             Assert.AreEqual(HttpStatusCode.Created, response.StatusCode);
+        }
+
+        [Test]
+        public async void Add_Valid_Order_With_valid_Coupon_Return_Created()
+        {
+            var ress = await getRestaurants();
+            var coupons = await getCoupons();
+            var users = await getUsers();
+            var meals = await getMeals();
+            var Order = new OrderForAdd()
+            {
+                PaymentType = PaymentTypes.Cash,
+                DeliveryAddress = "مرسين - بوزجو جانت الوطن للكمبيوتر",
+                UserId = users[0].Id,
+                RestaurantId = ress[0].Id,
+                FullAddress = "mersin - yenisehir",
+                DeliveryFees = 5,
+                CouponCode = coupons.FirstOrDefault(x => x.RestaurantId == ress[0].Id).Code,
+                OrderDetails = new List<OrderDetailForAdd>()
+                {
+                    new OrderDetailForAdd()
+                    {
+                        MealId = meals[0].Id,
+                        Count = 1,
+                        UserNotes = "بدون مخلل لو سمحت",
+                    },
+                    new OrderDetailForAdd()
+                    {
+                        MealId = meals[1].Id,
+                        Count = 2,
+                        UserNotes = "بدون مخلل لو سمحت",
+                    },
+                    new OrderDetailForAdd()
+                    {
+                        MealId = meals[3].Id,
+                        Count = 2,
+                        UserNotes = "بدون مخلل لو سمحت",
+                    }
+                }
+            };
+            var response = await HttpClient.PostAsJsonAsync(serverUrl + "Order/Add", Order);
+            var response1 = await HttpClient.PostAsJsonAsync(serverUrl + "Order/Add", Order);
+            var response2 = await HttpClient.PostAsJsonAsync(serverUrl + "Order/Add", Order);
+            Debug.Print(response.Content.ReadAsStringAsync().Result);
+            Assert.AreEqual(HttpStatusCode.Created, response.StatusCode);
+        }
+
+        [Test]
+        public async void Add_Valid_Order_With_Un_Valid_Coupon_Return_Bad_Request()
+        {
+            var ress = await getRestaurants();
+            var coupons = await getCoupons();
+            var users = await getUsers();
+            var meals = await getMeals();
+            var Order = new OrderForAdd()
+            {
+                PaymentType = PaymentTypes.Cash,
+                DeliveryAddress = "مرسين - بوزجو جانت الوطن للكمبيوتر",
+                UserId = users[0].Id,
+                RestaurantId = ress[0].Id,
+                FullAddress = "mersin - yenisehir",
+                CouponCode = "unvalid",
+                OrderDetails = new List<OrderDetailForAdd>()
+                {
+                    new OrderDetailForAdd()
+                    {
+                        MealId = meals[0].Id,
+                        Count = 1,
+                        UserNotes = "بدون مخلل لو سمحت",
+                    },
+                    new OrderDetailForAdd()
+                    {
+                        MealId = meals[1].Id,
+                        Count = 2,
+                        UserNotes = "بدون مخلل لو سمحت",
+                    },
+                    new OrderDetailForAdd()
+                    {
+                        MealId = meals[3].Id,
+                        Count = 2,
+                        UserNotes = "بدون مخلل لو سمحت",
+                    }
+                }
+            };
+            var response = await HttpClient.PostAsJsonAsync(serverUrl + "Order/Add", Order);
+            Debug.Print(response.Content.ReadAsStringAsync().Result);
+            Assert.AreEqual(HttpStatusCode.BadRequest, response.StatusCode);
         }
 
         [Test]
@@ -158,6 +246,15 @@ namespace Otlobli.Tests
             var data = resResponse.Content.ReadAsStringAsync().Result;
             dynamic jsonResponse = JsonConvert.DeserializeObject<dynamic>(data);
             List<MealForReturn> summaries = JsonConvert.DeserializeObject<List<MealForReturn>>(jsonResponse.result.ToString());
+            return summaries;
+        }
+
+        private async Task<List<CouponForReturn>> getCoupons()
+        {
+            var resResponse = await HttpClient.GetAsync(serverUrl + "Coupon/Search");
+            var data = resResponse.Content.ReadAsStringAsync().Result;
+            dynamic jsonResponse = JsonConvert.DeserializeObject<dynamic>(data);
+            List<CouponForReturn> summaries = JsonConvert.DeserializeObject<List<CouponForReturn>>(jsonResponse.result.ToString());
             return summaries;
         }
     }
