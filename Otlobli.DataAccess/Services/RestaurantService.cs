@@ -49,6 +49,8 @@ namespace Otlobli.DataAccess
                 }
             }
 
+            query.AddFilter(restaurant => restaurant.IsActive);
+
             //if (searchCriteria.DateTimeRangeMin.HasValue)
             //    query.AddFilter(restaurant => restaurant.CreatedDateTime > searchCriteria.DateTimeRangeMin.Value);
 
