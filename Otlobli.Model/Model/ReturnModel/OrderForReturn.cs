@@ -42,6 +42,8 @@ namespace Otlobli.Model
 
         public Guid RestaurantId { get; set; }
 
+        public string RestaurantName { get; set; }
+
         public Guid CouponId { get; set; }
 
         public double SubTotalPrice { get; set; }
@@ -49,6 +51,5 @@ namespace Otlobli.Model
         public double TotalPrice { get; set; }
 
         public List<OrderDetailForReturn> OrderDetails { get; set; }
-
     }
 }
