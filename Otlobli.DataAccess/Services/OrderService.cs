@@ -51,9 +51,16 @@ namespace Otlobli.DataAccess
             {
                 var item = context.Orders.Include("User").Include("Restaurant").Include("Coupon")
                     .Include("OrderDetails.Meal").SingleOrDefault(it => it.Id == getCriteria.Id);
-                return getCriteria.Lng == LanguageTypes.En
+                var orderForReturn = getCriteria.Lng == LanguageTypes.En
                     ? AutoMapping.InstanseEnglish.Map<OrderForReturn>(item)
                     : AutoMapping.InstanseArabic.Map<OrderForReturn>(item);
+
+                orderForReturn.SubTotalPrice = orderForReturn.OrderDetails.Sum(x => x.Price*x.Count);
+                orderForReturn.TotalPrice = orderForReturn.SubTotalPrice + orderForReturn.DeliveryFees;
+                if (item.Coupon != null)
+                    orderForReturn.TotalPrice -= item.Coupon.DiscountValue;
+
+                return orderForReturn;
             }
         }
 
