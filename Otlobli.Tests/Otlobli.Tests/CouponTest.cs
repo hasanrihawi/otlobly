@@ -69,6 +69,14 @@ namespace Otlobli.Tests
         }
 
         [Test]
+        public async void Check_Un_Valid_Coupon_Should_Return_BadRequest()
+        {
+            var response = await HttpClient.GetAsync(string.Format("{0}{1}", serverUrl, "Coupon/CheckValidity?CouponCode=o23jjh"));
+            Debug.Print(response.Content.ReadAsStringAsync().Result);
+            Assert.AreEqual(HttpStatusCode.BadRequest, response.StatusCode);
+        }
+
+        [Test]
         public async void Update_Valid_Coupon_Should_Return_Created()
         {
             var coupons = await getCoupons();
