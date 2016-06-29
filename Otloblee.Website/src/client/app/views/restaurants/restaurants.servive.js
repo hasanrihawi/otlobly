@@ -13,6 +13,7 @@
         var localRestaurantInfo = null;
         var localMenusCategorise = null;
         var localAllRestaurants = null;
+        var filterByType = [];
         var bill = {
             total: 0,
             subTotal: 0,
@@ -29,6 +30,7 @@
             setLocation: setLocation,
             getById: getLocalRestaurantInfo,
             submitOrder: submitOrder,
+            addToFilterByType: addToFilterByType,
             bill: {
                 get: getBill,
                 set: setBill,
@@ -48,7 +50,9 @@
 
         return service;
 
-
+        function addToFilterByType(filter) {
+            filterByType.push(filter);
+        }
 
         function getLang() {
             return 'Ar';
@@ -158,13 +162,13 @@
         }
 
         function showMoreRestaurants() {
-             veiwResturantsNumber= veiwResturantsNumber+5;
-             var showAll=false;
+            veiwResturantsNumber = veiwResturantsNumber + 5;
+            var showAll = false;
             if (localAllRestaurants.length <= veiwResturantsNumber) {
                 veiwResturantsNumber = localAllRestaurants.length;
-                showAll=true;
+                showAll = true;
             };
-            return common.$q.when({showAll: showAll,MaxLength: localAllRestaurants.length });
+            return common.$q.when({ showAll: showAll, MaxLength: localAllRestaurants.length });
         }
         function getAllRestaurants(forceToUpdate) {
             if (localAllRestaurants && !forceToUpdate) {
@@ -181,7 +185,9 @@
                 });
             function getAllRestaurantsComplete(data, status, headers, config) {
                 localAllRestaurants = data.data.result;
-                if (data.data.result.length <= veiwResturantsNumber) {
+                
+                console.log(data.data.result);
+                if (localAllRestaurants.length <= veiwResturantsNumber) {
                     veiwResturantsNumber = localAllRestaurants.length;
                 }
                 var returnedItems = [];
@@ -190,6 +196,19 @@
                 }
                 return returnedItems;
             }
+        }
+        function doFilterByType(restarants) {
+            var restaurantsToView=[];
+                for (var i = 0; i < restarants.length; i++) {
+                    for (var j = 0; j <  restarants[i].menus.length; j++) {
+                        if(filterByType.indexOf(restarants[i].menus[j].categoryName) >-1){
+                                restaurantsToView.push(restarants[i]);
+                                break;
+                        }                     
+                    }
+                }
+        return restaurantsToView;
+
         }
 
         function getSelectedResturant() {

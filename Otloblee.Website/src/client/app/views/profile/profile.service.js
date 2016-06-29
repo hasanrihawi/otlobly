@@ -44,7 +44,15 @@
         }
 
         function getLastOrders() {
+             return $http.get('api/order/search')
+                  .then(getLastOrdersComplete)
+                .catch(function (message) {
+                    exception.catcher('XHR Failed for Getting get Last Orders')(message);
+                         });
 
+            function getLastOrdersComplete(data, status, headers, config) {
+                return data.data.result;
+            }
         }
 
         function updateMyInfo(info) {
