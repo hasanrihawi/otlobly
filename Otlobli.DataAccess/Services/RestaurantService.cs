@@ -49,11 +49,18 @@ namespace Otlobli.DataAccess
                 }
             }
 
+            query.AddFilter(restaurant => restaurant.IsActive);
+
             //if (searchCriteria.DateTimeRangeMin.HasValue)
             //    query.AddFilter(restaurant => restaurant.CreatedDateTime > searchCriteria.DateTimeRangeMin.Value);
 
             //if (searchCriteria.DateTimeRangeMax.HasValue)
             //    query.AddFilter(restaurant => restaurant.CreatedDateTime < searchCriteria.DateTimeRangeMax.Value);
+
+            if (!string.IsNullOrWhiteSpace(searchCriteria.RestaurantType))
+                query.AddFilter(restaurant => 
+                restaurant.RestaurantType.NameArabic == searchCriteria.RestaurantType
+                || restaurant.RestaurantType.NameEnglish == searchCriteria.RestaurantType);
 
             if (searchCriteria.PriceRangeMin.HasValue)
                 query.AddFilter(restaurant => restaurant.DeliveryFees > searchCriteria.PriceRangeMin.Value);

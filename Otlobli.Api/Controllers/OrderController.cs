@@ -23,7 +23,7 @@ namespace Otlobli.Controllers
         {
             try
             {
-                var pagedListResult = new OrderService().Search(searchCriteria,new Guid(CurrentUser.GetUserId()));
+                var pagedListResult = new OrderService().Search(searchCriteria, new Guid(CurrentUser.GetUserId()));
                 return ReturnValidatedResult(pagedListResult);
             }
             catch (DbEntityValidationException dbE)
@@ -109,6 +109,13 @@ namespace Otlobli.Controllers
                     Message = results[0],
                     StackTrace = results[1],
                 });
+            }
+            catch (BadRequestException bre)
+            {
+                return ReturnValidatedResult(new Error()
+                {
+                    Message = bre.Message,
+                }, HttpStatusCode.BadRequest);
             }
             catch (Exception ex)
             {

@@ -11,7 +11,7 @@ namespace Otlobli.DataAccess
         public PagedListResult<RatingForReturn> Search(SearchCriteria searchCriteria)
         {
             var query = getQueryFromSearchCriteria(searchCriteria);
-            var productRepository = new Repository<Rating,RatingForReturn>();
+            var productRepository = new Repository<Rating, RatingForReturn>();
             return productRepository.Search(query);
         }
 
@@ -20,36 +20,51 @@ namespace Otlobli.DataAccess
             var query = new SearchQuery<Rating>
             {
                 Take = searchCriteria.DisplayCount,
-                Skip = searchCriteria.DisplayStart
+                Skip = searchCriteria.DisplayStart,
+                IncludeProperties = "User, Order"
             };
 
 
             return query;
         }
 
-        public Rating GetById(GetCriteria getCriteria)
+        public RatingForReturn GetById(GetCriteria getCriteria)
         {
             using (var context = new ApplicationDbContext())
             {
-                return context.Ratings.SingleOrDefault(it => it.Id == getCriteria.Id);
+                var item = context.Ratings.Include("User").Include("Order").SingleOrDefault(it => it.Id == getCriteria.Id);
+                return getCriteria.Lng == LanguageTypes.En
+                    ? AutoMapping.InstanseEnglish.Map<RatingForReturn>(item)
+                    : AutoMapping.InstanseArabic.Map<RatingForReturn>(item);
             }
         }
 
-        public void AddNew(Rating Rating)
+        public void AddNew(RatingForAdd ratingForAdd, Guid userId)
         {
+            var rating = AutoMapping.DefaultInstanse.Map<Rating>(ratingForAdd);
+
             using (var context = new ApplicationDbContext())
             {
-                context.Ratings.Add(Rating);
+                var user = context.Users.FirstOrDefault(x => x.Id == userId);
+                var order = context.Orders.FirstOrDefault(x => x.Id == ratingForAdd.OrderId);
+                rating.User = user;
+                rating.Order = order;
+                context.Ratings.Add(rating);
                 context.SaveChanges();
             }
         }
 
-        public void Update(Rating Rating)
+        public void Update(RatingForReturn ratingForReturn)
         {
+            var updatedItem = AutoMapping.DefaultInstanse.Map<Rating>(ratingForReturn);
+
             using (var context = new ApplicationDbContext())
             {
-                context.Ratings.Attach(Rating);
-                context.Entry(Rating).State = EntityState.Modified;
+                var oldItem = context.Ratings.Include("User").Include("Order").First(r => r.Id == ratingForReturn.Id);
+                context.Entry(oldItem).CurrentValues.SetValues(updatedItem);
+
+                context.Ratings.Attach(oldItem);
+                context.Entry(oldItem).State = EntityState.Modified;
                 context.SaveChanges();
             }
         }
@@ -58,8 +73,8 @@ namespace Otlobli.DataAccess
         {
             using (var context = new ApplicationDbContext())
             {
-                var itemToDelete = context.Restaurants.SingleOrDefault(it => it.Id == id);
-                context.Restaurants.Remove(itemToDelete);
+                var itemToDelete = context.Ratings.SingleOrDefault(it => it.Id == id);
+                context.Ratings.Remove(itemToDelete);
                 context.SaveChanges();
             }
         }

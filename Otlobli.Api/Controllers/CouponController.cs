@@ -75,6 +75,42 @@ namespace Otlobli.Controllers
             }
         }
 
+        // GET api/coupon/CheckValidity
+        [HttpGet]
+        [Authorize]
+        public IHttpActionResult CheckValidity([FromUri]CouponValidityCriteria validityCriteria)
+        {
+            try
+            {
+                var coupon = new CouponService().CheckValidity(validityCriteria);
+                return ReturnValidatedResult(coupon);
+            }
+            catch (DbEntityValidationException dbE)
+            {
+                var results = dbE.HandleValidatedResult();
+                return ReturnValidatedResult(new Error()
+                {
+                    Message = results[0],
+                    StackTrace = results[1],
+                });
+            }
+            catch (BadRequestException bre)
+            {
+                return ReturnValidatedResult(new Error()
+                {
+                    Message = bre.Message,
+                }, HttpStatusCode.BadRequest);
+            }
+            catch (Exception ex)
+            {
+                return ReturnValidatedResult(new Error()
+                {
+                    Message = ex.Message,
+                    StackTrace = ex.StackTrace,
+                });
+            }
+        }
+
         // POST api/coupon/Add
         [HttpPost]
         [Authorize(Roles = RolesNames.Admins)]

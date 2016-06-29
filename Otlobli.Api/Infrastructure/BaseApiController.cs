@@ -125,6 +125,11 @@ namespace Otlobli.Infrastructure
             return ReturnValidatedResult(default(IHttpActionResult), null, new List<Error>() { error }, null);
         }
 
+        protected IHttpActionResult ReturnValidatedResult(Error error, HttpStatusCode httpStatusCode)
+        {
+            return ReturnValidatedResult(default(IHttpActionResult), null, new List<Error>() { error }, httpStatusCode);
+        }
+
         #endregion
 
     }

@@ -42,7 +42,7 @@ namespace Otlobli.Model
         [Required]
         public Guid RestaurantId { get; set; }
 
-        public Guid CouponId { get; set; }
+        public string CouponCode { get; set; }
 
         public List<OrderDetailForAdd> OrderDetails { get; set; }
 

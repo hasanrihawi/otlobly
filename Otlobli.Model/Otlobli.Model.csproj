@@ -71,6 +71,8 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="AppConfiguration.cs" />
+    <Compile Include="CouponValidityCriteria.cs" />
+    <Compile Include="Exceptions\BadRequestException.cs" />
     <Compile Include="Extensions\ByteArrayExtensions.cs" />
     <Compile Include="Extensions\HttpResponseMessageExtentions.cs" />
     <Compile Include="PeriodUnits.cs" />

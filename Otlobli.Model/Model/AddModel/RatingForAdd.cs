@@ -10,8 +10,8 @@ namespace Otlobli.Model
 
         public string Comment { get; set; }
 
-        [Required]
-        public Guid UserId { get; set; }
+        //[Required]
+        //public Guid UserId { get; set; }
         
         [Required]
         public Guid OrderId { get; set; }

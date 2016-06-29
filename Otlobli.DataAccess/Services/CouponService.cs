@@ -11,7 +11,7 @@ namespace Otlobli.DataAccess
         public PagedListResult<CouponForReturn> Search(SearchCriteria searchCriteria)
         {
             var query = getQueryFromSearchCriteria(searchCriteria);
-            var productRepository = new Repository<Coupon,CouponForReturn>();
+            var productRepository = new Repository<Coupon, CouponForReturn>();
             return productRepository.Search(query);
         }
 
@@ -28,13 +28,43 @@ namespace Otlobli.DataAccess
             return query;
         }
 
-        public Coupon GetById(GetCriteria getCriteria)
+        public CouponForReturn GetById(GetCriteria getCriteria)
         {
             using (var context = new ApplicationDbContext())
             {
-                return context.Coupons.SingleOrDefault(it => it.Id == getCriteria.Id);
+                var item = context.Coupons.SingleOrDefault(it => it.Id == getCriteria.Id);
+
+                var itemForReturn = getCriteria.Lng == LanguageTypes.En
+                    ? AutoMapping.InstanseEnglish.Map<CouponForReturn>(item)
+                    : AutoMapping.InstanseArabic.Map<CouponForReturn>(item);
+
+                return itemForReturn;
             }
         }
+
+        public CouponForReturn CheckValidity(CouponValidityCriteria validityCriteria)
+        {
+            using (var context = new ApplicationDbContext())
+            {
+                var item = context.Coupons.Include("Restaurant").FirstOrDefault(it => it.Code == validityCriteria.CouponCode);
+                if (item == null)
+                    throw new BadRequestException("Specified Coupon is not valid");
+
+                if (item.Restaurant.Id != validityCriteria.RestaurantId)
+                    throw new BadRequestException("Specified Coupon is not valid with current resturant");
+
+                if (item.HitsCount >= item.Limit)
+                    throw new BadRequestException("Specified Coupon exceeded the max limit");
+
+                if (validityCriteria.SubTotalPrice < item.MinimumBillValue)
+                    throw new BadRequestException("Order Price less than Minimum Order Value");
+
+                var itemForReturn = AutoMapping.DefaultInstanse.Map<CouponForReturn>(item);
+
+                return itemForReturn;
+            }
+        }
+
 
         public void AddNew(CouponForAdd couponForAdd)
         {
