@@ -49,6 +49,7 @@ namespace Otlobli.Model
 
         public string GpsDistance { get; set; }
 
+        public string RestaurantType { get; set; }
 
         //public string SortFieldName { get; set; }
 
