@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Linq;
 using AutoMapper;
 
 namespace Otlobli.Model
@@ -43,7 +44,8 @@ namespace Otlobli.Model
                     .ForMember(d => d.FullAddress, y => y.MapFrom(s => s.FullAddressArabic))
                     .ForMember(d => d.Name, y => y.MapFrom(s => s.NameArabic))
                     .ForMember(d => d.Country, y => y.MapFrom(s => s.Country.NameArabic))
-                    .ForMember(d => d.City, y => y.MapFrom(s => s.City.NameArabic));
+                    .ForMember(d => d.City, y => y.MapFrom(s => s.City.NameArabic))
+                    .ForMember(d => d.Rate, y => y.MapFrom(s => calcRate(s)));
 
 
                 cfg.CreateMap<Restaurant, RestaurantForReturnSummary>()
@@ -57,7 +59,8 @@ namespace Otlobli.Model
                     .ForMember(d => d.Description, y => y.MapFrom(s => s.DescriptionArabic))
                     .ForMember(d => d.FullAddress, y => y.MapFrom(s => s.FullAddressArabic))
                     .ForMember(d => d.Country, y => y.MapFrom(s => s.Country.NameArabic))
-                    .ForMember(d => d.City, y => y.MapFrom(s => s.City.NameArabic));
+                    .ForMember(d => d.City, y => y.MapFrom(s => s.City.NameArabic))
+                    .ForMember(d => d.Rate, y => y.MapFrom(s => calcRate(s)));
 
 
                 cfg.CreateMap<RestaurantForAdd, Restaurant>()
@@ -306,6 +309,13 @@ namespace Otlobli.Model
             });
             InstanseArabic = mapperConfigurationArabic.CreateMapper();
             InstanseEnglish = mapperConfigurationEnglish.CreateMapper();
+        }
+
+        private static double calcRate(Restaurant restaurant)
+        {
+            if (restaurant.Ratings != null && restaurant.Ratings.Count > 0)
+                return restaurant.Ratings.Sum(x => x.Rate) / restaurant.Ratings.Count;
+            return 0;
         }
     }
 }

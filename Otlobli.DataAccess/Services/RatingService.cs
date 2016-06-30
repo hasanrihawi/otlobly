@@ -46,9 +46,10 @@ namespace Otlobli.DataAccess
             using (var context = new ApplicationDbContext())
             {
                 var user = context.Users.FirstOrDefault(x => x.Id == userId);
-                var order = context.Orders.FirstOrDefault(x => x.Id == ratingForAdd.OrderId);
+                var order = context.Orders.Include("Restaurant").FirstOrDefault(x => x.Id == ratingForAdd.OrderId);
                 rating.User = user;
                 rating.Order = order;
+                rating.Restaurant = order.Restaurant;
                 context.Ratings.Add(rating);
                 context.SaveChanges();
             }

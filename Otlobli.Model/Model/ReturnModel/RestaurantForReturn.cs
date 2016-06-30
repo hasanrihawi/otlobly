@@ -72,6 +72,8 @@ namespace Otlobli.Model
 
         public string FoodType { get; set; }
 
+        public double Rate { get; set; }
+
         public List<UserForReturnSummary> Managers { get; set; }
 
         public List<ImageForRestaurantForReturnSummary> Images { get; set; }
@@ -79,6 +81,6 @@ namespace Otlobli.Model
         public List<CouponForReturn> Coupons { get; set; }
 
         public List<MenuForReturn> Menus { get; set; }
-
+        
     }
 }
