@@ -15,10 +15,6 @@ namespace Otlobli.Model
             SpecificPeriodUnit = PeriodUnits.Hour;
         }
 
-        //public DateTime? DateTimeRangeMin { get; set; }
-
-        //public DateTime? DateTimeRangeMax { get; set; }
-
         public int SpecificPeriodValue { get; set; }
 
         public PeriodUnits SpecificPeriodUnit { get; set; }
@@ -50,6 +46,7 @@ namespace Otlobli.Model
         public string GpsDistance { get; set; }
 
         public string RestaurantType { get; set; }
+        public string CategoryType { get; set; }
 
         //public string SortFieldName { get; set; }
 
