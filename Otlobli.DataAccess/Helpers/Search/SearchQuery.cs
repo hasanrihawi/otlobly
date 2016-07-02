@@ -18,7 +18,8 @@ namespace Otlobli.DataAccess
         /// </summary>
         public SearchQuery()
         {
-            Filters = new List<Expression<Func<TEntity, bool>>>();
+            AndFilters = new List<Expression<Func<TEntity, bool>>>();
+            OrFilters = new List<Expression<Func<TEntity, bool>>>();
             SortCriterias = new List<ISortCriteria<TEntity>>();
         }
 
@@ -26,7 +27,7 @@ namespace Otlobli.DataAccess
         /// <summary>
         /// Contains a list of filters to be applied to the query.
         /// </summary>
-        public List<Expression<Func<TEntity, bool>>> Filters { get; protected set; }
+        public List<Expression<Func<TEntity, bool>>> AndFilters { get; protected set; }
 
         //-----------------------------------------------------------------------
         /// <summary>
@@ -35,7 +36,23 @@ namespace Otlobli.DataAccess
         /// <param name="filter"></param>
         public void AddFilter(Expression<Func<TEntity, Boolean>> filter)
         {
-            Filters.Add(filter);
+            AndFilters.Add(filter);
+        }
+
+        //-----------------------------------------------------------------------
+        /// <summary>
+        /// Contains a list of filters to be applied to the query.
+        /// </summary>
+        public List<Expression<Func<TEntity, bool>>> OrFilters { get; protected set; }
+
+        //-----------------------------------------------------------------------
+        /// <summary>
+        /// Adds a new filter to the list
+        /// </summary>
+        /// <param name="filter"></param>
+        public void AddOrFilter(Expression<Func<TEntity, Boolean>> filter)
+        {
+            OrFilters.Add(filter);
         }
 
         //-----------------------------------------------------------------------
