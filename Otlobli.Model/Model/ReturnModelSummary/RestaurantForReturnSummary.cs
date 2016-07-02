@@ -60,7 +60,7 @@ namespace Otlobli.Model
 
         public string FoodType { get; set; }
 
-        public double Rate { get; internal set; }
+        public double Rate { get; set; }
 
         public List<MenuForReturn> Menus { get; set; }
 

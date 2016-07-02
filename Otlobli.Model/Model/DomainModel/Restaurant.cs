@@ -79,6 +79,8 @@ namespace Otlobli.Model
         [Required]
         public double Fees { get; set; }
 
+        public double Rate { get; set; }
+
         public virtual Country Country { get; set; }
 
         public virtual City City { get; set; }
