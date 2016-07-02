@@ -43,8 +43,8 @@ namespace Otlobli.DataAccess
                         var resCoord = new GeoCoordinate(Convert.ToDouble(item.GpsLat), Convert.ToDouble(item.GpsLng));
                         // distanse in km between the user location and the current resturant
                         var distanse = currentCoord.GetDistanceTo(resCoord) / 1000;
-                        if (distanse > maxDistance)
-                            query.AddFilter(restaurant => restaurant.Id != item.Id);
+                        if (distanse <= maxDistance)
+                            query.AddOrFilter(restaurant => restaurant.Id == item.Id);
                     }
                 }
             }
