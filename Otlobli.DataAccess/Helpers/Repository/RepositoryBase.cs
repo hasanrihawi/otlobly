@@ -146,8 +146,9 @@ namespace Otlobli.DataAccess
                 {
                     predicate = predicate.Or(filterClause);
                 }
+                return sequence.AsExpandable().Where(predicate);
             }
-            return sequence.AsExpandable().Where(predicate);
+            return sequence;
         }
 
         /// <summary>
