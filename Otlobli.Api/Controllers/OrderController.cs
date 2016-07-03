@@ -17,7 +17,7 @@ namespace Otlobli.Controllers
     public class OrderController : BaseApiController
     {
         // GET api/order/Search
-        [Authorize(Roles = RolesNames.AdminsAndUser)]
+        [Authorize]
         [HttpGet]
         public IHttpActionResult Search([FromUri]SearchCriteria searchCriteria)
         {
