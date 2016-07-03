@@ -27,7 +27,7 @@ namespace Otlobli.DataAccess
                 Take = searchCriteria.DisplayCount,
                 Skip = searchCriteria.DisplayStart,
                 LanguageFilter = searchCriteria.Lng,
-                IncludeProperties = "RestaurantType, FoodType, Country, City, Menus.Meals.Images, Menus.Category, Managers",
+                IncludeProperties = "RestaurantType, FoodType, Country, City, Menus.Meals.Images, Menus.Category, Managers, Ratings",
             };
 
             if (!string.IsNullOrWhiteSpace(searchCriteria.GpsLat) && !string.IsNullOrWhiteSpace(searchCriteria.GpsLng))
@@ -43,24 +43,18 @@ namespace Otlobli.DataAccess
                         var resCoord = new GeoCoordinate(Convert.ToDouble(item.GpsLat), Convert.ToDouble(item.GpsLng));
                         // distanse in km between the user location and the current resturant
                         var distanse = currentCoord.GetDistanceTo(resCoord) / 1000;
-                        if (distanse > maxDistance)
-                            query.AddFilter(restaurant => restaurant.Id != item.Id);
+                        if (distanse <= maxDistance)
+                            query.AddOrFilter(restaurant => restaurant.Id == item.Id);
                     }
                 }
             }
 
             query.AddFilter(restaurant => restaurant.IsActive);
 
-            //if (searchCriteria.DateTimeRangeMin.HasValue)
-            //    query.AddFilter(restaurant => restaurant.CreatedDateTime > searchCriteria.DateTimeRangeMin.Value);
-
-            //if (searchCriteria.DateTimeRangeMax.HasValue)
-            //    query.AddFilter(restaurant => restaurant.CreatedDateTime < searchCriteria.DateTimeRangeMax.Value);
-
-            if (!string.IsNullOrWhiteSpace(searchCriteria.RestaurantType))
-                query.AddFilter(restaurant => 
-                restaurant.RestaurantType.NameArabic == searchCriteria.RestaurantType
-                || restaurant.RestaurantType.NameEnglish == searchCriteria.RestaurantType);
+            if (!string.IsNullOrWhiteSpace(searchCriteria.CategoryType))
+                query.AddFilter(restaurant => restaurant.Menus.Any(x => 
+                x.Category.NameArabic == searchCriteria.CategoryType
+                || x.Category.NameEnglish == searchCriteria.CategoryType));
 
             if (searchCriteria.PriceRangeMin.HasValue)
                 query.AddFilter(restaurant => restaurant.DeliveryFees > searchCriteria.PriceRangeMin.Value);

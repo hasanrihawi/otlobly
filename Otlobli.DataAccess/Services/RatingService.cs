@@ -46,12 +46,25 @@ namespace Otlobli.DataAccess
             using (var context = new ApplicationDbContext())
             {
                 var user = context.Users.FirstOrDefault(x => x.Id == userId);
-                var order = context.Orders.FirstOrDefault(x => x.Id == ratingForAdd.OrderId);
+                var order = context.Orders.Include("Restaurant.Ratings").FirstOrDefault(x => x.Id == ratingForAdd.OrderId);
                 rating.User = user;
                 rating.Order = order;
+                order.Restaurant.Rate = calcRate(order.Restaurant, rating.Rate);
+                rating.Restaurant = order.Restaurant;
                 context.Ratings.Add(rating);
                 context.SaveChanges();
             }
+        }
+
+        private double calcRate(Restaurant restaurant, double currentRate)
+        {
+            if (restaurant.Ratings != null && restaurant.Ratings.Count > 0)
+            {
+                double value = (restaurant.Ratings.Sum(x => x.Rate) + currentRate)/
+                               ((double) restaurant.Ratings.Count + 1);
+                return Math.Round(value, 2, MidpointRounding.AwayFromZero);
+            }
+            return 0;
         }
 
         public void Update(RatingForReturn ratingForReturn)

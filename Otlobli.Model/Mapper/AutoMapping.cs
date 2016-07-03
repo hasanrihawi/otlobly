@@ -307,5 +307,6 @@ namespace Otlobli.Model
             InstanseArabic = mapperConfigurationArabic.CreateMapper();
             InstanseEnglish = mapperConfigurationEnglish.CreateMapper();
         }
+
     }
 }

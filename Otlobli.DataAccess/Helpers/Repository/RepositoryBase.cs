@@ -2,6 +2,8 @@
 using System.Collections.Generic;
 using System.Data.Entity;
 using System.Linq;
+using System.Linq.Expressions;
+using LinqKit;
 using Otlobli.Model;
 
 namespace Otlobli.DataAccess
@@ -25,6 +27,9 @@ namespace Otlobli.DataAccess
 
             //Applying filters
             sequence = ManageFilters(searchQuery, sequence);
+
+            //Applying Or filters
+            sequence = ManageOrFilters(searchQuery, sequence);
 
             //Include Properties
             sequence = ManageIncludeProperties(searchQuery, sequence);
@@ -121,14 +126,28 @@ namespace Otlobli.DataAccess
         /// <returns></returns>
         protected virtual IQueryable<T> ManageFilters(SearchQuery<T> searchQuery, IQueryable<T> sequence)
         {
-            if (searchQuery.Filters != null && searchQuery.Filters.Count > 0)
+            if (searchQuery.AndFilters != null && searchQuery.AndFilters.Count > 0)
             {
-                foreach (var filterClause in searchQuery.Filters)
+                foreach (var filterClause in searchQuery.AndFilters)
                 {
                     sequence = sequence.Where(filterClause);
                 }
             }
             return sequence;
+        }
+
+        protected virtual IQueryable<T> ManageOrFilters(SearchQuery<T> searchQuery, IQueryable<T> sequence)
+        {
+            var predicate = PredicateBuilder.False<T>();
+
+            if (searchQuery.OrFilters != null && searchQuery.OrFilters.Count > 0)
+            {
+                foreach (var filterClause in searchQuery.OrFilters)
+                {
+                    predicate = predicate.Or(filterClause);
+                }
+            }
+            return sequence.AsExpandable().Where(predicate);
         }
 
         /// <summary>

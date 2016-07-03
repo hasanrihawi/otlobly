@@ -26,5 +26,7 @@ namespace Otlobli.Model
 
         [Required]
         public virtual Order Order { get; set; }
+
+        public virtual Restaurant Restaurant { get; set; }
     }
 }

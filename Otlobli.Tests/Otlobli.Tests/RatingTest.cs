@@ -32,9 +32,11 @@ namespace Otlobli.Tests
             {
                 Rate = 4,
                 Comment = "وجبة طيبة كتيير, والتوصيل سريع",
-                OrderId = orders[0].Id
+                OrderId = orders[0].Id,
             };
             var response = await HttpClient.PostAsJsonAsync(serverUrl + "Rating/Add", rating);
+            var response1 = await HttpClient.PostAsJsonAsync(serverUrl + "Rating/Add", rating);
+            var response2 = await HttpClient.PostAsJsonAsync(serverUrl + "Rating/Add", rating);
             Debug.Print(response.Content.ReadAsStringAsync().Result);
             Assert.AreEqual(HttpStatusCode.Created, response.StatusCode);
         }

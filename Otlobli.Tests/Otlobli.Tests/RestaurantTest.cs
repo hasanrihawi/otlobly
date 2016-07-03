@@ -117,6 +117,14 @@ namespace Otlobli.Tests
         }
 
         [Test]
+        public async void Seach_By_CategoryType_Restaurants_Should_Return_Rests()
+        {
+            var response = await HttpClient.GetAsync(serverUrl + "Restaurant/Search?CategoryType=بيتزا1");
+            Debug.Print(response.Content.ReadAsStringAsync().Result);
+            Assert.AreEqual(HttpStatusCode.OK, response.StatusCode);
+        }
+
+        [Test]
         public async void Seach_By_Coords_Restaurants_Should_Return_Near_Rest()
         {
             var response = await HttpClient.GetAsync(serverUrl + "Restaurant/Search?GpsLat=36.777437&GpsLng=34.568902&GpsDistance=2");
