@@ -21,6 +21,7 @@
 
         function getLastOrders() {
             profileService.getLastOrders().then(function (result) {
+                for(var i=0;i>result.length;i++){}
                 vm.items = result;
             });
 
