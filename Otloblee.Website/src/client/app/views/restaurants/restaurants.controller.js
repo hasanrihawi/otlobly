@@ -5,9 +5,9 @@
         .module('app.views')
         .controller('restaurantsController', restaurantsController);
 
-    restaurantsController.$inject = ['$filter', 'common', '$stateParams', 'restaurantsService', 'askDialog', 'ngDialog', 'NgMap', '$state'];
+    restaurantsController.$inject = ['$scope','$filter', 'common', '$stateParams', 'restaurantsService', 'askDialog', 'ngDialog', 'NgMap', '$state'];
 
-    function restaurantsController($filter, common, $stateParams, restaurantsService, askDialog, ngDialog, NgMap, $state) {
+    function restaurantsController($scope,$filter, common, $stateParams, restaurantsService, askDialog, ngDialog, NgMap, $state) {
         /* jshint validthis:true */
         var vm = this;
         var logger = common.logger;
@@ -21,8 +21,46 @@
         vm.resturantInfo = {};
         vm.currentLocation = [];
         vm.showMoreRestaurants = showMoreRestaurants;
+        vm.foodTypes = [];
+        vm.changeTypeFilter = changeTypeFilter;
+        activate();
 
 
+        function activate() {
+            restaurantsService.bill.clear();
+            restaurantsService.general.foodTypes().then(function (results) {
+                vm.foodTypes = results;
+            });
+            restaurantsService.getAll().then(function (results) {
+                for (var index = 0; index < results.length; index++) {
+                    if (!results[index].logoImg) {
+                        if (!results[index].logo) {
+                            results[index].logoImg = 'img/noPicture110.jpg';
+                        }
+                        else {
+                            results[index].logoImg = 'data:image/png;base64,' + results[index].logo;
+                        }
+                    }
+                }
+                vm.restaurants = results;
+                getLocations(results);
+                NgMap.getMap().then(function (map) {
+                    vm.map = map;
+                });
+            });
+
+            getCurrnetLocation();
+        }
+        
+        $scope.$watch('restaurantType', function (value) {
+            console.log(value);
+        });
+
+        function changeTypeFilter(type) {
+            alert('test');
+            restaurantsService.filter.setTypeFilter(type);
+            activate();
+        }
         function showMoreRestaurants() {
             restaurantsService.showMoreRestaurants().then(function (result) {
                 if (result.showAll) {
@@ -90,30 +128,10 @@
             });
         }
 
-        activate();
-
-        function activate() {
-            restaurantsService.bill.clear();
-            restaurantsService.getAll().then(function (results) {
-                for (var index = 0; index < results.length; index++) {
-                    if (!results[index].logoImg) {
-                        if (!results[index].logo) {
-                            results[index].logoImg = 'img/noPicture110.jpg';
-                        }
-                        else {
-                            results[index].logoImg = 'data:image/png;base64,' + results[index].logo;
-                        }
-                    }
-                }
-                vm.restaurants = results;
-                getLocations(results);
-                NgMap.getMap().then(function (map) {
-                    vm.map = map;
-                });
-            });
-
-            getCurrnetLocation();
+        function setFilter(type) {
+            // restaurantsService.filter.set
         }
+
 
 
         function changeStatus(userid, status) {

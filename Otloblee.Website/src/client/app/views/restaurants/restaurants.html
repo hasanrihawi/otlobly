@@ -28,7 +28,7 @@
         
        <ng-map default-style="true" center="{{vm.currentLocation}}" styles='[{"featureType":"landscape","stylers":[{"hue":"#FFBB00"},{"saturation":43.400000000000006},{"lightness":37.599999999999994},{"gamma":1}]},{"featureType":"road.highway","stylers":[{"hue":"#FFC200"},{"saturation":-61.8},{"lightness":45.599999999999994},{"gamma":1}]},{"featureType":"road.arterial","stylers":[{"hue":"#FF0300"},{"saturation":-100},{"lightness":51.19999999999999},{"gamma":1}]},{"featureType":"road.local","stylers":[{"hue":"#FF0300"},{"saturation":-100},{"lightness":52},{"gamma":1}]},{"featureType":"water","stylers":[{"hue":"#0078FF"},{"saturation":-13.200000000000003},{"lightness":2.4000000000000057},{"gamma":1}]},{"featureType":"poi","stylers":[{"hue":"#00FF6A"},{"saturation":-1.0989010989011234},{"lightness":11.200000000000017},{"gamma":1}]}]'>
     <info-window id="bar">
-        <div class="marker_info" id="marker_info">
+        <div ng-cloak class="marker_info" id="marker_info">
             <img src="{{vm.resturantInfo.logo}}" alt="" />
             <h3>{{vm.resturantInfo.nameArabic}}</h3>
             <em> {{vm.resturantInfo.foodType}}/{{vm.resturantInfo.restaurantType}}</em>
@@ -50,75 +50,28 @@
     <div class="row">
         <div class="col-md-3">
             <p>
-                <a class="btn_map" href="" ng-click='showMap = !showMap'>View on map</a>
+                <a class="btn_map" href="" ng-click='showMap = !showMap'>عرض الخريطة</a>
             </p>
             <div id="filters_col">
-                <a id="filters_col_bt">Filters </a>
+                <a id="filters_col_bt">التصفية </a>
                 <div id="collapseFilters">
                     <div class="filter_type">
-                        <h6>Distance</h6>
+                        <h6>المسافة</h6>
                         <input type="text" id="range" value="" name="range">
-                        <h6>Type</h6>
+                        <h6>نوع المطعم</h6>
                         <ul>
-                            <li><label><input type="checkbox" checked class="icheck">All <small>(49)</small></label></li>
-                            <li><label><input type="checkbox" class="icheck">American <small>(12)</small></label><i class="color_1"></i></li>
-                            <li><label><input type="checkbox" class="icheck">Chinese <small>(5)</small></label><i class="color_2"></i></li>
-                            <li><label><input type="checkbox" class="icheck">Hamburger <small>(7)</small></label><i class="color_3"></i></li>
-                            <li><label><input type="checkbox" class="icheck">Fish <small>(1)</small></label><i class="color_4"></i></li>
-                            <li><label><input type="checkbox" class="icheck">Mexican <small>(49)</small></label><i class="color_5"></i></li>
-                            <li><label><input type="checkbox" class="icheck">Pizza <small>(22)</small></label><i class="color_6"></i></li>
-                            <li><label><input type="checkbox" class="icheck">Sushi <small>(43)</small></label><i class="color_7"></i></li>
+                            <li><label><input  name="restaurantType" type="radio" checked='checked' class="icheck">الكل </label></li>
+                           <!-- <li ng-repeat="type in vm.foodTypes"><label><input  name="restaurantType" type="radio" class="icheck">{{type.nameArabic}} </label><i class="color_7"></i></li> -->
+                            <li ><label><input ng-change="vm.changeTypeFilter('Fast Food')" ng-model="restaurantType" value="fastfood" name="restaurantType" type="radio" class="icheck"> وجبات سريعة</label><i class="color_7"></i></li>
+                            <li ><label><input ng-change="vm.changeTypeFilter('Pizza')" ng-model="restaurantType" name="restaurantType" type="radio" class="icheck"> بيتزا </label><i class="color_7"></i></li>
+                            <li ><label><input ng-click="vm.changeTypeFilter('Spagitti')" name="restaurantType" type="radio" class="icheck"> معكرونة </label><i class="color_7"></i></li>
+                            <li ><label><input ng-click="vm.changeTypeFilter('BBQ')" name="restaurantType" type="radio" class="icheck"> مشاوي </label><i class="color_7"></i></li>
+                            <li ><label><input ng-click="vm.changeTypeFilter('Drinks')" name="restaurantType" type="radio" class="icheck"> مشروبات </label><i class="color_7"></i></li>
+                            <li ><label><input ng-click="vm.changeTypeFilter('Cooking')" name="restaurantType" type="radio" class="icheck"> طبخ </label><i class="color_7"></i></li>
+                            <li ><label><input ng-click="vm.changeTypeFilter('Pastry')" name="restaurantType" type="radio" class="icheck"> معجنات </label><i class="color_7"></i></li>
                         </ul>
                     </div>
-                    <div class="filter_type">
-                        <h6>Rating</h6>
-                        <ul>
-                            <li>
-                                <label>
-                                    <input type="checkbox" class="icheck"><span class="rating">
-                                        <i class="icon_star voted"></i><i class="icon_star voted"></i><i class="icon_star voted"></i><i class="icon_star voted"></i><i class="icon_star voted"></i>
-                                    </span>
-                                </label>
-                            </li>
-                            <li>
-                                <label>
-                                    <input type="checkbox" class="icheck"><span class="rating">
-                                        <i class="icon_star voted"></i><i class="icon_star voted"></i><i class="icon_star voted"></i><i class="icon_star voted"></i><i class="icon_star"></i>
-                                    </span>
-                                </label>
-                            </li>
-                            <li>
-                                <label>
-                                    <input type="checkbox" class="icheck"><span class="rating">
-                                        <i class="icon_star voted"></i><i class="icon_star voted"></i><i class="icon_star voted"></i><i class="icon_star"></i><i class="icon_star"></i>
-                                    </span>
-                                </label>
-                            </li>
-                            <li>
-                                <label>
-                                    <input type="checkbox" class="icheck"><span class="rating">
-                                        <i class="icon_star voted"></i><i class="icon_star voted"></i><i class="icon_star"></i><i class="icon_star"></i><i class="icon_star"></i>
-                                    </span>
-                                </label>
-                            </li>
-                            <li>
-                                <label>
-                                    <input type="checkbox" class="icheck"><span class="rating">
-                                        <i class="icon_star voted"></i><i class="icon_star"></i><i class="icon_star"></i><i class="icon_star"></i><i class="icon_star"></i>
-                                    </span>
-                                </label>
-                            </li>
-                        </ul>
-                    </div>
-                    <div class="filter_type">
-                        <h6>Options</h6>
-                        <ul class="nomargin">
-                            <li><label><input type="checkbox" class="icheck">Delivery</label></li>
-                            <li><label><input type="checkbox" class="icheck">Take Away</label></li>
-                            <li><label><input type="checkbox" class="icheck">Distance 10Km</label></li>
-                            <li><label><input type="checkbox" class="icheck">Distance 5Km</label></li>
-                        </ul>
-                    </div>
+                              
                 </div><!--End collapse -->
             </div><!--End filters col-->
         </div><!--End col-md -->
@@ -168,7 +121,7 @@
                     <div class="col-md-3 col-sm-3">
                         <div class="go_to">
                             <div>
-                                <a ui-sref="restaurants.menu({ restaurantID : restaurant.id})" class="btn_1">View Menu</a>
+                                <a ui-sref="restaurants.menu({ restaurantID : restaurant.id})" class="btn_1">عرض القائمة</a>
                             </div>
                         </div>
                     </div>
@@ -185,8 +138,14 @@
 
 <script src="js/jquery-1.11.2.min.js"></script>
 
-
-<script src="js/common_scripts_min.js"></script>
+<script src="http://localhost:49555/src/client/js/bootstrap.min.js"></script>
+<script src="http://localhost:49555/src/client/js/parallax.min.js"></script>
+<script src="http://localhost:49555/src/client/js/retina-replace.min.js"></script>
+<script src="http://localhost:49555/src/client/js/jquery.magnific-popup.min.js"></script>
+<script src="http://localhost:49555/src/client/js/wow.js"></script>
+<script src="http://localhost:49555/src/client/js/pw_strenght.js"></script>
+<script src="http://localhost:49555/src/client/js/icheck.js"></script>
+<script src="http://localhost:49555/src/client/js/jquery.placeholder.min.js"></script>
 <script src="js/functions.js"></script>
 <script src="assets/validate.js"></script>
     <!-- SPECIFIC SCRIPTS -->

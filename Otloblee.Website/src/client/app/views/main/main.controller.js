@@ -19,6 +19,9 @@
         }
 
         function getLocation() {
+             restaurantsService.general.foodTypes().then(function(results) {
+            vm.foodTypes= results;
+            });
             $geolocation.getCurrentPosition({
                 timeout: 60000
             }).then(function (position) {

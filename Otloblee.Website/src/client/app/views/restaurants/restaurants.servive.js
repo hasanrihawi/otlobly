@@ -13,6 +13,12 @@
         var localRestaurantInfo = null;
         var localMenusCategorise = null;
         var localAllRestaurants = null;
+        var countries=null;
+        var foodTypes= null;
+        var restaurantFilters = {
+            type: "",
+            distance: 5
+        };
         var filterByType = [];
         var bill = {
             total: 0,
@@ -26,17 +32,24 @@
         var service = {
             getAll: getAllRestaurants,
             showMoreRestaurants: showMoreRestaurants,
+            getTopRatedRestaurants:getTopRatedRestaurants,
             getLocation: getLocation,
             setLocation: setLocation,
             getById: getLocalRestaurantInfo,
             submitOrder: submitOrder,
             addToFilterByType: addToFilterByType,
+            filter:{
+                    setTypeFilter: setTypeFilter,
+                    getTypeFilter:getTypeFilter,
+                    clearTypeFilter:clearTypeFilter
+            },
             bill: {
                 get: getBill,
                 set: setBill,
                 clear: clearBill,
                 isVar: isBillContainOrders
             },
+            
             Menus: {
                 getById: getLocalRestaurantInfo
             },
@@ -71,6 +84,15 @@
                 deliveryFees: 0,
                 orders: []
             };
+        }
+        function setTypeFilter(type) {
+            restaurantFilters.type = type;
+        }
+        function getTypeFilter(type) {
+            return restaurantFilters.type;
+        }
+        function clearTypeFilter(type) {
+            restaurantFilters.type = "";
         }
         function isBillContainOrders() {
             if (bill.subTotal > 0) {
@@ -170,6 +192,11 @@
             };
             return common.$q.when({ showAll: showAll, MaxLength: localAllRestaurants.length });
         }
+        
+        function getTopRatedRestaurants() {
+            
+        }
+
         function getAllRestaurants(forceToUpdate) {
             if (localAllRestaurants && !forceToUpdate) {
                 var returnedItems = [];
@@ -178,6 +205,12 @@
                 }
                 return common.$q.when(returnedItems);
             }
+            var typeFilter = '';
+
+            if (restaurantFilters.type != "") {
+                typeFilter = '?CategoryType=' + restaurantFilters.type;
+            }
+
             return $http.get('api/Restaurant/SearchSummary?DisplayCount=10')
                 .then(getAllRestaurantsComplete)
                 .catch(function (message) {
@@ -185,7 +218,7 @@
                 });
             function getAllRestaurantsComplete(data, status, headers, config) {
                 localAllRestaurants = data.data.result;
-                
+
                 console.log(data.data.result);
                 if (localAllRestaurants.length <= veiwResturantsNumber) {
                     veiwResturantsNumber = localAllRestaurants.length;
@@ -198,16 +231,16 @@
             }
         }
         function doFilterByType(restarants) {
-            var restaurantsToView=[];
-                for (var i = 0; i < restarants.length; i++) {
-                    for (var j = 0; j <  restarants[i].menus.length; j++) {
-                        if(filterByType.indexOf(restarants[i].menus[j].categoryName) >-1){
-                                restaurantsToView.push(restarants[i]);
-                                break;
-                        }                     
+            var restaurantsToView = [];
+            for (var i = 0; i < restarants.length; i++) {
+                for (var j = 0; j < restarants[i].menus.length; j++) {
+                    if (filterByType.indexOf(restarants[i].menus[j].categoryName) > -1) {
+                        restaurantsToView.push(restarants[i]);
+                        break;
                     }
                 }
-        return restaurantsToView;
+            }
+            return restaurantsToView;
 
         }
 
@@ -247,13 +280,17 @@
         }
 
         function getFoodTypes() {
-            return $http.get('api/FoodType/Search?Lng=' + getLang())
+            if (foodTypes ) {
+                return common.$q.when(foodTypes);
+            }
+            return $http.get('api/MenuCategory/Search')
                 .then(getFoodTypesComplete)
                 .catch(function (message) {
-                    exception.catcher('XHR Failed for get FoodTypes')(message);
+                    exception.catcher('XHR Failed for get MenuCategory')(message);
                 });
 
             function getFoodTypesComplete(data, status, headers, config) {
+                foodTypes=data.data.result;
                 return data.data.result;
             }
         }
