@@ -75,7 +75,8 @@ namespace Otlobli.Model
                     .ForMember(x => x.RestaurantType, p => p.Ignore())
                     .ForMember(x => x.FoodType, p => p.Ignore())
                     .ForMember(x => x.City, p => p.Ignore())
-                    .ForMember(x => x.Country, p => p.Ignore());
+                    .ForMember(x => x.Country, p => p.Ignore())
+                    .ForMember(x => x.Images, p => p.Ignore());
 
                 cfg.CreateMap<RestaurantType, RestaurantTypeForReturn>()
                     .ForMember(d => d.Name, y => y.MapFrom(s => s.NameArabic));
