@@ -56,7 +56,7 @@ namespace Otlobli.DataAccess
                     ? AutoMapping.InstanseEnglish.Map<OrderForReturn>(item)
                     : AutoMapping.InstanseArabic.Map<OrderForReturn>(item);
 
-                orderForReturn.SubTotalPrice = orderForReturn.OrderDetails.Sum(x => x.Price*x.Count);
+                orderForReturn.SubTotalPrice = orderForReturn.OrderDetails.Sum(x => x.Price * x.Count);
                 orderForReturn.TotalPrice = orderForReturn.SubTotalPrice + orderForReturn.DeliveryFees;
                 if (item.Coupon != null)
                     orderForReturn.TotalPrice -= item.Coupon.DiscountValue;
@@ -120,7 +120,13 @@ namespace Otlobli.DataAccess
 
                 var orderForReturn = AutoMapping.DefaultInstanse.Map<OrderForReturn>(order);
                 orderForReturn.SubTotalPrice = subTotalPrice;
-                orderForReturn.TotalPrice = subTotalPrice + orderForReturn.DeliveryFees;
+
+                if (orderForReturn.SubTotalPrice < rest.MinAmountForFreeDelivery)
+                {
+                    orderForReturn.DeliveryFees = rest.DeliveryFees;
+                    orderForReturn.TotalPrice = subTotalPrice + orderForReturn.DeliveryFees;
+                }
+
                 if (order.Coupon != null)
                     orderForReturn.TotalPrice -= order.Coupon.DiscountValue;
 

@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Linq;
 using AutoMapper;
 
 namespace Otlobli.Model
@@ -130,6 +131,8 @@ namespace Otlobli.Model
                     .ForMember(d => d.LastName, y => y.MapFrom(s => s.User.LastName))
                     .ForMember(d => d.PhoneNumber, y => y.MapFrom(s => s.User.PhoneNumber))
                     .ForMember(d => d.RestaurantName, y => y.MapFrom(s => s.Restaurant.NameEnglish))
+                    .ForMember(d => d.SubTotalPrice, y => y.MapFrom(s => s.OrderDetails.Sum(x => x.Price)))
+                    .ForMember(d => d.TotalPrice, y => y.MapFrom(s => calcTotalPrice(s)))
                     .ForMember(d => d.CouponId, y => y.MapFrom(s => s.Coupon.Id));
 
                 cfg.CreateMap<OrderDetailForAdd, OrderDetail>();
@@ -309,5 +312,12 @@ namespace Otlobli.Model
             InstanseEnglish = mapperConfigurationEnglish.CreateMapper();
         }
 
+        private static double calcTotalPrice(Order order)
+        {
+            double price = order.OrderDetails.Sum(x => x.Price) + order.DeliveryFees;
+            if (order.Coupon != null)
+                price -= order.Coupon.DiscountValue;
+            return price;
+        }
     }
 }
