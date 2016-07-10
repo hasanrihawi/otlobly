@@ -66,5 +66,7 @@ namespace Otlobli.Model
 
         public virtual ICollection<OrderDetail> OrderDetails { get; set; }
 
+        public virtual ICollection<Rating> Ratings { get; set; }
+
     }
 }

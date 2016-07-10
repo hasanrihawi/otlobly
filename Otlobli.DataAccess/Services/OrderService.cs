@@ -20,7 +20,7 @@ namespace Otlobli.DataAccess
             {
                 Take = searchCriteria.DisplayCount,
                 Skip = searchCriteria.DisplayStart,
-                IncludeProperties = "Restaurant, User, Coupon, OrderDetails.Meal",
+                IncludeProperties = "Restaurant, User, Coupon, OrderDetails.Meal, Ratings.User",
             };
             query.AddSortCriteria(new ExpressionSortCriteria<Order, DateTime>
                                   (x => x.CreatedDateTime,
@@ -50,7 +50,8 @@ namespace Otlobli.DataAccess
             using (var context = new ApplicationDbContext())
             {
                 var item = context.Orders.Include("User").Include("Restaurant").Include("Coupon")
-                    .Include("OrderDetails.Meal").SingleOrDefault(it => it.Id == getCriteria.Id);
+                    .Include("OrderDetails.Meal").Include("Ratings.User")
+                    .SingleOrDefault(it => it.Id == getCriteria.Id);
                 var orderForReturn = getCriteria.Lng == LanguageTypes.En
                     ? AutoMapping.InstanseEnglish.Map<OrderForReturn>(item)
                     : AutoMapping.InstanseArabic.Map<OrderForReturn>(item);
