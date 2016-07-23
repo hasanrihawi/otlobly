@@ -55,7 +55,7 @@ namespace Otlobli.Controllers
                 }
 
                 var image = new ImageForMealService().GetById(getCriteria);
-                if (image.Data == null)
+                if (image == null || image.Data == null)
                     return new HttpResponseMessage(HttpStatusCode.NotFound);
 
                 return new HttpResponseMessage(HttpStatusCode.OK).ReturnContent(image.Data);

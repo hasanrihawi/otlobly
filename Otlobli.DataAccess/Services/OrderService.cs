@@ -52,6 +52,9 @@ namespace Otlobli.DataAccess
                 var item = context.Orders.Include("User").Include("Restaurant").Include("Coupon")
                     .Include("OrderDetails.Meal").Include("Ratings.User")
                     .SingleOrDefault(it => it.Id == getCriteria.Id);
+                if (item == null)
+                    throw new NotFoundException("Specified Order is not found");
+
                 var orderForReturn = getCriteria.Lng == LanguageTypes.En
                     ? AutoMapping.InstanseEnglish.Map<OrderForReturn>(item)
                     : AutoMapping.InstanseArabic.Map<OrderForReturn>(item);

@@ -114,15 +114,25 @@ namespace Otlobli.Controllers
         // POST api/coupon/Add
         [HttpPost]
         [Authorize(Roles = RolesNames.Admins)]
-        public IHttpActionResult Add(CouponForAdd Coupon)
+        public IHttpActionResult Add(CouponForAdd coupon)
         {
             try
             {
                 if (!ModelState.IsValid)
                     return ReturnValidatedResult(ModelState);
+                if (coupon.RestaurantId == Guid.Empty)
+                {
+                    ModelState.AddModelError("RestaurantId", "RestaurantId is required as a valid guid");
+                    return ReturnValidatedResult(ModelState);
+                }
+                if (coupon.DiscountValue <= 0)
+                {
+                    ModelState.AddModelError("DiscountValue", "DiscountValue is required as a number more than zero");
+                    return ReturnValidatedResult(ModelState);
+                }
 
-                new CouponService().AddNew(Coupon);
-                return ReturnValidatedResult(Coupon);
+                new CouponService().AddNew(coupon);
+                return ReturnValidatedResult(coupon);
             }
             catch (DbEntityValidationException dbE)
             {

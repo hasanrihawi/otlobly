@@ -6,10 +6,10 @@ using System.Threading.Tasks;
 
 namespace Otlobli.Model
 {
-    public class BadRequestException : Exception
+    public class NotFoundException : Exception
     {
-        public BadRequestException() : base() { }
+        public NotFoundException() : base() { }
 
-        public BadRequestException(string message) : base(message) { }
+        public NotFoundException(string message) : base(message) { }
     }
 }
