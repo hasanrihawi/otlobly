@@ -38,6 +38,9 @@ namespace Otlobli.DataAccess
                     var allResturants = context.Restaurants.Select(p => new { Id = p.Id, GpsLat = p.GpsLat, GpsLng = p.GpsLng }).ToList();
                     int maxDistance = string.IsNullOrWhiteSpace(searchCriteria.GpsDistance)
                         ? 5 : Convert.ToInt32(searchCriteria.GpsDistance);
+
+                    query.AddOrFilter(restaurant => restaurant.Id == Guid.Empty);
+
                     foreach (var item in allResturants)
                     {
                         try
