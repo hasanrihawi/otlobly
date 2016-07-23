@@ -40,11 +40,15 @@ namespace Otlobli.DataAccess
                         ? 5 : Convert.ToInt32(searchCriteria.GpsDistance);
                     foreach (var item in allResturants)
                     {
-                        var resCoord = new GeoCoordinate(Convert.ToDouble(item.GpsLat), Convert.ToDouble(item.GpsLng));
-                        // distanse in km between the user location and the current resturant
-                        var distanse = currentCoord.GetDistanceTo(resCoord) / 1000;
-                        if (distanse <= maxDistance)
-                            query.AddOrFilter(restaurant => restaurant.Id == item.Id);
+                        try
+                        {
+                            var resCoord = new GeoCoordinate(Convert.ToDouble(item.GpsLat), Convert.ToDouble(item.GpsLng));
+                            // distanse in km between the user location and the current resturant
+                            var distanse = currentCoord.GetDistanceTo(resCoord) / 1000;
+                            if (distanse <= maxDistance)
+                                query.AddOrFilter(restaurant => restaurant.Id == item.Id);
+                        }
+                        catch (Exception) { }
                     }
                 }
             }
@@ -52,7 +56,7 @@ namespace Otlobli.DataAccess
             query.AddFilter(restaurant => restaurant.IsActive);
 
             if (!string.IsNullOrWhiteSpace(searchCriteria.CategoryType))
-                query.AddFilter(restaurant => restaurant.Menus.Any(x => 
+                query.AddFilter(restaurant => restaurant.Menus.Any(x =>
                 x.Category.NameArabic == searchCriteria.CategoryType
                 || x.Category.NameEnglish == searchCriteria.CategoryType));
 
