@@ -58,6 +58,10 @@ namespace Otlobli.DataAccess
 
             query.AddFilter(restaurant => restaurant.IsActive);
 
+            if (!string.IsNullOrWhiteSpace(searchCriteria.RestaurantType))
+                query.AddFilter(restaurant => restaurant.RestaurantType.NameArabic == searchCriteria.RestaurantType
+                || restaurant.RestaurantType.NameEnglish == searchCriteria.RestaurantType);
+
             if (!string.IsNullOrWhiteSpace(searchCriteria.CategoryType))
                 query.AddFilter(restaurant => restaurant.Menus.Any(x =>
                 x.Category.NameArabic == searchCriteria.CategoryType
