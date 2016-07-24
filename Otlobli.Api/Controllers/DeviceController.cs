@@ -11,7 +11,7 @@ namespace Otlobli.Controllers
 {
     public class DeviceController : BaseApiController
     {
-        // GET api/Device/Search
+        // GET api/device/Search
         [Authorize(Roles = RolesNames.WebsiteAdmin)]
         [HttpGet]
         public IHttpActionResult Search([FromUri]SearchCriteria searchCriteria)
@@ -40,7 +40,7 @@ namespace Otlobli.Controllers
             }
         }
 
-        // GET api/Device/Get
+        // GET api/device/Get
         [HttpGet]
         [Authorize(Roles = RolesNames.AnyAdmin)]
         public IHttpActionResult Get([FromUri]GetCriteria getCriteria)
@@ -49,7 +49,7 @@ namespace Otlobli.Controllers
             {
                 if (getCriteria.Id == Guid.Empty)
                 {
-                    ModelState.AddModelError("id", "Device id is required as a valid guid");
+                    ModelState.AddModelError("id", "device id is required as a valid guid");
                     return ReturnValidatedResult(ModelState, HttpStatusCode.BadRequest);
                 }
 
@@ -75,18 +75,18 @@ namespace Otlobli.Controllers
             }
         }
 
-        // POST api/Device/Add
+        // POST api/device/Add
         [HttpPost]
         [Authorize(Roles = RolesNames.Admins)]
-        public IHttpActionResult Add(Device Device)
+        public IHttpActionResult Add(DeviceForAdd device)
         {
             try
             {
                 if (!ModelState.IsValid)
                     return ReturnValidatedResult(ModelState);
 
-                new DeviceService().AddNew(Device);
-                return ReturnValidatedResult(Device);
+                new DeviceService().AddNew(device);
+                return ReturnValidatedResult(device);
             }
             catch (DbEntityValidationException dbE)
             {
@@ -107,18 +107,18 @@ namespace Otlobli.Controllers
             }
         }
 
-        // POST api/Device/Update
+        // POST api/device/Update
         [HttpPost]
         [Authorize(Roles = RolesNames.AdminsAndOwner)]
-        public IHttpActionResult Update(Device Device)
+        public IHttpActionResult Update(DeviceForReturn device)
         {
             try
             {
                 if (!ModelState.IsValid)
                     return ReturnValidatedResult(ModelState);
 
-                new DeviceService().Update(Device);
-                return ReturnValidatedResult(Device);
+                new DeviceService().Update(device);
+                return ReturnValidatedResult(device);
             }
             catch (DbEntityValidationException dbE)
             {
@@ -139,7 +139,7 @@ namespace Otlobli.Controllers
             }
         }
 
-        // DELETE api/Device/Delete
+        // DELETE api/device/Delete
         [HttpPost]
         [Authorize(Roles = RolesNames.WebsiteAdmin)]
         public IHttpActionResult Delete(DeleteCriteria deleteCriteria)

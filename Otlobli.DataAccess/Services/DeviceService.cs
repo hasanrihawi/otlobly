@@ -35,21 +35,25 @@ namespace Otlobli.DataAccess
             }
         }
 
-        public void AddNew(Device Device)
+        public void AddNew(DeviceForAdd deviceForAdd)
         {
             using (var context = new ApplicationDbContext())
             {
-                context.Devices.Add(Device);
+                var device = AutoMapping.DefaultInstanse.Map<Device>(deviceForAdd);
+
+                context.Devices.Add(device);
                 context.SaveChanges();
             }
         }
 
-        public void Update(Device Device)
+        public void Update(DeviceForReturn deviceForReturn)
         {
             using (var context = new ApplicationDbContext())
             {
-                context.Devices.Attach(Device);
-                context.Entry(Device).State = EntityState.Modified;
+                var device = AutoMapping.DefaultInstanse.Map<Device>(deviceForReturn);
+
+                context.Devices.Attach(device);
+                context.Entry(device).State = EntityState.Modified;
                 context.SaveChanges();
             }
         }
@@ -58,8 +62,8 @@ namespace Otlobli.DataAccess
         {
             using (var context = new ApplicationDbContext())
             {
-                var itemToDelete = context.Restaurants.SingleOrDefault(it => it.Id == id);
-                context.Restaurants.Remove(itemToDelete);
+                var itemToDelete = context.Devices.SingleOrDefault(it => it.Id == id);
+                context.Devices.Remove(itemToDelete);
                 context.SaveChanges();
             }
         }
