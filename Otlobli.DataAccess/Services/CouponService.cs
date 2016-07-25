@@ -32,7 +32,7 @@ namespace Otlobli.DataAccess
         {
             using (var context = new ApplicationDbContext())
             {
-                var item = context.Coupons.SingleOrDefault(it => it.Id == getCriteria.Id);
+                var item = context.Coupons.Include("Restaurant").SingleOrDefault(it => it.Id == getCriteria.Id);
 
                 var itemForReturn = getCriteria.Lng == LanguageTypes.En
                     ? AutoMapping.InstanseEnglish.Map<CouponForReturn>(item)

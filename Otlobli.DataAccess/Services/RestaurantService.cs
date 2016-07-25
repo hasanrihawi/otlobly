@@ -27,7 +27,9 @@ namespace Otlobli.DataAccess
                 Take = searchCriteria.DisplayCount,
                 Skip = searchCriteria.DisplayStart,
                 LanguageFilter = searchCriteria.Lng,
-                IncludeProperties = "RestaurantType, FoodType, Country, City, Menus.Meals.Images, Menus.Category, Managers, Ratings",
+                IncludeProperties = "RestaurantType, FoodType, Country, City, Images," +
+                                    " Menus.Meals.Images, Menus.Category," +
+                                    " Managers.Roles, Ratings",
             };
 
             if (!string.IsNullOrWhiteSpace(searchCriteria.GpsLat) && !string.IsNullOrWhiteSpace(searchCriteria.GpsLng))
@@ -109,6 +111,7 @@ namespace Otlobli.DataAccess
             {
                 var item = context.Restaurants.Include("Images").Include("Managers.Roles")
                     .Include("RestaurantType").Include("FoodType").Include("Country").Include("City")
+                    .Include("Menus.Meals.Images").Include("Menus.Category").Include("Ratings")
                     .SingleOrDefault(it => it.Id == getCriteria.Id);
 
                 if (item == null)
