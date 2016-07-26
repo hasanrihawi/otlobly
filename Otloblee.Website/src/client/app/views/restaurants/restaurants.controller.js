@@ -5,9 +5,9 @@
         .module('app.views')
         .controller('restaurantsController', restaurantsController);
 
-    restaurantsController.$inject = ['$scope','$filter', 'common', '$stateParams', 'restaurantsService', 'askDialog', 'ngDialog', 'NgMap', '$state'];
+    restaurantsController.$inject = ['$scope', '$filter', 'common', '$stateParams', 'restaurantsService', 'askDialog', 'ngDialog', 'NgMap', '$state'];
 
-    function restaurantsController($scope,$filter, common, $stateParams, restaurantsService, askDialog, ngDialog, NgMap, $state) {
+    function restaurantsController($scope, $filter, common, $stateParams, restaurantsService, askDialog, ngDialog, NgMap, $state) {
         /* jshint validthis:true */
         var vm = this;
         var logger = common.logger;
@@ -15,7 +15,7 @@
         vm.item = {};
         vm.positions = [];
         vm.showAll = false;
-
+        vm.restaurantCount = 0;
         vm.getInfoBox = getInfoBox;
         vm.showStore = showStore;
         vm.resturantInfo = {};
@@ -23,14 +23,15 @@
         vm.showMoreRestaurants = showMoreRestaurants;
         vm.foodTypes = [];
         vm.changeTypeFilter = changeTypeFilter;
+       vm.changeRestaurantTypeFilter = changeRestaurantTypeFilter;
         activate();
 
 
         function activate() {
             restaurantsService.bill.clear();
-            restaurantsService.general.foodTypes().then(function (results) {
+          /*  restaurantsService.general.foodTypes().then(function (results) {
                 vm.foodTypes = results;
-            });
+            });*/
             restaurantsService.getAll().then(function (results) {
                 for (var index = 0; index < results.length; index++) {
                     if (!results[index].logoImg) {
@@ -43,6 +44,8 @@
                     }
                 }
                 vm.restaurants = results;
+                vm.restaurantCount = restaurantsService.restaurantCount();
+                
                 getLocations(results);
                 NgMap.getMap().then(function (map) {
                     vm.map = map;
@@ -50,17 +53,50 @@
             });
 
             getCurrnetLocation();
+
         }
-        
-        $scope.$watch('restaurantType', function (value) {
-            console.log(value);
-        });
+
+
 
         function changeTypeFilter(type) {
-            alert('test');
-            restaurantsService.filter.setTypeFilter(type);
-            activate();
+            if (type=='All'){
+                restaurantsService.filter.clearTypeFilter().then(getRestaurants());
+            }else
+            {
+            restaurantsService.filter.setTypeFilter(type).then(getRestaurants());
+            }
+
         }
+        function changeRestaurantTypeFilter(type) {
+              if (type=='All'){
+                restaurantsService.filter.clearRestaurantTypeFilter().then(getRestaurants());
+            }else
+            {
+            restaurantsService.filter.seteRestaurantTypeFilter(type).then(getRestaurants());
+            }
+        }
+        function getRestaurants() {
+                restaurantsService.getAll(true).then(function (results) {
+                    for (var index = 0; index < results.length; index++) {
+                        if (!results[index].logoImg) {
+                            if (!results[index].logo) {
+                                results[index].logoImg = 'img/noPicture110.jpg';
+                            }
+                            else {
+                                results[index].logoImg = 'data:image/png;base64,' + results[index].logo;
+                            }
+                        }
+                    }
+                    vm.restaurants = results;
+                vm.restaurantCount = restaurantsService.restaurantCount();
+                    
+                    getLocations(results);
+                    NgMap.getMap().then(function (map) {
+                        vm.map = map;
+                    });
+                });
+                getCurrnetLocation();
+            }
         function showMoreRestaurants() {
             restaurantsService.showMoreRestaurants().then(function (result) {
                 if (result.showAll) {

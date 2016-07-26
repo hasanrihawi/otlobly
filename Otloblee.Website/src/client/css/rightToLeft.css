@@ -1,4 +1,6 @@
-﻿body {
+﻿ @import 'https://fonts.googleapis.com/css?family=Changa';
+
+body {
     direction: rtl;
 }
 .arabic-floatr {
@@ -7,7 +9,6 @@ float:right;
 }
 .arabic-floatl {
 text-align:left!important;
-float:left
 
 }
 #count ul li{
@@ -64,3 +65,11 @@ ul.opening_list li span{
 left:auto;
     right:50%
 }
+
+*{
+    font-family: 'Changa', sans-serif;
+   }
+
+   h1,h2,h3,h4,h5,span,a,button{
+font-family: 'Changa', sans-serif!important;
+   }

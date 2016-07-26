@@ -15,27 +15,24 @@
 <div id="position">
     <div class="container">
         <ul>
-            <li><a href="#0">Home</a></li>
-            <li><a href="#0">Category</a></li>
-            <li>Page active</li>
+            <li><a ui-sref="main" translate="Position.MainPage"></a></li>
+            <li><a href="" translate="Position.Login"> </a></li>
         </ul>
     </div>
-</div>
-<!-- Position -->
+</div><!-- Position -->
 
 <!-- Content ================================================== -->
 <div class="container margin_60_35">
     <div class="row">
         <div class="col-md-3">
             <div class="box_style_2 hidden-xs info">
-                <h4 class="nomargin_top">خدمات اطلبلي المجانية <i class="icon_clock_alt pull-right"></i></h4>
-                <p>
-                    خدمة مجانية لزوار موقع اطلبلي, يمكن استعراض جميع المطاعم المحيطة بك والطلب في اي وقت تشاء
+                <h4 class="nomargin_top" ><span translate="GeneralMessages.OtlobleeFreeServices"></span>   <i class="icon_clock_alt pull-right"></i></h4>
+                <p translate="GeneralMessages.OtlobleeFreeServices">
                 </p>
                 <hr>
-                <h4><span>تطبيقات الجوال</span><i class="icon-mobile pull-right"></i></h4>
-                <p>
-                    يمكنك تحميل تطبيق اطلبلي والدخول الى حسابك لارسال الطلبات الى المطاعم عن طريقه ببساطة وسهولة
+                <h4><span translate="GeneralMessages.MobileApplication"> </span><i class="icon-mobile pull-right"></i></h4>
+                <p >
+                    <span translate="GeneralMessages.MobileApplicationMsg"></span>
                     <div class="row" style="text-align:center">
                         <a href="" style="color:black;font-size:40px"><i class="icon-android-1 "></i></a>
                         <a href="" style="color:black;font-size:40px"><i class="icon-apple"></i></a>
@@ -70,7 +67,7 @@
                     <div class="row">
                     </div>
                     <hr>
-                    <button type="submit" class="btn_full" > <span style="font-size:20px">دخول</span></button>
+                    <button type="submit" class="btn_full" > <span style="font-size:20px" translate="UserManagement.Login">دخول</span></button>
                 </form>
             </div>
             <!-- End box_style_1 -->
@@ -89,7 +86,7 @@
             <div class="theiaStickySidebar">
                 <div id="cart_box">
                     <hr>
-                    <a class="btn_full" ui-sref='userManagment'>  مستخدم جديد  </a>
+                    <a class="btn_full" translate="UserManagement.NewUser" ui-sref='userManagment'>  مستخدم جديد  </a>
                 </div>
                 <!-- End cart_box -->
 

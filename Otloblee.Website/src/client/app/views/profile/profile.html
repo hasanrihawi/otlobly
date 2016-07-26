@@ -3,8 +3,8 @@
   data-natural-height="350">
   <div id="subheader">
     <div id="sub_content">
-      <h1>اهلا بك في موقع اطلبلي</h1>
-      <p>يمكنك استعراض معلوماتك الشخصية وتعديلها, ايضا يمكن مراقبة طلبك من هنا</p>
+      <h1 translate="Profile.Welcome">اهلا بك في موقع اطلبلي</h1>
+      <p translate="Profile.WelcomeComment">يمكنك استعراض معلوماتك الشخصية وتعديلها, ايضا يمكن مراقبة طلبك من هنا</p>
     </div>
     <!-- End sub_content -->
   </div>
@@ -14,15 +14,13 @@
 <!-- End SubHeader ============================================ -->
 
 <div id="position">
-  <div class="container">
-    <ul>
-      <li><a href="#0">Home</a></li>
-      <li><a href="#0">Category</a></li>
-      <li>Page active</li>
-    </ul>
-  </div>
-</div>
-<!-- Position -->
+    <div class="container">
+        <ul>
+            <li><a ui-sref="main" translate="Position.MainPage"></a></li>
+            <li><a href="" translate="Position.MyProfile"> </a></li>
+        </ul>
+    </div>
+</div><!-- Position -->
 
 <!-- Content ================================================== -->
 <div class="container margin_60_35">
@@ -32,9 +30,9 @@
       <div class="theiaStickySidebar">
         <div class="box_style_1" id="faq_box">
           <ul style="font-size:17px" id="cat_nav">
-            <li><a href="" ui-sref="profile.myInfo" ui-sref-active="active">معلوماتي</a></li>
-            <li><a href="" ui-sref="profile.myAddress" ui-sref-active="active">عنواني</a></li>
-            <li><a href="" ui-sref="profile.lastOrders" ui-sref-active="active">طلباتي</a></li>
+            <li><a href="" ui-sref="profile.myInfo" ui-sref-active="active" translate="Profile.MyInfo">معلوماتي</a></li>
+            <li><a href="" ui-sref="profile.myAddress" ui-sref-active="active" translate="Profile.MyAddress">عنواني</a></li>
+            <li><a href="" ui-sref="profile.lastOrders" ui-sref-active="active" translate="Profile.MyOrders">طلباتي</a></li>
           </ul>
         </div>
         <!-- End box_style_1 -->

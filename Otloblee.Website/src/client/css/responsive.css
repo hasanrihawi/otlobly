@@ -55,7 +55,7 @@
 	.parallax-content h3, .parallax-content-2 div h3, .high_light h3{font-size:30px !important;}
 	.parallax-content i, .parallax-content-2 div i{font-size:30px !important;}
 		
-	.strip_list, .strip_list .go_to a.btn_1{ margin-top:20px; width:100%;}
+	.strip_list, .strip_list .go_to a.btn_1{ margin-top:20px; margin-top:20px; width:100%;}
 	
 	/* Responsive table cart */
 	.table.cart-list {margin-bottom:30px; }

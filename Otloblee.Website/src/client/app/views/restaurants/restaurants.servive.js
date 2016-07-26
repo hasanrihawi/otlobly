@@ -5,18 +5,20 @@
         .module('app.views')
         .factory('restaurantsService', restaurantsService);
 
-    restaurantsService.$inject = ['$http', '$location', 'common', 'exception', '$cookieStore'];
+    restaurantsService.$inject = ['$http', '$location', 'common', 'exception', '$cookieStore', '$translate'];
     /* @ngInject */
-    function restaurantsService($http, $location, common, exception, $cookieStore) {
+    function restaurantsService($http, $location, common, exception, $cookieStore, $translate) {
         var logger = common.logger;
         var veiwResturantsNumber = 5;
         var localRestaurantInfo = null;
         var localMenusCategorise = null;
         var localAllRestaurants = null;
-        var countries=null;
-        var foodTypes= null;
+        var localTopRatedRestaurants = null;
+        var countries = null;
+        var foodTypes = null;
         var restaurantFilters = {
-            type: "",
+            foodType: '',
+            restaurantType: '',
             distance: 5
         };
         var filterByType = [];
@@ -32,16 +34,21 @@
         var service = {
             getAll: getAllRestaurants,
             showMoreRestaurants: showMoreRestaurants,
-            getTopRatedRestaurants:getTopRatedRestaurants,
+            getTopRatedRestaurants: getTopRatedRestaurants,
             getLocation: getLocation,
             setLocation: setLocation,
             getById: getLocalRestaurantInfo,
             submitOrder: submitOrder,
             addToFilterByType: addToFilterByType,
-            filter:{
-                    setTypeFilter: setTypeFilter,
-                    getTypeFilter:getTypeFilter,
-                    clearTypeFilter:clearTypeFilter
+            restaurantCount: restaurantCount,
+            checkCoupon: checkCoupon,
+            filter: {
+                setTypeFilter: setTypeFilter,
+                getTypeFilter: getTypeFilter,
+                clearTypeFilter: clearTypeFilter,
+                seteRestaurantTypeFilter: seteRestaurantTypeFilter,
+                getRestaurantTypeFilter: getRestaurantTypeFilter,
+                clearRestaurantTypeFilter: clearRestaurantTypeFilter
             },
             bill: {
                 get: getBill,
@@ -49,7 +56,7 @@
                 clear: clearBill,
                 isVar: isBillContainOrders
             },
-            
+
             Menus: {
                 getById: getLocalRestaurantInfo
             },
@@ -68,7 +75,7 @@
         }
 
         function getLang() {
-            return 'Ar';
+            return $translate.use();
         }
 
         function getBill() {
@@ -86,13 +93,15 @@
             };
         }
         function setTypeFilter(type) {
-            restaurantFilters.type = type;
+            restaurantFilters.foodType = type;
+            return common.$q.when('true');
         }
         function getTypeFilter(type) {
-            return restaurantFilters.type;
+            return restaurantFilters.foodType;
         }
-        function clearTypeFilter(type) {
-            restaurantFilters.type = "";
+        function clearTypeFilter() {
+            restaurantFilters.foodType = "";
+            return common.$q.when('true');
         }
         function isBillContainOrders() {
             if (bill.subTotal > 0) {
@@ -101,6 +110,9 @@
                 return false;
         }
 
+        function restaurantCount() {
+            return localAllRestaurants.length;
+        }
         function submitOrder(order) {
             return $http.post('api/order/Add', {
                 paymentType: order.paymentType,
@@ -192,9 +204,20 @@
             };
             return common.$q.when({ showAll: showAll, MaxLength: localAllRestaurants.length });
         }
-        
+
         function getTopRatedRestaurants() {
-            
+            if (localTopRatedRestaurants) {
+                return common.$q.when(localTopRatedRestaurants);
+            }
+            return $http.get('api/Restaurant/SearchSummary?DisplayCount=6&lng=' + getLang())
+                .then(getAllRestaurantsComplete)
+                .catch(function (message) {
+                    exception.catcher('XHR Failed for Getting Restaurants')(message);
+                });
+            function getAllRestaurantsComplete(data, status, headers, config) {
+                localTopRatedRestaurants = data.data.result;
+                return localTopRatedRestaurants;
+            }
         }
 
         function getAllRestaurants(forceToUpdate) {
@@ -206,17 +229,20 @@
                 return common.$q.when(returnedItems);
             }
             var typeFilter = '';
-
-            if (restaurantFilters.type != "") {
-                typeFilter = '?CategoryType=' + restaurantFilters.type;
+            var restaurantTypeFilter = ''
+            if (restaurantFilters.foodType != '') {
+                typeFilter = '&CategoryType=' + restaurantFilters.foodType;
             }
-
-            return $http.get('api/Restaurant/SearchSummary?DisplayCount=10')
+            if (restaurantFilters.restaurantType != '') {
+                restaurantTypeFilter = '&RestaurantType=' + restaurantFilters.restaurantType;
+            }
+            return $http.get('api/Restaurant/SearchSummary?DisplayCount=10&lng=' + getLang() + typeFilter + restaurantTypeFilter)
                 .then(getAllRestaurantsComplete)
                 .catch(function (message) {
                     exception.catcher('XHR Failed for Getting Restaurants')(message);
                 });
             function getAllRestaurantsComplete(data, status, headers, config) {
+                veiwResturantsNumber = 5;
                 localAllRestaurants = data.data.result;
 
                 console.log(data.data.result);
@@ -280,17 +306,17 @@
         }
 
         function getFoodTypes() {
-            if (foodTypes ) {
+            if (foodTypes) {
                 return common.$q.when(foodTypes);
             }
-            return $http.get('api/MenuCategory/Search')
+            return $http.get('api/MenuCategory/Search&lng=' + getLang())
                 .then(getFoodTypesComplete)
                 .catch(function (message) {
                     exception.catcher('XHR Failed for get MenuCategory')(message);
                 });
 
             function getFoodTypesComplete(data, status, headers, config) {
-                foodTypes=data.data.result;
+                foodTypes = data.data.result;
                 return data.data.result;
             }
         }
@@ -310,6 +336,29 @@
 
         }
 
+        function checkCoupon(CouponCode, RestaurantId, SubTotalPrice) {
+            return $http.get('api/coupon/CheckValidity?CouponCode=' + CouponCode + '&RestaurantId=' + RestaurantId + '&SubTotalPrice=' + SubTotalPrice)
+                .then(addNewRestaurantComplete)
+                .catch(function (message) {
+                });
+
+            function addNewRestaurantComplete(data, status, headers, config) {
+                console.log(data);
+                return data.data;
+            }
+        }
+
+        function seteRestaurantTypeFilter(type) {
+            restaurantFilters.restaurantType = type;
+            return common.$q.when('true');
+        }
+        function getRestaurantTypeFilter() {
+            return restaurantFilters.restaurantType;
+        }
+        function clearRestaurantTypeFilter() {
+            restaurantFilters.restaurantType = "";
+            return common.$q.when('true');
+        }
 
     }
 })();

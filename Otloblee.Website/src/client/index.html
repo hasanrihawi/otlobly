@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <!--[if IE 9]><html class="ie ie9"> <![endif]-->
 <html ng-app="app">
 <head>
@@ -8,7 +8,7 @@
     <meta name="keywords" content="pizza, delivery food, fast food, sushi, take away, chinese, italian food">
     <meta name="description" content="">
     <meta name="author" content="Ansonika">
-    <title>اطلبلي اونلاين</title>
+    <title translate="General.OtlobleeOnline">اطلبلي اونلاين</title>
 
     <!-- Favicons-->
     <link rel="shortcut icon" href="img/favicon.ico" type="image/x-icon">
@@ -55,11 +55,10 @@
 	<link rel="stylesheet" href="/bower_components/ng-dialog/css/ngDialog.css" />
 	<link rel="stylesheet" href="/bower_components/ng-dialog/css/ngDialog-theme-default.css" />
 	<link rel="stylesheet" href="/bower_components/growl/stylesheets/jquery.growl.css" />
+	<link rel="stylesheet" href="/bower_components/angular-rateit/dist/ng-rateit.css" />
 	<!-- endbower-->
     <!-- Load Bootstrap RTL theme from RawGit -->
-    <link rel="stylesheet" href="//cdn.rawgit.com/morteza/bootstrap-rtl/v3.3.4/dist/css/bootstrap-rtl.min.css">
-    <link href="css/rightToLeft.css" rel="stylesheet" />
-
+    
 </head>
 
 <body>
@@ -169,17 +168,21 @@
     <script src="/bower_components/js-rich-marker/src/richmarker.js"></script>
     <script src="/bower_components/angular-google-maps/dist/angular-google-maps.js"></script>
     <script src="/bower_components/ngmap/build/scripts/ng-map.js"></script>
+    <script src="/bower_components/angular-rateit/dist/ng-rateit.js"></script>
+    <script src="/bower_components/angular-css-injector/angular-css-injector.js"></script>
     <!-- endbower -->
 		    <!-- endbuild -->
 <!-- COMMON SCRIPTS -->
-    <script src="http://localhost:49555/src/client/js/bootstrap.min.js"></script>
-    <script src="http://localhost:49555/src/client/js/parallax.min.js"></script>
-    <script src="http://localhost:49555/src/client/js/retina-replace.min.js"></script>
-    <script src="http://localhost:49555/src/client/js/jquery.magnific-popup.min.js"></script>
-    <script src="http://localhost:49555/src/client/js/wow.js"></script>
-    <script src="http://localhost:49555/src/client/js/pw_strenght.js"></script>
-    <script src="http://localhost:49555/src/client/js/icheck.js"></script>
-    <script src="http://localhost:49555/src/client/js/jquery.placeholder.min.js"></script>
+    <script src="/js/angular-cordova-geolocation-master/src/cordovaGeolocationModule.min.js"></script>
+    <script src="/src/client/js/icheck.js"></script>
+
+    <script src="/src/client/js/menu.js"></script>
+    <script src="/src/client/js/bootstrap.min.js"></script>
+    <script src="/src/client/js/retina-replace.min.js"></script>
+    <script src="/src/client/js/jquery.magnific-popup.min.js"></script>
+    <script src="/src/client/js/wow.js"></script>
+    <script src="/src/client/js/pw_strenght.js"></script>
+    <script src="/src/client/js/jquery.placeholder.min.js"></script>
 
 
     <script src="js/functions.js"></script>
@@ -312,6 +315,9 @@
 	 <script src="/src/client/app/blocks/router/router-helper.provider.js"></script>
 	
 	
+	 <script src="/src/client/app/layout/footer/footer.controller.js"></script>
+	
+	
 	 <script src="/src/client/app/layout/header/header.controller.js"></script>
 	
 	
@@ -418,6 +424,9 @@
 	
 	
 	 <script src="/src/client/app/views/userManagment/activateMobile/activateMobile.controller.js"></script>
+	
+	
+	 <script src="/src/client/app/views/profile/lastOrders/rateOrder/rateOrder.controller.js"></script>
 	
 	
 	 <!-- endinject -->

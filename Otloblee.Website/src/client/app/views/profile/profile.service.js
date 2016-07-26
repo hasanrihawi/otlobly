@@ -13,7 +13,8 @@
             getMyInfo: getMyInfo,
             getMyAddress: getAddress,
             getLastOrders: getLastOrders,
-            updateMyInfo: updateMyInfo
+            updateMyInfo: updateMyInfo,
+            sendRating: sendRating
         };
 
         return service;
@@ -57,6 +58,22 @@
 
         function updateMyInfo(info) {
             return $http.post('api/account/update', info)
+                .then(getAllRestaurantsComplete)
+                .catch(function (message) {
+                    exception.catcher('XHR Failed for Getting Restaurants')(message);
+                });
+
+            function getAllRestaurantsComplete(data, status, headers, config) {
+                return data.data.result;
+            }
+        }
+
+        function sendRating(info) {
+             return $http.post('api/Rating/add', {
+                 rate: info.rate,
+                 comment: info.comment,
+                 orderId: info.orderId
+             })
                 .then(getAllRestaurantsComplete)
                 .catch(function (message) {
                     exception.catcher('XHR Failed for Getting Restaurants')(message);

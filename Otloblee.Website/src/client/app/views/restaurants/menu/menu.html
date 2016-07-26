@@ -14,10 +14,10 @@
     <div ng-cloak id="subheader">
         <div id="sub_content">
             <div id="thumb"><img src="{{'data:image/png;base64,'+vm.restaurantInfo.logo}}" alt=""></div>
-            <div class="rating"><i class="icon_star voted"></i><i class="icon_star voted"></i><i class="icon_star voted"></i><i class="icon_star voted"></i><i class="icon_star"></i> </div>
+            <div class="rating"> <ng-rate-it  step="1" read-only="true" ng-model="vm.restaurantInfo.rate"></ng-rate-it></div>
             <h1>{{vm.restaurantInfo.name}}</h1>
             <div><em>{{vm.restaurantInfo.restaurantType}} / {{vm.restaurantInfo.foodType}}</em></div>
-            <div><i class="icon_pin"></i> {{vm.restaurantInfo.fullAddress}} - <strong>سعر التوصيل:</strong> {{vm.restaurantInfo.deliveryFees}}, التوصيل مجاني اذا كانت الفاتورة اعلى من {{vm.restaurantInfo.minAmountForFreeDelivery}}.</div>
+            <div><i class="icon_pin"></i> {{vm.restaurantInfo.fullAddress}} - <strong translate="Restaurnts.Menu.DeliveryPrice">سعر التوصيل:</strong> {{vm.restaurantInfo.deliveryFees}}, <span translate="Restaurnts.Menu.FreeDeliveryIfTheBillIsHigherThan">التوصيل مجاني اذا كانت الفاتورة اعلى من</span>  {{vm.restaurantInfo.minAmountForFreeDelivery}}.</div>
         </div><!-- End sub_content -->
     </div><!-- End subheader -->
 </section><!-- End section -->
@@ -25,9 +25,9 @@
 <div id="position">
     <div class="container">
         <ul>
-            <li><a ui-sref='main' href="">الصفحة الرئيسية</a></li>
-            <li><a  href="">المطاعم</a></li>
-            <li>مينيو المطعم</li>
+            <li><a ui-sref='main' href="" translate="Position.MainPage">الصفحة الرئيسية</a></li>
+            <li><a  href="" translate="Position.Restaurants">المطاعم</a></li>
+            <li translate="Position.Menu">مينيو المطعم</li>
         </ul>
     </div>
 </div><!-- Position -->
@@ -36,19 +36,19 @@
     <div class="row">
 
         <div class="col-md-3">
-            <p><a href="" class="btn_side">العودة الى المطاعم</a></p>
+            <p><a href="" class="btn_side" ui-sref="restaurants"  translate="Restaurnts.Menu.BackToRestaurants">العودة الى المطاعم</a></p>
             <div class="box_style_1">
                 <ul id="cat_nav">
-                    <li  ng-cloak ng-repeat="menu in vm.restaurantInfo.menus"><a>{{menu.nameArabic}} <span>({{menu.meals.length}})</span></a></li>
+                    <li  ng-cloak ng-repeat="menu in vm.restaurantInfo.menus"><a>{{menu.name}} <span>({{menu.meals.length}})</span></a></li>
                 </ul>
             </div><!-- End box_style_1 -->
         </div><!-- End col-md-3 -->
 
         <div class="col-md-6">
             <div class="box_style_2" id="main_menu">
-                <h2 class="inner">قائمة المطعم</h2>
+                <h2 class="inner"  translate="Restaurnts.Menu.RestaurantMenu">قائمة المطعم</h2>
                 <div ng-repeat="menuItem in vm.restaurantInfo.menus">
-                    <h3  class="nomargin_top" id="starters">{{menuItem.nameArabic}}</h3>
+                    <h3  class="nomargin_top" id="starters">{{menuItem.name}}</h3>
                     <p>
                         {{menuItem.categoryName}}
                     </p>
@@ -57,13 +57,13 @@
                             <tr>
                                  <th>
                                 </th>
-                                <th>
+                                <th  translate="Restaurnts.Menu.Name">
                                     الاسم
                                 </th>
-                                <th>
+                                <th  translate="Restaurnts.Menu.Price">
                                     السعر
                                 </th>
-                                <th>
+                                <th  translate="Restaurnts.Menu.Add">
                                     طلب
                                 </th>
                             </tr>
@@ -72,13 +72,13 @@
                             <tr ng-show="meal.isActive" ng-repeat="meal in menuItem.meals">
                                 <td><img style="max-width:110px;max-height:110px" src="{{meal.image}}" /></td>
                                 <td style="width:350px">
-                                    <h5>{{meal.nameArabic}}</h5>
+                                    <h5>{{meal.name}}</h5>
                                     <p>
-                                        {{meal.descriptionArabic}}
+                                        {{meal.description}}
                                     </p>
                                 </td>
                                 <td>
-                                    <strong>  {{vm.restaurantInfo.currency}}   {{meal.price}} </strong>
+                                    <strong>    {{meal.price}} {{vm.restaurantInfo.currency}}  </strong>
                                 </td>
                                 <td class="options">
                                     <a href="" ng-click="vm.addToOrders(meal)"><i class="icon_plus_alt2"></i></a>
@@ -94,7 +94,7 @@
         <div ng-show="vm.bill.subTotal>0" class="col-md-3" id="sidebar">
             <div class="theiaStickySidebar">
                 <div id="cart_box">
-                    <h3> طلباتك <i class="icon_cart_alt pull-right"></i></h3>
+                    <h3 ><span  translate="Restaurnts.Menu.YourOrder"></span>  <i class="icon_cart_alt pull-right"></i></h3>
                     <table class="table table_summary">
                         <tbody>
                             <tr ng-repeat="order in vm.bill.orders">
@@ -112,23 +112,23 @@
                         <tbody>
                             <tr>
                                 <td>
-                                    <span>قيمة طلبك</span><span class="pull-right">  {{vm.restaurantInfo.currency}}  {{vm.bill.subTotal}}  </span>
+                                    <span  translate="Restaurnts.Menu.Subtotal">قيمة طلبك</span><span class="pull-right">  {{vm.restaurantInfo.currency}}  {{vm.bill.subTotal}}  </span>
                                 </td>
                             </tr>
                             <tr>
                                 <td>
-                                    <span>سعر التوصيل</span> <span class="pull-right">  {{vm.restaurantInfo.currency}}  {{vm.bill.deliveryFees}}  </span>
+                                    <span  translate="Restaurnts.Menu.DeliveryPrice">سعر التوصيل</span> <span class="pull-right">  {{vm.restaurantInfo.currency}}  {{vm.bill.deliveryFees}}  </span>
                                 </td>
                             </tr>
                             <tr>
                                 <td class="total">
-                                    <span>المجموع الكلي</span><span class="pull-right">  {{vm.restaurantInfo.currency}}  {{vm.bill.total}}  </span>
+                                    <span  translate="Restaurnts.Menu.Total">المجموع الكلي</span><span class="pull-right">  {{vm.restaurantInfo.currency}}  {{vm.bill.total}}  </span>
                                 </td>
                             </tr>
                         </tbody>
                     </table>
                     <hr>
-                    <a class="btn_full" ui-sref='restaurants.userInformation'>اطلب الان</a>
+                    <a class="btn_full" ui-sref='restaurants.userInformation'  translate="Restaurnts.Menu.ContinueOrder">اطلب الان</a>
                 </div><!-- End cart_box -->
             </div><!-- End theiaStickySidebar -->
         </div><!-- End col-md-3 -->

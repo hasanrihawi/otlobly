@@ -12,24 +12,38 @@
         vm.getLocation = getLocation;
         activate();
         vm.map2 = { center: { latitude: 45, longitude: -73 }, zoom: 8 };
-
+        vm.getTopRated = [];
 
         function activate() {
-
+            getTopRated();
         }
 
-        function getLocation() {
-             restaurantsService.general.foodTypes().then(function(results) {
-            vm.foodTypes= results;
+        function getTopRated() {
+            restaurantsService.getTopRatedRestaurants().then(function (results) {
+                   for (var index = 0; index < results.length; index++) {
+                    if (!results[index].logoImg) {
+                        if (!results[index].logo) {
+                            results[index].logoImg = 'img/noPicture110.jpg';
+                        }
+                        else {
+                            results[index].logoImg = 'data:image/png;base64,' + results[index].logo;
+                        }
+                    }
+                }
+                vm.getTopRated = results;
+
             });
-            $geolocation.getCurrentPosition({
+        }
+        function getLocation() {
+          $geolocation.getCurrentPosition({
                 timeout: 60000
             }).then(function (position) {
                 restaurantsService.getAll(true).then(function () {
-                    restaurantsService.setLocation(position.coords.longitude, position.coords.latitude);
-                    $state.go("restaurants", { gpslng: position.coords.longitude , gpslat:  position.coords.latitude });
+                     restaurantsService.setLocation(position.coords.longitude, position.coords.latitude);
+                    $state.go("restaurants", { gpslng: position.coords.longitude, gpslat: position.coords.latitude });
                 });
             });
+
         }
     }
 })();
