@@ -35,7 +35,7 @@ namespace Otlobli.DataAccess
         {
             using (var context = new ApplicationDbContext())
             {
-                var menu = context.Menus.Include("Restaurant").Include("Category").Include("Meals").SingleOrDefault(it => it.Id == getCriteria.Id);
+                var menu = context.Menus.Include("Restaurant").Include("Category").Include("Meals.Images").SingleOrDefault(it => it.Id == getCriteria.Id);
                 var menuForReturn = getCriteria.Lng == LanguageTypes.En
                     ? AutoMapping.InstanseEnglish.Map<MenuForReturn>(menu)
                     : AutoMapping.InstanseArabic.Map<MenuForReturn>(menu);

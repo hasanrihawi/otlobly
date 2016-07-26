@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Linq;
 using AutoMapper;
 
 namespace Otlobli.Model
@@ -75,7 +76,8 @@ namespace Otlobli.Model
                     .ForMember(x => x.RestaurantType, p => p.Ignore())
                     .ForMember(x => x.FoodType, p => p.Ignore())
                     .ForMember(x => x.City, p => p.Ignore())
-                    .ForMember(x => x.Country, p => p.Ignore());
+                    .ForMember(x => x.Country, p => p.Ignore())
+                    .ForMember(x => x.Images, p => p.Ignore());
 
                 cfg.CreateMap<RestaurantType, RestaurantTypeForReturn>()
                     .ForMember(d => d.Name, y => y.MapFrom(s => s.NameArabic));
@@ -128,7 +130,9 @@ namespace Otlobli.Model
                     .ForMember(d => d.FirstName, y => y.MapFrom(s => s.User.FirstName))
                     .ForMember(d => d.LastName, y => y.MapFrom(s => s.User.LastName))
                     .ForMember(d => d.PhoneNumber, y => y.MapFrom(s => s.User.PhoneNumber))
-                    .ForMember(d => d.RestaurantName, y => y.MapFrom(s => s.Restaurant.NameEnglish))
+                    .ForMember(d => d.RestaurantName, y => y.MapFrom(s => s.Restaurant.NameArabic))
+                    .ForMember(d => d.SubTotalPrice, y => y.MapFrom(s => s.OrderDetails.Sum(x => x.Price)))
+                    .ForMember(d => d.TotalPrice, y => y.MapFrom(s => calcTotalPrice(s)))
                     .ForMember(d => d.CouponId, y => y.MapFrom(s => s.Coupon.Id));
 
                 cfg.CreateMap<OrderDetailForAdd, OrderDetail>();
@@ -159,6 +163,10 @@ namespace Otlobli.Model
                     .ForMember(d => d.UserId, y => y.MapFrom(s => s.User.Id))
                     .ForMember(d => d.OrderId, y => y.MapFrom(s => s.Order.Id));
                 cfg.CreateMap<RatingForReturn, Rating>();
+
+                cfg.CreateMap<DeviceForAdd, Device>();
+                cfg.CreateMap<DeviceForReturn, Device>();
+                cfg.CreateMap<Device, DeviceForReturn>();
 
             });
             mapperConfigurationEnglish = new MapperConfiguration(cfg =>
@@ -218,7 +226,8 @@ namespace Otlobli.Model
                     .ForMember(x => x.RestaurantType, p => p.Ignore())
                     .ForMember(x => x.FoodType, p => p.Ignore())
                     .ForMember(x => x.City, p => p.Ignore())
-                    .ForMember(x => x.Country, p => p.Ignore());
+                    .ForMember(x => x.Country, p => p.Ignore())
+                    .ForMember(x => x.Images, p => p.Ignore());
 
 
                 cfg.CreateMap<RestaurantType, RestaurantTypeForReturn>()
@@ -274,6 +283,8 @@ namespace Otlobli.Model
                     .ForMember(d => d.LastName, y => y.MapFrom(s => s.User.LastName))
                     .ForMember(d => d.PhoneNumber, y => y.MapFrom(s => s.User.PhoneNumber))
                     .ForMember(d => d.RestaurantName, y => y.MapFrom(s => s.Restaurant.NameEnglish))
+                    .ForMember(d => d.SubTotalPrice, y => y.MapFrom(s => s.OrderDetails.Sum(x => x.Price)))
+                    .ForMember(d => d.TotalPrice, y => y.MapFrom(s => calcTotalPrice(s)))
                     .ForMember(d => d.CouponId, y => y.MapFrom(s => s.Coupon.Id));
 
                 cfg.CreateMap<OrderDetailForAdd, OrderDetail>();
@@ -303,10 +314,21 @@ namespace Otlobli.Model
                     .ForMember(d => d.UserId, y => y.MapFrom(s => s.User.Id))
                     .ForMember(d => d.OrderId, y => y.MapFrom(s => s.Order.Id));
                 cfg.CreateMap<RatingForReturn, Rating>();
+
+                cfg.CreateMap<DeviceForAdd, Device>();
+                cfg.CreateMap<DeviceForReturn, Device>();
+                cfg.CreateMap<Device, DeviceForReturn>();
             });
             InstanseArabic = mapperConfigurationArabic.CreateMapper();
             InstanseEnglish = mapperConfigurationEnglish.CreateMapper();
         }
 
+        private static double calcTotalPrice(Order order)
+        {
+            double price = order.OrderDetails.Sum(x => x.Price) + order.DeliveryFees;
+            if (order.Coupon != null)
+                price -= order.Coupon.DiscountValue;
+            return price;
+        }
     }
 }

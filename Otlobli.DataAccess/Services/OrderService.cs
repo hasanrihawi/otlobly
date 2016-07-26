@@ -20,7 +20,7 @@ namespace Otlobli.DataAccess
             {
                 Take = searchCriteria.DisplayCount,
                 Skip = searchCriteria.DisplayStart,
-                IncludeProperties = "Restaurant, User, Coupon, OrderDetails.Meal",
+                IncludeProperties = "Restaurant, User, Coupon, OrderDetails.Meal, Ratings.User",
             };
             query.AddSortCriteria(new ExpressionSortCriteria<Order, DateTime>
                                   (x => x.CreatedDateTime,
@@ -50,12 +50,16 @@ namespace Otlobli.DataAccess
             using (var context = new ApplicationDbContext())
             {
                 var item = context.Orders.Include("User").Include("Restaurant").Include("Coupon")
-                    .Include("OrderDetails.Meal").SingleOrDefault(it => it.Id == getCriteria.Id);
+                    .Include("OrderDetails.Meal").Include("Ratings.User")
+                    .SingleOrDefault(it => it.Id == getCriteria.Id);
+                if (item == null)
+                    throw new NotFoundException("Specified Order is not found");
+
                 var orderForReturn = getCriteria.Lng == LanguageTypes.En
                     ? AutoMapping.InstanseEnglish.Map<OrderForReturn>(item)
                     : AutoMapping.InstanseArabic.Map<OrderForReturn>(item);
 
-                orderForReturn.SubTotalPrice = orderForReturn.OrderDetails.Sum(x => x.Price*x.Count);
+                orderForReturn.SubTotalPrice = orderForReturn.OrderDetails.Sum(x => x.Price * x.Count);
                 orderForReturn.TotalPrice = orderForReturn.SubTotalPrice + orderForReturn.DeliveryFees;
                 if (item.Coupon != null)
                     orderForReturn.TotalPrice -= item.Coupon.DiscountValue;
@@ -119,7 +123,13 @@ namespace Otlobli.DataAccess
 
                 var orderForReturn = AutoMapping.DefaultInstanse.Map<OrderForReturn>(order);
                 orderForReturn.SubTotalPrice = subTotalPrice;
-                orderForReturn.TotalPrice = subTotalPrice + orderForReturn.DeliveryFees;
+
+                if (orderForReturn.SubTotalPrice < rest.MinAmountForFreeDelivery)
+                {
+                    orderForReturn.DeliveryFees = rest.DeliveryFees;
+                    orderForReturn.TotalPrice = subTotalPrice + orderForReturn.DeliveryFees;
+                }
+
                 if (order.Coupon != null)
                     orderForReturn.TotalPrice -= order.Coupon.DiscountValue;
 

@@ -19,29 +19,25 @@ namespace Otlobli.Tests
         [Test]
         public async void Add_UnValid_Device_Return_BadRequest()
         {
-            var response = await HttpClient.PostAsJsonAsync(serverUrl + "Device/Add", new Device());
+            var response = await HttpClient.PostAsJsonAsync(serverUrl + "Device/Add", new DeviceForAdd());
             Debug.Print(response.Content.ReadAsStringAsync().Result);
             Assert.AreEqual(HttpStatusCode.BadRequest, response.StatusCode);
-
-            //Assert.NotNull(response);
-            //    var result = response.Result.StatusCode;
-            //    var result2 = await response.Result.Content.ReadAsAsync<dynamic>();
-            //    Console.WriteLine((object)result2);
-
-            //var body = response.Content.ReadAsStringAsync().Result;
-            //Assert.That(body, Is.StringContaining("5"));
-            //Assert.That(response.IsSuccessStatusCode, Is.False);
-            //Assert.That(body, Is.StringContaining("The request is invalid."));
         }
 
         [Test]
         public async void Add_Valid_Device_Return_Created()
         {
-            var Device = new Device()
+            var users = await getUsers();
+            var device = new DeviceForAdd()
             {
-                
+                Key = "343",
+                DeviceName = "Android43",
+                UserId = users[0].Id,
+                OsType = "Android",
             };
-            var response = await HttpClient.PostAsJsonAsync(serverUrl + "Device/Add", Device);
+            var response = await HttpClient.PostAsJsonAsync(serverUrl + "Device/Add", device);
+            var response1 = await HttpClient.PostAsJsonAsync(serverUrl + "Device/Add", device);
+            var response2 = await HttpClient.PostAsJsonAsync(serverUrl + "Device/Add", device);
             Debug.Print(response.Content.ReadAsStringAsync().Result);
             Assert.AreEqual(HttpStatusCode.Created, response.StatusCode);
         }
@@ -50,14 +46,6 @@ namespace Otlobli.Tests
         public async void Seach_Devices_Should_Return_All()
         {
             var response = await HttpClient.GetAsync(serverUrl + "Device/Search");
-            Debug.Print(response.Content.ReadAsStringAsync().Result);
-            Assert.AreEqual(HttpStatusCode.OK, response.StatusCode);
-        }
-
-        [Test]
-        public async void Seach_Summary_Devices_Should_Return_All_Summaries()
-        {
-            var response = await HttpClient.GetAsync(serverUrl + "Device/SearchSummary");
             Debug.Print(response.Content.ReadAsStringAsync().Result);
             Assert.AreEqual(HttpStatusCode.OK, response.StatusCode);
         }
@@ -99,12 +87,20 @@ namespace Otlobli.Tests
             Assert.AreEqual(HttpStatusCode.OK, response.StatusCode);
         }
 
-        private async Task<List<Device>> getDevices()
+        private async Task<List<DeviceForReturn>> getDevices()
         {
             var resResponse = await HttpClient.GetAsync(serverUrl + "Device/Search");
             var data = resResponse.Content.ReadAsStringAsync().Result;
             dynamic jsonResponse = JsonConvert.DeserializeObject<dynamic>(data);
-            List<Device> summaries = JsonConvert.DeserializeObject<List<Device>>(jsonResponse.result.ToString());
+            var summaries = JsonConvert.DeserializeObject<List<DeviceForReturn>>(jsonResponse.result.ToString());
+            return summaries;
+        }
+        private async Task<List<UserForReturn>> getUsers()
+        {
+            var resResponse = await HttpClient.GetAsync(serverUrl + "Account/Search");
+            var data = resResponse.Content.ReadAsStringAsync().Result;
+            dynamic jsonResponse = JsonConvert.DeserializeObject<dynamic>(data);
+            List<UserForReturn> summaries = JsonConvert.DeserializeObject<List<UserForReturn>>(jsonResponse.result.ToString());
             return summaries;
         }
     }

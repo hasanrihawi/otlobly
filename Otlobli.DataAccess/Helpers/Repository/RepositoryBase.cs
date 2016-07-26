@@ -28,15 +28,15 @@ namespace Otlobli.DataAccess
             //Applying filters
             sequence = ManageFilters(searchQuery, sequence);
 
-            //Applying Or filters
-            sequence = ManageOrFilters(searchQuery, sequence);
-
             //Include Properties
             sequence = ManageIncludeProperties(searchQuery, sequence);
 
             //Resolving Sort Criteria
             //This code applies the sorting criterias sent as the parameter
             sequence = ManageSortCriterias(searchQuery, sequence);
+
+            //Applying Or filters
+            sequence = ManageOrFilters(searchQuery, sequence);
 
             return GetTheResult(searchQuery, sequence);
         }

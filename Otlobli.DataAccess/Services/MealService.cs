@@ -21,7 +21,7 @@ namespace Otlobli.DataAccess
             {
                 Take = searchCriteria.DisplayCount,
                 Skip = searchCriteria.DisplayStart,
-                IncludeProperties = "Menu",
+                IncludeProperties = "Menu, Images",
             };
             return query;
         }

@@ -27,7 +27,9 @@ namespace Otlobli.DataAccess
                 Take = searchCriteria.DisplayCount,
                 Skip = searchCriteria.DisplayStart,
                 LanguageFilter = searchCriteria.Lng,
-                IncludeProperties = "RestaurantType, FoodType, Country, City, Menus.Meals.Images, Menus.Category, Managers, Ratings",
+                IncludeProperties = "RestaurantType, FoodType, Country, City, Images," +
+                                    " Menus.Meals.Images, Menus.Category," +
+                                    " Managers.Roles, Ratings",
             };
 
             if (!string.IsNullOrWhiteSpace(searchCriteria.GpsLat) && !string.IsNullOrWhiteSpace(searchCriteria.GpsLng))
@@ -38,21 +40,32 @@ namespace Otlobli.DataAccess
                     var allResturants = context.Restaurants.Select(p => new { Id = p.Id, GpsLat = p.GpsLat, GpsLng = p.GpsLng }).ToList();
                     int maxDistance = string.IsNullOrWhiteSpace(searchCriteria.GpsDistance)
                         ? 5 : Convert.ToInt32(searchCriteria.GpsDistance);
+
+                    query.AddOrFilter(restaurant => restaurant.Id == Guid.Empty);
+
                     foreach (var item in allResturants)
                     {
-                        var resCoord = new GeoCoordinate(Convert.ToDouble(item.GpsLat), Convert.ToDouble(item.GpsLng));
-                        // distanse in km between the user location and the current resturant
-                        var distanse = currentCoord.GetDistanceTo(resCoord) / 1000;
-                        if (distanse <= maxDistance)
-                            query.AddOrFilter(restaurant => restaurant.Id == item.Id);
+                        try
+                        {
+                            var resCoord = new GeoCoordinate(Convert.ToDouble(item.GpsLat), Convert.ToDouble(item.GpsLng));
+                            // distanse in km between the user location and the current resturant
+                            var distanse = currentCoord.GetDistanceTo(resCoord) / 1000;
+                            if (distanse <= maxDistance)
+                                query.AddOrFilter(restaurant => restaurant.Id == item.Id);
+                        }
+                        catch (Exception) { }
                     }
                 }
             }
 
             query.AddFilter(restaurant => restaurant.IsActive);
 
+            if (!string.IsNullOrWhiteSpace(searchCriteria.RestaurantType))
+                query.AddFilter(restaurant => restaurant.RestaurantType.NameArabic == searchCriteria.RestaurantType
+                || restaurant.RestaurantType.NameEnglish == searchCriteria.RestaurantType);
+
             if (!string.IsNullOrWhiteSpace(searchCriteria.CategoryType))
-                query.AddFilter(restaurant => restaurant.Menus.Any(x => 
+                query.AddFilter(restaurant => restaurant.Menus.Any(x =>
                 x.Category.NameArabic == searchCriteria.CategoryType
                 || x.Category.NameEnglish == searchCriteria.CategoryType));
 
@@ -98,6 +111,7 @@ namespace Otlobli.DataAccess
             {
                 var item = context.Restaurants.Include("Images").Include("Managers.Roles")
                     .Include("RestaurantType").Include("FoodType").Include("Country").Include("City")
+                    .Include("Menus.Meals.Images").Include("Menus.Category").Include("Ratings")
                     .SingleOrDefault(it => it.Id == getCriteria.Id);
 
                 if (item == null)
