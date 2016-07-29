@@ -76,6 +76,7 @@
     <Compile Include="Exceptions\BadRequestException.cs" />
     <Compile Include="Extensions\ByteArrayExtensions.cs" />
     <Compile Include="Extensions\HttpResponseMessageExtentions.cs" />
+    <Compile Include="Identity\Login\ForgotPasswordModel.cs" />
     <Compile Include="PeriodUnits.cs" />
     <Compile Include="UpdatePhoneNumber.cs" />
     <Compile Include="ConfirmPhoneNumber.cs" />

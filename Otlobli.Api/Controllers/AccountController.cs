@@ -175,7 +175,7 @@ namespace Otlobli.Controllers
                 string confirmEmailUrl = string.Format("{0}?userId={1}&code={2}",
                     AppConfiguration.Get("Account:ConfirmEmailRedirectUrl"),
                     user.Id, code);
-                
+
                 await AppUserManager.SendEmailAsync(user.Id,
                     "Confirm your account",
                     string.Format("Please confirm your account by clicking <a href=\"{0}\">here</a>", confirmEmailUrl));
@@ -368,6 +368,47 @@ namespace Otlobli.Controllers
             }
         }
 
+        public async Task<IHttpActionResult> ForgotPassword(ForgotPasswordModel model)
+        {
+            try
+            {
+                if (!ModelState.IsValid)
+                    return ReturnValidatedResult(ModelState, HttpStatusCode.BadRequest);
+
+                var user = await AppUserManager.FindByNameAsync(model.Email);
+                if (user == null || !(await AppUserManager.IsEmailConfirmedAsync(user.Id)))
+                    return ReturnValidatedResult(HttpStatusCode.BadRequest);
+
+                var code = await AppUserManager.GeneratePasswordResetTokenAsync(user.Id);
+
+                string resetPasswordUrl = string.Format("{0}?userId={1}&code={2}",
+                    AppConfiguration.Get("Account:ResetPasswordRedirectUrl"),
+                    user.Id, code);
+
+                await AppUserManager.SendEmailAsync(user.Id, "Reset Password",
+                    string.Format("Please reset your password by clicking <a href=\"{0}\">here</a>", resetPasswordUrl));
+
+                return ReturnValidatedResult(HttpStatusCode.OK);
+            }
+            catch (DbEntityValidationException dbE)
+            {
+                var results = dbE.HandleValidatedResult();
+                return ReturnValidatedResult(new Error()
+                {
+                    Message = results[0],
+                    StackTrace = results[1],
+                });
+            }
+            catch (Exception ex)
+            {
+                return ReturnValidatedResult(new Error()
+                {
+                    Message = ex.Message,
+                    StackTrace = ex.StackTrace,
+                });
+            }
+        }
+
         [HttpPost]
         [Authorize(Roles = RolesNames.WebsiteAdmin)]
         public async Task<IHttpActionResult> Delete(DeleteCriteria deleteCriteria)
@@ -490,7 +531,7 @@ namespace Otlobli.Controllers
                     return ReturnValidatedResult(HttpStatusCode.NotFound);
 
                 var currentRoles = await AppUserManager.GetRolesAsync(appUser.Id);
-                
+
                 if (!AppRoleManager.Roles.Any(x => x.Name == roleForAdd.Role))
                 {
                     ModelState.AddModelError("", String.Format("Role '{0}' does not exixts in the system", roleForAdd.Role));
