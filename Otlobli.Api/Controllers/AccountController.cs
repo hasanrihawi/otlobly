@@ -411,6 +411,43 @@ namespace Otlobli.Controllers
         }
 
         [HttpPost]
+        public async Task<IHttpActionResult> ResetPassword(ResetPasswordModel model)
+        {
+            try
+            {
+                if (!ModelState.IsValid)
+                    return ReturnValidatedResult(ModelState, HttpStatusCode.BadRequest);
+
+                var result = await AppUserManager.ResetPasswordAsync(model.UserId, model.Code, model.NewPassword);
+                if (!result.Succeeded)
+                {
+                    ModelState.AddModelError("Reset Password", result.Errors.Aggregate((i, j) => i + j));
+                    return ReturnValidatedResult(ModelState);
+                }
+
+                return ReturnValidatedResult(HttpStatusCode.OK);
+            }
+            catch (DbEntityValidationException dbE)
+            {
+                var results = dbE.HandleValidatedResult();
+                return ReturnValidatedResult(new Error()
+                {
+                    Message = results[0],
+                    StackTrace = results[1],
+                });
+            }
+            catch (Exception ex)
+            {
+                return ReturnValidatedResult(new Error()
+                {
+                    Message = ex.Message,
+                    StackTrace = ex.StackTrace,
+                });
+            }
+        }
+        
+
+        [HttpPost]
         [Authorize(Roles = RolesNames.WebsiteAdmin)]
         public async Task<IHttpActionResult> Delete(DeleteCriteria deleteCriteria)
         {

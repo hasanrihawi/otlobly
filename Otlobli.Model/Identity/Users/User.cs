@@ -49,6 +49,8 @@ namespace Otlobli.Model
 
         public bool IsActive { get; set; }
 
+        public byte[] Image { get; set; }
+
         public virtual ICollection<Coupon> Coupons { get; set; }
 
         public virtual ICollection<Device> Devices { get; set; }
