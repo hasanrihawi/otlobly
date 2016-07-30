@@ -81,16 +81,14 @@ namespace Otlobli.DataAccess
             if (!string.IsNullOrWhiteSpace(searchCriteria.AnyWhere))
             {
                 query.AddFilter(restaurant =>
-                    restaurant.NameEnglish.ToLower().Contains(searchCriteria.AnyWhere.ToLower())
-                    || restaurant.Country.NameArabic.ToLower().Contains(searchCriteria.AnyWhere.ToLower())
+                       restaurant.Country.NameArabic.ToLower().Contains(searchCriteria.AnyWhere.ToLower())
                     || restaurant.Country.NameEnglish.ToLower().Contains(searchCriteria.AnyWhere.ToLower())
-                    || restaurant.CreatedByUser.ToLower().Contains(searchCriteria.AnyWhere.ToLower())
                     || restaurant.DescriptionArabic.ToLower().Contains(searchCriteria.AnyWhere.ToLower())
                     || restaurant.DescriptionEnglish.ToLower().Contains(searchCriteria.AnyWhere.ToLower())
-                    || restaurant.Email.ToLower().Contains(searchCriteria.AnyWhere.ToLower())
                     || restaurant.FullAddressArabic.ToLower().Contains(searchCriteria.AnyWhere.ToLower())
                     || restaurant.FullAddressEnglish.ToLower().Contains(searchCriteria.AnyWhere.ToLower())
                     || restaurant.NameArabic.ToLower().Contains(searchCriteria.AnyWhere.ToLower())
+                    || restaurant.NameEnglish.ToLower().Contains(searchCriteria.AnyWhere.ToLower())
                     || restaurant.PhoneNumber1.ToLower().Contains(searchCriteria.AnyWhere.ToLower())
                     || restaurant.PhoneNumber2.ToLower().Contains(searchCriteria.AnyWhere.ToLower())
                     || restaurant.Website.ToLower().Contains(searchCriteria.AnyWhere.ToLower()));
