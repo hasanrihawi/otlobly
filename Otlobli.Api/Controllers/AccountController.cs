@@ -157,6 +157,7 @@ namespace Otlobli.Controllers
                     return ReturnValidatedResult(ModelState);
 
                 var user = AutoMapping.DefaultInstanse.Map<User>(userForAdd);
+                user.Image = user.Image.ResizeImage();
                 var result = await AppUserManager.CreateAsync(user, userForAdd.Password);
                 if (!result.Succeeded)
                 {
@@ -338,6 +339,7 @@ namespace Otlobli.Controllers
         }
 
         [Authorize]
+        [HttpPost]
         public async Task<IHttpActionResult> ChangePassword(ChangePasswordModel model)
         {
             try

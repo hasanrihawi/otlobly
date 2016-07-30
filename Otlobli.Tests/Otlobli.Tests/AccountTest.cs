@@ -6,6 +6,7 @@ using NUnit.Framework;
 using Otlobli.Model;
 using Assert = NUnit.Framework.Assert;
 using System.Collections.Generic;
+using System.IO;
 using System.Threading.Tasks;
 using Newtonsoft.Json;
 
@@ -37,6 +38,7 @@ namespace Otlobli.Tests
                 PhoneNumber = "905374841382",
                 Password = "REDACTED",
                 ConfirmPassword = "REDACTED",
+                Image = File.ReadAllBytes("res-img.jpg"),
             };
             var response = await HttpClient.PostAsJsonAsync(serverUrl + "Account/Add", Account);
             //var response1 = await HttpClient.PostAsJsonAsync(serverUrl + "Account/Add", Account);
