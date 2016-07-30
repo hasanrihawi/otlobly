@@ -19,8 +19,9 @@
         }
 
         function getTopRated() {
+
             restaurantsService.getTopRatedRestaurants().then(function (results) {
-                   for (var index = 0; index < results.length; index++) {
+                for (var index = 0; index < results.length; index++) {
                     if (!results[index].logoImg) {
                         if (!results[index].logo) {
                             results[index].logoImg = 'img/noPicture110.jpg';
@@ -35,11 +36,13 @@
             });
         }
         function getLocation() {
-          $geolocation.getCurrentPosition({
+            $geolocation.getCurrentPosition({
                 timeout: 60000
             }).then(function (position) {
+                restaurantsService.filter.clearTypeFilter();
+                restaurantsService.filter.clearRestaurantTypeFilter();
                 restaurantsService.getAll(true).then(function () {
-                     restaurantsService.setLocation(position.coords.longitude, position.coords.latitude);
+                    restaurantsService.setLocation(position.coords.longitude, position.coords.latitude);
                     $state.go("restaurants", { gpslng: position.coords.longitude, gpslat: position.coords.latitude });
                 });
             });

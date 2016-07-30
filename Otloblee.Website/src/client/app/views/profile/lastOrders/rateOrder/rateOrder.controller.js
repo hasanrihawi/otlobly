@@ -20,7 +20,6 @@
 
 
         function sendRating() {
-            alert('');
             profileService.sendRating({
                 rate: vm.ratingValue,
                 comment: vm.ratingNote,

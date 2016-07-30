@@ -94,6 +94,7 @@
         Restaurnts: {
             WeFoundThisAmountOfRestaurants: 'عدد المطاعم القريبة',
             WeFoundThisAmountOfRestaurantsComment: 'لقد اوجدنا المطاعم المحيطة بمنطقتك وبحسب التصنيف الموجود',
+            NoMoreRestaurants:' عذراً لا يوجد مطاعم بالخيارات التي طلبتها في منطقتك,حاول مرة اخرى',
             Filter: 'تصفية',
             MenuIsNotReady:'القائمة غير متوفرة',
             ShowMap: 'عرض الخريطة',
@@ -238,7 +239,8 @@
             MyOrders: 'طلباتي',
             YourOpinian: 'رأيك ي هذا الطلب',
             Send: 'ارسال',
-
+            YourOrder:'تقييم طلبك',
+            Rating:'تقييم'
         }
     };
 
@@ -299,6 +301,7 @@
         Restaurnts: {
             WeFoundThisAmountOfRestaurants: 'Number of nearby restaurants',
             WeFoundThisAmountOfRestaurantsComment: 'We Found This Amount Of Restaurants',
+            NoMoreRestaurants:'Sorry, there are no restaurants in your area with your specification filter',
             Filter: 'Filter',
             MenuIsNotReady:'Menu is not avalible',
             ShowMap: 'Show Map',
@@ -441,7 +444,8 @@
             MyOrders: 'My Orders',
             YourOpinian: 'Your Opinian',
             Send: 'Send',
-
+            YourOrder:'Your order',
+            Rating:'Rating'
         }
 
 

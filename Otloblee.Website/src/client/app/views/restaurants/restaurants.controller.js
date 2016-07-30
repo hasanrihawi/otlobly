@@ -29,6 +29,8 @@
 
         function activate() {
             restaurantsService.bill.clear();
+            restaurantsService.filter.clearTypeFilter();
+            restaurantsService.filter.clearRestaurantTypeFilter()
           /*  restaurantsService.general.foodTypes().then(function (results) {
                 vm.foodTypes = results;
             });*/
