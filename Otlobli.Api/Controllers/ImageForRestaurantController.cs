@@ -46,17 +46,19 @@ namespace Otlobli.Controllers
         // GET api/ImageForRestaurant/Get
         [HttpGet]
         [AllowAnonymous]
-        public HttpResponseMessage Get([FromUri]GetCriteria getCriteria)
+        public HttpResponseMessage Get([FromUri]string Id)
         {
             try
             {
-                if (getCriteria.Id == Guid.Empty)
+                Id = Id.Replace(".jpg", string.Empty);
+                Guid guid;
+                if (!Guid.TryParse(Id, out guid))
                 {
                     ModelState.AddModelError("id", "Image id is required as a valid guid");
                     return new HttpResponseMessage(HttpStatusCode.BadRequest);
                 }
 
-                var image = new ImageForRestaurantService().GetById(getCriteria);
+                var image = new ImageForRestaurantService().GetById(new GetCriteria() { Id = guid });
                 if (image == null || image.Data == null)
                     return new HttpResponseMessage(HttpStatusCode.NotFound);
 

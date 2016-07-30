@@ -23,16 +23,6 @@ namespace Otlobli.Tests
             var response = await HttpClient.PostAsJsonAsync(serverUrl + "Restaurant/Add", new RestaurantForAdd());
             Debug.Print(response.Content.ReadAsStringAsync().Result);
             Assert.AreEqual(HttpStatusCode.BadRequest, response.StatusCode);
-
-            //Assert.NotNull(response);
-            //    var result = response.Result.StatusCode;
-            //    var result2 = await response.Result.Content.ReadAsAsync<dynamic>();
-            //    Console.WriteLine((object)result2);
-
-            //var body = response.Content.ReadAsStringAsync().Result;
-            //Assert.That(body, Is.StringContaining("5"));
-            //Assert.That(response.IsSuccessStatusCode, Is.False);
-            //Assert.That(body, Is.StringContaining("The request is invalid."));
         }
 
         [Test]
