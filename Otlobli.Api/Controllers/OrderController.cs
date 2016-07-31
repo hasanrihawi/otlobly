@@ -196,6 +196,13 @@ namespace Otlobli.Controllers
                     StackTrace = results[1],
                 });
             }
+            catch (NotFoundException bre)
+            {
+                return ReturnValidatedResult(new Error()
+                {
+                    Message = bre.Message,
+                }, HttpStatusCode.NotFound);
+            }
             catch (Exception ex)
             {
                 return ReturnValidatedResult(new Error()

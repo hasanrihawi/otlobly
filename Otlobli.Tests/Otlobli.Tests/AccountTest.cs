@@ -68,14 +68,6 @@ namespace Otlobli.Tests
             Assert.AreEqual(HttpStatusCode.OK, response.StatusCode);
         }
 
-        //[Test]
-        //public async void Seach_Users_Summuries_Should_Return_All()
-        //{
-        //    var response = await HttpClient.GetAsync(serverUrl + "Account/SearchSummury?CreatedByUser=OtlobliAdmin");
-        //    Debug.Print(response.Content.ReadAsStringAsync().Result);
-        //    Assert.AreEqual(HttpStatusCode.OK, response.StatusCode);
-        //}
-
         [Test]
         public async void GetByID_Not_Valid_User_Should_Return_NotFound()
         {
@@ -141,14 +133,35 @@ namespace Otlobli.Tests
             Assert.AreEqual(HttpStatusCode.OK, response.StatusCode);
         }
 
-        //[Test]
-        //public async void Delete_Valid_User_Should_Return_OK()
-        //{
-        //    var ress = await getUsers();
-        //    var response = await HttpClient.PostAsJsonAsync(serverUrl + "Account/Delete", ress[0].Id.ToString());
-        //    Debug.Print(response.Content.ReadAsStringAsync().Result);
-        //    Assert.AreEqual(HttpStatusCode.OK, response.StatusCode);
-        //}
+        [Test]
+        public async void Forgot_Password_Should_Return_OK()
+        {
+            var users = await getUsers();
+            var model = new ForgotPasswordModel()
+            {
+                Email = users[0].Email,
+            };
+            var response = await HttpClient.PostAsJsonAsync(serverUrl + "Account/ForgotPassword", model);
+            Debug.Print(response.Content.ReadAsStringAsync().Result);
+            Assert.AreEqual(HttpStatusCode.OK, response.StatusCode);
+        }
+
+        [Test]
+        public async void Reset_Password_Should_Return_OK()
+        {
+            var users = await getUsers();
+            var model = new ResetPasswordModel()
+            {
+                UserId = users[0].Id,
+                Code = "WGta7i4PvjofrowjKtAHn37CxFDRoGdcgjb2psLuA844XsVwjXNL37hV3f1Esi9TydxpSz7Ja3wkQ0rIz3NS/q+448znJ6vATIr/BudmGEFJ/xC7KHnge6Gru/+wMpyKAuY5ieZ8Ddzez2gxir1WcF5ToKZoLHK+eoUFVVWyjBGPIRHY5HANd6AGrZK4UPZ3ULoRK5vlyhU4A228e3wa5A==",
+                NewPassword = "REDACTED",
+                ConfirmPassword = "REDACTED",
+            };
+            var response = await HttpClient.PostAsJsonAsync(serverUrl + "Account/ResetPassword", model);
+            Debug.Print(response.Content.ReadAsStringAsync().Result);
+            Assert.AreEqual(HttpStatusCode.OK, response.StatusCode);
+        }
+
 
         private async Task<List<UserForReturn>> getUsers()
         {
