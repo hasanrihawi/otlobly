@@ -55,8 +55,8 @@
             function loginSuccess(userInfo) {
                 if (userInfo) {
                     console.log(auth.User);
-                    if (userInfo.restaurantId) {
-                        $state.go('restaurants.profile', { resturantId: userInfo.restaurantId });
+                    if (userInfo.RestaurantId) {
+                        $state.go('restaurants.profile', { resturantId: userInfo.RestaurantId });
                     } else
                         $location.path('/');
                 } else

@@ -125,7 +125,7 @@
             Orders: {
                 Orders: 'طلبيات المطعم',
                 NewOrders: 'الطلبيات الجديدة',
-
+                AllOrders:'جميع الطلبات'
             }
 
         },
@@ -196,5 +196,13 @@
             .translations('ar', translations)
             .preferredLanguage('ar');
     }]);
+
+    core.config(function(uiGmapGoogleMapApiProvider) {
+    uiGmapGoogleMapApiProvider.configure({
+           key: 'AIzaREDACTEDREDACTEDREDACTEDREDACTEDXX',
+        v: '3.20' //defaults to latest 3.X anyhow
+       
+    });
+})
 
 })();

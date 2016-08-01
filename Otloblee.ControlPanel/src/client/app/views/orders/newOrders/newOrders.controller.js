@@ -21,7 +21,7 @@
 
         function getOrders(){
 
-               ordersService.getAllOrders()
+               ordersService.getNewOrders()
                   .then(getOrdersSuccess);
             function getOrdersSuccess(result) {
                 vm.data = result;
