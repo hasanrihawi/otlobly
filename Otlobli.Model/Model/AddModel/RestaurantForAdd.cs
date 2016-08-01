@@ -52,8 +52,6 @@ namespace Otlobli.Model
 
         public bool IsAvailable { get; set; }
 
-        public bool IsActive { get; set; }
-
         public bool IsAcceptingDelivery { get; set; }
 
         public string Currency { get; set; }

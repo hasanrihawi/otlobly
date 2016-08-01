@@ -21,8 +21,6 @@ namespace Otlobli.Model
         [Required]
         public double Price { get; set; }
 
-        public bool IsActive { get; set; }
-
         [Required]
         public Guid MenuId { get; set; }
 

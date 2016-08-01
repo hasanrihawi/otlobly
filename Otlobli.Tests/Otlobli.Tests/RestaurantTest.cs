@@ -53,7 +53,7 @@ namespace Otlobli.Tests
                 GpsLng = "5346",
                 GpsLat = "488",
                 IsAvailable = true,
-                IsActive = true,
+                //IsActive = true,
                 IsAcceptingDelivery = true,
                 Currency = "TL",
                 FeesPaymentType = FeesPaymentTypes.Monthly,
