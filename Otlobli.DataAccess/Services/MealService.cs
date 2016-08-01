@@ -44,6 +44,8 @@ namespace Otlobli.DataAccess
             using (var context = new ApplicationDbContext())
             {
                 var itemToAdd = AutoMapping.DefaultInstanse.Map<Meal>(mealForAdd);
+                itemToAdd.IsActive = true;
+
                 context.Meals.Add(itemToAdd);
 
                 var menu = context.Menus.Single(r => r.Id == mealForAdd.MenuId);

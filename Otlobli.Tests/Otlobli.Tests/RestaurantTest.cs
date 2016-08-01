@@ -7,6 +7,7 @@ using Otlobli.Model;
 using Assert = NUnit.Framework.Assert;
 using System.Collections.Generic;
 using System.Device.Location;
+using System.IO;
 using System.Threading.Tasks;
 using Newtonsoft.Json;
 
@@ -42,7 +43,7 @@ namespace Otlobli.Tests
                 PhoneNumber2 = "8756344565",
                 Website = "www.has.com",
                 Email = "hasan@h.com",
-                //Logo = new byte[0],
+                Logo = File.ReadAllBytes("res-img.jpg"),
                 StartWorkTime = "8:00",
                 EndWorkTime = "20:01",
                 MinAmountForFreeDelivery = 25,
@@ -52,7 +53,7 @@ namespace Otlobli.Tests
                 GpsLng = "5346",
                 GpsLat = "488",
                 IsAvailable = true,
-                IsActive = true,
+                //IsActive = true,
                 IsAcceptingDelivery = true,
                 Currency = "TL",
                 FeesPaymentType = FeesPaymentTypes.Monthly,
@@ -164,6 +165,7 @@ namespace Otlobli.Tests
             resToupdate.RestaurantType = "NameUpdated";
             resToupdate.FoodType = "NameUpdated";
             resToupdate.Country = "Syria";
+            resToupdate.Logo = null;
             var resFinal = AutoMapping.DefaultInstanse.Map<RestaurantForReturn>(resToupdate);
             var response = await HttpClient.PostAsJsonAsync(serverUrl + "Restaurant/Update", resFinal);
             Debug.Print(response.Content.ReadAsStringAsync().Result);

@@ -379,8 +379,8 @@ namespace Otlobli.Controllers
                 if (!ModelState.IsValid)
                     return ReturnValidatedResult(ModelState, HttpStatusCode.BadRequest);
 
-                var user = await AppUserManager.FindByNameAsync(model.Email);
-                if (user == null || !(await AppUserManager.IsEmailConfirmedAsync(user.Id)))
+                var user = await AppUserManager.FindByEmailAsync(model.Email);
+                if (user == null /* || !(await AppUserManager.IsEmailConfirmedAsync(user.Id))*/)
                     return ReturnValidatedResult(HttpStatusCode.BadRequest);
 
                 var code = await AppUserManager.GeneratePasswordResetTokenAsync(user.Id);

@@ -149,6 +149,7 @@ namespace Otlobli.DataAccess
             {
                 var rest = AutoMapping.DefaultInstanse.Map<Restaurant>(resForAdd);
                 rest.CreatedByUser = userName;
+                rest.IsActive = true;
 
                 if (!string.IsNullOrWhiteSpace(resForAdd.City))
                 {
@@ -208,7 +209,7 @@ namespace Otlobli.DataAccess
                 //.AsNoTracking()
                 // in update, we will not send the logo, so we shouldn't delete it when update
                 var oldItem = context.Restaurants.First(r => r.Id == resForUpdate.Id);
-                if (updatedItem.Logo == null && oldItem.Logo != null && oldItem.Logo.Length > 0)
+                if (updatedItem.Logo == null || updatedItem.Logo.Length == 0)
                     updatedItem.Logo = oldItem.Logo;
 
                 context.Entry(oldItem).CurrentValues.SetValues(updatedItem);
