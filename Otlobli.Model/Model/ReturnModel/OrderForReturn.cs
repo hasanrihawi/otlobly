@@ -50,6 +50,8 @@ namespace Otlobli.Model
 
         public double TotalPrice { get; set; }
 
+        public string Currency { get; set; }
+
         public List<OrderDetailForReturn> OrderDetails { get; set; }
 
         public List<RatingForReturn> Ratings { get; set; }
