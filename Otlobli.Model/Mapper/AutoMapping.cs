@@ -141,6 +141,7 @@ namespace Otlobli.Model
                     .ForMember(d => d.MealId, y => y.MapFrom(s => s.Meal.Id))
                     .ForMember(d => d.Name, y => y.MapFrom(s => s.Meal.NameArabic))
                     .ForMember(d => d.Description, y => y.MapFrom(s => s.Meal.DescriptionArabic))
+                    .ForMember(d => d.Image, y => y.MapFrom(s => s.Meal.Images.FirstOrDefault()))
                     .ForMember(d => d.OrderId, y => y.MapFrom(s => s.Order.Id));
 
                 cfg.CreateMap<OrderDetailForReturn, OrderDetail>();
@@ -294,6 +295,7 @@ namespace Otlobli.Model
                     .ForMember(d => d.MealId, y => y.MapFrom(s => s.Meal.Id))
                     .ForMember(d => d.Name, y => y.MapFrom(s => s.Meal.NameEnglish))
                     .ForMember(d => d.Description, y => y.MapFrom(s => s.Meal.DescriptionEnglish))
+                    .ForMember(d => d.Image, y => y.MapFrom(s => s.Meal.Images.FirstOrDefault()))
                     .ForMember(d => d.OrderId, y => y.MapFrom(s => s.Order.Id));
                 cfg.CreateMap<OrderDetailForReturn, OrderDetail>();
 

@@ -20,7 +20,7 @@ namespace Otlobli.DataAccess
             {
                 Take = searchCriteria.DisplayCount,
                 Skip = searchCriteria.DisplayStart,
-                IncludeProperties = "Restaurant, User, Coupon, OrderDetails.Meal, Ratings.User",
+                IncludeProperties = "Restaurant, User, Coupon, OrderDetails.Meal.Images, Ratings.User",
             };
             query.AddSortCriteria(new ExpressionSortCriteria<Order, DateTime>
                                   (x => x.CreatedDateTime,
@@ -50,7 +50,7 @@ namespace Otlobli.DataAccess
             using (var context = new ApplicationDbContext())
             {
                 var item = context.Orders.Include("User").Include("Restaurant").Include("Coupon")
-                    .Include("OrderDetails.Meal").Include("Ratings.User")
+                    .Include("OrderDetails.Meal.Images").Include("Ratings.User")
                     .SingleOrDefault(it => it.Id == getCriteria.Id);
                 if (item == null)
                     throw new NotFoundException("Specified Order is not found");
