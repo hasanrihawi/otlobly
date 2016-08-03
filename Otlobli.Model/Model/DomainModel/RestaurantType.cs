@@ -13,6 +13,7 @@ namespace Otlobli.Model
         {
             Id = Guid.NewGuid();
             CreatedDateTime = DateTime.UtcNow;
+            IsActive = true;
         }
 
 

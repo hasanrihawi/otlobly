@@ -11,6 +11,7 @@ namespace Otlobli.Model
             Id = Guid.NewGuid();
             CreatedDateTime = DateTime.UtcNow;
             Cities = new List<City>();
+            IsActive = true;
         }
 
         [Key]

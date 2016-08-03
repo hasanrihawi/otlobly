@@ -49,7 +49,7 @@ namespace Otlobli.DataAccess.Migrations
                         City = "a",
                         Region = "a",
                         FullAddress = "a",
-
+                        IsActive = true,
                         //PasswordHash = new PasswordHasher().HashPassword("REDACTED"),
                     };
 

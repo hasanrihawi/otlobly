@@ -149,7 +149,6 @@ namespace Otlobli.DataAccess
             {
                 var rest = AutoMapping.DefaultInstanse.Map<Restaurant>(resForAdd);
                 rest.CreatedByUser = userName;
-                rest.IsActive = true;
 
                 if (!string.IsNullOrWhiteSpace(resForAdd.City))
                 {

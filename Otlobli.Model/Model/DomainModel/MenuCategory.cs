@@ -11,6 +11,7 @@ namespace Otlobli.Model
             Id = Guid.NewGuid();
             CreatedDateTime = DateTime.UtcNow;
             Menus = new List<Menu>();
+            IsActive = true;
         }
 
         [Key]

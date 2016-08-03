@@ -14,6 +14,7 @@ namespace Otlobli.Model
             Managers = new List<User>();
             Coupons = new List<Coupon>();
             Menus = new List<Menu>();
+            IsActive = true;
         }
 
         [Key]
