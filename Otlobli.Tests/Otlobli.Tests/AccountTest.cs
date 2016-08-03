@@ -126,7 +126,7 @@ namespace Otlobli.Tests
             var roleForAssign = new RoleForAssign()
             {
                 UserId = users[0].Id.ToString(),
-                Role = "WebsiteManager",
+                Role = "WebsiteAdmin",
             };
             var response = await HttpClient.PostAsJsonAsync(serverUrl + "Account/AssignRolesToUser", roleForAssign);
             Debug.Print(response.Content.ReadAsStringAsync().Result);
