@@ -141,7 +141,7 @@ namespace Otlobli.Controllers
 
         // DELETE api/meal/Delete
         [HttpPost]
-        [Authorize(Roles = RolesNames.WebsiteAdmin)]
+        [Authorize(Roles = RolesNames.AdminsAndOwner)]
         public IHttpActionResult Delete(DeleteCriteria deleteCriteria)
         {
             try

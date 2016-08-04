@@ -19,15 +19,14 @@
         }
 
         function getTopRated() {
-
             restaurantsService.getTopRatedRestaurants().then(function (results) {
-                for (var index = 0; index < results.length; index++) {
-                    if (!results[index].logoImg) {
-                        if (!results[index].logo) {
-                            results[index].logoImg = 'img/noPicture110.jpg';
+                for (var i = 0; i < results.length; i++) {
+                    if (!results[i].logoImg) {
+                        if (!results[i].logo) {
+                            results[i].logoImg = 'img/noPicture110.jpg';
                         }
                         else {
-                            results[index].logoImg = 'data:image/png;base64,' + results[index].logo;
+                            results[i].logoImg = 'data:image/png;base64,' + results[i].logo;
                         }
                     }
                 }

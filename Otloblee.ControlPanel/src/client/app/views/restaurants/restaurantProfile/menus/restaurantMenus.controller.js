@@ -79,8 +79,6 @@
                 if (result) {
                     growlService.growl('تم الحذف بنجاح', 'success');
                 }
-                
-
             });
         }
         function activate() {

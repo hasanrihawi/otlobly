@@ -103,8 +103,8 @@
             restaurantsService.showMoreRestaurants().then(function (result) {
                 if (result.showAll) {
                     vm.showAll = true;
-                    activate();
                 }
+                   activate();
             });
         }
 

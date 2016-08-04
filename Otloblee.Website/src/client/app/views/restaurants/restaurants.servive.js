@@ -33,6 +33,7 @@
         var selectedResturantId;
         var service = {
             getAll: getAllRestaurants,
+            getGoogleRestaurants: getGoogleRestaurants,
             showMoreRestaurants: showMoreRestaurants,
             getTopRatedRestaurants: getTopRatedRestaurants,
             getLocation: getLocation,
@@ -69,6 +70,23 @@
         };
 
         return service;
+
+        function getGoogleRestaurants() {
+            var thislocation = getLocation().split(',');
+            var lat = thislocation[0];
+            var lng = thislocation[1];
+            console.log(lat + '    ' + lng);
+            return $http.get('http://maps.googleapis.com/maps/api/place/nearbysearch/json?location=-33.8670522,151.1957362&radius=5000&type=restaurant&key=AIzaREDACTEDREDACTEDREDACTEDREDACTEDXX')
+                .then(getAllRestaurantsComplete)
+                .catch(function (message) {
+                    exception.catcher('XHR Failed for Getting Restaurants')(message);
+                });
+            function getAllRestaurantsComplete(data, status, headers, config) {
+                localTopRatedRestaurants = data.data.result;
+                return localTopRatedRestaurants;
+            }
+
+        }
 
         function addToFilterByType(filter) {
             filterByType.push(filter);
@@ -236,7 +254,7 @@
             if (restaurantFilters.restaurantType != '') {
                 restaurantTypeFilter = '&RestaurantType=' + restaurantFilters.restaurantType;
             }
-            return $http.get('api/Restaurant/SearchSummary?DisplayCount=10&lng=' + getLang() + typeFilter + restaurantTypeFilter)
+            return $http.get('api/Restaurant/SearchSummary?DisplayCount=300&lng=' + getLang() + typeFilter + restaurantTypeFilter)
                 .then(getAllRestaurantsComplete)
                 .catch(function (message) {
                     exception.catcher('XHR Failed for Getting Restaurants')(message);

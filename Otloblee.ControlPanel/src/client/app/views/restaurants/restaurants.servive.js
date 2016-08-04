@@ -361,15 +361,17 @@
         }
 
         function deleteMeal(mealId) {
-            return $http.post('api/meal/Delete', { "id": mealId.toString() })
-
+                return $http.post('api/meal/delete', {
+                Id:mealId
+            })
                 .then(deleteMealComplete)
                 .catch(function (message) {
-                    exception.catcher('XHR Failed for delete Meal ')(message);
+                    exception.catcher('XHR Failed for Add Menus')(message);
                 });
 
             function deleteMealComplete(data, status, headers, config) {
-                return data.data;
+                return data.data.result;
+
             }
         }
         function getPhotos(restaurantId) {
