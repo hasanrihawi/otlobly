@@ -80,21 +80,15 @@ namespace Otlobli.Tests
                     new OrderDetailForAdd()
                     {
                         MealId = meals[0].Id,
-                        Count = 1,
+                        Count = 5,
                         UserNotes = "بدون مخلل لو سمحت",
                     },
                     new OrderDetailForAdd()
                     {
                         MealId = meals[1].Id,
-                        Count = 2,
+                        Count = 4,
                         UserNotes = "بدون مخلل لو سمحت",
                     },
-                    new OrderDetailForAdd()
-                    {
-                        MealId = meals[3].Id,
-                        Count = 2,
-                        UserNotes = "بدون مخلل لو سمحت",
-                    }
                 }
             };
             var response = await HttpClient.PostAsJsonAsync(serverUrl + "Order/Add", Order);
@@ -124,21 +118,15 @@ namespace Otlobli.Tests
                     new OrderDetailForAdd()
                     {
                         MealId = meals[0].Id,
-                        Count = 1,
+                        Count = 5,
                         UserNotes = "بدون مخلل لو سمحت",
                     },
                     new OrderDetailForAdd()
                     {
                         MealId = meals[1].Id,
-                        Count = 2,
+                        Count = 4,
                         UserNotes = "بدون مخلل لو سمحت",
                     },
-                    new OrderDetailForAdd()
-                    {
-                        MealId = meals[3].Id,
-                        Count = 2,
-                        UserNotes = "بدون مخلل لو سمحت",
-                    }
                 }
             };
             var response = await HttpClient.PostAsJsonAsync(serverUrl + "Order/Add", Order);

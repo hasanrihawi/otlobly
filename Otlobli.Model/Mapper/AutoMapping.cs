@@ -133,6 +133,7 @@ namespace Otlobli.Model
                     .ForMember(d => d.RestaurantName, y => y.MapFrom(s => s.Restaurant.NameArabic))
                     .ForMember(d => d.SubTotalPrice, y => y.MapFrom(s => s.OrderDetails.Sum(x => x.Price)))
                     .ForMember(d => d.TotalPrice, y => y.MapFrom(s => calcTotalPrice(s)))
+                    .ForMember(d => d.Currency, y => y.MapFrom(s => s.Restaurant.Currency))
                     .ForMember(d => d.CouponId, y => y.MapFrom(s => s.Coupon.Id));
 
                 cfg.CreateMap<OrderDetailForAdd, OrderDetail>();
@@ -140,6 +141,7 @@ namespace Otlobli.Model
                     .ForMember(d => d.MealId, y => y.MapFrom(s => s.Meal.Id))
                     .ForMember(d => d.Name, y => y.MapFrom(s => s.Meal.NameArabic))
                     .ForMember(d => d.Description, y => y.MapFrom(s => s.Meal.DescriptionArabic))
+                    .ForMember(d => d.Image, y => y.MapFrom(s => s.Meal.Images.FirstOrDefault()))
                     .ForMember(d => d.OrderId, y => y.MapFrom(s => s.Order.Id));
 
                 cfg.CreateMap<OrderDetailForReturn, OrderDetail>();
@@ -149,6 +151,7 @@ namespace Otlobli.Model
                 cfg.CreateMap<Country, CountryForReturn>()
                     .ForMember(d => d.Name, y => y.MapFrom(s => s.NameArabic));
 
+                cfg.CreateMap<CityForReturn, City>();
                 cfg.CreateMap<CityForAdd, City>();
                 cfg.CreateMap<City, CityForReturn>()
                     .ForMember(d => d.Name, y => y.MapFrom(s => s.NameArabic));
@@ -285,6 +288,7 @@ namespace Otlobli.Model
                     .ForMember(d => d.RestaurantName, y => y.MapFrom(s => s.Restaurant.NameEnglish))
                     .ForMember(d => d.SubTotalPrice, y => y.MapFrom(s => s.OrderDetails.Sum(x => x.Price)))
                     .ForMember(d => d.TotalPrice, y => y.MapFrom(s => calcTotalPrice(s)))
+                    .ForMember(d => d.Currency, y => y.MapFrom(s => s.Restaurant.Currency))
                     .ForMember(d => d.CouponId, y => y.MapFrom(s => s.Coupon.Id));
 
                 cfg.CreateMap<OrderDetailForAdd, OrderDetail>();
@@ -292,6 +296,7 @@ namespace Otlobli.Model
                     .ForMember(d => d.MealId, y => y.MapFrom(s => s.Meal.Id))
                     .ForMember(d => d.Name, y => y.MapFrom(s => s.Meal.NameEnglish))
                     .ForMember(d => d.Description, y => y.MapFrom(s => s.Meal.DescriptionEnglish))
+                    .ForMember(d => d.Image, y => y.MapFrom(s => s.Meal.Images.FirstOrDefault()))
                     .ForMember(d => d.OrderId, y => y.MapFrom(s => s.Order.Id));
                 cfg.CreateMap<OrderDetailForReturn, OrderDetail>();
 
@@ -300,6 +305,7 @@ namespace Otlobli.Model
                 cfg.CreateMap<Country, CountryForReturn>()
                     .ForMember(d => d.Name, y => y.MapFrom(s => s.NameEnglish));
 
+                cfg.CreateMap<CityForReturn, City>();
                 cfg.CreateMap<CityForAdd, City>();
                 cfg.CreateMap<City, CityForReturn>()
                     .ForMember(d => d.Name, y => y.MapFrom(s => s.NameEnglish));

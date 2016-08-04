@@ -60,10 +60,10 @@ namespace Otlobli.DataAccess
         {
             using (var context = new ApplicationDbContext())
             {
-                var rest = AutoMapping.DefaultInstanse.Map<Country>(resForAdd);
-                context.Countries.Add(rest);
+                var item = AutoMapping.DefaultInstanse.Map<Country>(resForAdd);
+                context.Countries.Add(item);
                 context.SaveChanges();
-                return AutoMapping.DefaultInstanse.Map<CountryForReturn>(rest);
+                return AutoMapping.DefaultInstanse.Map<CountryForReturn>(item);
             }
         }
 

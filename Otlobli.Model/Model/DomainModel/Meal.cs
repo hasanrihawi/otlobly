@@ -13,6 +13,7 @@ namespace Otlobli.Model
             DiscountStartDateTime = DateTime.UtcNow.AddDays(-1);
             DiscountEndDateTime = DateTime.UtcNow.AddDays(-1);
             Images = new List<ImageForMeal>();
+            IsActive = true;
         }
 
         [Key]

@@ -48,6 +48,7 @@ namespace Otlobli.Tests
             var response = await HttpClient.PostAsJsonAsync(serverUrl + "Meal/Add", meal);
             var response1 = await HttpClient.PostAsJsonAsync(serverUrl + "Meal/Add", meal);
             var response2 = await HttpClient.PostAsJsonAsync(serverUrl + "Meal/Add", meal);
+            var response3 = await HttpClient.PostAsJsonAsync(serverUrl + "Meal/Add", meal);
             Debug.Print(response.Content.ReadAsStringAsync().Result);
             Assert.AreEqual(HttpStatusCode.Created, response.StatusCode);
         }

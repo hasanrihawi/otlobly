@@ -28,5 +28,7 @@ namespace Otlobli.Model
 
         public string UserNotes { get; set; }
 
+        public ImageForMealForReturnSummary Image { get; set; }
+
     }
 }
