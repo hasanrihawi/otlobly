@@ -25,6 +25,10 @@ namespace Otlobli.DataAccess
                 Skip = searchCriteria.DisplayStart,
                 LanguageFilter = searchCriteria.Lng,
             };
+
+            if (searchCriteria.RestaurantId != Guid.Empty)
+                query.AddFilter(restaurant => restaurant.Id == searchCriteria.RestaurantId);
+
             return query;
         }
 
