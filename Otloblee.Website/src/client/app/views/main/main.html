@@ -3,11 +3,11 @@
     <ui-gmap-google-map center='vm.map2.center' zoom='8'></ui-gmap-google-map>
     <div id="hero_video">
         <div id="sub_content">
-            <h1 translate="MainPage.OrderTakeawayorDeliveryFood">Order Takeaway or Delivery Food</h1>
+              <h1 style="margin-top:0px;" translate="MainPage.Otloblee"></h1>
+            <h1 style="margin-top:0px;" translate="MainPage.OrderTakeawayorDeliveryFood">Order Takeaway or Delivery Food</h1>
             <p translate="MainPage.SearchNotes">
 
             </p>
-           
                 <div id="custom-search-input">
                     <div class="input-group">
                         <button ng-click="vm.getLocation()" translate="MainPage.SearchButton" class="search-query"></button>
@@ -88,142 +88,36 @@
         </div>
 
         <div class="row">
-            <div class="col-md-6">
-                <a href="detail_page.html" class="strip_list">
-                    <div class="ribbon_1">Popular</div>
-                    <div class="desc">
-                        <div class="thumb_strip">
-                            <img src="img/thumb_restaurant.jpg" alt="">
+            <div class="col-md-12">
+                <div ng-repeat="restaurant in vm.getTopRated" class="col-md-6">
+                <a   href="" class="strip_list">
+                    <div class="ribbon_1">اعلى تقييم</div>
+                   <!-- End desc-->
+                     <div class="desc">
+                           <div class="thumb_strip">
+                           <img src="{{restaurant.logoImg}}" alt="">
                         </div>
-                        <div class="rating">
-                            <i class="icon_star voted"></i><i class="icon_star voted"></i><i class="icon_star voted"></i><i class="icon_star voted"></i><i class="icon_star"></i>
+                            <div class="rating">
+                                <ng-rate-it step="1" read-only="true" ng-model="restaurant.rate"></ng-rate-it>
+                            </div>
+                            <h3>{{restaurant.name}}</h3>
+                            <div class="type">
+                                {{restaurant.foodType}} / {{restaurant.restaurantType}}
+                            </div>
+                            <div class="location">
+                                {{restaurant.fullAddress}} <span class="opening"  translate="Restaurnts.StartWorkAt">   </span>{{restaurant.startWorkTime}}. <span  translate="Restaurnts.LessValue"></span>            : {{restaurant.currency +' '+restaurant.minAmountForFreeDelivery}}
+                            </div>
+                            <ul>
+                                <li ng-show='restaurant.isOpen' > <span translate="Restaurnts.RestaurantIsOpen"></span> <i class="icon_check_alt2 ok"></i></li>
+                                <li ng-show='!restaurant.isOpen'>  <span translate="Restaurnts.RestaurantIsClose"></span> <i class="icon_check_alt2 no"></i></li>
+                            </ul>
                         </div>
-                        <h3>Taco Mexican</h3>
-                        <div class="type">
-                            Mexican / American
-                        </div>
-                        <div class="location">
-                            135 Newtownards Road, Belfast, BT4. <span class="opening">Opens at 17:00</span>
-                        </div>
-                        <ul>
-                            <li>Take away<i class="icon_check_alt2 ok"></i></li>
-                            <li>Delivery<i class="icon_check_alt2 ok"></i></li>
-                        </ul>
-                    </div><!-- End desc-->
-                </a><!-- End strip_list-->
-                <a href="detail_page.html" class="strip_list">
-                    <div class="ribbon_1">Popular</div>
-                    <div class="desc">
-                        <div class="thumb_strip">
-                            <img src="img/thumb_restaurant_2.jpg" alt="">
-                        </div>
-                        <div class="rating">
-                            <i class="icon_star voted"></i><i class="icon_star voted"></i><i class="icon_star voted"></i><i class="icon_star voted"></i><i class="icon_star"></i>
-                        </div>
-                        <h3>Naples Pizza</h3>
-                        <div class="type">
-                            Italian / Pizza
-                        </div>
-                        <div class="location">
-                            135 Newtownards Road, Belfast, BT4. <span class="opening">Opens at 17:00</span>
-                        </div>
-                        <ul>
-                            <li>Take away<i class="icon_check_alt2 ok"></i></li>
-                            <li>Delivery<i class="icon_check_alt2 ok"></i></li>
-                        </ul>
-                    </div><!-- End desc-->
-                </a><!-- End strip_list-->
-                <a href="detail_page.html" class="strip_list">
-                    <div class="ribbon_1">Popular</div>
-                    <div class="desc">
-                        <div class="thumb_strip">
-                            <img src="img/thumb_restaurant_3.jpg" alt="">
-                        </div>
-                        <div class="rating">
-                            <i class="icon_star voted"></i><i class="icon_star voted"></i><i class="icon_star voted"></i><i class="icon_star voted"></i><i class="icon_star"></i>
-                        </div>
-                        <h3>Japan Food</h3>
-                        <div class="type">
-                            Sushi / Japanese
-                        </div>
-                        <div class="location">
-                            135 Newtownards Road, Belfast, BT4. <span class="opening">Opens at 17:00</span>
-                        </div>
-                        <ul>
-                            <li>Take away<i class="icon_check_alt2 ok"></i></li>
-                            <li>Delivery<i class="icon_check_alt2 ok"></i></li>
-                        </ul>
-                    </div><!-- End desc-->
-                </a><!-- End strip_list-->
-            </div><!-- End col-md-6-->
-            <div class="col-md-6">
-                <a href="detail_page.html" class="strip_list">
-                    <div class="ribbon_1">Popular</div>
-                    <div class="desc">
-                        <div class="thumb_strip">
-                            <img src="img/thumb_restaurant_4.jpg" alt="">
-                        </div>
-                        <div class="rating">
-                            <i class="icon_star voted"></i><i class="icon_star voted"></i><i class="icon_star voted"></i><i class="icon_star voted"></i><i class="icon_star"></i>
-                        </div>
-                        <h3>Sushi Gold</h3>
-                        <div class="type">
-                            Sushi / Japanese
-                        </div>
-                        <div class="location">
-                            135 Newtownards Road, Belfast, BT4. <span class="opening">Opens at 17:00</span>
-                        </div>
-                        <ul>
-                            <li>Take away<i class="icon_check_alt2 ok"></i></li>
-                            <li>Delivery<i class="icon_close_alt2 no"></i></li>
-                        </ul>
-                    </div><!-- End desc-->
-                </a><!-- End strip_list-->
-                <a href="detail_page.html" class="strip_list">
-                    <div class="ribbon_1">Popular</div>
-                    <div class="desc">
-                        <div class="thumb_strip">
-                            <img src="img/thumb_restaurant_5.jpg" alt="">
-                        </div>
-                        <div class="rating">
-                            <i class="icon_star voted"></i><i class="icon_star voted"></i><i class="icon_star voted"></i><i class="icon_star voted"></i><i class="icon_star"></i>
-                        </div>
-                        <h3>Dragon Tower</h3>
-                        <div class="type">
-                            Chinese / Thai
-                        </div>
-                        <div class="location">
-                            135 Newtownards Road, Belfast, BT4. <span class="opening">Opens at 17:00</span>
-                        </div>
-                        <ul>
-                            <li>Take away<i class="icon_check_alt2 ok"></i></li>
-                            <li>Delivery<i class="icon_check_alt2 ok"></i></li>
-                        </ul>
-                    </div><!-- End desc-->
-                </a><!-- End strip_list-->
-                <a href="detail_page.html" class="strip_list">
-                    <div class="ribbon_1">Popular</div>
-                    <div class="desc">
-                        <div class="thumb_strip">
-                            <img src="img/thumb_restaurant_6.jpg" alt="">
-                        </div>
-                        <div class="rating">
-                            <i class="icon_star voted"></i><i class="icon_star voted"></i><i class="icon_star voted"></i><i class="icon_star voted"></i><i class="icon_star"></i>
-                        </div>
-                        <h3>China Food</h3>
-                        <div class="type">
-                            Chinese / Vietnam
-                        </div>
-                        <div class="location">
-                            135 Newtownards Road, Belfast, BT4. <span class="opening">Opens at 17:00</span>
-                        </div>
-                        <ul>
-                            <li>Take away<i class="icon_check_alt2 ok"></i></li>
-                            <li>Delivery<i class="icon_check_alt2 ok"></i></li>
-                        </ul>
-                    </div><!-- End desc-->
                 </a><!-- End strip_list-->
             </div>
+             
+                
+            </div><!-- End col-md-6-->
+            
         </div><!-- End row -->
 
     </div><!-- End container -->
@@ -241,9 +135,9 @@
     <div class="parallax-content">
         <div class="sub_content">
             <i class="icon_mug"></i>
-            <h3>توصيل وجبتك الى اي مكان تريده</h3>
-            <p>
-                هل انت في منزلك, عملك, مكان آخر. فقط قم باختيار وجبتك وموقع اطلبلي سيقوم بالطلب
+            <h3 translate="MainPage.DeliveryToAnyWhere"></h3>
+            <p translate="MainPage.DeliveryToAnyWhereComment">
+                
             </p>
         </div><!-- End sub_content -->
     </div><!-- End subheader -->

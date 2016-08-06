@@ -17,7 +17,6 @@
         vm.restaurantInfo = null;
         vm.addToOrders = addToOrders;
         vm.bill = restaurantsService.bill.get();
-
         vm.removeOrder = removeOrder;
         activate();
 

@@ -43,7 +43,7 @@
             }
         }
         function getNewOrders(userId, roleName) {
-            return $http.get('api/order/search')
+            return $http.get('api/order/search?SpecificPeriodValue=3')
                 .then(getAllOrdersComplete)
                 .catch(function (message) {
                     exception.catcher('XHR Failed for getAllOrders')(message);

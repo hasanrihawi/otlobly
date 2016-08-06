@@ -64,6 +64,8 @@
     <Content Include="src\client\css\rightToLeft.css" />
     <Content Include="src\client\img\dining.jpg" />
     <Content Include="src\client\img\thumb.php.jpg" />
+    <Content Include="src\client\js\angular-cordova-geolocation-master\src\cordovaGeolocationModule.js" />
+    <Content Include="src\client\js\angular-cordova-geolocation-master\src\cordovaGeolocationModule.min.js" />
     <Content Include="src\client\js\bootstrap.js" />
     <Content Include="src\client\js\bootstrap.min.js" />
     <Content Include="src\client\js\cat_nav_mobile.js" />
@@ -84,6 +86,7 @@
     <Content Include="src\client\js\jquery.sliderPro.min.js" />
     <Content Include="src\client\js\map.js" />
     <Content Include="src\client\js\map_single.js" />
+    <Content Include="src\client\js\menu.js" />
     <Content Include="src\client\js\modernizr.js" />
     <Content Include="src\client\js\morphext.js" />
     <Content Include="src\client\js\morphext.min.js" />
@@ -255,6 +258,10 @@
     <Content Include="src\client\img\slider_single_restaurant\.DS_Store" />
     <Content Include="src\client\img\slides\.DS_Store" />
     <Content Include="src\client\js\.DS_Store" />
+    <Content Include="src\client\js\angular-cordova-geolocation-master\.travis.yml" />
+    <Content Include="src\client\js\angular-cordova-geolocation-master\bower.json" />
+    <Content Include="src\client\js\angular-cordova-geolocation-master\package.json" />
+    <Content Include="src\client\js\angular-cordova-geolocation-master\README.md" />
     <None Include="Web.Debug.config">
       <DependentUpon>Web.config</DependentUpon>
     </None>

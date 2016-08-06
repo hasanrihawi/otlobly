@@ -690,6 +690,7 @@ video {
 	text-align:center;
 	position:absolute;
 	right:15px;
+    
 	top:0;
 }
 .high_light a:hover{
@@ -782,7 +783,7 @@ a#filters_col_bt .icon_set_1_icon-65{
 	padding:20px;
 	position:relative;
 	border: 1px solid #ededed;
-	min-height:152px;
+	height:200px;
 	margin-bottom:30px;
 	line-height:1.3;
 	display:block;
@@ -1696,14 +1697,10 @@ s.checkbox-holder {
 
 /* 3.6 Map */
 .marker_info {
-    width: 250px;
-    height: 280px;
-	padding:20px;
     border-radius: 3px;
 	text-align:center;
 	background: #FFF;
     background: rgba(255, 255, 255, 0.9);
-    position: relative;
     z-index: 9999999;
 	font-family:"Helvetica Neue", Helvetica, Arial, sans-serif;
 }
@@ -2128,3 +2125,6 @@ header.sticky {
 	z-index:999999!important; 
 	direction: ltr!important
 }
+
+
+

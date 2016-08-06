@@ -11,7 +11,7 @@
 
         var accessLevels = routingConfig.accessLevels,
             userRoles = routingConfig.userRoles,
-            currentUser = $cookieStore.get('user') || { id: '', username: '', email: '', token: '', firstName: '', lastName: '', expired: '', role: userRoles.public };
+            currentUser = $cookieStore.get('user') || { id: '', username: '', email: '', token: '', firstName: '', lastName: '', expired: '',restaurantId: '', role: userRoles.public };
         //$cookieStore.remove('user');
 
         var service = {
@@ -38,10 +38,7 @@
             return userRoles[roleName];
         }
         function changeUser(userInfo) {
-            console.log(userInfo);
-            var _user = { id: userInfo.Id, email: userInfo.Email, username: userInfo.UserName, firstName: userInfo.FirstName, lastName: userInfo.LastName, expired: userInfo.expires_in, token: userInfo.access_token, role: getRole(userInfo.Roles) };
-            console.log(_user);
-
+            var _user = { id: userInfo.Id, email: userInfo.Email, username: userInfo.UserName, firstName: userInfo.FirstName, lastName: userInfo.LastName, expired: userInfo.expires_in,restaurantId: userInfo.RestaurantId, token: userInfo.access_token, role: getRole(userInfo.Roles) };
             $cookieStore.put('user', _user);
             angular.extend(currentUser, _user);
         }
@@ -50,13 +47,6 @@
             if (role === undefined) {
                 role = currentUser.role;
             }
-            console.log("currentUser");
-
-            console.log(currentUser.role);
-            console.log("role");
-            console.log(role);
-
-
             return accessLevel.bitMask & role.bitMask;
         }
 
@@ -84,7 +74,6 @@
                     headers: {'Content-Type': 'application/x-www-form-urlencoded'}
                 })
                 .then(function (userInfo) {
-                    console.log(userInfo);
                     changeUser(userInfo.data);
                     return userInfo.data;
                 })

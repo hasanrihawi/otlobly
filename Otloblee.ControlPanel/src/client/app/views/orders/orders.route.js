@@ -35,7 +35,7 @@
                         }
                     }
                 }
-            },{
+            }, {
                 state: 'orders.newOrders',
                 config: {
                     url: '/newOrders',
@@ -57,7 +57,7 @@
                     }
                 }
             }
-,{
+            , {
                 state: 'orders.orderDetails',
                 config: {
                     url: '/orderDetails?orderId',
@@ -78,9 +78,30 @@
                         }
                     }
                 }
+            }, {
+                state: 'orders.invoice',
+                config: {
+                    url: '/invoice?orderId',
+                    data: {
+                        access: access.User
+                    },
+                    views: {
+                        'header': {
+                            templateUrl: 'app/layout/header/header.html'
+                        },
+                        'footer': {
+                            templateUrl: 'app/layout/footer/footer.html'
+                        },
+                        'content@': {
+                            templateUrl: 'app/views/orders/invoice/invoice.html',
+                            controller: 'invoiceController',
+                            controllerAs: 'vm'
+                        }
+                    }
+                }
             }
 
-            
+
         ];
     }
 })();

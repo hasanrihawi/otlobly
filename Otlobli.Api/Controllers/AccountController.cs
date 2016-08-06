@@ -371,6 +371,7 @@ namespace Otlobli.Controllers
         }
 
         [HttpPost]
+        [AllowAnonymous]
         public async Task<IHttpActionResult> ForgotPassword(ForgotPasswordModel model)
         {
             try

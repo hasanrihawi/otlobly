@@ -1,5 +1,5 @@
 /* Help configure the state-base ui.router */
-(function() {
+(function () {
     'use strict';
 
     angular
@@ -17,14 +17,14 @@
 
         // $locationProvider.html5Mode(true);
 
-        this.configure = function(cfg) {
+        this.configure = function (cfg) {
             angular.extend(config, cfg);
         };
 
         this.$get = RouterHelper;
-        RouterHelper.$inject = ['$location', '$rootScope', '$state', 'logger',  'auth','$translate'];
+        RouterHelper.$inject = ['$location', '$rootScope', '$state', 'logger', 'auth', '$translate','cssInjector'];
         /* @ngInject */
-        function RouterHelper($location, $rootScope, $state, logger, auth,$translate) {
+        function RouterHelper($location, $rootScope, $state, logger, auth, $translate,cssInjector) {
             var handlingStateChangeError = false;
             var hasOtherwise = false;
             var stateCounts = {
@@ -61,7 +61,7 @@
                 // On routing error, go to the dashboard.
                 // Provide an exit clause if it tries to do it twice.
                 $rootScope.$on('$stateChangeError',
-                    function(event, toState, toParams, fromState, fromParams, error) {
+                    function (event, toState, toParams, fromState, fromParams, error) {
                         if (handlingStateChangeError) {
                             return;
                         }
@@ -88,42 +88,57 @@
                     }
                     else if (!auth.authorize(toState.data.access)) {
 
-                        $translate('Messages.NotAuthrized').then(function(title) {
+                        $translate('Messages.NotAuthrized').then(function (title) {
                             logger.warning(title, [toState]);
-                    });
+                        });
 
-                    event.preventDefault();
+                        event.preventDefault();
 
-                    if (fromState.url === '^') {
-                        if (auth.isLoggedIn()) {
-                            $state.go('404');
-                        } else {
-                            $rootScope.error = null;
-                            $state.go('loginApp');
+                        if (fromState.url === '^') {
+                            if (auth.isLoggedIn()) {
+                                $state.go('404');
+                            } else {
+                                $rootScope.error = null;
+                                $state.go('loginApp');
+                            }
                         }
                     }
-                }
                 });
-        }
+            }
 
-        function init() {
-            handleRoutingErrors();
-            updateDocTitle();
-            checkAuthOnStateChangeStart();
-        }
+            function init() {
+                handleRoutingErrors();
+                updateDocTitle();
+                checkAuthOnStateChangeStart();
+            }
 
-        function getStates() { return $state.get(); }
+            function getStates() { return $state.get(); }
 
-        function updateDocTitle() {
-            $rootScope.$on('$stateChangeSuccess',
-                function(event, toState, toParams, fromState, fromParams) {
-                    stateCounts.changes++;
-                    handlingStateChangeError = false;
-                    var title = config.docTitle + ' ' + (toState.title || '');
-                    $rootScope.title = title; // data bind to <title>
-                }
-            );
+            function updateDocTitle() {
+                $rootScope.$on('$stateChangeSuccess',
+                    function (event, toState, toParams, fromState, fromParams) {
+                        stateCounts.changes++;
+                        handlingStateChangeError = false;
+                        var title = config.docTitle + ' ' + (toState.title || '');
+                        $rootScope.title = title; // data bind to <title>
+                    }
+                );
+            }
+            function checkLanguage() {
+                $rootScope.$on('$stateChangeSuccess',
+                    function (event, toState, toParams, fromState, fromParams) {
+                        if ($translate.use() == 'ar') {
+                            alert('add css');
+                            cssInjector.add("//cdn.rawgit.com/morteza/bootstrap-rtl/v3.3.4/dist/css/bootstrap-rtl.min.css");
+                            cssInjector.add("/css/rightToLeft.css");
+                        } else
+                            cssInjector.removeAll();
+                    });
+
+
+
+
+            }
         }
     }
-}
 })();

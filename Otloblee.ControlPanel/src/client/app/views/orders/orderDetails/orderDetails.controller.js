@@ -5,8 +5,8 @@
         .module('app.views')
         .controller('orderDetailsController', orderDetailsController);
 
-    orderDetailsController.$inject = ['ordersService', '$stateParams'];
-    function orderDetailsController(ordersService, $stateParams) {
+    orderDetailsController.$inject = ['ordersService', '$stateParams','growlService'];
+    function orderDetailsController(ordersService, $stateParams,growlService) {
         var vm = this;
         vm.items = null;
         vm.order = null;
@@ -21,7 +21,8 @@
 
         function changeState(state) {
             ordersService.changeState($stateParams.orderId,state).then(function (result) {
-                console.log(result);
+                              growlService.growl('تم تعديل حالة الطلب', 'success');
+                               getDetails();
             });
 
         }

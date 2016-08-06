@@ -26,13 +26,8 @@
         <li data-ui-sref-active="active">
             <a data-ui-sref="dashboard" data-ng-click="mactrl.sidebarStat($event)"><i class="zmdi zmdi-home"></i><span translate="Slider.DashBoard">DashBoard</span> </a>
         </li>
-        <li allowed="WebsiteAdmin" class="sub-menu" data-ng-class="{ 'active toggled': mactrl.$state.includes('headers') }">
-            <a ui-serf="underConstraction" href="" toggle-submenu><i class="zmdi zmdi-view-compact"></i><span translate="Slider.WebsiteInformation">Website Information</span> </a>
-
-        </li>
-        <li allowed="WebsiteAdmin" data-ui-sref-active="active">
-            <a data-ui-sref="underConstraction" data-ng-click="mactrl.sidebarStat($event)"><i class="zmdi zmdi-format-underlined"></i><span translate="Slider.Settings">Settings</span>  </a>
-        </li>
+    
+       
         <li  allowed="WebsiteAdmin"  class="sub-menu" data-ng-class="{ 'active toggled': mactrl.$state.includes('widgets') }">
             <a href="" toggle-submenu><i class="zmdi zmdi-widgets"></i><span translate="Slider.UserManagement"></span></a>
             <ul>
@@ -60,7 +55,7 @@
                 <li allowed="RestaurantManager,RestaurantAdmin"><a data-ui-sref-active="active" data-ui-sref="orders" data-ng-click="mactrl.sidebarStat($event)" translate="Slider.AllOrders">عرض المطاعم التي قمت بإضفتها</a></li>
             </ul>
         </li>
-        <li allowed="WebsiteAdmin,WebsiteManager"  allowed="WebsiteAdmin" class="sub-menu" data-ng-class="{ 'active toggled': mactrl.$state.includes('form') }">
+        <li allowed="WebsiteAdmin,WebsiteManager"   class="sub-menu" data-ng-class="{ 'active toggled': mactrl.$state.includes('form') }">
             <a href="" toggle-submenu><i class="zmdi zmdi-collection-text"></i><span translate="Slider.Reports"></span> </a>
             <ul>
                 <li><a data-ui-sref-active="active" data-ui-sref="underConstraction" data-ng-click="mactrl.sidebarStat($event)">تقارير عن المطاعم</a></li>

@@ -78,7 +78,7 @@ namespace Otlobli.Controllers
 
         // POST api/Rating/Add
         [HttpPost]
-        [Authorize(Roles = RolesNames.Admins)]
+        [Authorize]
         public IHttpActionResult Add(RatingForAdd ratingForAdd)
         {
             try

@@ -30,23 +30,22 @@
             if ($stateParams.code && $stateParams.userId) {
                 vm.successfulAddPage = false;
                 sendConfirmEmail($stateParams.code, $stateParams.userId);
-             
+
             }
         }
 
-
         function registerUser(user) {
             loginService.register(user)
-                            .then(loginSuccess, loginField);
-                                  function loginSuccess(userInfo) {
-                                      var loginData = { userName: user.userName, password: user.password };
-                                      return auth.login(loginData).then(function (result) {
-                                          $state.go('loginApp.confirm');
-                                      });
-                             }
-                             function loginField() {
-                                 logger.error("please try register again")
-                             }
+                .then(loginSuccess, loginField);
+            function loginSuccess(userInfo) {
+                var loginData = { userName: user.userName, password: user.password };
+                return auth.login(loginData).then(function (result) {
+                    $state.go('loginApp.confirm');
+                });
+            }
+            function loginField() {
+                logger.error("please try register again")
+            }
         }
         function getlogin(login) {
             var loginData = { userName: login.userName, password: login.password };
@@ -54,9 +53,14 @@
                 .then(loginSuccess, loginField);
 
             function loginSuccess(userInfo) {
-        
-                console.log(auth.User);
-                $location.path('/');
+                if (userInfo) {
+                    console.log(auth.User);
+                    if (userInfo.RestaurantId) {
+                        $state.go('restaurants.profile', { resturantId: userInfo.RestaurantId });
+                    } else
+                        $location.path('/');
+                } else
+                    logger.error("Wrong username or password")
             }
             function loginField() {
                 vm.customValidation = true;
@@ -70,14 +74,14 @@
             return getlogin(login);
         }
 
-        function sendConfirmEmail(code,userid) {
+        function sendConfirmEmail(code, userid) {
             loginService.confirmEmail(code, userid)
-                             .then(confirmEmailSuccess);
+                .then(confirmEmailSuccess);
             function confirmEmailSuccess(userInfo) {
-                if (userInfo && userInfo.status=='OK') {
+                if (userInfo && userInfo.status == 'OK') {
                     $state.go('loginApp.emailConfirmed');
                 }
-                }
+            }
         }
     }
 })();

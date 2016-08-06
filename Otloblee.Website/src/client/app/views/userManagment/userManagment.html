@@ -9,36 +9,34 @@
     </div><!-- End subheader -->
 </section><!-- End section -->
 <!-- End SubHeader ============================================ -->
-    <div id="position">
-        <div class="container">
-            <ul>
-                <li><a href="#0">Home</a></li>
-                <li><a href="#0">Category</a></li>
-                <li>Page active</li>
-            </ul>
-        </div>
-    </div><!-- Position -->
+ <div id="position">
+    <div class="container">
+        <ul>
+           	<li><a ui-sref='main' href="" translate="Position.MainPage"> </a></li>
+			<li><a href="" translate="Position.NewUser"></a></li>
+        </ul>
+    </div>
+</div><!-- Position -->
     
 <!-- Content ================================================== -->
 <div class="container margin_60_35">
 		<div class="row">
 			<div class="col-md-3">
-				<div class="box_style_2 hidden-xs info">
-					<h4 class="nomargin_top">خدمات اطلبلي المجانية <i class="icon_clock_alt pull-right"></i></h4>
-					<p>
-						خدمة مجانية لزوار موقع اطلبلي, يمكن استعراض جميع المطاعم المحيطة بك والطلب في اي وقت تشاء
-					</p>
-					<hr>
-					<h4><span>تطبيقات الجوال</span><i class="icon-mobile pull-right"></i></h4>
-					<p>
-						يمكنك تحميل تطبيق اطلبلي والدخول الى حسابك لارسال الطلبات الى المطاعم عن طريقه ببساطة وسهولة
-                   <div class="row" style="text-align:center"> 
-                      <a href="" style="color:black;font-size:40px"><i class="icon-android-1 "></i></a>
+				   <div class="box_style_2 hidden-xs info">
+                <h4 class="nomargin_top" ><span translate="GeneralMessages.OtlobleeFreeServices"></span>   <i class="icon_clock_alt pull-right"></i></h4>
+                <p translate="GeneralMessages.OtlobleeFreeServices">
+                </p>
+                <hr>
+                <h4><span translate="GeneralMessages.MobileApplication"> </span><i class="icon-mobile pull-right"></i></h4>
+                <p >
+                    <span translate="GeneralMessages.MobileApplicationMsg"></span>
+                    <div class="row" style="text-align:center">
+                        <a href="" style="color:black;font-size:40px"><i class="icon-android-1 "></i></a>
                         <a href="" style="color:black;font-size:40px"><i class="icon-apple"></i></a>
-				</div>
-                	</p>
-                  
-				</div><!-- End box_style_2 -->
+                    </div>
+                </p>
+
+            </div><!-- End box_style_2 -->
                 
 				<div class="box_style_2 hidden-xs" id="help">
 					<i class="icon_lifesaver"></i>
@@ -55,42 +53,42 @@
 
                         <div class="form-group">
                             <label translate="UserManagement.UserName">اسم المستخدم</label>
-                            <input ng-model="newUser.userName" type="text" class="form-control" id="userName_order" name="userName_order" placeholder="الاسم المستخدم" required>
+                            <input ng-model="newUser.userName" type="text" class="form-control" id="userName_order" name="userName_order"  placeholder="{{ 'UserManagement.UserName' | translate }}" required>
                         </div>
                         <div class="form-group">
                             <label translate="UserManagement.FirstName">الاسم الاول</label>
-                            <input ng-model="newUser.firstName" type="text" class="form-control" id="firstname_order" name="firstname_order" placeholder="الاسم الاول" required>
+                            <input ng-model="newUser.firstName" type="text" class="form-control" id="firstname_order" name="firstname_order" placeholder="{{ 'UserManagement.FirstName' | translate }}"  required>
                         </div>
                         <div class="form-group">
                             <label translate="UserManagement.Surname">الكنية</label>
-                            <input ng-model="newUser.lastName" type="text" class="form-control" id="lastname_order" name="lastname_order" placeholder="الكنية" required>
+                            <input ng-model="newUser.lastName" type="text" class="form-control" id="lastname_order" name="lastname_order" placeholder="{{ 'UserManagement.Surname' | translate }}"  required>
                         </div>
                         <div class="form-group">
                             <label translate="UserManagement.Mobile"> رقم الجوال</label>
-                            <input ng-model="newUser.phoneNumber" type="text" id="tel_order" name="tel_order" class="form-control" placeholder="00962 يجب ان يبدأ برمز الدولة" required>
+                            <input ng-model="newUser.phoneNumber" type="text" id="tel_order" name="tel_order" class="form-control" placeholder="00962XXXXXXXXX"  required>
                         </div>
                         <div class="form-group">
                             <label translate="UserManagement.Email">البريد الالكتروني</label>
-                            <input ng-model="newUser.email" type="email" id="email_booking_2" name="email_order" class="form-control" placeholder="البريد الالكتروني" required>
+                            <input ng-model="newUser.email" type="email" id="email_booking_2" name="email_order" class="form-control" placeholder="{{ 'UserManagement.Email' | translate }}"  required>
                         </div>
                         <div class="form-group">
                             <label translate="UserManagement.Password"></label>
-                            <input ng-model="newUser.password" type="password" id="address_order" name="address_order" class="form-control" placeholder="" required>
+                            <input ng-model="newUser.password" type="password" id="address_order" name="address_order" class="form-control" placeholder="{{ 'UserManagement.Password' | translate }}"  required>
                         </div>
                         <div class="form-group">
                             <label translate="UserManagement.ConfirmPassword">عنوانك الكامل</label>
-                            <input ng-model="newUser.confirmPassword" type="password" id="address_order" name="address_order" class="form-control" placeholder="" required>
+                            <input ng-model="newUser.confirmPassword" type="password" id="address_order" name="address_order" class="form-control" placeholder="{{ 'UserManagement.ConfirmPassword' | translate }}"  required>
                         </div>
                         <div class="row">
                             <div class="col-md-12">
                                 <label translate="UserManagement.Address"></label>
-                                <textarea ng-model="newUser.address" class="form-control" style="height:150px" placeholder="يرجى تفصيل عنوانك الكامل هنا" name="address_order" id="address_order"></textarea>
+                                <textarea ng-model="newUser.address" class="form-control" style="height:150px" placeholder="{{ 'UserManagement.Address' | translate }}"  name="address_order" id="address_order"></textarea>
                             </div>
                         </div>
                         <div class="row">
                         </div>
                         <hr>
-                        <button type="submit" class="btn_full" ng-click="vm.sentOrder()">	<i class="icon-ok-outline"></i> ارسال الطلب</button>
+                        <button type="submit" class="btn_full" ng-click="vm.sentOrder()">	<i class="icon-ok-outline"></i>  <span translate="UserManagement.SignUp"></span></button>
                     </form>
 				</div><!-- End box_style_1 -->
 			</div><!-- End col-md-6 -->
@@ -106,7 +104,7 @@
             	<div class="theiaStickySidebar">
 			<div id="cart_box">
                     <hr>
-                 <a class="btn_full" ui-sref='loginApp'>تسجيل دخول  </a>
+                 <a class="btn_full" ui-sref='loginApp' translate="UserManagement.Login">تسجيل دخول  </a>
                 </div> <!-- End cart_box -->
 
 					

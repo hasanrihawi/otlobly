@@ -17,7 +17,7 @@
                 if (configuration.url.startsWith('ConfirmEmail')) {
                     configuration.url = config.basePath + configuration.url
                 }
-                
+               
                 if ($cookieStore.get('otlobleeuser') !== undefined) {
                     configuration.headers.Authorization = 'Bearer ' + $cookieStore.get('otlobleeuser').token;
                 }
