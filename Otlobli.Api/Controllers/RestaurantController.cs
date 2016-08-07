@@ -1,7 +1,6 @@
 ﻿using System;
 using System.Data.Entity.Validation;
 using System.Net;
-using System.Threading.Tasks;
 using System.Web.Http;
 using Microsoft.AspNet.Identity;
 using Otlobli.DataAccess;
@@ -87,9 +86,41 @@ namespace Otlobli.Controllers
                 }
 
                 var resturant = new RestaurantService().GetById(getCriteria);
-                if (resturant ==null)
+                if (resturant == null)
                     return ReturnValidatedResult(HttpStatusCode.NotFound);
                 return ReturnValidatedResult(resturant);
+            }
+            catch (DbEntityValidationException dbE)
+            {
+                var results = dbE.HandleValidatedResult();
+                return ReturnValidatedResult(new Error()
+                {
+                    Message = results[0],
+                    StackTrace = results[1],
+                });
+            }
+            catch (Exception ex)
+            {
+                return ReturnValidatedResult(new Error()
+                {
+                    Message = ex.Message,
+                    StackTrace = ex.StackTrace,
+                });
+            }
+        }
+
+        // GET api/Restaurant/GetRestaurantsReport
+        [HttpGet]
+        [Authorize(Roles = RolesNames.WebsiteAdmin)]
+        public IHttpActionResult GetRestaurantsReport([FromUri]SearchCriteria searchCriteria)
+        {
+            try
+            {
+                var roles = AppUserManager.GetRolesAsync(new Guid(CurrentUser.GetUserId())).Result;
+                var role = ((roles == null || roles.Count == 0) ? RolesNames.User : roles[0]);
+
+                var report = new RestaurantService().GetRestaurantsReport(searchCriteria, CurrentUser.Name, role);
+                return ReturnValidatedResult(report);
             }
             catch (DbEntityValidationException dbE)
             {

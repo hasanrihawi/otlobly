@@ -340,5 +340,56 @@ namespace Otlobli.DataAccess
         }
 
 
+        public PagedListResult<RestaurantReportForReturn> GetRestaurantsReport(SearchCriteria searchCriteria, string userName, string role)
+        {
+            if (role == "WebsiteManager")
+                searchCriteria.CreatedByUser = userName;
+
+            var query = new SearchQuery<Order>
+            {
+                Take = searchCriteria.DisplayCount,
+                Skip = searchCriteria.DisplayStart,
+                LanguageFilter = searchCriteria.Lng,
+                IncludeProperties = "Restaurant"
+            };
+
+            query.AddFilter(x => x.Restaurant.IsActive);
+
+            if (searchCriteria.StartDateTime.HasValue && searchCriteria.EndDateTime.HasValue)
+                query.AddFilter(x => x.CreatedDateTime > searchCriteria.StartDateTime.Value &&
+                x.CreatedDateTime < searchCriteria.EndDateTime.Value);
+
+            var productRepository = new Repository<Order, Order>();
+            var orders = productRepository.Search(query);
+            var restaurants = orders.Entities.GroupBy(x => x.Restaurant).Select(x => x.Key).ToList();
+
+            var restaurantReportForReturn = restaurants.Select(mapToRestaurantReportForReturn).ToList();
+
+            var finalResult = new PagedListResult<RestaurantReportForReturn>
+            {
+                Count = restaurantReportForReturn.Count,
+                Entities = restaurantReportForReturn
+            };
+
+            return finalResult;
+        }
+
+        private RestaurantReportForReturn mapToRestaurantReportForReturn(Restaurant r)
+        {
+            return new RestaurantReportForReturn()
+            {
+                RestaurantId = r.Id,
+                RestaurantName = r.NameArabic,
+                CreatedOrdersCount = r.Orders.Count(o => o.State == OrderStates.Created),
+                ConfirmedOrdersCount = r.Orders.Count(o => o.State == OrderStates.Confirmed),
+                ReceivedByCustomerOrdersCount = r.Orders.Count(o => o.State == OrderStates.ReceivedByCustomer),
+                CanceledOrdersCount = r.Orders.Count(o => o.State == OrderStates.Canceled),
+                FeesPaymentType = r.FeesPaymentType,
+                TotalOrdersCount = r.Orders.Count(),
+                //TotalFees =
+            };
+
+
+        }
     }
 }

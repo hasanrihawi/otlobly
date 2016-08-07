@@ -108,6 +108,14 @@ namespace Otlobli.Tests
         }
 
         [Test]
+        public async void Get_Restaurants_Report_Should_Return_All()
+        {
+            var response = await HttpClient.GetAsync(serverUrl + "Restaurant/GetRestaurantsReport");
+            Debug.Print(response.Content.ReadAsStringAsync().Result);
+            Assert.AreEqual(HttpStatusCode.OK, response.StatusCode);
+        }
+
+        [Test]
         public async void Seach_Restaurants_By_RestaurantType_Should_Return_Data()
         {
             var response = await HttpClient.GetAsync(serverUrl + "Restaurant/Search?RestaurantType=NameUpdated&lng=En");

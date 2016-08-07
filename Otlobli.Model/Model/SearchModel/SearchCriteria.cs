@@ -48,6 +48,10 @@ namespace Otlobli.Model
         public string RestaurantType { get; set; }
         public string CategoryType { get; set; }
 
+        public DateTime? StartDateTime { get; set; }
+        public DateTime? EndDateTime { get; set; }
+
+
         //public string SortFieldName { get; set; }
 
         //public string SortType { get; set; }
