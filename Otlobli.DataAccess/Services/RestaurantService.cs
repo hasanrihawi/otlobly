@@ -341,7 +341,7 @@ namespace Otlobli.DataAccess
         }
 
 
-        public PagedListResult<RestaurantReportForReturn> GetRestaurantsReport(SearchCriteria searchCriteria, string userName, string role, Guid? restaurantId = null)
+        public PagedListResult<RestaurantReportForReturn> GetRestaurantsReport(SearchCriteria searchCriteria, string userName, string role)
         {
             var finalResult = new PagedListResult<RestaurantReportForReturn>();
 
@@ -351,8 +351,8 @@ namespace Otlobli.DataAccess
                 if (role == RolesNames.WebsiteManager)
                     query = query.Where(r => r.CreatedByUser == userName);
 
-                if (restaurantId.HasValue)
-                    query = query.Where(r => r.Id == restaurantId.Value);
+                if (searchCriteria.RestaurantId != Guid.Empty)
+                    query = query.Where(r => r.Id == searchCriteria.RestaurantId);
 
                 if (searchCriteria.StartDateTime.HasValue && searchCriteria.EndDateTime.HasValue)
                     query.IncludeFilter(x =>
