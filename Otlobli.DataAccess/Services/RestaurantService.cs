@@ -4,6 +4,7 @@ using System.Data.Entity;
 using System.Device.Location;
 using System.Linq;
 using Otlobli.Model;
+using Z.EntityFramework.Plus;
 
 namespace Otlobli.DataAccess
 {
@@ -340,43 +341,46 @@ namespace Otlobli.DataAccess
         }
 
 
-        public PagedListResult<RestaurantReportForReturn> GetRestaurantsReport(SearchCriteria searchCriteria, string userName, string role)
+        public PagedListResult<RestaurantReportForReturn> GetRestaurantsReport(SearchCriteria searchCriteria, string userName, string role, Guid? restaurantId = null)
         {
-            if (role == "WebsiteManager")
-                searchCriteria.CreatedByUser = userName;
+            var finalResult = new PagedListResult<RestaurantReportForReturn>();
 
-            var query = new SearchQuery<Order>
+            using (var context = new ApplicationDbContext())
             {
-                Take = searchCriteria.DisplayCount,
-                Skip = searchCriteria.DisplayStart,
-                LanguageFilter = searchCriteria.Lng,
-                IncludeProperties = "Restaurant"
-            };
+                var query = context.Restaurants.Where(r => r.IsActive);
+                if (role == RolesNames.WebsiteManager)
+                    query = query.Where(r => r.CreatedByUser == userName);
 
-            query.AddFilter(x => x.Restaurant.IsActive);
+                if (restaurantId.HasValue)
+                    query = query.Where(r => r.Id == restaurantId.Value);
 
-            if (searchCriteria.StartDateTime.HasValue && searchCriteria.EndDateTime.HasValue)
-                query.AddFilter(x => x.CreatedDateTime > searchCriteria.StartDateTime.Value &&
-                x.CreatedDateTime < searchCriteria.EndDateTime.Value);
+                if (searchCriteria.StartDateTime.HasValue && searchCriteria.EndDateTime.HasValue)
+                    query.IncludeFilter(x =>
+                    x.Orders.Where(o => o.CreatedDateTime > searchCriteria.StartDateTime.Value
+                    && o.CreatedDateTime < searchCriteria.EndDateTime.Value));
+                else
+                    query = query.Include("Orders");
 
-            var productRepository = new Repository<Order, Order>();
-            var orders = productRepository.Search(query);
-            var restaurants = orders.Entities.GroupBy(x => x.Restaurant).Select(x => x.Key).ToList();
+                query = query.OrderBy(x => (true));
+                finalResult.Count = query.Count();
+                var restaurants = searchCriteria.DisplayCount > 0
+                                ? query.Skip(searchCriteria.DisplayStart).Take(searchCriteria.DisplayCount).ToList()
+                                : query.ToList();
 
-            var restaurantReportForReturn = restaurants.Select(mapToRestaurantReportForReturn).ToList();
+                finalResult.Entities = restaurants.Select(r => mapToRestaurantReportForReturn(r, searchCriteria.StartDateTime, searchCriteria.EndDateTime)).ToList();
 
-            var finalResult = new PagedListResult<RestaurantReportForReturn>
-            {
-                Count = restaurantReportForReturn.Count,
-                Entities = restaurantReportForReturn
-            };
+                finalResult.HasNext = (searchCriteria.DisplayStart > 0 || searchCriteria.DisplayCount > 0)
+                    && (searchCriteria.DisplayStart + searchCriteria.DisplayCount < finalResult.Count);
+
+                finalResult.HasPrevious = searchCriteria.DisplayStart > 0;
+            }
 
             return finalResult;
         }
 
-        private RestaurantReportForReturn mapToRestaurantReportForReturn(Restaurant r)
+        private RestaurantReportForReturn mapToRestaurantReportForReturn(Restaurant r, DateTime? startDateTime, DateTime? endDateTime)
         {
-            return new RestaurantReportForReturn()
+            var result = new RestaurantReportForReturn()
             {
                 RestaurantId = r.Id,
                 RestaurantName = r.NameArabic,
@@ -386,10 +390,18 @@ namespace Otlobli.DataAccess
                 CanceledOrdersCount = r.Orders.Count(o => o.State == OrderStates.Canceled),
                 FeesPaymentType = r.FeesPaymentType,
                 TotalOrdersCount = r.Orders.Count(),
-                //TotalFees =
             };
+            if (r.FeesPaymentType == FeesPaymentTypes.Monthly)
+            {
+                if (startDateTime.HasValue && endDateTime.HasValue)
+                    result.TotalFees = (endDateTime.Value - startDateTime.Value).TotalDays * (r.Fees / 30);
+                else
+                    result.TotalFees = r.Fees;
+            }
+            else
+                result.TotalFees = r.Orders.Count() * r.Fees;
 
-
+            return result;
         }
     }
 }
