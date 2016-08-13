@@ -72,6 +72,7 @@
   <ItemGroup>
     <Compile Include="AppConfiguration.cs" />
     <Compile Include="Model\ReportModel\RestaurantReportForReturn.cs" />
+    <Compile Include="Model\ReportModel\StatisticsReport.cs" />
     <Compile Include="Model\SearchModel\CouponValidityCriteria.cs" />
     <Compile Include="Exceptions\NotFoundException.cs" />
     <Compile Include="Exceptions\BadRequestException.cs" />

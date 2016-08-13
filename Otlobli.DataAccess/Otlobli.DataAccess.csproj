@@ -98,6 +98,7 @@
     <Compile Include="Services\RatingService.cs" />
     <Compile Include="Services\FoodTypeService.cs" />
     <Compile Include="Services\CountryService.cs" />
+    <Compile Include="Services\ReportService.cs" />
     <Compile Include="Services\RestaurantTypeService.cs" />
     <Compile Include="Services\RestaurantService.cs" />
     <Compile Include="Services\SettingService.cs" />

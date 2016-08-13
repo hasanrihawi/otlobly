@@ -86,6 +86,7 @@
     <Compile Include="AccountTest.cs" />
     <Compile Include="FoodTypeTest.cs" />
     <Compile Include="CountryTest.cs" />
+    <Compile Include="ReportTest.cs" />
     <Compile Include="RestaurantTypeTest.cs" />
     <Compile Include="WebsiteInfoTest.cs" />
     <Compile Include="SettingTest.cs" />
