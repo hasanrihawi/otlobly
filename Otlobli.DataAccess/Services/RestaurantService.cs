@@ -106,6 +106,7 @@ namespace Otlobli.DataAccess
 
         public RestaurantForReturn GetById(GetCriteria getCriteria)
         {
+            string ip = IpAddressHelper.GetIPAddress();
             using (var context = new ApplicationDbContext())
             {
                 var item = context.Restaurants.Include("Images").Include("Managers.Roles")
@@ -115,6 +116,11 @@ namespace Otlobli.DataAccess
 
                 if (item == null)
                     return null;
+                context.Visitors.Add(new Visitor()
+                {
+                    Ip = ip,
+                    Restaurant = item
+                });
 
                 var itemToReturn = getCriteria.Lng == LanguageTypes.En
                     ? AutoMapping.InstanseEnglish.Map<RestaurantForReturn>(item)
@@ -131,6 +137,7 @@ namespace Otlobli.DataAccess
                             : new List<string>() { role.NameArabic };
                     }
                 }
+                context.SaveChanges();
                 return itemToReturn;
             }
         }

@@ -39,6 +39,14 @@ namespace Otlobli.DataAccess
                                                                  && o.CreatedDateTime < searchCriteria.EndDateTime.Value);
                 }
                 report.UsersCount = usersQuery.Count();
+
+                var visitorsQuery = context.Visitors.AsQueryable();
+                if (searchCriteria.StartDateTime.HasValue && searchCriteria.EndDateTime.HasValue)
+                {
+                    visitorsQuery = visitorsQuery.Where(o => o.CreatedDateTime > searchCriteria.StartDateTime.Value
+                                                                 && o.CreatedDateTime < searchCriteria.EndDateTime.Value);
+                }
+                report.VisitorsCount = visitorsQuery.Count();
             }
 
             return report;
