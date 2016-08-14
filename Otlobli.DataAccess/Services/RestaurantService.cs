@@ -4,6 +4,7 @@ using System.Data.Entity;
 using System.Device.Location;
 using System.Linq;
 using Otlobli.Model;
+using Z.EntityFramework.Plus;
 
 namespace Otlobli.DataAccess
 {
@@ -105,6 +106,7 @@ namespace Otlobli.DataAccess
 
         public RestaurantForReturn GetById(GetCriteria getCriteria)
         {
+            string ip = IpAddressHelper.GetIPAddress();
             using (var context = new ApplicationDbContext())
             {
                 var item = context.Restaurants.Include("Images").Include("Managers.Roles")
@@ -114,6 +116,11 @@ namespace Otlobli.DataAccess
 
                 if (item == null)
                     return null;
+                context.Visitors.Add(new Visitor()
+                {
+                    Ip = ip,
+                    Restaurant = item
+                });
 
                 var itemToReturn = getCriteria.Lng == LanguageTypes.En
                     ? AutoMapping.InstanseEnglish.Map<RestaurantForReturn>(item)
@@ -130,6 +137,7 @@ namespace Otlobli.DataAccess
                             : new List<string>() { role.NameArabic };
                     }
                 }
+                context.SaveChanges();
                 return itemToReturn;
             }
         }
@@ -340,5 +348,67 @@ namespace Otlobli.DataAccess
         }
 
 
+        public PagedListResult<RestaurantReportForReturn> GetRestaurantsReport(SearchCriteria searchCriteria, string userName, string role)
+        {
+            var finalResult = new PagedListResult<RestaurantReportForReturn>();
+
+            using (var context = new ApplicationDbContext())
+            {
+                var query = context.Restaurants.Where(r => r.IsActive);
+                if (role == RolesNames.WebsiteManager)
+                    query = query.Where(r => r.CreatedByUser == userName);
+
+                if (searchCriteria.RestaurantId != Guid.Empty)
+                    query = query.Where(r => r.Id == searchCriteria.RestaurantId);
+
+                if (searchCriteria.StartDateTime.HasValue && searchCriteria.EndDateTime.HasValue)
+                    query.IncludeFilter(x =>
+                    x.Orders.Where(o => o.CreatedDateTime > searchCriteria.StartDateTime.Value
+                    && o.CreatedDateTime < searchCriteria.EndDateTime.Value));
+                else
+                    query = query.Include("Orders");
+
+                query = query.OrderBy(x => (true));
+                finalResult.Count = query.Count();
+                var restaurants = searchCriteria.DisplayCount > 0
+                                ? query.Skip(searchCriteria.DisplayStart).Take(searchCriteria.DisplayCount).ToList()
+                                : query.ToList();
+
+                finalResult.Entities = restaurants.Select(r => mapToRestaurantReportForReturn(r, searchCriteria.StartDateTime, searchCriteria.EndDateTime)).ToList();
+
+                finalResult.HasNext = (searchCriteria.DisplayStart > 0 || searchCriteria.DisplayCount > 0)
+                    && (searchCriteria.DisplayStart + searchCriteria.DisplayCount < finalResult.Count);
+
+                finalResult.HasPrevious = searchCriteria.DisplayStart > 0;
+            }
+
+            return finalResult;
+        }
+
+        private RestaurantReportForReturn mapToRestaurantReportForReturn(Restaurant r, DateTime? startDateTime, DateTime? endDateTime)
+        {
+            var result = new RestaurantReportForReturn()
+            {
+                RestaurantId = r.Id,
+                RestaurantName = r.NameArabic,
+                CreatedOrdersCount = r.Orders.Count(o => o.State == OrderStates.Created),
+                ConfirmedOrdersCount = r.Orders.Count(o => o.State == OrderStates.Confirmed),
+                ReceivedByCustomerOrdersCount = r.Orders.Count(o => o.State == OrderStates.ReceivedByCustomer),
+                CanceledOrdersCount = r.Orders.Count(o => o.State == OrderStates.Canceled),
+                FeesPaymentType = r.FeesPaymentType,
+                TotalOrdersCount = r.Orders.Count(),
+            };
+            if (r.FeesPaymentType == FeesPaymentTypes.Monthly)
+            {
+                if (startDateTime.HasValue && endDateTime.HasValue)
+                    result.TotalFees = (endDateTime.Value - startDateTime.Value).TotalDays * (r.Fees / 30);
+                else
+                    result.TotalFees = r.Fees;
+            }
+            else
+                result.TotalFees = r.Orders.Count() * r.Fees;
+
+            return result;
+        }
     }
 }

@@ -28,8 +28,12 @@ namespace Otlobli.DataAccess
 
             if (searchCriteria.SpecificPeriodValue > 0)
             {
-                var date = DateTime.UtcNow.AddHours(-searchCriteria.SpecificPeriodValue);
-                query.AddFilter(x => x.CreatedDateTime > date);
+                if (searchCriteria.SpecificPeriodUnit == PeriodUnits.Day)
+                    query.AddFilter(x => x.CreatedDateTime > DateTime.UtcNow.AddDays(-searchCriteria.SpecificPeriodValue));
+                else if (searchCriteria.SpecificPeriodUnit == PeriodUnits.Hour)
+                    query.AddFilter(x => x.CreatedDateTime > DateTime.UtcNow.AddHours(-searchCriteria.SpecificPeriodValue));
+                else if (searchCriteria.SpecificPeriodUnit == PeriodUnits.Min)
+                    query.AddFilter(x => x.CreatedDateTime > DateTime.UtcNow.AddMinutes(-searchCriteria.SpecificPeriodValue));
             }
 
 
