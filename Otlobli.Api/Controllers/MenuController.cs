@@ -77,7 +77,7 @@ namespace Otlobli.Controllers
 
         // POST api/menu/Add
         [HttpPost]
-        [Authorize(Roles = RolesNames.Admins)]
+        [Authorize(Roles = RolesNames.AnyAdmin)]
         public IHttpActionResult Add(MenuForAdd menu)
         {
             try

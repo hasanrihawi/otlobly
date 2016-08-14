@@ -30,20 +30,28 @@
         function activate() {
             restaurantsService.getAllIAdded().then(function (result) {
                 data = result;
-                vm.tableSorting = new ngTableParams({
+              vm.tableSorting = new ngTableParams({
                     page: 1,            // show first page
-                    count: 10,           // count per page
+                    count: 10,
                     sorting: {
                         name: 'asc'     // initial sorting
                     }
                 }, {
-                    total: data.length, // length of data
-                    getData: function ($defer, params) {
-                        // use build-in angular filter
-                        var orderedData = params.sorting() ? $filter('orderBy')(data, params.orderBy()) : data;
-                        $defer.resolve(orderedData.slice((params.page() - 1) * params.count(), params.page() * params.count()));
-                    }
-                })
+                        total: data.length, // length of data
+                        getData: function ($defer, params) {
+                            // use build-in angular filter
+                            var orderedData = params.filter() ? $filter('filter')(data, params.filter()) : data;
+
+                            this.nameArabic = orderedData.slice((params.page() - 1) * params.count(), params.page() * params.count());
+                            this.email = orderedData.slice((params.page() - 1) * params.count(), params.page() * params.count());
+                            this.createdByUser = orderedData.slice((params.page() - 1) * params.count(), params.page() * params.count());
+                            this.country = orderedData.slice((params.page() - 1) * params.count(), params.page() * params.count());
+                            this.feesPaymentType = orderedData.slice((params.page() - 1) * params.count(), params.page() * params.count());
+
+                            params.total(orderedData.length); // set total for recalc pagination
+                            $defer.resolve(this.nameArabic, this.email, this.createdByUser, this.country, this.feesPaymentType);
+                        }
+                    })
 
             });
         }

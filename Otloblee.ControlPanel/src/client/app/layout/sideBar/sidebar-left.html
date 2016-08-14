@@ -58,8 +58,7 @@
         <li allowed="WebsiteAdmin,WebsiteManager"   class="sub-menu" data-ng-class="{ 'active toggled': mactrl.$state.includes('form') }">
             <a href="" toggle-submenu><i class="zmdi zmdi-collection-text"></i><span translate="Slider.Reports"></span> </a>
             <ul>
-                <li><a data-ui-sref-active="active" data-ui-sref="underConstraction" data-ng-click="mactrl.sidebarStat($event)">تقارير عن المطاعم</a></li>
-                <li><a data-ui-sref-active="active" data-ui-sref="underConstraction" data-ng-click="mactrl.sidebarStat($event)">تقارير عن المستخدمين</a></li>
+                <li allowed="WebsiteAdmin,WebsiteManager"><a data-ui-sref-active="active" data-ui-sref="reports.allRestaurantsReport" data-ng-click="mactrl.sidebarStat($event)">تقارير عن المطاعم</a></li>
 
             </ul>
         </li>
