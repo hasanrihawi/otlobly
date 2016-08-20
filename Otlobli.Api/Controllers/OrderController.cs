@@ -5,6 +5,7 @@ using System.Net;
 using System.Threading.Tasks;
 using System.Web.Http;
 using Microsoft.AspNet.Identity;
+using Newtonsoft.Json;
 using Otlobli.DataAccess;
 using Otlobli.Hubs;
 using Otlobli.Infrastructure;
@@ -185,7 +186,12 @@ namespace Otlobli.Controllers
                 foreach (var connectionId in ConnectionManager.Connections.GetByKey(user.UserName))
                     context.Clients.Client(connectionId).NotifyUserForUpdatedOrder(orderForReturn);
 
-                return ReturnValidatedResult(HttpStatusCode.Created);
+                var androidDevices = new DeviceService().Search(new SearchCriteria() { UserId = orderForReturn.UserId });
+                string response = null;
+                foreach (var device in androidDevices.Entities)
+                    response = response ?? AndroidNotificationHelper.Push(device.Key, JsonConvert.SerializeObject(orderForReturn));
+
+                return ReturnValidatedResult(HttpStatusCode.Created, "Android push notification Result", response);
             }
             catch (DbEntityValidationException dbE)
             {

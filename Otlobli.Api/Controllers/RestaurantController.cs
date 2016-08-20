@@ -183,9 +183,8 @@ namespace Otlobli.Controllers
                 if (!ModelState.IsValid)
                     return ReturnValidatedResult(ModelState);
 
-                var resultCode = new RestaurantService().AssignAdmin(resUserForAdd);
-                if (resultCode != "OK")
-                    return ReturnValidatedResult(HttpStatusCode.BadRequest, resultCode);
+                new RestaurantService().AssignAdmin(resUserForAdd);
+
                 return ReturnValidatedResult(HttpStatusCode.Created);
             }
             catch (DbEntityValidationException dbE)

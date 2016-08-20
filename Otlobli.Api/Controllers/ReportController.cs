@@ -19,7 +19,7 @@ namespace Otlobli.Controllers
             try
             {
                 var roles = AppUserManager.GetRolesAsync(new Guid(CurrentUser.GetUserId())).Result;
-                var role = ((roles == null || roles.Count == 0) ? RolesNames.User : roles[0]);
+                var role = (roles == null || roles.Count == 0) ? RolesNames.User : roles[0];
 
                 var report = new ReportService().GetStatisticsReport(searchCriteria, CurrentUser.Name, role);
                 return ReturnValidatedResult(report);

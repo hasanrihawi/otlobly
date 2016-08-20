@@ -39,6 +39,8 @@ namespace Otlobli.Model
 
         public string CreatedByUser { get; set; }
 
+        public Guid UserId { get; set; }
+
         public string GpsLat { get; set; }
 
         public string GpsLng { get; set; }

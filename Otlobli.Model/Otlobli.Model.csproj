@@ -72,7 +72,8 @@
   </ItemGroup>
   <ItemGroup>
     <Compile Include="AppConfiguration.cs" />
-    <Compile Include="Helpers\Class1.cs" />
+    <Compile Include="Helpers\IpAddressHelper.cs" />
+    <Compile Include="Helpers\SendAndroidNotification.cs" />
     <Compile Include="Model\ReportModel\RestaurantReportForReturn.cs" />
     <Compile Include="Model\ReportModel\StatisticsReport.cs" />
     <Compile Include="Model\SearchModel\CouponValidityCriteria.cs" />

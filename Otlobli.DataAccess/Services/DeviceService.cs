@@ -23,6 +23,8 @@ namespace Otlobli.DataAccess
                 Skip = searchCriteria.DisplayStart
             };
 
+            if (searchCriteria.UserId != Guid.Empty)
+                query.AddFilter(x => x.User.Id == searchCriteria.UserId);
 
             return query;
         }
