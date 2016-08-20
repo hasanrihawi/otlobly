@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.Data.Entity.Validation;
 using System.Linq;
 using System.Net;
@@ -191,7 +192,19 @@ namespace Otlobli.Controllers
                 foreach (var device in androidDevices.Entities)
                     response = response ?? AndroidNotificationHelper.Push(device.Key, JsonConvert.SerializeObject(orderForReturn));
 
-                return ReturnValidatedResult(HttpStatusCode.Created, "Android push notification Result", response);
+                return ReturnValidatedResult(HttpStatusCode.Created, new List<MetaData>()
+                {
+                    new MetaData()
+                    {
+                        Key = "Android push notification Devices Count",
+                        Value = androidDevices.Entities.Count().ToString(),
+                    },
+                    new MetaData()
+                    {
+                        Key = "Android push notification Result", 
+                        Value = response,
+                    },
+                });
             }
             catch (DbEntityValidationException dbE)
             {
