@@ -375,7 +375,7 @@
             }
         }
         function getPhotos(restaurantId) {
-            return $http.get('api/ImageForRestaurant/Search?Id='+restaurantId)
+            return $http.get('api/ImageForRestaurant/Search?RestaurantId='+restaurantId)
                 .then(getPhotosComplete)
                 .catch(function (message) {
                     exception.catcher('XHR Failed for get Photos')(message);

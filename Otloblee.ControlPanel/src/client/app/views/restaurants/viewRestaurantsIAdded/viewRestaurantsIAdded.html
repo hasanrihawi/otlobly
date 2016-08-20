@@ -25,21 +25,21 @@
 
     <div class="card-body">
         <div class="table-responsive">
-            <table ng-table="vm.tableSorting" class="table table-striped table-vmiddle">
+            <table ng-table="vm.tableSorting" class="table table-striped table-vmiddle" show-filter="true">
                 <tr ng-repeat="w in $data">
-                    <td data-title="'Pages.Admin.Restaurants.Name' | translate" sortable=" 'name' ">
+                    <td data-title="'Pages.Admin.Restaurants.Name' | translate" sortable=" 'name' " filter="{ 'nameArabic': 'text' }">
                         {{ w.nameArabic }}
                     </td>
-                    <td data-title="'Pages.Admin.Restaurants.Email' | translate" sortable=" 'email' ">
+                    <td data-title="'Pages.Admin.Restaurants.Email' | translate" sortable=" 'email' " filter="{ 'email': 'text' }">
                         {{ w.email }}
                     </td>
-                    <td data-title="'Pages.Admin.Restaurants.CreatedByUser' | translate" sortable=" 'createdByUser' ">
+                    <td data-title="'Pages.Admin.Restaurants.CreatedByUser' | translate" sortable=" 'createdByUser' " filter="{ 'createdByUser': 'text' }">
                         {{ w.createdByUser }}
                     </td>
-                    <td data-title="'Pages.Admin.Restaurants.Country' | translate" sortable=" 'country' ">
+                    <td data-title="'Pages.Admin.Restaurants.Country' | translate" sortable=" 'country' " filter="{ 'country': 'text' }">
                         {{ w.country }}
                     </td>
-                    <td data-title="'Pages.Admin.Restaurants.FeesPaymentType' | translate" sortable=" 'feesPaymentType' ">
+                    <td data-title="'Pages.Admin.Restaurants.FeesPaymentType' | translate" sortable=" 'feesPaymentType' " filter="{ 'feesPaymentType': 'text' }">
                         {{ w.feesPaymentType }}
                     </td>
                     <td data-title="'Pages.Admin.Restaurants.IsAvailable' | translate" sortable=" 'state' ">

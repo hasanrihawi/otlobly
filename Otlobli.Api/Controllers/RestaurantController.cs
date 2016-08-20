@@ -74,7 +74,7 @@ namespace Otlobli.Controllers
 
         // GET api/Restaurant/Get
         [HttpGet]
-        [Authorize(Roles = RolesNames.AnyAdmin)]
+        [AllowAnonymous]
         public IHttpActionResult Get([FromUri]GetCriteria getCriteria)
         {
             try

@@ -49,7 +49,7 @@
                 vm.data = result;
 
                 //Binding  with Sorting
-                vm.tableSorting = new ngTableParams({
+         /*       vm.tableSorting = new ngTableParams({
                     page: 1,            // show first page
                     count: 10,           // count per page
                     sorting: {
@@ -64,6 +64,31 @@
                         $defer.resolve(orderedData.slice((params.page() - 1) * params.count(), params.page() * params.count()));
                     }
                 });
+*/
+
+                       vm.tableSorting = new ngTableParams({
+                    page: 1,            // show first page
+                    count: 10,
+                    sorting: {
+                        name: 'asc'     // initial sorting
+                    }
+                }, {
+                        total: vm.data.length, // length of data
+                        getData: function ($defer, params) {
+                            // use build-in angular filter
+                            var orderedData = params.filter() ? $filter('filter')(vm.data, params.filter()) : vm.data;
+
+                            this.userName = orderedData.slice((params.page() - 1) * params.count(), params.page() * params.count());
+                            this.fullName = orderedData.slice((params.page() - 1) * params.count(), params.page() * params.count());
+                            this.email = orderedData.slice((params.page() - 1) * params.count(), params.page() * params.count());
+                            this.mobileNumber = orderedData.slice((params.page() - 1) * params.count(), params.page() * params.count());
+
+                            params.total(orderedData.length); // set total for recalc pagination
+                            $defer.resolve(this.userName, this.fullName, this.email, this.mobileNumber);
+                        }
+                    })
+
+
             };
 
         }

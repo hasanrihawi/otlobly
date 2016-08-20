@@ -11,7 +11,7 @@ namespace Otlobli.Controllers
     public class CountryController : BaseApiController
     {
         // GET api/Country/Search
-        [Authorize(Roles = RolesNames.Admins)]
+        [AllowAnonymous]
         [HttpGet]
         public IHttpActionResult Search([FromUri]SearchCriteria searchCriteria)
         {
@@ -42,7 +42,7 @@ namespace Otlobli.Controllers
 
         // GET api/Country/Get
         [HttpGet]
-        [Authorize(Roles = RolesNames.AnyAdmin)]
+        [AllowAnonymous]
         public IHttpActionResult Get([FromUri]GetCriteria getCriteria)
         {
             try
