@@ -77,7 +77,7 @@ namespace Otlobli.Controllers
 
         // POST api/device/Add
         [HttpPost]
-        [Authorize(Roles = RolesNames.Admins)]
+        [Authorize]
         public IHttpActionResult Add(DeviceForAdd device)
         {
             try
