@@ -6,6 +6,7 @@ using NUnit.Framework;
 using Otlobli.Model;
 using Assert = NUnit.Framework.Assert;
 using System.Collections.Generic;
+using System.Linq;
 using System.Threading.Tasks;
 using Newtonsoft.Json;
 
@@ -45,6 +46,15 @@ namespace Otlobli.Tests
         public async void Seach_Ratings_Should_Return_All()
         {
             var response = await HttpClient.GetAsync(serverUrl + "Rating/Search");
+            Debug.Print(response.Content.ReadAsStringAsync().Result);
+            Assert.AreEqual(HttpStatusCode.OK, response.StatusCode);
+        }
+
+        [Test]
+        public async void Seach_Ratings_For_Restaurant_Should_Return_Data()
+        {
+            var items = await getRestaurants();
+            var response = await HttpClient.GetAsync(serverUrl + "Rating/Search?RestaurantId=" + items[2].Id);
             Debug.Print(response.Content.ReadAsStringAsync().Result);
             Assert.AreEqual(HttpStatusCode.OK, response.StatusCode);
         }
@@ -101,6 +111,15 @@ namespace Otlobli.Tests
             var data = resResponse.Content.ReadAsStringAsync().Result;
             dynamic jsonResponse = JsonConvert.DeserializeObject<dynamic>(data);
             List<OrderForReturn> summaries = JsonConvert.DeserializeObject<List<OrderForReturn>>(jsonResponse.result.ToString());
+            return summaries;
+        }
+
+        private async Task<List<RestaurantForReturn>> getRestaurants()
+        {
+            var resResponse = await HttpClient.GetAsync(serverUrl + "Restaurant/Search");
+            var data = resResponse.Content.ReadAsStringAsync().Result;
+            dynamic jsonResponse = JsonConvert.DeserializeObject<dynamic>(data);
+            List<RestaurantForReturn> summaries = JsonConvert.DeserializeObject<List<RestaurantForReturn>>(jsonResponse.result.ToString());
             return summaries;
         }
 

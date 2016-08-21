@@ -21,9 +21,11 @@ namespace Otlobli.DataAccess
             {
                 Take = searchCriteria.DisplayCount,
                 Skip = searchCriteria.DisplayStart,
-                IncludeProperties = "User, Order"
+                IncludeProperties = "User, Order, Restaurant"
             };
 
+            if (searchCriteria.RestaurantId != Guid.Empty)
+                query.AddFilter(x => x.Restaurant.Id == searchCriteria.RestaurantId);
 
             return query;
         }
@@ -32,7 +34,7 @@ namespace Otlobli.DataAccess
         {
             using (var context = new ApplicationDbContext())
             {
-                var item = context.Ratings.Include("User").Include("Order").SingleOrDefault(it => it.Id == getCriteria.Id);
+                var item = context.Ratings.Include("User").Include("Order").Include("Restaurant").SingleOrDefault(it => it.Id == getCriteria.Id);
                 return getCriteria.Lng == LanguageTypes.En
                     ? AutoMapping.InstanseEnglish.Map<RatingForReturn>(item)
                     : AutoMapping.InstanseArabic.Map<RatingForReturn>(item);
@@ -60,8 +62,8 @@ namespace Otlobli.DataAccess
         {
             if (restaurant.Ratings != null && restaurant.Ratings.Count > 0)
             {
-                double value = (restaurant.Ratings.Sum(x => x.Rate) + currentRate)/
-                               ((double) restaurant.Ratings.Count + 1);
+                double value = (restaurant.Ratings.Sum(x => x.Rate) + currentRate) /
+                               ((double)restaurant.Ratings.Count + 1);
                 return Math.Round(value, 2, MidpointRounding.AwayFromZero);
             }
             return 0;

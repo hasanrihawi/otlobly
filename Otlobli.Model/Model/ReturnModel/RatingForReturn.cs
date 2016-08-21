@@ -16,5 +16,7 @@ namespace Otlobli.Model
         public Guid UserId { get; set; }
         
         public Guid OrderId { get; set; }
+
+        public Guid RestaurantId { get; set; }
     }
 }

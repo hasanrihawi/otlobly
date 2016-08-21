@@ -164,7 +164,8 @@ namespace Otlobli.Model
                 cfg.CreateMap<RatingForAdd, Rating>();
                 cfg.CreateMap<Rating, RatingForReturn>()
                     .ForMember(d => d.UserId, y => y.MapFrom(s => s.User.Id))
-                    .ForMember(d => d.OrderId, y => y.MapFrom(s => s.Order.Id));
+                    .ForMember(d => d.OrderId, y => y.MapFrom(s => s.Order.Id))
+                    .ForMember(d => d.RestaurantId, y => y.MapFrom(s => s.Restaurant.Id));
                 cfg.CreateMap<RatingForReturn, Rating>();
 
                 cfg.CreateMap<DeviceForAdd, Device>();
@@ -318,7 +319,8 @@ namespace Otlobli.Model
                 cfg.CreateMap<RatingForAdd, Rating>();
                 cfg.CreateMap<Rating, RatingForReturn>()
                     .ForMember(d => d.UserId, y => y.MapFrom(s => s.User.Id))
-                    .ForMember(d => d.OrderId, y => y.MapFrom(s => s.Order.Id));
+                    .ForMember(d => d.OrderId, y => y.MapFrom(s => s.Order.Id))
+                    .ForMember(d => d.RestaurantId, y => y.MapFrom(s => s.Restaurant.Id));
                 cfg.CreateMap<RatingForReturn, Rating>();
 
                 cfg.CreateMap<DeviceForAdd, Device>();
