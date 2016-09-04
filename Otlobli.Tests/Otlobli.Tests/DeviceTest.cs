@@ -27,12 +27,10 @@ namespace Otlobli.Tests
         [Test]
         public async void Add_Valid_Device_Return_Created()
         {
-            var users = await getUsers();
             var device = new DeviceForAdd()
             {
                 Key = "343",
                 DeviceName = "Android43",
-                UserId = users[0].Id,
                 OsType = "Android",
             };
             var response = await HttpClient.PostAsJsonAsync(serverUrl + "Device/Add", device);

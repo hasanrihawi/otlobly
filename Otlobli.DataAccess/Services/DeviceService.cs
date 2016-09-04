@@ -37,13 +37,29 @@ namespace Otlobli.DataAccess
             }
         }
 
-        public void AddNew(DeviceForAdd deviceForAdd)
+        public void AddNew(DeviceForAdd deviceForAdd, Guid userId)
         {
             using (var context = new ApplicationDbContext())
             {
-                var device = AutoMapping.DefaultInstanse.Map<Device>(deviceForAdd);
+                var oldDevice = context.Devices.FirstOrDefault(x => x.Key == deviceForAdd.Key);
+                var user = context.Users.FirstOrDefault(x => x.Id == userId);
 
-                context.Devices.Add(device);
+                if (oldDevice != null)
+                {
+                    oldDevice.User = user;
+                    oldDevice.DeviceName = deviceForAdd.DeviceName;
+                    oldDevice.OsType = deviceForAdd.OsType;
+
+                    context.Devices.Attach(oldDevice);
+                    context.Entry(oldDevice).State = EntityState.Modified;
+                }
+                else
+                {
+                    var device = AutoMapping.DefaultInstanse.Map<Device>(deviceForAdd);
+                    device.User = user;
+                    context.Devices.Add(device);
+                }
+
                 context.SaveChanges();
             }
         }

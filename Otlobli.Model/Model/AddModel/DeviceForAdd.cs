@@ -12,8 +12,5 @@ namespace Otlobli.Model
 
         [Required]
         public string DeviceName { get; set; }
-
-        [Required]
-        public Guid UserId { get; set; }
     }
 }

@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Data.Entity.Validation;
 using System.Net;
 using System.Web.Http;
+using Microsoft.AspNet.Identity;
 using Otlobli.DataAccess;
 using Otlobli.Infrastructure;
 using Otlobli.Model;
@@ -85,7 +86,7 @@ namespace Otlobli.Controllers
                 if (!ModelState.IsValid)
                     return ReturnValidatedResult(ModelState);
 
-                new DeviceService().AddNew(device);
+                new DeviceService().AddNew(device,new Guid(CurrentUser.GetUserId()));
                 return ReturnValidatedResult(device);
             }
             catch (DbEntityValidationException dbE)
