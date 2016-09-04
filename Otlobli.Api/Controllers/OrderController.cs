@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Data.Entity.Validation;
+using System.IO;
 using System.Linq;
 using System.Net;
 using System.Threading.Tasks;
@@ -190,7 +191,37 @@ namespace Otlobli.Controllers
                 var androidDevices = new DeviceService().Search(new SearchCriteria() { UserId = orderForReturn.UserId });
                 string response = null;
                 foreach (var device in androidDevices.Entities)
-                    response = response ?? AndroidNotificationHelper.Push(device.Key, JsonConvert.SerializeObject(orderForReturn));
+                {
+                    try
+                    {
+                        var tRequest = WebRequest.Create("https://gcm-http.googleapis.com/gcm/send");
+                        tRequest.Method = "post";
+                        tRequest.ContentType = "application/json";
+                        tRequest.Headers.Add(string.Format("Authorization: key={0}", AppConfiguration.Get("Android:GoogleAppKey", "AIzaREDACTEDREDACTEDREDACTEDREDACTEDXX")));
+
+                        using (var streamWriter = new StreamWriter(tRequest.GetRequestStream()))
+                        {
+                            dynamic requestData = new
+                            {
+                                to = device.Key,
+                                data = orderForReturn
+                            };
+
+                            streamWriter.Write(JsonConvert.SerializeObject(requestData));
+                            streamWriter.Flush();
+                            streamWriter.Close();
+                        }
+
+                        var httpResponse = (HttpWebResponse)tRequest.GetResponse();
+                        using (var streamReader = new StreamReader(httpResponse.GetResponseStream()))
+                        {
+                            response = response ?? streamReader.ReadToEnd();
+                        }
+                    }
+                    catch (Exception)
+                    {
+                    }
+                }
 
                 return ReturnValidatedResult(HttpStatusCode.Created, new List<MetaData>()
                 {
@@ -201,7 +232,7 @@ namespace Otlobli.Controllers
                     },
                     new MetaData()
                     {
-                        Key = "Android push notification Result", 
+                        Key = "Android push notification Result",
                         Value = response,
                     },
                 });
