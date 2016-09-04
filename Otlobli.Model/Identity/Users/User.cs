@@ -25,6 +25,8 @@ namespace Otlobli.Model
         [MaxLength(50)]
         public string LastName { get; set; }
 
+        public string Password { get; set; }
+
         //[Required]
         [MaxLength(50)]
         public string Country { get; set; }
