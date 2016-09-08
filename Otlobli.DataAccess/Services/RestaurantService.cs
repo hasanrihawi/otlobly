@@ -12,7 +12,7 @@ namespace Otlobli.DataAccess
     {
         public PagedListResult<RestaurantForReturn> Search(SearchCriteria searchCriteria, string userName, string role)
         {
-            if (role == "WebsiteManager")
+            if (role == RolesNames.WebsiteManager)
                 searchCriteria.CreatedByUser = userName;
             var query = getQueryFromSearchCriteria<RestaurantForReturn>(searchCriteria);
             var productRepository = new Repository<Restaurant, RestaurantForReturn>();
@@ -30,7 +30,7 @@ namespace Otlobli.DataAccess
                 LanguageFilter = searchCriteria.Lng,
                 IncludeProperties = "RestaurantType, FoodType, Country, City, Images," +
                                     " Menus.Meals.Images, Menus.Category," +
-                                    " Managers.Roles, Ratings",
+                                    " Managers.Roles, Ratings, Managers",
             };
 
             if (!string.IsNullOrWhiteSpace(searchCriteria.GpsLat) && !string.IsNullOrWhiteSpace(searchCriteria.GpsLng))
@@ -38,7 +38,8 @@ namespace Otlobli.DataAccess
                 var currentCoord = new GeoCoordinate(Convert.ToDouble(searchCriteria.GpsLat), Convert.ToDouble(searchCriteria.GpsLng));
                 using (var context = new ApplicationDbContext())
                 {
-                    var allResturants = context.Restaurants.Select(p => new { Id = p.Id, GpsLat = p.GpsLat, GpsLng = p.GpsLng }).ToList();
+                    var allResturants = context.Restaurants.Select(
+                        p => new { Id = p.Id, GpsLat = p.GpsLat, GpsLng = p.GpsLng }).ToList();
                     int maxDistance = string.IsNullOrWhiteSpace(searchCriteria.GpsDistance)
                         ? 5 : Convert.ToInt32(searchCriteria.GpsDistance);
 
@@ -112,6 +113,7 @@ namespace Otlobli.DataAccess
                 var item = context.Restaurants.Include("Images").Include("Managers.Roles")
                     .Include("RestaurantType").Include("FoodType").Include("Country").Include("City")
                     .Include("Menus.Meals.Images").Include("Menus.Category").Include("Ratings")
+                    .Include("Managers")
                     .SingleOrDefault(it => it.Id == getCriteria.Id);
 
                 if (item == null)

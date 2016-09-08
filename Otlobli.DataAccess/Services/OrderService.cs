@@ -44,6 +44,17 @@ namespace Otlobli.DataAccess
                 var userRole = context.Roles.First(x => x.Id == roleId);
                 if (userRole.Name == RolesNames.User)
                     query.AddFilter(order => order.User.Id == userId);
+                else if (userRole.Name == RolesNames.RestaurantAdmin 
+                    || userRole.Name == RolesNames.RestaurantManager)
+                {
+                    var restaurantsOwnedByThisManager =
+                        context.Restaurants.Include("Managers").Where(x => x.Managers.Any(m => m.Id == userId))
+                        .Select(r =>  r.Id );
+
+                    query.AddOrFilter(restaurant => restaurant.Id == Guid.Empty);
+                    foreach (var resId in restaurantsOwnedByThisManager)
+                        query.AddOrFilter(order => order.Restaurant.Id == resId);
+                }
             }
 
             return query;
