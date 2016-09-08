@@ -58,6 +58,7 @@ namespace Otlobli.Model
 
         public string FullAddress { get; set; }
 
+        public string OrderLocation { get; set; }
 
         [Required]
         public virtual Restaurant Restaurant { get; set; }

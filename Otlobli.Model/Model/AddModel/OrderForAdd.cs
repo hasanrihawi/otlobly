@@ -44,6 +44,9 @@ namespace Otlobli.Model
 
         public string CouponCode { get; set; }
 
+        public string OrderLocation { get; set; }
+
+
         public List<OrderDetailForAdd> OrderDetails { get; set; }
 
     }

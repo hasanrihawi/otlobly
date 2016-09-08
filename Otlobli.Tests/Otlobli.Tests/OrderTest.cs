@@ -74,7 +74,8 @@ namespace Otlobli.Tests
                 RestaurantId = ress[0].Id,
                 FullAddress = "mersin - yenisehir",
                 DeliveryFees = 5,
-                CouponCode = coupons.FirstOrDefault(x => x.RestaurantId == ress[0].Id).Code,
+                CouponCode = (coupons.FirstOrDefault(x => x.RestaurantId == ress[0].Id)?? new CouponForReturn()).Code,
+                OrderLocation = "34234, 234324",
                 OrderDetails = new List<OrderDetailForAdd>()
                 {
                     new OrderDetailForAdd()
