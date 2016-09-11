@@ -16,10 +16,7 @@ namespace Otlobli.DataAccess.Migrations
             AutomaticMigrationsEnabled = true;
             //ContextKey = "Otlobli.Infrastructure.MessagingModel.ApplicationDbContext";
             if (AppConfiguration.Get("AutomaticMigrationsEnabled", "false") == "true")
-            {
-                AutomaticMigrationsEnabled = true;
                 AutomaticMigrationDataLossAllowed = true;
-            }
         }
 
         protected override void Seed(ApplicationDbContext context)
