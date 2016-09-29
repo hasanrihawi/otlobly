@@ -4,7 +4,8 @@
     {
         Created = 0,
         Confirmed = 1,
-        ReceivedByCustomer = 2,
+        SentToCustomer = 2,
+        ReceivedByCustomer = 3,
         Canceled = 8,
     }
 }
