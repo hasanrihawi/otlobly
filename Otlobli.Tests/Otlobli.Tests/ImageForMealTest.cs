@@ -27,88 +27,10 @@ namespace Otlobli.Tests
         [Test]
         public async Task Add_Valid_ImageForMeal_ForMeal_Return_Created()
         {
-            var MenuCategory = new MenuCategoryForAdd()
-            {
-                NameEnglish = "Pizza",
-                NameArabic = "بيتزا",
-            };
-            var responseCat = await HttpClient.PostAsJsonAsync(serverUrl + "MenuCategory/Add", MenuCategory);
-
-            var categories = await GetCallerService.getMenuCategorys();
-
-            var restaurant = new RestaurantForAdd()
-            {
-                NameArabic = "المطبخ الشرقي",
-                NameEnglish = "TurkishRest",
-                Country = "Saudi Arabia",
-                City = "Riyadh",
-                DescriptionEnglish = "a turkish restaurant",
-                DescriptionArabic = "مطعم تركي",
-                FullAddressEnglish = "mersin yenisehir",
-                FullAddressArabic = "مرسين يني شهير",
-                PhoneNumber1 = "1565477685",
-                PhoneNumber2 = "8756344565",
-                Website = "www.has.com",
-                Email = "hasan@h.com",
-                Logo = ImageHelper.GetImage(),
-                StartWorkTime = "8:00",
-                EndWorkTime = "20:01",
-                MinAmountForFreeDelivery = 25,
-                DeliveryFees = 5,
-                RestaurantType = "Syrian",
-                FoodType = "Fast Food",
-                GpsLng = "5346",
-                GpsLat = "488",
-                IsAvailable = true,
-                //IsActive = true,
-                IsAcceptingDelivery = true,
-                Currency = "TL",
-                FeesPaymentType = FeesPaymentTypes.Monthly,
-                Fees = 400,
-
-            };
-            var responseRes = await HttpClient.PostAsJsonAsync(serverUrl + "Restaurant/Add", restaurant);
-
-            var restaurants = await GetCallerService.getRestaurants();
-            var menu = new MenuForAdd()
-            {
-                NameEnglish = "Pizza",
-                NameArabic = "بيتزا",
-                CategoryId = categories.First().Id,
-                RestaurantId = restaurants.First().Id
-            };
-            var responseMenu = await HttpClient.PostAsJsonAsync(serverUrl + "Menu/Add", menu);
-
-            var menues = await GetCallerService.getMenues();
-            var meal = new MealForAdd()
-            {
-                NameEnglish = "two person pizza menu",
-                NameArabic = "قائمة بيتزا شخصين",
-                DescriptionArabic = "جبنة ,سجق ,فطر ,صلصة الطماطم, صلصة حارة",
-                DescriptionEnglish = "cheese, tomates",
-                Price = 21.5,
-                MenuId = menues[0].Id,
-                Images = new List<ImageForMealForAdd>()
-                {
-                    new ImageForMealForAdd()
-                    {
-                        Order = 0,
-                        Data = new byte[1],
-                    }
-                },
-            };
-            var responseMeal = await HttpClient.PostAsJsonAsync(serverUrl + "Meal/Add", meal);
-
-            var items = await GetCallerService.getMeals();
-            var Image = new ImageForMealForAdd()
-            {
-                Order = 0,
-                Data = ImageHelper.GetImage(),
-                MealId = items[0].Id,
-            };
-            var response = await HttpClient.PostAsJsonAsync(serverUrl + "ImageForMeal/Add", Image);
-            var response1 = await HttpClient.PostAsJsonAsync(serverUrl + "ImageForMeal/Add", Image);
-            var response2 = await HttpClient.PostAsJsonAsync(serverUrl + "ImageForMeal/Add", Image);
+            var response = await AddCallerService.AddValidImageForMeal();
+            var response1 = await AddCallerService.AddValidImageForMeal();
+            var response2 = await AddCallerService.AddValidImageForMeal();
+            
             Debug.Print(response.Content.ReadAsStringAsync().Result);
             Assert.AreEqual(HttpStatusCode.Created, response.StatusCode);
         }

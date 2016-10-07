@@ -28,15 +28,10 @@ namespace Otlobli.Tests
         [Test]
         public async Task Add_Valid_Device_Return_Created()
         {
-            var device = new DeviceForAdd()
-            {
-                Key = "343",
-                DeviceName = "Android43",
-                OsType = "Android",
-            };
-            var response = await HttpClient.PostAsJsonAsync(serverUrl + "Device/Add", device);
-            var response1 = await HttpClient.PostAsJsonAsync(serverUrl + "Device/Add", device);
-            var response2 = await HttpClient.PostAsJsonAsync(serverUrl + "Device/Add", device);
+            var response = await AddCallerService.AddValidDevice();
+            var response1 = await AddCallerService.AddValidDevice();
+            var response2 = await AddCallerService.AddValidDevice();
+
             Debug.Print(response.Content.ReadAsStringAsync().Result);
             Assert.AreEqual(HttpStatusCode.Created, response.StatusCode);
         }

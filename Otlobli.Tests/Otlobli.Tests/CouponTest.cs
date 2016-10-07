@@ -25,50 +25,10 @@ namespace Otlobli.Tests
         [Test]
         public async Task Add_Valid_Coupon_Return_Created()
         {
-            var restaurant = new RestaurantForAdd()
-            {
-                NameArabic = "المطبخ الشرقي",
-                NameEnglish = "TurkishRest",
-                Country = "Saudi Arabia",
-                City = "Riyadh",
-                DescriptionEnglish = "a turkish restaurant",
-                DescriptionArabic = "مطعم تركي",
-                FullAddressEnglish = "mersin yenisehir",
-                FullAddressArabic = "مرسين يني شهير",
-                PhoneNumber1 = "1565477685",
-                PhoneNumber2 = "8756344565",
-                Website = "www.has.com",
-                Email = "hasan@h.com",
-                Logo = ImageHelper.GetImage(),
-                StartWorkTime = "8:00",
-                EndWorkTime = "20:01",
-                MinAmountForFreeDelivery = 25,
-                DeliveryFees = 5,
-                RestaurantType = "Syrian",
-                FoodType = "Fast Food",
-                GpsLng = "5346",
-                GpsLat = "488",
-                IsAvailable = true,
-                //IsActive = true,
-                IsAcceptingDelivery = true,
-                Currency = "TL",
-                FeesPaymentType = FeesPaymentTypes.Monthly,
-                Fees = 400,
+            var response = await AddCallerService.AddValidCoupon();
+            var response1 = await AddCallerService.AddValidCoupon();
+            var response2 = await AddCallerService.AddValidCoupon();
 
-            };
-            var responseRes = await HttpClient.PostAsJsonAsync(serverUrl + "Restaurant/Add", restaurant);
-            var ress = await GetCallerService.getRestaurants();
-            var coupon = new CouponForAdd()
-            {
-                ExpiryDateTime = DateTime.UtcNow.AddDays(10),
-                DiscountValue = 10,
-                Limit = 50,
-                RestaurantId = ress[0].Id,
-                MinimumBillValue = 100
-            };
-            var response = await HttpClient.PostAsJsonAsync(serverUrl + "Coupon/Add", coupon);
-            var response1 = await HttpClient.PostAsJsonAsync(serverUrl + "Coupon/Add", coupon);
-            var response2 = await HttpClient.PostAsJsonAsync(serverUrl + "Coupon/Add", coupon);
             Debug.Print(response.Content.ReadAsStringAsync().Result);
             Assert.AreEqual(HttpStatusCode.Created, response.StatusCode);
         }

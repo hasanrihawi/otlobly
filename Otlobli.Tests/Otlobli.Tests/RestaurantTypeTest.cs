@@ -25,14 +25,10 @@ namespace Otlobli.Tests
         [Test]
         public async Task Add_Valid_RestaurantType_Return_Created()
         {
-            var RestaurantType = new RestaurantTypeForAdd()
-            {
-                NameArabic = "سوري",
-                NameEnglish = "Syrian",
-            };
-            var response = await HttpClient.PostAsJsonAsync(serverUrl + "RestaurantType/Add", RestaurantType);
-            var response2 = await HttpClient.PostAsJsonAsync(serverUrl + "RestaurantType/Add", RestaurantType);
-            var response3 = await HttpClient.PostAsJsonAsync(serverUrl + "RestaurantType/Add", RestaurantType);
+            var response = await AddCallerService.AddValidRestaurantType();
+            var response1 = await AddCallerService.AddValidRestaurantType();
+            var response2 = await AddCallerService.AddValidRestaurantType();
+
             Debug.Print(response.Content.ReadAsStringAsync().Result);
             Assert.AreEqual(HttpStatusCode.Created, response.StatusCode);
         }

@@ -25,14 +25,10 @@ namespace Otlobli.Tests
         [Test]
         public async Task Add_Valid_MenuCategory_Return_Created()
         {
-            var MenuCategory = new MenuCategoryForAdd()
-            {
-                NameEnglish = "Pizza",
-                NameArabic = "بيتزا",
-            };
-            var response = await HttpClient.PostAsJsonAsync(serverUrl + "MenuCategory/Add", MenuCategory);
-            var response1 = await HttpClient.PostAsJsonAsync(serverUrl + "MenuCategory/Add", MenuCategory);
-            var response2 = await HttpClient.PostAsJsonAsync(serverUrl + "MenuCategory/Add", MenuCategory);
+            var response = await AddCallerService.AddValidMenuCategory();
+            var response1 = await AddCallerService.AddValidMenuCategory();
+            var response2 = await AddCallerService.AddValidMenuCategory();
+
             Debug.Print(response.Content.ReadAsStringAsync().Result);
             Assert.AreEqual(HttpStatusCode.Created, response.StatusCode);
         }
@@ -68,7 +64,6 @@ namespace Otlobli.Tests
             var items = await GetCallerService.getMenuCategorys();
             var itemToupdate = items[0];
             itemToupdate.NameEnglish = "Pizza Updated";
-            //var itemFinal = AutoMapping.Instanse.Map<MenuCategoryForReturn>(itemToupdate);
             var response = await HttpClient.PostAsJsonAsync(serverUrl + "MenuCategory/Update", itemToupdate);
             Debug.Print(response.Content.ReadAsStringAsync().Result);
             Assert.AreEqual(HttpStatusCode.Created, response.StatusCode);

@@ -26,24 +26,11 @@ namespace Otlobli.Tests
         [Test]
         public async Task Add_Valid_User_Return_Created()
         {
-            Random r = new Random();
-            var Account = new UserForAdd()
-            {
-                Email = "h.rihawi" + r.Next(1, 1000) + "@idscan.eu",
-                Username = "hasanUser1" + r.Next(1000, 2000),
-                FirstName = "hasan" + r.Next(2000, 3000),
-                LastName = "rihawi",
-                PhoneNumber = "905374841382",
-                Password = "REDACTED",
-                ConfirmPassword = "REDACTED",
-                Image = ImageHelper.GetImage(),
-            };
-            var response = await HttpClient.PostAsJsonAsync(serverUrl + "Account/Add", Account);
-            //var response1 = await HttpClient.PostAsJsonAsync(serverUrl + "Account/Add", Account);
-            //var response2 = await HttpClient.PostAsJsonAsync(serverUrl + "Account/Add", Account);
+            var response = await AddCallerService.AddValidUser();
             Debug.Print(response.Content.ReadAsStringAsync().Result);
             Assert.AreEqual(HttpStatusCode.Created, response.StatusCode);
         }
+
 
         [Test]
         public async Task Confirm_Valid_User_Phone_Number_Return_Created()

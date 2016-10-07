@@ -83,6 +83,7 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Helpers\AddCallerService.cs" />
     <Compile Include="Helpers\GetCallerService.cs" />
     <Compile Include="ImageForRestaurantTest.cs" />
     <Compile Include="AccountTest.cs" />

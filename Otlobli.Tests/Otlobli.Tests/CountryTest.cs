@@ -22,30 +22,15 @@ namespace Otlobli.Tests
             var response = await HttpClient.PostAsJsonAsync(serverUrl + "Country/Add", new CountryForAdd());
             Debug.Print(response.Content.ReadAsStringAsync().Result);
             Assert.AreEqual(HttpStatusCode.BadRequest, response.StatusCode);
-
-            //Assert.NotNull(response);
-            //    var result = response.Result.StatusCode;
-            //    var result2 = await response.Result.Content.ReadAsAsync<dynamic>();
-            //    Console.WriteLine((object)result2);
-
-            //var body = response.Content.ReadAsStringAsync().Result;
-            //Assert.That(body, Is.StringContaining("5"));
-            //Assert.That(response.IsSuccessStatusCode, Is.False);
-            //Assert.That(body, Is.StringContaining("The request is invalid."));
         }
 
         [Test]
         public async Task Add_Valid_Country_Return_Created()
         {
-            var country = new CountryForAdd()
-            {
-                NameArabic = "سوريا",
-                NameEnglish = "Syria",
-            };
-            country.Cities.Add(new CityForAdd() { NameArabic = "حلب", NameEnglish = "Aleppo" });
-            var response = await HttpClient.PostAsJsonAsync(serverUrl + "Country/Add", country);
-            var response1 = await HttpClient.PostAsJsonAsync(serverUrl + "Country/Add", country);
-            var response2 = await HttpClient.PostAsJsonAsync(serverUrl + "Country/Add", country);
+            var response = await AddCallerService.AddValidCountry();
+            var response1 = await AddCallerService.AddValidCountry();
+            var response2 = await AddCallerService.AddValidCountry();
+
             Debug.Print(response.Content.ReadAsStringAsync().Result);
             Assert.AreEqual(HttpStatusCode.Created, response.StatusCode);
         }
