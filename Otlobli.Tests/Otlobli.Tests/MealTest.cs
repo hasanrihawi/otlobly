@@ -6,8 +6,8 @@ using NUnit.Framework;
 using Otlobli.Model;
 using Assert = NUnit.Framework.Assert;
 using System.Collections.Generic;
+using System.Linq;
 using System.Threading.Tasks;
-using Newtonsoft.Json;
 
 namespace Otlobli.Tests
 {
@@ -17,7 +17,7 @@ namespace Otlobli.Tests
         public static string serverUrl = "http://localhost/OtlobliApi/api/";
 
         [Test]
-        public async void Add_UnValid_Meal_Return_BadRequest()
+        public async Task Add_UnValid_Meal_Return_BadRequest()
         {
             var response = await HttpClient.PostAsJsonAsync(serverUrl + "Meal/Add", new MealForAdd());
             Debug.Print(response.Content.ReadAsStringAsync().Result);
@@ -25,9 +25,62 @@ namespace Otlobli.Tests
         }
 
         [Test]
-        public async void Add_Valid_Meal_Return_Created()
+        public async Task Add_Valid_Meal_Return_Created()
         {
-            var menues = await getMenues();
+            var MenuCategory = new MenuCategoryForAdd()
+            {
+                NameEnglish = "Pizza",
+                NameArabic = "بيتزا",
+            };
+            var responseCat = await HttpClient.PostAsJsonAsync(serverUrl + "MenuCategory/Add", MenuCategory);
+
+            var categories = await GetCallerService.getMenuCategorys();
+
+            var restaurant = new RestaurantForAdd()
+            {
+                NameArabic = "المطبخ الشرقي",
+                NameEnglish = "TurkishRest",
+                Country = "Saudi Arabia",
+                City = "Riyadh",
+                DescriptionEnglish = "a turkish restaurant",
+                DescriptionArabic = "مطعم تركي",
+                FullAddressEnglish = "mersin yenisehir",
+                FullAddressArabic = "مرسين يني شهير",
+                PhoneNumber1 = "1565477685",
+                PhoneNumber2 = "8756344565",
+                Website = "www.has.com",
+                Email = "hasan@h.com",
+                Logo = ImageHelper.GetImage(),
+                StartWorkTime = "8:00",
+                EndWorkTime = "20:01",
+                MinAmountForFreeDelivery = 25,
+                DeliveryFees = 5,
+                RestaurantType = "Syrian",
+                FoodType = "Fast Food",
+                GpsLng = "5346",
+                GpsLat = "488",
+                IsAvailable = true,
+                //IsActive = true,
+                IsAcceptingDelivery = true,
+                Currency = "TL",
+                FeesPaymentType = FeesPaymentTypes.Monthly,
+                Fees = 400,
+
+            };
+            var responseRes = await HttpClient.PostAsJsonAsync(serverUrl + "Restaurant/Add", restaurant);
+
+            var restaurants = await GetCallerService.getRestaurants();
+            var menu = new MenuForAdd()
+            {
+                NameEnglish = "Pizza",
+                NameArabic = "بيتزا",
+                CategoryId = categories.First().Id,
+                RestaurantId = restaurants.First().Id
+            };
+            var responseMenu = await HttpClient.PostAsJsonAsync(serverUrl + "Menu/Add", menu);
+
+
+            var menues = await GetCallerService.getMenues();
             var meal = new MealForAdd()
             {
                 NameEnglish = "two person pizza menu",
@@ -54,7 +107,7 @@ namespace Otlobli.Tests
         }
 
         [Test]
-        public async void Seach_Meals_Should_Return_All()
+        public async Task Seach_Meals_Should_Return_All()
         {
             var response = await HttpClient.GetAsync(serverUrl + "Meal/Search");
             Debug.Print(response.Content.ReadAsStringAsync().Result);
@@ -62,7 +115,7 @@ namespace Otlobli.Tests
         }
 
         [Test]
-        public async void GetByID_Not_Valid_Meal_Should_Return_NotFound()
+        public async Task GetByID_Not_Valid_Meal_Should_Return_NotFound()
         {
             var response = await HttpClient.GetAsync(serverUrl + "Meal/Get?id=9F9A78B3-00B0-44C5-B6E1-2C668977EE6E");
             Debug.Print(response.Content.ReadAsStringAsync().Result);
@@ -70,18 +123,18 @@ namespace Otlobli.Tests
         }
 
         [Test]
-        public async void GetByID_Valid_Meal_Should_Return_Data()
+        public async Task GetByID_Valid_Meal_Should_Return_Data()
         {
-            var ress = await getMeals();
+            var ress = await GetCallerService.getMeals();
             var response = await HttpClient.GetAsync(string.Format("{0}{1}", serverUrl, "Meal/Get?id=" + ress[0].Id));
             Debug.Print(response.Content.ReadAsStringAsync().Result);
             Assert.AreEqual(HttpStatusCode.OK, response.StatusCode);
         }
 
         [Test]
-        public async void Update_Valid_Meal_Should_Return_Created()
+        public async Task Update_Valid_Meal_Should_Return_Created()
         {
-            var items = await getMeals();
+            var items = await GetCallerService.getMeals();
             var itemToupdate = items[0];
             itemToupdate.NameEnglish = "Pizza Updated";
             //var itemFinal = AutoMapping.Instanse.Map<MealForReturn>(itemToupdate);
@@ -91,7 +144,7 @@ namespace Otlobli.Tests
         }
 
         [Test]
-        public async void Delete_Not_Valid_Meal_Should_Return_NotFound()
+        public async Task Delete_Not_Valid_Meal_Should_Return_NotFound()
         {
             var response = await HttpClient.PostAsJsonAsync(serverUrl + "Meal/Delete", new DeleteCriteria() { Id = new Guid("F8F56CE2-AB65-4732-B98E-CAED51CD5D00") });
             Debug.Print(response.Content.ReadAsStringAsync().Result);
@@ -99,30 +152,12 @@ namespace Otlobli.Tests
         }
 
         [Test]
-        public async void Delete_Valid_Meal_Should_Return_OK()
+        public async Task Delete_Valid_Meal_Should_Return_OK()
         {
-            var items = await getMeals();
+            var items = await GetCallerService.getMeals();
             var response = await HttpClient.PostAsJsonAsync(serverUrl + "Meal/Delete", new DeleteCriteria() { Id = items[0].Id });
             Debug.Print(response.Content.ReadAsStringAsync().Result);
             Assert.AreEqual(HttpStatusCode.OK, response.StatusCode);
-        }
-
-        private async Task<List<MealForReturn>> getMeals()
-        {
-            var resResponse = await HttpClient.GetAsync(serverUrl + "Meal/Search");
-            var data = resResponse.Content.ReadAsStringAsync().Result;
-            dynamic jsonResponse = JsonConvert.DeserializeObject<dynamic>(data);
-            List<MealForReturn> summaries = JsonConvert.DeserializeObject<List<MealForReturn>>(jsonResponse.result.ToString());
-            return summaries;
-        }
-
-        private async Task<List<MenuForReturn>> getMenues()
-        {
-            var resResponse = await HttpClient.GetAsync(serverUrl + "Menu/Search");
-            var data = resResponse.Content.ReadAsStringAsync().Result;
-            dynamic jsonResponse = JsonConvert.DeserializeObject<dynamic>(data);
-            List<MenuForReturn> summaries = JsonConvert.DeserializeObject<List<MenuForReturn>>(jsonResponse.result.ToString());
-            return summaries;
         }
     }
 }

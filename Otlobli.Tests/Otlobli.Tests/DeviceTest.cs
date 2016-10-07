@@ -7,8 +7,6 @@ using Otlobli.Model;
 using Assert = NUnit.Framework.Assert;
 using System.Collections.Generic;
 using System.IO;
-using System.Net.Http.Headers;
-using System.Text;
 using System.Threading.Tasks;
 using Newtonsoft.Json;
 
@@ -20,7 +18,7 @@ namespace Otlobli.Tests
         public static string serverUrl = "http://localhost/OtlobliApi/api/";
 
         [Test]
-        public async void Add_UnValid_Device_Return_BadRequest()
+        public async Task Add_UnValid_Device_Return_BadRequest()
         {
             var response = await HttpClient.PostAsJsonAsync(serverUrl + "Device/Add", new DeviceForAdd());
             Debug.Print(response.Content.ReadAsStringAsync().Result);
@@ -28,7 +26,7 @@ namespace Otlobli.Tests
         }
 
         [Test]
-        public async void Add_Valid_Device_Return_Created()
+        public async Task Add_Valid_Device_Return_Created()
         {
             var device = new DeviceForAdd()
             {
@@ -44,7 +42,7 @@ namespace Otlobli.Tests
         }
 
         [Test]
-        public async void Seach_Devices_Should_Return_All()
+        public async Task Seach_Devices_Should_Return_All()
         {
             var response = await HttpClient.GetAsync(serverUrl + "Device/Search");
             Debug.Print(response.Content.ReadAsStringAsync().Result);
@@ -52,7 +50,7 @@ namespace Otlobli.Tests
         }
 
         [Test]
-        public async void GetByID_Not_Valid_Device_Should_Return_NotFound()
+        public async Task GetByID_Not_Valid_Device_Should_Return_NotFound()
         {
             var response = await HttpClient.GetAsync(serverUrl + "Device/Get?id=9F9A78B3-00B0-44C5-B6E1-2C668977EE6E");
             Debug.Print(response.Content.ReadAsStringAsync().Result);
@@ -60,18 +58,18 @@ namespace Otlobli.Tests
         }
 
         [Test]
-        public async void GetByID_Valid_Device_Should_Return_Data()
+        public async Task GetByID_Valid_Device_Should_Return_Data()
         {
-            var ress = await getDevices();
+            var ress = await GetCallerService.getDevices();
             var response = await HttpClient.GetAsync(serverUrl + String.Format("Device/Get?id={0}", ress[0].Id));
             Debug.Print(response.Content.ReadAsStringAsync().Result);
             Assert.AreEqual(HttpStatusCode.OK, response.StatusCode);
         }
 
         [Test]
-        public async void Update_Valid_Device_Should_Return_Created()
+        public async Task Update_Valid_Device_Should_Return_Created()
         {
-            var ress = await getDevices();
+            var ress = await GetCallerService.getDevices();
             var resToupdate = ress[0];
             resToupdate.Key = "KeyUpdated";
             var response = await HttpClient.PostAsJsonAsync(serverUrl + "Device/Update", resToupdate);
@@ -80,16 +78,16 @@ namespace Otlobli.Tests
         }
 
         [Test]
-        public async void Delete_Valid_Device_Should_Return_OK()
+        public async Task Delete_Valid_Device_Should_Return_OK()
         {
-            var ress = await getDevices();
+            var ress = await GetCallerService.getDevices();
             var response = await HttpClient.PostAsJsonAsync(serverUrl + "Device/Delete", new DeleteCriteria() { Id = ress[0].Id });
             Debug.Print(response.Content.ReadAsStringAsync().Result);
             Assert.AreEqual(HttpStatusCode.OK, response.StatusCode);
         }
 
         [Test]
-        public void Push_Data_Valid_Device_Should_Return_OK()
+        public async Task Push_Data_Valid_Device_Should_Return_OK()
         {
             var tRequest = WebRequest.Create("https://gcm-http.googleapis.com/gcm/send");
             tRequest.Method = "post";
@@ -121,13 +119,5 @@ namespace Otlobli.Tests
 
         }
 
-        private async Task<List<DeviceForReturn>> getDevices()
-        {
-            var resResponse = await HttpClient.GetAsync(serverUrl + "Device/Search");
-            var data = resResponse.Content.ReadAsStringAsync().Result;
-            dynamic jsonResponse = JsonConvert.DeserializeObject<dynamic>(data);
-            var summaries = JsonConvert.DeserializeObject<List<DeviceForReturn>>(jsonResponse.result.ToString());
-            return summaries;
-        }
     }
 }

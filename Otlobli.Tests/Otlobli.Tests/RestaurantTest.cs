@@ -5,11 +5,8 @@ using System.Net.Http;
 using NUnit.Framework;
 using Otlobli.Model;
 using Assert = NUnit.Framework.Assert;
-using System.Collections.Generic;
 using System.Device.Location;
-using System.IO;
 using System.Threading.Tasks;
-using Newtonsoft.Json;
 
 namespace Otlobli.Tests
 {
@@ -19,7 +16,7 @@ namespace Otlobli.Tests
         public static string serverUrl = "http://localhost/OtlobliApi/api/";
 
         [Test]
-        public async void Add_UnValid_Restaurant_Return_BadRequest()
+        public async Task Add_UnValid_Restaurant_Return_BadRequest()
         {
             var response = await HttpClient.PostAsJsonAsync(serverUrl + "Restaurant/Add", new RestaurantForAdd());
             Debug.Print(response.Content.ReadAsStringAsync().Result);
@@ -27,7 +24,7 @@ namespace Otlobli.Tests
         }
 
         [Test]
-        public async void Add_Valid_Restaurant_Return_Created()
+        public async Task Add_Valid_Restaurant_Return_Created()
         {
             var restaurant = new RestaurantForAdd()
             {
@@ -43,7 +40,7 @@ namespace Otlobli.Tests
                 PhoneNumber2 = "8756344565",
                 Website = "www.has.com",
                 Email = "hasan@h.com",
-                Logo = File.ReadAllBytes("res-img.jpg"),
+                Logo = ImageHelper.GetImage(),
                 StartWorkTime = "8:00",
                 EndWorkTime = "20:01",
                 MinAmountForFreeDelivery = 25,
@@ -69,10 +66,10 @@ namespace Otlobli.Tests
 
 
         [Test]
-        public async void AssignAdmin_For_Restaurant_Should_Return_Created()
+        public async Task AssignAdmin_For_Restaurant_Should_Return_Created()
         {
-            var ress = await getRestaurants();
-            var users = await getUsers();
+            var ress = await GetCallerService.getRestaurants();
+            var users = await GetCallerService.getUsers();
             var item = new RestaurantUserForAdd()
             {
                 ResturantId = ress[0].Id,
@@ -85,10 +82,10 @@ namespace Otlobli.Tests
         }
 
         [Test]
-        public async void RemoveAdmin_From_Restaurant_Should_Return_OK()
+        public async Task RemoveAdmin_From_Restaurant_Should_Return_OK()
         {
-            var ress = await getRestaurants();
-            var users = await getUsers();
+            var ress = await GetCallerService.getRestaurants();
+            var users = await GetCallerService.getUsers();
             var item = new RestaurantUserForRemove()
             {
                 ResturantId = ress[0].Id,
@@ -100,7 +97,7 @@ namespace Otlobli.Tests
         }
 
         [Test]
-        public async void Seach_Restaurants_Should_Return_All()
+        public async Task Seach_Restaurants_Should_Return_All()
         {
             var response = await HttpClient.GetAsync(serverUrl + "Restaurant/Search");
             Debug.Print(response.Content.ReadAsStringAsync().Result);
@@ -108,7 +105,7 @@ namespace Otlobli.Tests
         }
 
         [Test]
-        public async void Get_Restaurants_Report_Should_Return_All()
+        public async Task Get_Restaurants_Report_Should_Return_All()
         {
             var response = await HttpClient.GetAsync(serverUrl + "Restaurant/GetRestaurantsReport");
             Debug.Print(response.Content.ReadAsStringAsync().Result);
@@ -116,7 +113,7 @@ namespace Otlobli.Tests
         }
 
         [Test]
-        public async void Seach_Restaurants_By_RestaurantType_Should_Return_Data()
+        public async Task Seach_Restaurants_By_RestaurantType_Should_Return_Data()
         {
             var response = await HttpClient.GetAsync(serverUrl + "Restaurant/Search?RestaurantType=NameUpdated&lng=En");
             Debug.Print(response.Content.ReadAsStringAsync().Result);
@@ -124,7 +121,7 @@ namespace Otlobli.Tests
         }
 
         [Test]
-        public async void Seach_By_CategoryType_Restaurants_Should_Return_Rests()
+        public async Task Seach_By_CategoryType_Restaurants_Should_Return_Rests()
         {
             var response = await HttpClient.GetAsync(serverUrl + "Restaurant/Search?CategoryType=بيتزا1");
             Debug.Print(response.Content.ReadAsStringAsync().Result);
@@ -132,7 +129,7 @@ namespace Otlobli.Tests
         }
 
         [Test]
-        public async void Seach_By_Coords_Restaurants_Should_Return_Near_Rest()
+        public async Task Seach_By_Coords_Restaurants_Should_Return_Near_Rest()
         {
             var response = await HttpClient.GetAsync(serverUrl + "Restaurant/Search?GpsLat=36.777437&GpsLng=34.568902&GpsDistance=2");
             Debug.Print(response.Content.ReadAsStringAsync().Result);
@@ -140,7 +137,7 @@ namespace Otlobli.Tests
         }
 
         [Test]
-        public async void Seach_Summary_Restaurants_Should_Return_All_Summaries()
+        public async Task Seach_Summary_Restaurants_Should_Return_All_Summaries()
         {
             var response = await HttpClient.GetAsync(serverUrl + "Restaurant/SearchSummary");
             Debug.Print(response.Content.ReadAsStringAsync().Result);
@@ -148,7 +145,7 @@ namespace Otlobli.Tests
         }
 
         [Test]
-        public async void GetByID_Not_Valid_Restaurant_Should_Return_NotFound()
+        public async Task GetByID_Not_Valid_Restaurant_Should_Return_NotFound()
         {
             var response = await HttpClient.GetAsync(serverUrl + "Restaurant/Get?id=9F9A78B3-00B0-44C5-B6E1-2C668977EE6E");
             Debug.Print(response.Content.ReadAsStringAsync().Result);
@@ -156,18 +153,18 @@ namespace Otlobli.Tests
         }
 
         [Test]
-        public async void GetByID_Valid_Restaurant_Should_Return_Data()
+        public async Task GetByID_Valid_Restaurant_Should_Return_Data()
         {
-            var ress = await getRestaurants();
+            var ress = await GetCallerService.getRestaurants();
             var response = await HttpClient.GetAsync(string.Format("{0}{1}", serverUrl, "Restaurant/Get?id=" + ress[0].Id));
             Debug.Print(response.Content.ReadAsStringAsync().Result);
             Assert.AreEqual(HttpStatusCode.OK, response.StatusCode);
         }
 
         [Test]
-        public async void Update_Valid_Restaurant_Should_Return_Created()
+        public async Task Update_Valid_Restaurant_Should_Return_Created()
         {
-            var ress = await getRestaurants();
+            var ress = await GetCallerService.getRestaurants();
             var resToupdate = ress[0];
             resToupdate.NameEnglish = "NameUpdated";
             resToupdate.RestaurantType = "NameUpdated";
@@ -181,9 +178,9 @@ namespace Otlobli.Tests
         }
 
         [Test]
-        public async void Update_Valid_Restaurant_Status_Should_Return_Created()
+        public async Task Update_Valid_Restaurant_Status_Should_Return_Created()
         {
-            var ress = await getRestaurants();
+            var ress = await GetCallerService.getRestaurants();
             var resFinal = new RestaurantStatusForAdd()
             {
                 ResturantId = ress[0].Id,
@@ -195,9 +192,9 @@ namespace Otlobli.Tests
         }
 
         [Test]
-        public async void Update_Valid_Restaurant_Availability_Should_Return_Created()
+        public async Task Update_Valid_Restaurant_Availability_Should_Return_Created()
         {
-            var ress = await getRestaurants();
+            var ress = await GetCallerService.getRestaurants();
             var resFinal = new RestaurantAvailabilityForAdd()
             {
                 ResturantId = ress[0].Id,
@@ -209,7 +206,7 @@ namespace Otlobli.Tests
         }
 
         [Test]
-        public async void Delete_Not_Valid_MenuCategory_Should_Return_NotFound()
+        public async Task Delete_Not_Valid_MenuCategory_Should_Return_NotFound()
         {
             var response = await HttpClient.PostAsJsonAsync(serverUrl + "Restaurant/Delete", new DeleteCriteria() { Id = new Guid("F8F56CE2-AB65-4732-B98E-CAED51CD5D00") });
             Debug.Print(response.Content.ReadAsStringAsync().Result);
@@ -217,16 +214,16 @@ namespace Otlobli.Tests
         }
 
         [Test]
-        public async void Delete_Valid_Restaurant_Should_Return_OK()
+        public async Task Delete_Valid_Restaurant_Should_Return_OK()
         {
-            var ress = await getRestaurants();
+            var ress = await GetCallerService.getRestaurants();
             var response = await HttpClient.PostAsJsonAsync(serverUrl + "Restaurant/Delete", new DeleteCriteria() { Id = ress[0].Id });
             Debug.Print(response.Content.ReadAsStringAsync().Result);
             Assert.AreEqual(HttpStatusCode.OK, response.StatusCode);
         }
 
         [Test]
-        public void Calculate_Two_Resturants_Coords_Should_Return_OK()
+        public async Task Calculate_Two_Resturants_Coords_Should_Return_OK()
         {
             var sCoord = new GeoCoordinate(42.990967, -71.463767);
             var eCoord = new GeoCoordinate(36.777538, 34.568836);
@@ -234,24 +231,6 @@ namespace Otlobli.Tests
             Debug.Print(sCoord.GetDistanceTo(eCoord).ToString());
 
             Assert.AreEqual(HttpStatusCode.OK, HttpStatusCode.OK);
-        }
-
-        private async Task<List<RestaurantForReturn>> getRestaurants()
-        {
-            var resResponse = await HttpClient.GetAsync(serverUrl + "Restaurant/Search");
-            var data = resResponse.Content.ReadAsStringAsync().Result;
-            dynamic jsonResponse = JsonConvert.DeserializeObject<dynamic>(data);
-            List<RestaurantForReturn> summaries = JsonConvert.DeserializeObject<List<RestaurantForReturn>>(jsonResponse.result.ToString());
-            return summaries;
-        }
-
-        private async Task<List<UserForReturn>> getUsers()
-        {
-            var resResponse = await HttpClient.GetAsync(serverUrl + "Account/Search");
-            var data = resResponse.Content.ReadAsStringAsync().Result;
-            dynamic jsonResponse = JsonConvert.DeserializeObject<dynamic>(data);
-            List<UserForReturn> summaries = JsonConvert.DeserializeObject<List<UserForReturn>>(jsonResponse.result.ToString());
-            return summaries;
         }
     }
 }

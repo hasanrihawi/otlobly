@@ -19,7 +19,7 @@ namespace Otlobli.Tests
         public static string serverUrl = "http://localhost/OtlobliApi/api/";
 
         [Test]
-        public async void Get_Statistics_Report_Should_Return_Data()
+        public async Task Get_Statistics_Report_Should_Return_Data()
         {
             var response = await HttpClient.GetAsync(serverUrl + "Report/GetStatisticsReport");
             Debug.Print(response.Content.ReadAsStringAsync().Result);

@@ -17,7 +17,7 @@ namespace Otlobli.Tests
         public static string serverUrl = "http://localhost/OtlobliApi/api/";
 
         [Test]
-        public async void Add_UnValid_Country_Return_BadRequest()
+        public async Task Add_UnValid_Country_Return_BadRequest()
         {
             var response = await HttpClient.PostAsJsonAsync(serverUrl + "Country/Add", new CountryForAdd());
             Debug.Print(response.Content.ReadAsStringAsync().Result);
@@ -35,7 +35,7 @@ namespace Otlobli.Tests
         }
 
         [Test]
-        public async void Add_Valid_Country_Return_Created()
+        public async Task Add_Valid_Country_Return_Created()
         {
             var country = new CountryForAdd()
             {
@@ -51,7 +51,7 @@ namespace Otlobli.Tests
         }
 
         [Test]
-        public async void Seach_Countrys_Should_Return_All()
+        public async Task Seach_Countrys_Should_Return_All()
         {
             var response = await HttpClient.GetAsync(serverUrl + "Country/Search");
             Debug.Print(response.Content.ReadAsStringAsync().Result);
@@ -59,7 +59,7 @@ namespace Otlobli.Tests
         }
 
         [Test]
-        public async void GetByID_Not_Valid_Country_Should_Return_NotFound()
+        public async Task GetByID_Not_Valid_Country_Should_Return_NotFound()
         {
             var response = await HttpClient.GetAsync(serverUrl + "Country/Get?id=9F9A78B3-00B0-44C5-B6E1-2C668977EE6E");
             Debug.Print(response.Content.ReadAsStringAsync().Result);
@@ -67,33 +67,24 @@ namespace Otlobli.Tests
         }
 
         [Test]
-        public async void GetByID_Valid_Country_Should_Return_Data()
+        public async Task GetByID_Valid_Country_Should_Return_Data()
         {
-            var ress = await getCountrys();
+            var ress = await GetCallerService.getCountrys();
             var response = await HttpClient.GetAsync(string.Format("{0}{1}", serverUrl, "Country/Get?id=" + ress[0].Id));
             Debug.Print(response.Content.ReadAsStringAsync().Result);
             Assert.AreEqual(HttpStatusCode.OK, response.StatusCode);
         }
 
         [Test]
-        public async void Update_Valid_Country_Should_Return_Created()
+        public async Task Update_Valid_Country_Should_Return_Created()
         {
-            var ress = await getCountrys();
+            var ress = await GetCallerService.getCountrys();
             var resToupdate = ress[0];
             resToupdate.NameEnglish = "NameUpdated";
             var resFinal = AutoMapping.DefaultInstanse.Map<CountryForReturn>(resToupdate);
             var response = await HttpClient.PostAsJsonAsync(serverUrl + "Country/Update", resFinal);
             Debug.Print(response.Content.ReadAsStringAsync().Result);
             Assert.AreEqual(HttpStatusCode.Created, response.StatusCode);
-        }
-
-        private async Task<List<CountryForReturn>> getCountrys()
-        {
-            var resResponse = await HttpClient.GetAsync(serverUrl + "Country/Search");
-            var data = resResponse.Content.ReadAsStringAsync().Result;
-            dynamic jsonResponse = JsonConvert.DeserializeObject<dynamic>(data);
-            List<CountryForReturn> summaries = JsonConvert.DeserializeObject<List<CountryForReturn>>(jsonResponse.result.ToString());
-            return summaries;
         }
 
     }

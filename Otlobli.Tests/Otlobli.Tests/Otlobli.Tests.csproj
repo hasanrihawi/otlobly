@@ -44,8 +44,9 @@
     <Reference Include="Ninject">
       <HintPath>..\..\packages\Ninject.3.2.2.0\lib\net45-full\Ninject.dll</HintPath>
     </Reference>
-    <Reference Include="nunit.framework">
-      <HintPath>..\..\packages\NUnit.2.6.3\lib\nunit.framework.dll</HintPath>
+    <Reference Include="nunit.framework, Version=3.5.0.0, Culture=neutral, PublicKeyToken=2638cd05610744eb, processorArchitecture=MSIL">
+      <HintPath>..\packages\NUnit.3.5.0\lib\net45\nunit.framework.dll</HintPath>
+      <Private>True</Private>
     </Reference>
     <Reference Include="Otlobli.Model, Version=1.0.0.0, Culture=neutral, processorArchitecture=MSIL">
       <SpecificVersion>False</SpecificVersion>
@@ -82,10 +83,12 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Helpers\GetCallerService.cs" />
     <Compile Include="ImageForRestaurantTest.cs" />
     <Compile Include="AccountTest.cs" />
     <Compile Include="FoodTypeTest.cs" />
     <Compile Include="CountryTest.cs" />
+    <Compile Include="ImageHelper.cs" />
     <Compile Include="ReportTest.cs" />
     <Compile Include="RestaurantTypeTest.cs" />
     <Compile Include="WebsiteInfoTest.cs" />
@@ -103,9 +106,6 @@
     <Compile Include="RestaurantTest.cs" />
   </ItemGroup>
   <ItemGroup>
-    <EmbeddedResource Include="res-img.jpg">
-      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
-    </EmbeddedResource>
     <None Include="packages.config" />
     <Content Include="App.config" />
     <None Include="Web.Debug.config">

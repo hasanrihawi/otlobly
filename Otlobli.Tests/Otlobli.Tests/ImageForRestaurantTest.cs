@@ -18,7 +18,7 @@ namespace Otlobli.Tests
         public static string serverUrl = "http://localhost/OtlobliApi/api/";
 
         [Test]
-        public async void Add_UnValid_ImageForRestaurant_Return_BadRequest()
+        public async Task Add_UnValid_ImageForRestaurant_Return_BadRequest()
         {
             var response = await HttpClient.PostAsJsonAsync(serverUrl + "ImageForRestaurant/Add", new ImageForRestaurantForAdd());
             Debug.Print(response.Content.ReadAsStringAsync().Result);
@@ -26,13 +26,46 @@ namespace Otlobli.Tests
         }
 
         [Test]
-        public async void Add_Valid_ImageForRestaurant_Return_Created()
+        public async Task Add_Valid_ImageForRestaurant_Return_Created()
         {
-            var items = await getRestaurants();
+            var restaurant = new RestaurantForAdd()
+            {
+                NameArabic = "المطبخ الشرقي",
+                NameEnglish = "TurkishRest",
+                Country = "Saudi Arabia",
+                City = "Riyadh",
+                DescriptionEnglish = "a turkish restaurant",
+                DescriptionArabic = "مطعم تركي",
+                FullAddressEnglish = "mersin yenisehir",
+                FullAddressArabic = "مرسين يني شهير",
+                PhoneNumber1 = "1565477685",
+                PhoneNumber2 = "8756344565",
+                Website = "www.has.com",
+                Email = "hasan@h.com",
+                Logo = ImageHelper.GetImage(),
+                StartWorkTime = "8:00",
+                EndWorkTime = "20:01",
+                MinAmountForFreeDelivery = 25,
+                DeliveryFees = 5,
+                RestaurantType = "Syrian",
+                FoodType = "Fast Food",
+                GpsLng = "5346",
+                GpsLat = "488",
+                IsAvailable = true,
+                //IsActive = true,
+                IsAcceptingDelivery = true,
+                Currency = "TL",
+                FeesPaymentType = FeesPaymentTypes.Monthly,
+                Fees = 400,
+
+            };
+            var responseRes = await HttpClient.PostAsJsonAsync(serverUrl + "Restaurant/Add", restaurant);
+
+            var items = await GetCallerService.getRestaurants();
             var Image = new ImageForRestaurantForAdd()
             {
                 Order = 0,
-                Data = File.ReadAllBytes("res-img.jpg"),
+                Data = ImageHelper.GetImage(),
                 RestaurantId = items[0].Id,
             };
             var response = await HttpClient.PostAsJsonAsync(serverUrl + "ImageForRestaurant/Add", Image);
@@ -43,7 +76,7 @@ namespace Otlobli.Tests
         }
 
         [Test]
-        public async void Seach_ImagesForRestaurant_Should_Return_All()
+        public async Task Seach_ImagesForRestaurant_Should_Return_All()
         {
             var response = await HttpClient.GetAsync(serverUrl + "ImageForRestaurant/Search");
             Debug.Print(response.Content.ReadAsStringAsync().Result);
@@ -51,7 +84,7 @@ namespace Otlobli.Tests
         }
 
         [Test]
-        public async void GetByID_Not_Valid_ImageForRestaurant_Should_Return_NotFound()
+        public async Task GetByID_Not_Valid_ImageForRestaurant_Should_Return_NotFound()
         {
             var response = await HttpClient.GetAsync(serverUrl + "ImageForRestaurant/Get?id=9F9A78B3-00B0-44C5-B6E1-2C668977EE6E");
             Debug.Print(response.Content.ReadAsStringAsync().Result);
@@ -59,9 +92,9 @@ namespace Otlobli.Tests
         }
 
         [Test]
-        public async void GetByID_Valid_ImageForRestaurant_Should_Return_Data()
+        public async Task GetByID_Valid_ImageForRestaurant_Should_Return_Data()
         {
-            var ress = await getImages();
+            var ress = await GetCallerService.getImages();
             if (ress.Count > 0)
             {
                 var response = await HttpClient.GetAsync(string.Format("{0}{1}", serverUrl, "ImageForRestaurant/Get?id=" + ress[0].Id));
@@ -73,30 +106,13 @@ namespace Otlobli.Tests
         }
 
         [Test]
-        public async void Delete_Valid_ImageForRestaurant_Should_Return_OK()
+        public async Task Delete_Valid_ImageForRestaurant_Should_Return_OK()
         {
-            var ress = await getImages();
+            var ress = await GetCallerService.getImages();
             var response = await HttpClient.PostAsJsonAsync(serverUrl + "ImageForRestaurant/Delete", new DeleteCriteria() { Id = ress[0].Id });
             Debug.Print(response.Content.ReadAsStringAsync().Result);
             Assert.AreEqual(HttpStatusCode.OK, response.StatusCode);
         }
 
-        private async Task<List<ImageForRestaurantForReturn>> getImages()
-        {
-            var resResponse = await HttpClient.GetAsync(serverUrl + "ImageForRestaurant/Search");
-            var data = resResponse.Content.ReadAsStringAsync().Result;
-            dynamic jsonResponse = JsonConvert.DeserializeObject<dynamic>(data);
-            List<ImageForRestaurantForReturn> summaries = JsonConvert.DeserializeObject<List<ImageForRestaurantForReturn>>(jsonResponse.result.ToString());
-            return summaries;
-        }
-
-        private async Task<List<RestaurantForReturn>> getRestaurants()
-        {
-            var resResponse = await HttpClient.GetAsync(serverUrl + "Restaurant/Search");
-            var data = resResponse.Content.ReadAsStringAsync().Result;
-            dynamic jsonResponse = JsonConvert.DeserializeObject<dynamic>(data);
-            List<RestaurantForReturn> summaries = JsonConvert.DeserializeObject<List<RestaurantForReturn>>(jsonResponse.result.ToString());
-            return summaries;
-        }
     }
 }

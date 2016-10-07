@@ -14,16 +14,16 @@ namespace Otlobli.Tests
     {
         private static string apiBaseUri = "http://localhost";
 
-        protected HttpClient HttpClient;
+        protected static HttpClient HttpClient;
         
-        [TestFixtureSetUp]
+        [OneTimeSetUp]
         public void FixtureSetUp()
         {
             HttpClient = GetAuthenticatedHttpClient();
             AutoMapping.Configure();
         }
 
-        [TestFixtureTearDown]
+        [OneTimeSetUp]
         public void FixtureTearDown()
         {
         }
