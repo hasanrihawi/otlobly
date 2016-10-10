@@ -1,10 +1,14 @@
 ﻿using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 using System.Threading.Tasks;
 using Newtonsoft.Json;
+using NUnit.Framework;
 using Otlobli.Model;
 
 namespace Otlobli.Tests
 {
+    [ExcludeFromCodeCoverage]
+    [Category("HelperClass")]
     public class GetCallerService : InMemoryTest
     {
         public static string serverUrl = "http://localhost/OtlobliApi/api/";
