@@ -93,10 +93,11 @@ namespace Otlobli.Tests
 
         public static async Task<HttpResponseMessage> AddValidDevice()
         {
+            var r = new Random();
             var device = new DeviceForAdd()
             {
-                Key = "343",
-                DeviceName = "Android43",
+                Key = "343" + r.Next(1, 1000),
+                DeviceName = "Android43" + r.Next(1, 1000),
                 OsType = "Android",
             };
             return await HttpClient.PostAsJsonAsync(serverUrl + "Device/Add", device);

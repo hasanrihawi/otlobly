@@ -107,12 +107,21 @@ namespace Otlobli.Tests
             return summaries;
         }
 
-        public static async Task<List<ImageForMeal>> getImages()
+        public static async Task<List<ImageForMeal>> getImageForMeal()
         {
             var resResponse = await HttpClient.GetAsync(serverUrl + "ImageForMeal/Search");
             var data = resResponse.Content.ReadAsStringAsync().Result;
             dynamic jsonResponse = JsonConvert.DeserializeObject<dynamic>(data);
             List<ImageForMeal> summaries = JsonConvert.DeserializeObject<List<ImageForMeal>>(jsonResponse.result.ToString());
+            return summaries;
+        }
+
+        public static async Task<List<ImageForRestaurant>> getImageForRestaurant()
+        {
+            var resResponse = await HttpClient.GetAsync(serverUrl + "ImageForRestaurant/Search");
+            var data = resResponse.Content.ReadAsStringAsync().Result;
+            dynamic jsonResponse = JsonConvert.DeserializeObject<dynamic>(data);
+            List<ImageForRestaurant> summaries = JsonConvert.DeserializeObject<List<ImageForRestaurant>>(jsonResponse.result.ToString());
             return summaries;
         }
 

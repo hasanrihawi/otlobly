@@ -54,7 +54,7 @@ namespace Otlobli.Tests
         [Test]
         public async Task GetByID_Valid_ImageForMeal_Should_Return_Data()
         {
-            var ress = await GetCallerService.getImages();
+            var ress = await GetCallerService.getImageForMeal();
             var response = await HttpClient.GetAsync(string.Format("{0}{1}", serverUrl, "ImageForMeal/Get?id=" + ress[0].Id));
             Debug.Print(response.Content.ReadAsStringAsync().Result);
             Assert.AreEqual(HttpStatusCode.OK, response.StatusCode);
@@ -63,7 +63,7 @@ namespace Otlobli.Tests
         [Test]
         public async Task Delete_Valid_ImageForMeal_Should_Return_OK()
         {
-            var items = await GetCallerService.getImages();
+            var items = await GetCallerService.getImageForMeal();
             var response = await HttpClient.PostAsJsonAsync(serverUrl + "ImageForMeal/Delete", new DeleteCriteria() { Id = items[0].Id });
             Debug.Print(response.Content.ReadAsStringAsync().Result);
             Assert.AreEqual(HttpStatusCode.OK, response.StatusCode);

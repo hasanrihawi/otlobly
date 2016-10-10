@@ -29,11 +29,20 @@ namespace Otlobli.DataAccess
             if (searchCriteria.SpecificPeriodValue > 0)
             {
                 if (searchCriteria.SpecificPeriodUnit == PeriodUnits.Day)
-                    query.AddFilter(x => x.CreatedDateTime > DateTime.UtcNow.AddDays(-searchCriteria.SpecificPeriodValue));
+                {
+                    var specificDateTime = DateTime.UtcNow.AddDays(-searchCriteria.SpecificPeriodValue);
+                    query.AddFilter(x => x.CreatedDateTime > specificDateTime);
+                }
                 else if (searchCriteria.SpecificPeriodUnit == PeriodUnits.Hour)
-                    query.AddFilter(x => x.CreatedDateTime > DateTime.UtcNow.AddHours(-searchCriteria.SpecificPeriodValue));
+                {
+                    var specificDateTime = DateTime.UtcNow.AddHours(-searchCriteria.SpecificPeriodValue);
+                    query.AddFilter(x => x.CreatedDateTime > specificDateTime);
+                }
                 else if (searchCriteria.SpecificPeriodUnit == PeriodUnits.Min)
-                    query.AddFilter(x => x.CreatedDateTime > DateTime.UtcNow.AddMinutes(-searchCriteria.SpecificPeriodValue));
+                {
+                    var specificDateTime = DateTime.UtcNow.AddMinutes(-searchCriteria.SpecificPeriodValue);
+                    query.AddFilter(x => x.CreatedDateTime > specificDateTime);
+                }
             }
 
 
@@ -44,12 +53,12 @@ namespace Otlobli.DataAccess
                 var userRole = context.Roles.First(x => x.Id == roleId);
                 if (userRole.Name == RolesNames.User)
                     query.AddFilter(order => order.User.Id == userId);
-                else if (userRole.Name == RolesNames.RestaurantAdmin 
+                else if (userRole.Name == RolesNames.RestaurantAdmin
                     || userRole.Name == RolesNames.RestaurantManager)
                 {
                     var restaurantsOwnedByThisManager =
                         context.Restaurants.Include("Managers").Where(x => x.Managers.Any(m => m.Id == userId))
-                        .Select(r =>  r.Id );
+                        .Select(r => r.Id);
 
                     query.AddOrFilter(restaurant => restaurant.Id == Guid.Empty);
                     foreach (var resId in restaurantsOwnedByThisManager)
